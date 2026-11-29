@@ -3,6 +3,10 @@
 Chronological record of merged PRs and closed issues. Maintained by the Guide
 triage agent; entries are grouped by date, newest first.
 
+### 2026-11-29
+
+- **PR #217**: chore: resync installed Loom surfaces
+
 ### 2026-11-20
 
 - **PR #213**: build: pin klt 0.9.2 and record wider-channel routing overflow
