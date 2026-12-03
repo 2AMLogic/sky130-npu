@@ -3,6 +3,12 @@
 Chronological record of merged PRs and closed issues. Maintained by the Guide
 triage agent; entries are grouped by date, newest first.
 
+## Entries
+
+### 2026-12-02
+
+- **PR #204**: docs: record decision not to adopt the weight-streaming MVM architecture
+
 ### 2026-11-29
 
 - **PR #217**: chore: resync installed Loom surfaces
