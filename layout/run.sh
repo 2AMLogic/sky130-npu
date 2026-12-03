@@ -36,8 +36,8 @@ runner_require_tools openroad gzip sha256sum
 # (and the gate-level consumers) at once instead of leaving a stale record id
 # behind here. jq is checked by runner_require_tools above, so the ordering
 # this resolve relies on still holds.
-NETLIST_SRC="$("${REPO_ROOT}/rtl/synth/current-netlist.sh")" || exit 2
 NETLIST_REL="$("${REPO_ROOT}/rtl/synth/current-netlist.sh" --relative)" || exit 2
+NETLIST_SRC="${REPO_ROOT}/${NETLIST_REL}"
 
 # The single klt pin is flow/toolchain.json (layout needs klt >= 0.9.0 for
 # macros[].halo and request.placement_density).

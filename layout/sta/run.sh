@@ -52,8 +52,8 @@ runner_require_tools openroad sha256sum
 # Which netlist: rtl/synth/current-netlist.sh resolves the current synthesis
 # record from rtl/synth/synth-request.json, so a new record moves this runner
 # at once instead of leaving a stale record id behind here.
-NETLIST_SRC="$("${REPO_ROOT}/rtl/synth/current-netlist.sh")" || exit 2
 NETLIST_REL="$("${REPO_ROOT}/rtl/synth/current-netlist.sh" --relative)" || exit 2
+NETLIST_SRC="${REPO_ROOT}/${NETLIST_REL}"
 
 runner_check_pins
 
