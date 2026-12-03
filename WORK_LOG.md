@@ -5,6 +5,13 @@ triage agent; entries are grouped by date, newest first.
 
 ## Entries
 
+### 2026-12-03
+
+- **PR #226**: fix: resolve current netlist once in layout and STA runners
+- **PR #224**: perf: reuse the golden workload accumulator for requantization
+- **Issue #225** (closed): Resolve the netlist once per layout or STA run so the record names the staged input
+- **Issue #222** (closed): Reuse the golden workload accumulator when choosing the output shift
+
 ### 2026-12-02
 
 - **PR #204**: docs: record decision not to adopt the weight-streaming MVM architecture
