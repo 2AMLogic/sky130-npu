@@ -89,19 +89,22 @@ via `environment.env.NPU_SEED`. The repeat run on that release reproduced all 14
 is the prior envelope it was compared against; wall-clock and log hashes differ
 as expected). Taken before #158's seam check joined the suite; that check runs
 here too (RTL sources, no `NPU_NETLIST` in the request's `env`), bringing the
-suite to 15 tests. The command below uses the current `flow/toolchain.json` pin
-(`klayout-tools==0.9.2`).
+suite to 15 tests. The command below reads its klt version from
+`flow/toolchain.json` (the one place the pin lives) with `jq`, so a pin bump
+changes it with no edit here. Run it from the repository root.
 
 ```sh
 # the [functional-verification] extra is required: a bare --from has no cocotb.
+# fv_spec: the pinned requirement with that extra inserted, read from
+# flow/toolchain.json (-e stops the chain if the pin is missing).
 # -o MUST point outside the checkout; the default outdir is
 # .klt/functional-verification/ next to the request file, and .klt is not ignored.
 # Per-run dir, not a fixed /tmp path: the envelope goes to stdout, so the shell
 # opens the > redirect before klt creates -o (fails on a clean host), and a fixed
 # path is clobbered by a concurrent run.
+fv_spec=$(jq -er '.klayout_tools.pypi | sub("=="; "[functional-verification]==")' flow/toolchain.json) &&
 out=$(mktemp -d) && echo "artifacts: $out" && \
-uvx --from "klayout-tools[functional-verification]==0.9.2" \
-    klt functional-verification \
+uvx --from "$fv_spec" klt functional-verification \
     verification/tests/functional-verification-request.json \
     --format json -o "$out" > "$out/envelope.json"
 ```
