@@ -5,6 +5,11 @@ triage agent; entries are grouped by date, newest first.
 
 ## Entries
 
+### 2026-12-07
+
+- **PR #230**: docs: derive functional-verification recipe version from pin
+- **Issue #229** (closed): Read the functional-verification recipe’s klt version from the toolchain pin
+
 ### 2026-12-03
 
 - **PR #226**: fix: resolve current netlist once in layout and STA runners
