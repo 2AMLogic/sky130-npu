@@ -15,8 +15,9 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   stages is whichever record `rtl/synth/synth-request.json` points at, resolved
   by `rtl/synth/current-netlist.sh` — no record id is written down here.
   `./layout/run.sh --record ID` copies the result to `records/ID/` (append-only;
-  failed runs are recorded too), and that record's `tool-versions.txt` names the
-  netlist it routed and its sha256.
+  failed runs are recorded too): request, envelope, stage logs, route metrics
+  and, when the route stage ran, the raw GCell congestion report. The record's
+  `tool-versions.txt` names the netlist it routed and its sha256.
 - `sta/`: standalone **pre-route** STA reads of the committed netlist
   (netlist mode, no DEF — `geometry_source: "netlist_estimate"`). `sta/run.sh`
   runs the pinned `klt sta` plus a direct OpenROAD `report_checks` probe for
@@ -65,5 +66,20 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   um (macros 64 % of the die). **Not routed**: `GRT-0116`, 33110 total overflow
   (met2 23282, met1 6871, met4 1780). No routed GDS; item 2 stays unmet.
   The exact klt 0.9.1 request is preserved in that record.
+
+- `records/20261219-klt092-keepout-5/`: the matched keep-out measurement that
+  klayout-tools#5313 left open. The baseline request with `macros[].keepout`
+  5 um on all four macros and nothing else changed. **Not routed**:
+  `GRT-0116`, total overflow 3,366 against the baseline's 3,229 (met2 +205,
+  met3 -40, met4 -31, met1 +3). Keep-out **worsened** overflow. 97 % of
+  it sits in zero-capacity GCells inside the two west banks' footprints, on
+  bank-to-macro nets; 92 % of the in-footprint overflow is bank 0's nets.
+  The record holds the request, logs, route metrics and raw congestion
+  report, with the script that attributes the report. No routed GDS; item 2
+  stays unmet.
+
+- `records/20261219-klt092-baseline-rerun/`: the same-host control for that
+  comparison. The committed request, run once more; identical to the
+  2026-11-20 baseline (byte-identical congestion report, 3,229).
 
 Liberty for the macros is TT-only analytical (`reuse.lock.json`).
