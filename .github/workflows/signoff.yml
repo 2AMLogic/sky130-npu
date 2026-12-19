@@ -9,9 +9,10 @@
 # The gate is the diff, not the exit code; exit 0 and 3 pass, anything else
 # fails.
 #
-# klt is pinned to one PyPI release, KLT_VERSION below. Its bundled T1
-# checklist fixes the item skeleton and text, so a floating install would
-# churn the committed report. Bump KLT_VERSION (and flow/toolchain.json)
+# klt is pinned to one PyPI release by flow/toolchain.json, the repo's single
+# klt pin (the same two fields flow/runner-lib.sh reads for the shell runners).
+# Its bundled T1 checklist fixes the item skeleton and text, so a floating
+# install would churn the committed report. Bump the pin in flow/toolchain.json
 # together with a regenerated report (see manifests/README.md).
 
 name: signoff
@@ -24,9 +25,6 @@ on:
 permissions:
   contents: read
 
-env:
-  KLT_VERSION: 0.8.0
-
 jobs:
   grade:
     runs-on: ubuntu-latest
@@ -37,16 +35,25 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v5
 
+      # Workflow-startup guard, mirrored into verification.yml's golden job:
+      # this job parses every file in .github/workflows/ (both of them, this
+      # workflow included) with a real YAML parser. If verification.yml
+      # cannot parse, its jobs never start but this one does and fails, so
+      # the head goes red instead of losing its checks silently.
+      - name: Every workflow file parses
+        run: uv run --with pyyaml==6.0.3 python verification/check_workflows.py
+
       - name: Install the pinned klt (klayout-tools)
         run: |
-          uv tool install "klayout-tools==${KLT_VERSION}"
+          uv tool install "$(jq -r '.klayout_tools.pypi' flow/toolchain.json)"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Show the klt version
         run: |
+          want="klt $(jq -r '.klayout_tools.reported_version' flow/toolchain.json)"
           v="$(klt --version)"
           echo "$v"
-          [ "$v" = "klt ${KLT_VERSION}" ] || { echo "::error::expected 'klt ${KLT_VERSION}', got '$v'"; exit 1; }
+          [ "$v" = "$want" ] || { echo "::error::expected '$want' (flow/toolchain.json), got '$v'"; exit 1; }
 
       - name: Re-run klt signoff and diff against the committed report
         run: |
@@ -71,7 +78,22 @@ jobs:
 
       - name: Re-attest T1 item 10 and check the committed attestation
         run: |
+          # The envelope is named in exactly one place: the manifest's own
+          # evidence block. Read it back out rather than keeping a second copy
+          # here -- this workflow is itself an inventoried file, so a literal
+          # path would have to be edited before the envelope that hashes it
+          # could be produced.
+          check="$(jq -r '.evidence["10"].file // empty' manifests/sky130-npu.json)"
+          if [ -z "$check" ]; then
+            echo "::error::manifests/sky130-npu.json names no evidence[\"10\"].file; item 10 has no attestation to check"
+            exit 1
+          fi
+          if [ ! -f "$check" ]; then
+            echo "::error::manifests/sky130-npu.json cites '$check' for item 10, but no such file exists"
+            exit 1
+          fi
+          echo "item-10 attestation cited by the manifest: $check"
           klt signoff --attest 10 \
             --inventory manifests/inventories/item-10.json \
-            --check manifests/attestations/item-10.json \
+            --check "$check" \
             --format json

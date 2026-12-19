@@ -12,7 +12,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import conv2d_int8, gemm_int8, im2col, reshape_weights
+from . import gemm_acc, im2col, requantize, reshape_weights
 
 MASK64 = (1 << 64) - 1
 ROOT = Path(__file__).resolve().parent.parent / "workloads"
@@ -57,7 +57,6 @@ def generate(wid):
         m, k, n = p["M"], p["K"], p["N"]
         a = [[_int8(rng) for _ in range(k)] for _ in range(m)]
         b = [[_int8(rng) for _ in range(n)] for _ in range(k)]
-        x = w = None
     else:
         x = [[[_int8(rng) for _ in range(p["C"])] for _ in range(p["W"])]
              for _ in range(p["H"])]
@@ -71,14 +70,10 @@ def generate(wid):
     bias = [(rng.next() & 0xFFFF) - 32768 for _ in range(n)]
     mult = 40000 if kind == "conv" else 1
     relu = 1 if kind == "conv" else 0
-    t_max = max(abs(v) for row in gemm_int8(a, b, bias, 1, 0, 0)[0]
-                for v in row)
+    acc = gemm_acc(a, b, bias)
+    t_max = max(abs(v) for row in acc for v in row)
     shift = max(0, (t_max * mult).bit_length() - 7)
-    if kind == "conv":
-        acc, out = conv2d_int8(x, w, bias, p["stride"], p["pad"], mult, shift,
-                               relu)
-    else:
-        acc, out = gemm_int8(a, b, bias, mult, shift, relu)
+    out = requantize(acc, mult, shift, relu)
     params = dict(id=wid, kind=kind, M=m, K=k, N=n, mult=mult, shift=shift,
                   relu=relu, seed=seed_of(wid), **{
                       q: v for q, v in p.items() if q not in ("M", "K", "N")})

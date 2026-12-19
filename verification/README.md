@@ -29,7 +29,8 @@ stamped copy:
 ```
 
 The defaults are `npu_top`, the `rtl/check.sh` source list, `ARRAY_N=8` and
-`test_bitexact`. (`HDL_TOPLEVEL`, `HDL_SOURCES`, `HDL_PARAMS`, `TEST_MODULE`,
+`test_bitexact`. (`HDL_TOPLEVEL`, `HDL_SOURCES`, `HDL_PARAMS`, `HDL_NETLIST`
+(netlist sources), `TEST_MODULE`,
 `TEST_DIR`, `RECORDS_DIR`, `BUILD_DIR`, `TESTCASE` (one test function),
 `NPU_SEED` (random-test seed) are the env equivalents.) Parameters are also
 exported to the test as environment variables.
@@ -39,9 +40,10 @@ exported to the test as environment variables.
 | Path | Role |
 |---|---|
 | `runner.py` | cocotb runner, Icarus, parameter-driven; writes the ledger record |
+| `check-all.sh` | the one gate: the single copy of verification.yml's step commands, one group per CI job — `./verification/check-all.sh [bitexact\|golden\|rtl-elaborate]`, no argument for every group |
 | `requirements.txt` | pinned cocotb |
 | `tests/npu_bench.py` | Wishbone master, bank load/store, tiling, utilization accounting (touches only `npu_top` ports) |
-| `tests/test_bitexact.py` | the four reference workloads, requantization edge vectors, K extremes, back-to-back, reset mid-run, `ERR_CODE` 1..5, constrained random |
+| `tests/test_bitexact.py` | the four reference workloads, requantization edge vectors, K extremes, back-to-back, reset mid-run, `ERR_CODE` 1..5, constrained random, bus error on a denied or unmapped access, `CTRL.SOFT_RESET`, the `irq` / `IRQ_EN` gate, the `npu_ctrl`/requantizer latency seam (RTL-only, skips at gate level) |
 | `check_mutation.sh` | corrupts one RTL output bit in a temp copy and passes only if the suite fails |
 | `check_mutation_gl.sh` | the same negative control on a copy of the synthesized netlist (gate-level run) |
 | `golden/` | bit-exact integer golden model and workload generator (spec sections 3, 4, 8) |
@@ -54,7 +56,10 @@ exported to the test as environment variables.
 Every output byte is compared with `==` to `expected_out.hex` and to a live
 `golden.gemm_int8` call; there is no tolerance. Each tile is loaded through the
 Wishbone bank windows, run, and read back (serialized load-then-compute, valid
-at every K up to 256; host/compute overlap is not exercised). The random run
+at every K up to 256). The section 5.3 access rules are exercised while a tile
+runs (a denied access answers `ERR` and leaves the bank unwritten, a permitted
+one completes), but no test fills a next tile while one computes, so
+host/compute overlap itself is still not exercised. The random run
 takes its seed from `NPU_SEED` (drawn fresh if unset), prints it, and the
 runner stores it in the record. Per-workload `U_array` (spec section 8), the
 summed `PERF_CYCLES`, `ARRAY_N`, and the RTL commit go into the record,
@@ -64,23 +69,117 @@ macro. No throughput figure is quoted from them (that needs the clock corner).
 Both sizes run every workload; wall time on one core is about 30 s (N=8) and
 55 s (N=4) for the whole suite.
 
+## `klt functional-verification` envelope (pre-layout RTL)
+
+The same `test_bitexact` suite driven by `klt functional-verification` instead
+of `runner.py`, on the **RTL** sources (`rtl/npu_top.v` and below, behavioral
+`npu_sram_bank`) — not the synthesized netlist. It produces a
+`functional-verification.json` envelope, the machine-checkable evidence kind
+`klt signoff` grades for T1 item 5's functional half. This is a different
+artifact from the `runner.py` ledger `record.json` described above, and from
+the gate-level run in the next section; the three are not interchangeable.
+
+Current envelope: `records/20261115-functional-verification-n8/functional-verification.json`
+— `status: pass`, 14/14 at `ARRAY_N = 8`, 0 failed, 0 skipped, cocotb 2.1.0,
+Icarus 13.0. The record was produced with klt 0.9.1 from the committed
+`tests/functional-verification-request.json`, with the random-test seed pinned
+via `environment.env.NPU_SEED`. The repeat run on that release reproduced all 14
+`sim_time_ns` values of the `20261114` envelope one-for-one, including
+`test_constrained_random` at `56500.0` (`records/20261114-functional-verification-n8/`
+is the prior envelope it was compared against; wall-clock and log hashes differ
+as expected). Taken before #158's seam check joined the suite; that check runs
+here too (RTL sources, no `NPU_NETLIST` in the request's `env`), bringing the
+suite to 15 tests. The command below reads its klt version from
+`flow/toolchain.json` (the one place the pin lives) with `jq`, so a pin bump
+changes it with no edit here. Run it from the repository root.
+
+```sh
+# the [functional-verification] extra is required: a bare --from has no cocotb.
+# fv_spec: the pinned requirement with that extra inserted, read from
+# flow/toolchain.json (-e stops the chain if the pin is missing).
+# -o MUST point outside the checkout; the default outdir is
+# .klt/functional-verification/ next to the request file, and .klt is not ignored.
+# Per-run dir, not a fixed /tmp path: the envelope goes to stdout, so the shell
+# opens the > redirect before klt creates -o (fails on a clean host), and a fixed
+# path is clobbered by a concurrent run.
+fv_spec=$(jq -er '.klayout_tools.pypi | sub("=="; "[functional-verification]==")' flow/toolchain.json) &&
+out=$(mktemp -d) && echo "artifacts: $out" && \
+uvx --from "$fv_spec" klt functional-verification \
+    verification/tests/functional-verification-request.json \
+    --format json -o "$out" > "$out/envelope.json"
+```
+
+`ARRAY_N` has to be set **twice** in the request, because the two halves of the
+run read it from different places:
+
+- `parameters` elaborates the RTL. cocotb's Icarus backend turns it into
+  `-Pnpu_top.ARRAY_N=8`, so this is what sizes the DUT.
+- At the 0.9.2 pin the testbench reads `env`. `npu_bench.array_n()` takes
+  `ARRAY_N` from `os.environ`, and `parameters` is not exported there. Without
+  it the bench silently falls back to its own default of 8 — the same value, so
+  the suite still passes, but by coincidence rather than instruction.
+
+Setting both is also what makes the envelope self-describing: `environment.env`
+echoes `{"ARRAY_N": "8", "NPU_SEED": "2344049752", "NPU_RANDOM_RUNS": "8"}`, so
+the record states the size it covers — and, via the seed keys, the exact random
+stimulus behind `test_constrained_random`. Nothing echoes `parameters`, so
+`env` is the only field that does
+([klayout-tools#5697](https://github.com/2AMLogic/klayout-tools/issues/5697)).
+The seed keys live only in `env` (the testbench reads them from `os.environ` too,
+and they have no `parameters` counterpart); pinning them there is what makes an
+envelope re-derivable rather than merely inspectable.
+A mismatch between the two is caught rather than silently mis-verified:
+`test_bitexact.check_cap_regs` asserts the DUT's `CAP.ARRAY_N` equals the
+bench's N.
+
+Two things the envelope does **not** give you:
+
+- **The hashed artifacts are not retained.** At `schema_version: 2` the
+  `environment.results_xml` / `test_log` / `build_log` fields are
+  `{path, scope, sha256}` objects, and because `-o` must point outside the
+  checkout they record `scope: "external"`, `path: null` — a sha256 with nothing
+  to check it against. The random test's seed no longer depends on that
+  unretained log: it is pinned as `NPU_SEED` in the request file's `env` block
+  and echoed into the envelope as `environment.env.NPU_SEED`
+  (`2344049752`), so the committed artifact itself names the stimulus; the
+  log's `NPU_SEED=` line is corroboration, not the record.
+  (`environment.random_seed: 1` is the *cocotb* seed from `options.random_seed`,
+  a different thing.)
+- **No timing claim**, like everything else in this directory. It is a
+  zero-delay RTL run.
+
+`records/20261027-functional-verification-n8/` is the superseded 11-test
+envelope, taken before `test_bus_error_denied_and_unmapped`,
+`test_soft_reset_mid_run` and `test_irq_level_and_gate` existed. It is
+`schema_version: 1`, where the log fields are bare absolute-path strings; the
+ledger is append-only, so it stays as written and this section is the pointer to
+the current one.
+
 ## Gate-level run (pre-layout, functional, macro Verilog model)
 
-Runs the same `test_bitexact` suite, unchanged, on the recorded synthesized
-netlist `rtl/synth/records/20261027-sky130-hd/npu_top_synth.v` (decision 0005
-hold registers included) at `ARRAY_N = 8`:
+Runs the same `test_bitexact` suite, unchanged, on the **current** recorded
+synthesized netlist (decision 0005 hold registers included) at `ARRAY_N = 8`.
+Which record that is comes from `rtl/synth/current-netlist.sh`, which reads
+`.outputs.dir` out of `rtl/synth/synth-request.json` — so no record id is
+written down here, and a new synthesis record moves this command, `layout/run.sh`
+and `check_mutation_gl.sh` together:
 
 ```sh
 PDKV=~/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/verilog    # pinned in flow/pdk.json
 MACRO=rtl/pdk/sky130/macro/sky130_sram_4kbyte_1rw1r_32x1024_8/sky130_sram_4kbyte_1rw1r_32x1024_8.v
+NETLIST=$(rtl/synth/current-netlist.sh)   # rtl/synth/records/<current>/npu_top_synth.v
 # VERBOSE=0: the model prints a line per access, which floods the ~75 min log;
-# Icarus -P cannot reach a nested module's parameter, so silence a copy
-sed 's/parameter VERBOSE = 1 ;/parameter VERBOSE = 0 ;/' $MACRO > /tmp/macro_quiet.v
+# Icarus -P cannot reach a nested module's parameter, so silence a copy.
+# Per-run dir, not a fixed /tmp path: a peer overwriting the fixed file mid-run
+# makes the record's source_sha256 attest a file the simulator never compiled.
+MACRO_QUIET="$(mktemp -d)/macro_quiet.v"
+sed 's/parameter VERBOSE = 1 ;/parameter VERBOSE = 0 ;/' $MACRO > "$MACRO_QUIET"
 .venv/bin/python verification/runner.py --toplevel npu_top \
-    --sources rtl/synth/records/20261027-sky130-hd/npu_top_synth.v \
+    --sources "$NETLIST" \
               $PDKV/primitives.v $PDKV/sky130_fd_sc_hd.v \
-              /tmp/macro_quiet.v \
-    --define FUNCTIONAL --define 'UNIT_DELAY=#0' --baked-param ARRAY_N=8
+              "$MACRO_QUIET" \
+    --define FUNCTIONAL --define 'UNIT_DELAY=#0' --baked-param ARRAY_N=8 \
+    --netlist
 ./verification/check_mutation_gl.sh      # negative control: must exit 0
 ```
 
@@ -98,20 +197,72 @@ What this is, and is not:
   period or the macro's access time.
 - `--baked-param` exports `ARRAY_N` to the tests and the record without passing
   `-P` to Icarus: the netlist has no parameters left.
-- Do not add `rtl/pdk/sky130/npu_sram_bank_bb.v` to this source list; it declares
-  the same macro module as a black box. The netlist already contains the bank
+- `--netlist` exports `NPU_NETLIST=1` to the tests and records `netlist_sources`,
+  because the seam check `test_requant_latency_matches_req_lat` reads
+  `u_ctrl`'s `REQ_LAT` localparam, which the netlist does not carry: it skips
+  itself on this run (a `<skipped>` case in the results XML, which the ledger
+  does not count), so a gate-level run is 14 pass + 1 skip, not 15/15. The RTL
+  run keeps it and its assertions unchanged.
+- Do not add the macro's Verilog (`rtl/pdk/sky130/macro/*/*.v`) to this source list; it declares
+  the same macro module as the netlist's black box. The netlist already contains the bank
   wrapper.
 - The record carries `defines`, `baked_parameters` and `source_sha256` (netlist,
-  both PDK model files, the macro model copy).
+  both PDK model files, the macro model copy). With a per-run `mktemp -d` macro
+  copy, that copy's `source_sha256` key is a random relative path (e.g.
+  `../../../../../../../tmp/tmp.AbC123/macro_quiet.v`) — expected, not a
+  regression; compare hashes by value, not by key.
 - Wall time on one core is about 75 minutes for the whole suite (about 630 simulated ns per second), plus a few minutes of simulator teardown before the record is written.
+
+Latest run: `records/20261113T155441Z-2441991e/` — 14/14 pass on
+`rtl/synth/records/20261111-sky130-hd/npu_top_synth.v` (sha256 `0eef5aff…`, in
+the record's `source_sha256`). `synth-request.json` and
+`manifests/inventories/item-1.json` have since moved to
+`records/20261114-sky130-hd/` (#149), whose `npu_top_synth.v` is byte-identical
+(same `0eef5aff…`), so this run is still gate-level evidence for the current
+netlist — it was taken against the old path, and was not re-run.
+Unfiltered (`testcase: null`, `sources_dirty: false`), so the 14 was the whole
+suite as it stood when the run was taken: this is the first gate-level evidence
+on this netlist for `test_bus_error_denied_and_unmapped`,
+`test_soft_reset_mid_run` and `test_irq_level_and_gate`. #149's seam check
+post-dates it and skips at gate level (a post-#149 gate-level run is 14 pass
++ 1 skip, not 15/15), so the evidence here is not stale — but the seam check
+itself has never had a gate-level run, by design. Wall time about 43
+minutes on one core for this run (2602 s of simulator time, about 1140 simulated
+ns per second), so the ~75 min / ~630 ns per second above is an earlier
+measurement and the figure is host-dependent.
+
+`records/20261113T121658Z-cc76fbc8/` is the earlier 11/11 run on the same
+netlist, taken before those three tests existed; `check_mutation_gl.sh` passed
+on this netlist in that session and was not re-run for the 14-test run. Earlier
+gate-level records (`20261106T200613Z-ea80e04d`, `20261111T075128Z-4613a4c7`)
+hash the superseded 20261027 netlist and are evidence for that one, not for
+this one.
 
 ## PDK-independent files (stamped into `asap7-npu`)
 
-All of them except `check_mutation_gl.sh`: `runner.py`, `check_mutation.sh`, `requirements.txt`, `tests/`
-(`npu_bench.py`, `test_bitexact.py`, `test_golden.py`), `golden/`, `workloads/`,
-`records/README.md` and this README, plus `.github/workflows/verification.yml`.
-Nothing here references sky130 or any PDK except the default seam value
-(`rtl/pdk/sky130`).
+Everything tracked under `verification/` except `check_mutation_gl.sh`, plus
+`.github/workflows/verification.yml`. Of `records/`, the `README.md` is stamped
+but not the record directories — they are this repo's evidence for its own runs,
+not port artifacts. `check_mutation_gl.sh` is the one file-level exception: it is
+PDK-specific by construction, reading the sky130 synthesis record and the
+`sky130_fd_sc_hd` Verilog. Stated as a rule and not a list, the set stays correct
+as files are added; `git ls-files verification` should leave nothing it does not
+account for.
+
+No stamped script or data file references sky130 or any PDK except the default
+seam value (`rtl/pdk/sky130`). `tests/functional-verification-request.json` is
+stamped under that allowance rather than as a second exception: its `sources`
+array writes the default value out (`../../rtl/pdk/sky130/npu_sram_bank.v`)
+because a static JSON request has nothing to read `NPU_PDK_DIR` with, so a port
+edits that one path — the seam value, not PDK-specific content. In the rest of
+them the value is read from the variable (`runner.py`, `check_mutation.sh`) or is
+the directory copied from (`tests/test_relocated_layout.py`).
+
+Prose is outside that claim. This README is itself stamped, but its "Gate-level
+run" section is sky130-specific: the `sky130_fd_sc_hd` cell library under
+`~/.ciel/sky130A`, the pinned OpenRAM macro and the `20261111-sky130-hd`
+synthesis record are not reachable by editing a seam value. A port rewrites that
+section for its own PDK rather than repointing paths in it.
 
 ## Pointing the harness at another layout
 
@@ -120,9 +271,18 @@ stamped port edits no script:
 
 - `NPU_RTL_DIR` (default `rtl`): the 7 PDK-independent RTL files.
 - `NPU_PDK_DIR` (default `rtl/pdk/sky130`): `npu_sram_bank.v` and
-  `npu_sram_bank_bb.v`.
+  `macro/<macro>/<macro>.v`.
 
 Relative values resolve against the repo root; absolute values are used as given.
 The two directories need not be nested. `verification.yml` sets both in its
 workflow-level `env:`, which is the one place a port changes.
 `tests/test_relocated_layout.py` runs `rtl/check.sh` against a relocated copy.
+
+The rule itself is written once, in `rtl/sources.sh`: the 7 module basenames,
+the seam file's basename, and the resolution above. `rtl/check.sh` and
+`check_mutation.sh` source it, so the three scripts named here still read the
+two variables and no other script gains them (`rtl/synth/synth.sh` takes the
+file set from it but stays cd-relative). `runner.py` builds the same list in
+Python -- a cocotb entry point must not need a shell -- and
+`tests/test_source_list.py` asserts the two agree, under the defaults and
+under a relocated layout.

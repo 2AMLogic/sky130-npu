@@ -5,9 +5,10 @@ This block's **graded** gap-to-T1 state, from `klt signoff`
 
 - **`sky130-npu.json`**: the block manifest. `block: sky130-npu`,
   `kind: digital`. Item 6 is discharged by a recorded `not_applicable`
-  statement (below). Items 1, 9 and 10 cite `attestations/item-1.json`, `item-9.json` and
-  `item-10.json`; every other item is still uncited and grades
-  `unmet`, so `tier` is `null`.
+  statement (below). Items 1, 9 and 10 are cited; the manifest's own
+  `evidence` block names the envelope each one binds to, and is the only place
+  that list is kept (a copy here goes stale on every re-attestation). Every
+  other item is still uncited and grades `unmet`, so `tier` is `null`.
 - **`spec-rows.json`**: the ratified target spec for item 6, one `id` per row
   of `spec/npu.md` section 1 (a slug of the Parameter column, since the table
   has no id column).
@@ -19,26 +20,52 @@ This block's **graded** gap-to-T1 state, from `klt signoff`
   LICENSE, both workflows, plus the golden-model tests) and the envelope
   `klt signoff --attest 10` produced from it. Regenerate after any edit to an
   inventoried file, with the pinned klt as below:
-  `klt signoff --attest 10 --inventory manifests/inventories/item-10.json -o manifests/attestations/item-10.json`,
-  then update the cited `content_hash` in the manifest and re-render the
-  report. CI runs the same command with `--check`.
+  `klt signoff --attest 10 --inventory manifests/inventories/item-10.json -o manifests/attestations/item-10-klt<pin>-<UTC timestamp>.json`
+  — the `-o` path above is an illustrative placeholder, not a path to write:
+  choose a new, not-yet-used filename by the rule in **Attestation filenames**
+  below, never one that already exists (earlier attestations stay as evidence).
+  Then point the manifest's item-10 citation at that new file and re-render
+  the report. The cited `content_hash` is the inventory's sha256 (below), so
+  it changes only when the inventory itself does, not when an inventoried file
+  is edited. CI reads the cited path back out of the manifest
+  (`.evidence["10"].file`) and runs the same command with `--check`, so the
+  citation moves in one place only.
   The item-9 inventory lists the testbenches (bit-exact, golden-model,
   mutation check, runner, verification workflow), a
   `cold_start` that builds a fresh venv and runs `verification/README.md`
   "Cold start" (runner at `ARRAY_N=8`, then the mutation check) with records
   and build output in a temp dir, and the pins (open_pdks `f6eeac7`, Icarus
   13.0, cocotb 2.0.1). Any later item that adds a bench (items 3 to 7 flow
-  benches) must add it to `inventories/item-9.json` and re-attest with
-  `klt signoff --attest 9 --inventory manifests/inventories/item-9.json -o manifests/attestations/item-9.json`,
-  then update the cited `content_hash` and re-render the report.
+  benches) must add it to `inventories/item-9.json`, and **any edit to a file
+  the inventory already lists** (a testbench, the runner, the verification
+  workflow) makes the committed attestation stale too — in both cases re-attest
+  with
+  `klt signoff --attest 9 --inventory manifests/inventories/item-9.json -o manifests/attestations/item-9-klt<pin>-<UTC timestamp>.json`
+  — again an illustrative placeholder, chosen by the same rule in
+  **Attestation filenames** below and never an existing file (earlier
+  attestations stay as evidence). Then point the
+  manifest's item-9 citation at that new file and re-render the report — the
+  cited `content_hash` follows the same inventory-sha256 rule as item 10
+  above. CI does not re-attest item 9 (the `cold_start` needs Icarus and a
+  real run), so a stale member surfaces only as a changed item-9 row in the
+  report diff.
+- **Attestation filenames.** `item-<n>-klt<pin>-<date>.json`, where `<pin>`
+  is the klt pin from `flow/toolchain.json` with the dots dropped (`0.9.1` ->
+  `klt091`), and a second re-attestation on a date already taken extends
+  `<date>` to a full UTC timestamp (`YYYYmmddTHHMMSSZ`) rather than
+  overwriting the file that is already recorded evidence. The command examples
+  above spell their `-o` argument `<pin>`/`<UTC timestamp>` for this reason:
+  substitute a filename no file in `attestations/` already has. Nothing parses
+  these names; the manifest's `evidence` block is what binds a report to an
+  envelope, and is the only place one is named.
 - **Item 1** (design sources) is attested from `inventories/item-1.json`: the
   RTL, the synthesis request and the `klt synthesize` netlist in
-  `rtl/synth/records/20261027-sky130-hd/` (SRAM macro as a black box; see
+  `rtl/synth/records/20261115-sky130-hd/` (SRAM macro as a black box generated from its LEF; see
   `rtl/synth/README.md`). Its freshness check is `klt synthesize --pdk sky130A
   --check <report> <request>`, which needs the sky130A PDK locally. The
   manifest grade re-hashes only the inventory, so an RTL edit without a new
   netlist shows up as exit 3 from `klt signoff --attest 1 --inventory
-  manifests/inventories/item-1.json --check manifests/attestations/item-1.json`,
+  manifests/inventories/item-1.json --check manifests/attestations/item-1-klt091.json`,
   not as a changed row in the report. CI does not run it (no PDK there). The
   cited `content_hash` for items 1, 9 and 10 is the inventory's sha256 (the
   envelope's `provenance.input.content_hash`), not the envelope file's.
@@ -57,12 +84,12 @@ that does not match the spec rows is rejected by the grader.
 
 ## Regenerate
 
-Use the klt release pinned in `KLT_VERSION` in `.github/workflows/signoff.yml`
-(kept equal to `flow/toolchain.json`), in a throwaway environment rather than
-a host-wide install:
+Use the klt release pinned in `flow/toolchain.json` (the repo's single klt
+pin, which `.github/workflows/signoff.yml` reads too), in a throwaway
+environment rather than a host-wide install:
 
 ```
-uvx --from "klayout-tools==<KLT_VERSION>" \
+uvx --from "$(jq -r .klayout_tools.pypi flow/toolchain.json)" \
   klt signoff --manifest manifests/sky130-npu.json --format json \
   > manifests/sky130-npu.signoff.json
 ```
@@ -76,6 +103,7 @@ report.
 
 ## Bumping the klt pin
 
-A change to `KLT_VERSION` lands together with a regenerated
+The pin lives only in `flow/toolchain.json`; nothing here carries a second
+copy. A change to it lands together with a regenerated
 `sky130-npu.signoff.json` in the same PR, because the pinned klt's bundled
 checklist text is part of the report.

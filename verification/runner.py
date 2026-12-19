@@ -42,7 +42,10 @@ def _dir(name, default):
     return (REPO / env(name, default)).resolve()
 
 
-# Same source list and directory variables as rtl/check.sh.
+# The same file set and seam rule as rtl/sources.sh, which every shell entry
+# point reads. This is the one deliberate second implementation of it -- a
+# cocotb entry point must not need a shell -- and tests/test_source_list.py
+# asserts the two agree, so this is not a claim taken on trust.
 RTL_DIR = _dir("NPU_RTL_DIR", "rtl")
 PDK_DIR = _dir("NPU_PDK_DIR", "rtl/pdk/sky130")
 DEFAULT_SOURCES = [
@@ -81,6 +84,14 @@ def parse_args(argv):
         help="parameter already elaborated into the sources (a synthesized "
         "netlist has no parameters left): exported to the test env and "
         "recorded, but not passed to iverilog -P; repeatable",
+    )
+    p.add_argument(
+        "--netlist",
+        action="store_true",
+        default=env("HDL_NETLIST", "") not in ("", "0"),
+        help="sources are a synthesized netlist: exported to the test env as "
+        "NPU_NETLIST=1 and recorded as netlist_sources, so tests that read "
+        "the behavioral hierarchy can skip themselves (env HDL_NETLIST)",
     )
     p.add_argument(
         "--define",
@@ -133,8 +144,16 @@ def icarus_version():
 
 
 def count_results(xml_path):
+    """Executed cases and failures among them.
+
+    A ``--testcase`` filter leaves the unselected tests in the XML as
+    ``<testcase>`` elements with a ``<skipped>`` child; they never ran, so
+    they are not counted (see verification/records/README.md).
+    """
     tests = failures = 0
     for case in ET.parse(xml_path).getroot().iter("testcase"):
+        if case.find("skipped") is not None:
+            continue
         tests += 1
         if case.find("failure") is not None or case.find("error") is not None:
             failures += 1
@@ -209,6 +228,7 @@ def main(argv=None):
             **args.baked,
             "NPU_SEED": str(seed),
             "NPU_RESULTS_FILE": str(results_file),
+            "NPU_NETLIST": "1" if args.netlist else "0",
         },
     )
     tests, failures = count_results(results_xml)
@@ -224,6 +244,7 @@ def main(argv=None):
             "defines": args.defines,
             "parameters": {**args.params, **args.baked},
             "baked_parameters": sorted(args.baked),
+            "netlist_sources": args.netlist,
             "test_module": args.test_module,
             "cocotb": cocotb.__version__,
             "simulator": version,
