@@ -62,7 +62,7 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
 
 - `records/20261111-sandwich/`: the attempt from the 2026-11-11 decision in #43:
   logic band between a bottom macro row (MX) and a top row (R0), die 1520 x 1950
-  um (macros 64 % of the die). **Not routed**: `GRT-0116`, 33110 congestion cells
+  um (macros 64 % of the die). **Not routed**: `GRT-0116`, 33110 total overflow
   (met2 23282, met1 6871, met4 1780). No routed GDS; item 2 stays unmet.
   The exact klt 0.9.1 request is preserved in that record.
 
