@@ -50,7 +50,8 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
 - The [klt 0.9.2 wider-channel baseline](records/20261120-klt092-baseline/NOTES.md)
   reached global routing and stopped at `GRT-0116` with total overflow 3,229.
   The worst 20 GCell centers are inside bank 0 (12) and bank 1 (8). This run
-  uses the `20261115-sky130-hd` netlist.
+  uses the `20261115-sky130-hd` netlist. `layout/par-request.json` retains this
+  baseline for subsequent experiments.
 
 - `records/20261111-macro-pin-geometry/`: analysis, no run. The macro LEF puts
   port 0 data pins (`din0`, `dout0`) on the south edge and port 1's data output
@@ -58,5 +59,11 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   record), and both ports carry array traffic, so no orientation faces both
   at the logic. Also
   gives the die/SRAM fraction (macros 1.9 mm^2, 48 % of the 3.95 mm^2 die).
+
+- `records/20261111-sandwich/`: the attempt from the 2026-11-11 decision in #43:
+  logic band between a bottom macro row (MX) and a top row (R0), die 1520 x 1950
+  um (macros 64 % of the die). **Not routed**: `GRT-0116`, 33110 total overflow
+  (met2 23282, met1 6871, met4 1780). No routed GDS; item 2 stays unmet.
+  The exact klt 0.9.1 request is preserved in that record.
 
 Liberty for the macros is TT-only analytical (`reuse.lock.json`).
