@@ -33,10 +33,12 @@ baseline record's.
 `./layout/run.sh --record 20261219-klt092-keepout-5` produced this record on
 2026-12-19 with the request above placed at `layout/par-request.json` for the
 run (the runner reads that path). One local run, about 7 minutes. The runner
-wrote every file here except `npu_top_route_congestion.rpt`: that was copied
-from the run's `layout/build/.klt/place-and-route/` right after the run,
-because the runner did not record the report until this change. It is
-byte-identical to OpenROAD's output (SHA-256 `5a968520a785432d127c77d5df0beb39d576a3c0150c67d5365dd564815c71bc`).
+wrote the request, envelope, stage logs, route metrics and
+`tool-versions.txt`. `npu_top_route_congestion.rpt` was copied from the run's
+`layout/build/.klt/place-and-route/` right after the run, because the runner
+did not record the report until this change; it is byte-identical to
+OpenROAD's output (SHA-256 `5a968520a785432d127c77d5df0beb39d576a3c0150c67d5365dd564815c71bc`).
+This file and `attribute-overflow.py` were written after the run.
 
 ## The keep-out was in effect
 
@@ -111,14 +113,14 @@ band for both reports. Entries are records / units of overflow.
 | Horizontal | 1,714 / 1,719 | 1,676 / 1,682 |
 | Vertical | 1,506 / 1,510 | 1,669 / 1,681 |
 
-- All overflow is on the two west banks, in both runs. Banks 2 and 3 report
-  none.
+- Every unit of overflow in the baseline is on a net of bank 0 or bank 1, the
+  two west banks. In the keep-out run all but three units are; those three are
+  on `clknet_1_0_0_clk`. No record in either run names a bank 2 or bank 3 net.
 - About 98 % of it is in GCells with zero routing capacity and about 98 % in
-  GCells centred inside a macro footprint; 97 % is both. It all sits on
-  bank-to-macro nets.
-  Units by the first bank net each record names: `dout1` 1,339 to 1,204,
-  `rw_wdata` 808 to 996, `rw_addr` 775 to 785, `dout0` 186 to 320. In the
-  keep-out run three units are on `clknet_1_0_0_clk`.
+  GCells centred inside a macro footprint; 97 % is both. All of it is on nets
+  attached to macro pins. Units by the first bank net each record names:
+  `dout1` 1,339 to 1,204, `rw_wdata` 808 to 996, `rw_addr` 775 to 785, `dout0`
+  186 to 320.
 - The band the keep-out cleared of standard cells still carries overflow,
   56 to 67. The worst 20 GCells are all inside a footprint, here as in the
   baseline (bank 1: 11, bank 0: 9; none in the band).
@@ -128,8 +130,7 @@ band for both reports. Entries are records / units of overflow.
 - Nearly all of it is bank 0's. Of the 3,168 baseline units inside a footprint,
   2,917 (92 %) are on bank 0's nets, and 1,528 of those sit inside bank 1, the
   macro stacked above bank 0. Bank 1's own nets account for 251. The keep-out
-  run reads the same: 3,029 of 3,282 (92 %), 1,541 of them inside bank 1. No
-  record in either run names a bank 2 or bank 3 net.
+  run reads the same: 3,029 of 3,282 (92 %), 1,541 of them inside bank 1.
 - It is not pin access at an edge. Of the 3,168 baseline units inside a
   footprint, 2,771 (87 %) lie more than 20 um from the nearest edge of the
   macro they sit in and 62 lie on an edge.
