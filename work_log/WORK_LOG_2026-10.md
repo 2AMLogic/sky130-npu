@@ -2,6 +2,20 @@
 
 Sections moved byte-for-byte from [WORK_LOG.md](../WORK_LOG.md) by `loom-daemon work-docs archive`.
 
+### 2026-10-20
+
+- **PR #24**: feat(rtl): parameterised output-stationary NPU RTL for ARRAY_N 4 and 8
+- **PR #20**: feat: add bit-exact integer golden model and reference workload vectors
+- **PR #9**: ci: grade a committed klt signoff manifest on every push and PR
+- **Issue #10** (closed): Integer golden model (INT8, INT32 accumulate, requantization)
+- **Issue #5** (closed): T1 item 10: commit a klt signoff block manifest and a CI job that keeps it graded
+
+### 2026-10-18
+
+- **PR #22**: docs(spec): pin conv draw order and workload vector file format
+- **PR #19**: docs(spec): state fallback overlap holds only for K <= 254
+- **Issue #21** (closed): spec: pin conv workload operand layout and .hex file format in section 8
+- **Issue #17** (closed): spec: fallback (N=4, K=256) cannot hold next A tile and result in one 2 KB bank
 ### 2026-10-17
 
 - **PR #16**: feat: pin sky130 PDK and toolchain, add klt flow smoke run
