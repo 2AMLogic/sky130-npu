@@ -80,8 +80,12 @@ if [ -n "${RECORD_ID}" ]; then
   scrub par.json > "${DEST}/par.json"
   scrub par.err > "${DEST}/par.err"
   cp par-request.json tool-versions.txt "${DEST}/"
-  # Sourced evidence: route metrics + openroad logs (counts come from these).
+  # Sourced evidence: route metrics, the raw GCell congestion report (when the
+  # route stage ran) + openroad logs (counts come from these).
   find .klt/place-and-route -maxdepth 1 -name '*_route_metrics.json' -exec cp {} "${DEST}/" \;
+  GRT_RPT="$(jq -r '.hdl_toplevel' par-request.json)_route_congestion.rpt"
+  [ -f ".klt/place-and-route/${GRT_RPT}" ] \
+    && scrub ".klt/place-and-route/${GRT_RPT}" > "${DEST}/${GRT_RPT}"
   for L in $(find .klt/place-and-route/openroad-logs -name stdout.log 2>/dev/null); do
     scrub "${L}" | gzip -9n > "${DEST}/openroad-$(basename "$(dirname "${L}")")-stdout.log.gz"
   done
