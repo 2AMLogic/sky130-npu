@@ -88,9 +88,10 @@ relieve congestion (`GRT-0297`, then `GRT-0273` for `clknet_0_clk` and
 
 The raw report does not sum to the table in this run. It holds 3,345 GCell
 records, 3,327 with overflow 1 and 18 with overflow 2, which is 3,363: three
-below the table's 3,366. In the baseline record the two agree. The report
-prints no layer, so the `GRT-0096` table is the before/after figure and the
-report is used only for location. The three units are not accounted for.
+below the table's 3,366. In the baseline record the two agree. The
+`GRT-0096` table supplies the per-layer and overall comparison. The raw
+report supplies GCell locations, directions and source lists. The
+three-unit difference remains unexplained.
 
 ## Where the overflow sits
 
@@ -104,36 +105,50 @@ band for both reports. Entries are records / units of overflow.
 | GCell centre inside a macro footprint | 3,159 / 3,168 | 3,264 / 3,282 |
 | In the 5 um band around a macro | 56 / 56 | 67 / 67 |
 | Elsewhere | 5 / 5 | 14 / 14 |
-| Bank 0 (west, lower) | 1,555 / 1,559 | 1,596 / 1,603 |
-| Bank 1 (west, upper) | 1,660 / 1,665 | 1,735 / 1,746 |
-| Banks 2 and 3 (north) | 0 | 0 |
+| Bank 0 footprint or band (west, lower) | 1,555 / 1,559 | 1,596 / 1,603 |
+| Bank 1 footprint or band (west, upper) | 1,660 / 1,665 | 1,735 / 1,746 |
+| Bank 2 or 3 footprint or band (north) | 0 | 0 |
 | GCell with capacity 0 | 3,161 / 3,169 | 3,272 / 3,290 |
 | GCell with capacity 0, centre inside a footprint | 3,138 / 3,146 | 3,249 / 3,267 |
 | Record naming a `u_banks/g_bank*` net | 3,220 / 3,229 | 3,342 / 3,360 |
 | Horizontal | 1,714 / 1,719 | 1,676 / 1,682 |
 | Vertical | 1,506 / 1,510 | 1,669 / 1,681 |
 
-- Every unit of overflow in the baseline is on a net of bank 0 or bank 1, the
-  two west banks. In the keep-out run all but three units are; those three are
-  on `clknet_1_0_0_clk`. No record in either run names a bank 2 or bank 3 net.
-- About 98 % of it is in GCells with zero routing capacity and about 98 % in
-  GCells centred inside a macro footprint; 97 % is both. All of it is on nets
-  attached to macro pins. Units by the first bank net each record names:
-  `dout1` 1,339 to 1,204, `rw_wdata` 808 to 996, `rw_addr` 775 to 785, `dout0`
+- Every baseline record names a net from bank 0, bank 1, or both. Three
+  keep-out records name only `clknet_1_0_0_clk`, with one unit each. No
+  record in either run names a bank 2 or bank 3 net.
+- About 98 % of raw overflow is in GCells with zero routing capacity and
+  about 98 % is centred inside a macro footprint. About 97 % meets both
+  conditions. The interface breakdown assigns each record's overflow to
+  its first listed bank net, or to its first listed source if it names no
+  bank net. By that convention, `dout1` goes from 1,339 to 1,204 units,
+  `rw_wdata` from 808 to 996, `rw_addr` from 775 to 785, and `dout0` from
   186 to 320.
 - The band the keep-out cleared of standard cells still carries overflow,
   56 to 67. The worst 20 GCells are all inside a footprint, here as in the
   baseline (bank 1: 11, bank 0: 9; none in the band).
-- Overflow moved from horizontal to vertical GCells: vertical units rose
-  1,510 to 1,681 while horizontal fell 1,719 to 1,682. That is the met2 column
-  above.
-- Nearly all of it is bank 0's. Of the 3,168 baseline units inside a footprint,
-  2,917 (92 %) are on bank 0's nets, and 1,528 of those sit inside bank 1, the
-  macro stacked above bank 0. Bank 1's own nets account for 251. The keep-out
-  run reads the same: 3,029 of 3,282 (92 %), 1,541 of them inside bank 1.
-- It is not pin access at an edge. Of the 3,168 baseline units inside a
-  footprint, 2,771 (87 %) lie more than 20 um from the nearest edge of the
-  macro they sit in and 62 lie on an edge.
+- In the raw report, vertical overflow rose by 171 units (1,510 to 1,681)
+  and horizontal overflow fell by 37 (1,719 to 1,682). Every raw record
+  prints `on Layer -`. The separate `GRT-0096` layer tables show met2
+  rising by 205 units and met4 falling by 31.
+
+Each in-footprint GCell contributes its overflow once to the set of banks
+named in its full source list.
+
+| Banks named by the GCell's sources | Baseline units | Keep-out units |
+|---|---:|---:|
+| Bank 0 only | 2,898 | 3,009 |
+| Bank 1 only | 244 | 246 |
+| Banks 0 and 1 | 26 | 24 |
+| No bank (clock only in these reports) | 0 | 3 |
+| **All in-footprint units** | **3,168** | **3,282** |
+
+Cells naming only bank 0 account for 91.5 % of baseline in-footprint
+overflow and 91.7 % of keep-out in-footprint overflow. Within that group,
+1,513 baseline units and 1,528 keep-out units sit inside the bank 1
+footprint. Counting every in-footprint cell, 2,771 baseline units (87 %)
+and 2,923 keep-out units (89 %) lie more than 20 um from the nearest
+edge of the surrounding macro.
 
 The macro LEF obstructs met1 to met4 over the footprint. It puts port 0's
 data pins on the south edge, port 1's read data on the north edge, and the

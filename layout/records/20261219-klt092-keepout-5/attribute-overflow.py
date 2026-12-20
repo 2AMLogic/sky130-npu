@@ -7,6 +7,8 @@ keep-out band (the request's `macros[].keepout` or `halo`; 0 when it sets
 neither). Attribution is klt 0.9.2's `parse_congestion_report` over the four
 MPL-0035 boxes below, which are the same in the baseline and keep-out runs.
 OpenROAD prints every record's layer as `-`, so nothing here is per layer.
+Each in-footprint record contributes once to its full set of source banks
+and once to its distance bin, including records without bank nets.
 """
 
 import collections
@@ -22,7 +24,6 @@ BOXES = [
     ("u_banks/g_bank[3]", (1560.0, 712.0, 2259.89, 1389.565)),
 ]
 SIDES = ["left", "right", "top", "bottom"]
-BANK_NET = "u_banks/g_bank"
 RECORD = re.compile(
     r"violation type:\s*(\w+) congestion\s*\n"
     r"(?:\s*srcs:([^\n]*)\n)?"
@@ -30,7 +31,7 @@ RECORD = re.compile(
     r"\s*bbox\s*=\s*\(([-\d.]+),\s*([-\d.]+)\)\s*-\s*\(([-\d.]+),\s*([-\d.]+)\)"
 )
 BANK = re.compile(r"g_bank\[(\d)\]")
-BANK_IN_NET = re.compile(r"g_bank\\\[(\d)\\\]")
+BANK_IN_NET = re.compile(r"^net:u_banks/g_bank\\?\[(\d+)\\?\]")
 DISTANCE = [
     (3.45, "<= 3.45 um (GCell on the edge)"),
     (10.35, "<= 10.35 um (one GCell in)"),
@@ -45,28 +46,31 @@ def interface(net):
 
 
 def print_inside_footprint(records):
-    """Units inside a footprint: whose nets they are, and how far from an edge."""
+    """Group units by source bank set, footprint, and distance from an edge."""
     cross = collections.Counter()
     distance = collections.Counter()
-    for r, n in records:
-        if r["where"] != "inside_footprint":
+    footprints = dict(BOXES)
+    for region, nets in records:
+        if region["where"] != "inside_footprint":
             continue
-        first = next((x for x in n if BANK_NET in x), None)
-        if first is None:
-            continue
-        x1, y1, x2, y2 = dict(BOXES)[r["macro"]]
-        bx1, by1, bx2, by2 = r["bbox_um"]
+        x1, y1, x2, y2 = footprints[region["macro"]]
+        bx1, by1, bx2, by2 = region["bbox_um"]
         cx, cy = (bx1 + bx2) / 2, (by1 + by2) / 2
         gap = min(cy - y1, y2 - cy, cx - x1, x2 - cx)
-        cross[
-            (BANK_IN_NET.search(first).group(1), BANK.search(r["macro"]).group(1))
-        ] += r["overflow"]
-        distance[next(name for limit, name in DISTANCE if gap <= limit)] += r[
+        distance[next(name for limit, name in DISTANCE if gap <= limit)] += region[
             "overflow"
         ]
-    print("inside a footprint, units by the net's bank -> the footprint's bank:")
-    for (net_bank, box_bank), v in sorted(cross.items()):
-        print(f"  bank {net_bank} -> bank {box_bank}: {v}")
+
+        source_banks = {
+            match.group(1) for net in nets if (match := BANK_IN_NET.match(net))
+        }
+        footprint_bank = BANK.search(region["macro"]).group(1)
+        cross[(tuple(sorted(source_banks)), footprint_bank)] += region["overflow"]
+
+    print("inside a footprint, units by source bank set -> footprint bank:")
+    for (source_banks, footprint_bank), units in sorted(cross.items()):
+        sources = ", ".join(f"bank {bank}" for bank in source_banks) or "no bank net"
+        print(f"  {sources} -> bank {footprint_bank}: {units}")
     print("inside a footprint, units by distance to the nearest edge of it:")
     for _, name in DISTANCE:
         print(f"  {name}: {distance[name]}")
@@ -82,7 +86,7 @@ def pair_records(report, regions):
             int(m.group(3)),
             int(m.group(5)),
         )
-        pending[key].append(m.group(2).split())
+        pending[key].append((m.group(2) or "").split())
     records = []
     for r in regions:
         key = (tuple(r["bbox_um"]), r["direction"], r["capacity"], r["overflow"])
@@ -103,7 +107,7 @@ def main():
 
     total = sum(r["overflow"] for r, _ in records)
     zero = [(r, n) for r, n in records if r["capacity"] == 0]
-    bank = [(r, n) for r, n in records if any(BANK_NET in x for x in n)]
+    bank = [(r, n) for r, n in records if any(BANK_IN_NET.match(net) for net in n)]
 
     def units_of(pairs):
         return sum(r["overflow"] for r, _ in pairs)
@@ -120,7 +124,7 @@ def main():
     )
     print(f"names a bank net: records={len(bank)} units={units_of(bank)}")
     for r, n in records:
-        if not any(BANK_NET in x for x in n):
+        if not any(BANK_IN_NET.match(net) for net in n):
             print(f"  no bank net: overflow={r['overflow']} nets={n}")
 
     where_n, where_u = collections.Counter(), collections.Counter()
@@ -137,7 +141,8 @@ def main():
         "where: " + "  ".join(f"{k}={where_n[k]}/{where_u[k]}" for k in sorted(where_n))
     )
     print(
-        "per bank: " + "  ".join(f"{k}={bank_n[k]}/{bank_u[k]}" for k in sorted(bank_n))
+        "by macro location (footprint or band): "
+        + "  ".join(f"{k}={bank_n[k]}/{bank_u[k]}" for k in sorted(bank_n))
     )
     for d in ("horizontal", "vertical"):
         n = sum(1 for r, _ in records if r["direction"] == d)
@@ -147,9 +152,9 @@ def main():
 
     units = collections.Counter()
     for r, n in records:
-        first = next((x for x in n if BANK_NET in x), n[0])
-        units[interface(first)] += r["overflow"]
-    print("units by the first bank net each record names:")
+        first = next((net for net in n if BANK_IN_NET.match(net)), n[0] if n else None)
+        units[interface(first) if first else "(no sources)"] += r["overflow"]
+    print("units by interface (first bank net, otherwise first source):")
     for k, v in units.most_common():
         print(f"  {v:6d}  {k}")
     print_inside_footprint(records)

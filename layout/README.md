@@ -71,9 +71,11 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   klayout-tools#5313 left open. The baseline request with `macros[].keepout`
   5 um on all four macros and nothing else changed. **Not routed**:
   `GRT-0116`, total overflow 3,366 against the baseline's 3,229 (met2 +205,
-  met3 -40, met4 -31, met1 +3). Keep-out **worsened** overflow. 97 % of
-  it sits in zero-capacity GCells inside the two west banks' footprints, on
-  bank-to-macro nets; 92 % of the in-footprint overflow is bank 0's nets.
+  met3 -40, met4 -31, met1 +3). Keep-out **worsened** overflow. About 97 %
+  of the units in the raw keep-out report sit in zero-capacity GCells
+  inside the two west bank footprints. Of the 3,282 in-footprint units,
+  3,009 (91.7 %) come from cells naming only bank 0, 24 from cells naming
+  both west banks, and three from cells naming only the clock.
   The record holds the request, logs, route metrics and raw congestion
   report, with the script that attributes the report. No routed GDS; item 2
   stays unmet.
