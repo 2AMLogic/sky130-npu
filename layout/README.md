@@ -10,13 +10,16 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   the netlist selected by `rtl/synth/current-netlist.sh`. A mismatch is loud, not silent — OpenROAD stops
   the floorplan stage with `[ERROR MPL-0020] Couldn't find a macro named ...`.
 - `run.sh`: cold-start runner (inputs staged into `layout/build/`). The record
-  id, the pinned klt via `uvx`, both pin checks and the host-path scrub come
+  id, the pinned klt via `uvx`, the klt and PDK checks and the host-path scrub come
   from `flow/runner-lib.sh`, shared with the other flow runners. The netlist it
   stages is whichever record `rtl/synth/synth-request.json` points at, resolved
   by `rtl/synth/current-netlist.sh` — no record id is written down here.
   `./layout/run.sh --record ID` copies the result to `records/ID/` (append-only;
   failed runs are recorded too): request, envelope, stage logs, route metrics
-  and, when the route stage ran, the raw GCell congestion report. The record's
+  and, when emitted, the raw GCell congestion report and detour metrics.
+  `inputs.sha256` hashes the request, staged netlist, macro LEF and
+  uncompressed macro GDS. The runner checks the OpenROAD version against
+  `flow/toolchain.json` before staging inputs. The record's
   `tool-versions.txt` names the netlist it routed and its sha256.
 - `sta/`: standalone **pre-route** STA reads of the committed netlist
   (netlist mode, no DEF — `geometry_source: "netlist_estimate"`). `sta/run.sh`
@@ -40,8 +43,9 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   wider channel). None routes; lowest unverified reading is 3229 global-routing
   congestion cells (counts not re-derived, logs not committed) (`20261111-wider-channel`, which `par-request.json` now holds).
   Halo and placement density cannot be set through the klt 0.8.0 request.
-- `flow/runner-lib.sh` reads the klt 0.9.2 pin from `flow/toolchain.json`.
-  This release supports placement-only macro keep-outs and GCell overflow reporting.
+- `flow/runner-lib.sh` reads the klt pin from `flow/toolchain.json`.
+  Version 0.10.8 adds a checked detour when global routing encounters a
+  zero-capacity GCell edge.
 - `records/20261111-klt091-*`: the same floorplan under klt 0.9.1, with
   **sourced** counts (OpenROAD logs and route metrics committed). Baseline 3229
   congestion cells; `placement_density` 0.45 gives 4383 and 0.75 gives 6096
@@ -83,5 +87,10 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
 - `records/20261219-klt092-baseline-rerun/`: the same-host control for that
   comparison. The committed request, run once more; identical to the
   2026-11-20 baseline (byte-identical congestion report, 3,229).
+
+- The [klt 0.10.8 routing retry](records/20261221-klt0108-blocked-gcell/NOTES.md)
+  reproduced the baseline's 3,229 overflow. Klt identified 3,161 blocked
+  edges across 56 nets and rejected its CUGR detour for fractional overflow.
+  The run ended before detailed routing. T1 item 2 remains unmet.
 
 Liberty for the macros is TT-only analytical (`reuse.lock.json`).
