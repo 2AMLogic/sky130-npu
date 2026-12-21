@@ -89,10 +89,10 @@ that gates the rest (#43) waits on an upstream tool investigation. See
 
 In this order, each when its blocker clears:
 
-- **Item 2, routed GDS (#43)**: one retry of the committed request once a klt
-  release carries the upstream fix. Done when `klt signoff` grades item 2
-  `met` from a committed flow, with the routed stream, DEF and post-route
-  netlist in an append-only record.
+- **Item 2, routed GDS (#43)**: parked. When it may run again is stated once,
+  under [Blocked and waiting](#blocked-and-waiting). Done when `klt signoff`
+  grades item 2 `met` from a committed flow, with the routed stream, DEF and
+  post-route netlist in an append-only record.
 - **Items 3, 4, 11 (#44, #45, #50)**: once #43 lands. Done when `klt drc` is
   clean with the coverage disclosure, `klt lvs` matches with
   `power_connectivity` evaluated, and the `klt erc` supply evidence is cited.
@@ -118,19 +118,32 @@ In this order, each when its blocker clears:
 
 ## Blocked and waiting
 
-- **#43, routing, on klayout-tools#10149.** The operator ruling on #43 of
-  2026-12-19 was to fix the router once instead of tuning more floorplans,
-  with one retry allowed; that retry ran on klt 0.10.8 and failed. The issue
-  is now parked on a reduced upstream routing investigation
-  (klayout-tools#10149), with one more retry allowed once a klt release fixes
-  it. Changing the macro interface (decision 0002) and falling back to 4 x 4
-  at 25 MHz both stay off the table under that ruling; neither is open to an
-  agent. A further full-block run needs a separate decision first.
+- **#43, routing, on klayout-tools#10149.** This is the one place that says
+  when the block may be routed again:
+  1. The operator ruling on #43 of 2026-12-19 was to fix the router once
+     instead of tuning more floorplans, and it allowed one retry. That retry
+     is spent: it ran on klt 0.10.8 on 2026-12-21 and failed
+     (`layout/records/20261221-klt0108-blocked-gcell/`).
+  2. The selection recorded on #43 on 2026-12-21 (auto-selected, not an
+     operator ruling) parks the issue on a reduced upstream routing
+     investigation, klayout-tools#10149, and allows one more retry of the
+     committed request once a released klt version carries a fix from that
+     investigation. Once such a release exists that retry may run; it is the
+     only run the selection allows.
+  3. If klayout-tools#10149 ends instead in a documented limit and a
+     recommended workaround, no run is authorized: whether to apply the
+     workaround goes back to the operator on #43.
+  4. Any other full-block run needs a separate decision on #43 first.
+     Changing the macro interface (decision 0002) and falling back to 4 x 4
+     at 25 MHz both stay off the table under the 2026-12-19 ruling; neither
+     is open to an agent.
 - **#44, #45, #46 (STA half), #47, #48, #50**: on #43, as above.
 - **#52**: on #43, by the ruling recorded there.
-- **#152**: parked `loom:blocked`; triage on the issue found its premise
-  already met when the README status lines were rewritten and item 10
-  re-attested.
+- **#152**: parked `loom:blocked`. Triage on the issue found its premise
+  already met by PR #143, which rewrote the README status lines and
+  re-attested item 10. One part of its second acceptance criterion is still
+  unmet: the README says no routed GDS exists but does not link #43. Closing
+  or rescoping it is the operator's choice; see the open questions.
 - **#4**: the tracker; it closes when `klt signoff` grades T1.
 - **Gaps G1 and G2** (slow- and fast-corner macro Liberty): no owner in this
   repository; see the open questions.
@@ -164,4 +177,8 @@ In this order, each when its blocker clears:
 4. Does this canary end at T1, or are the README ladder's top two rungs
    (shuttle seat, measured silicon) intended? Nothing in the repository plans
    them.
-5. Should #152 be closed as already satisfied?
+5. #152 is satisfied by PR #143 except for one thing its second acceptance
+   criterion asks for: a link from the README to #43, which `README.md` still
+   lacks. Does the operator close #152 accepting the missing link, or keep it
+   open, rescoped to adding the link and refreshing the item-10 attestation
+   (`README.md` is in the item-10 inventory, so any edit to it needs one)?
