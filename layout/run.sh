@@ -42,6 +42,12 @@ NETLIST_SRC="${REPO_ROOT}/${NETLIST_REL}"
 # The single klt pin is flow/toolchain.json (layout needs klt >= 0.9.0 for
 # macros[].halo and request.placement_density).
 runner_check_pins
+OPENROAD_WANT="$(jq -er '.openroad' "${REPO_ROOT}/flow/toolchain.json")" || exit 2
+OPENROAD_VERSION="$(openroad -version | sed 's/[[:space:]]*$//')" || exit 2
+if [ "${OPENROAD_VERSION}" != "${OPENROAD_WANT}" ]; then
+  echo "error: expected OpenROAD ${OPENROAD_WANT}, found '${OPENROAD_VERSION}'" >&2
+  exit 2
+fi
 
 # Inputs must match the hashes reuse.lock.json pins for the macro views.
 rm -rf "${OUT}"
@@ -60,8 +66,8 @@ VLOG="$(jq -r '.verilog_path // empty' par.json 2>/dev/null)"
 [ "$(jq -r '.stage_reached' par.json 2>/dev/null)" = "route" ] && [ -f "${GDS}" ] && [ -f "${DEF}" ] && [ -f "${VLOG}" ] || fail "place-and-route"
 
 {
-  echo "openroad $(openroad -version)"
-  echo "klt ${KLT_VERSION}"
+  echo "openroad ${OPENROAD_VERSION}"
+  echo "${KLT_VERSION}"
   echo "open_pdks ${PDK_WANT}"
   # Which synthesis record this run routed: a routed result is only as good as
   # the netlist behind it, so the record says which one that was.
@@ -80,9 +86,14 @@ if [ -n "${RECORD_ID}" ]; then
   scrub par.json > "${DEST}/par.json"
   scrub par.err > "${DEST}/par.err"
   cp par-request.json tool-versions.txt "${DEST}/"
+  sha256sum par-request.json inputs/npu_top_synth.v inputs/macro.lef inputs/macro.gds \
+    > "${DEST}/inputs.sha256" || fail "record input hashes"
   # Sourced evidence: route metrics, the raw GCell congestion report (when the
   # route stage ran) + openroad logs (counts come from these).
-  find .klt/place-and-route -maxdepth 1 -name '*_route_metrics.json' -exec cp {} "${DEST}/" \;
+  for metric in .klt/place-and-route/*_route_metrics.json .klt/place-and-route/*_route_detour.metrics.json; do
+    [ -f "${metric}" ] || continue
+    cp "${metric}" "${DEST}/" || fail "record route metrics"
+  done
   GRT_RPT="$(jq -r '.hdl_toplevel' par-request.json)_route_congestion.rpt"
   [ -f ".klt/place-and-route/${GRT_RPT}" ] \
     && scrub ".klt/place-and-route/${GRT_RPT}" > "${DEST}/${GRT_RPT}"
