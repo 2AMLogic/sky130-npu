@@ -1,0 +1,11 @@
+{
+	"global_route__wirelength": 0,
+	"global_route__wirelength": 3897030,
+	"flow__warnings__count": 100179,
+	"flow__errors__count": 0,
+	"flow__warnings__count:EST-0026": 1001,
+	"flow__warnings__count:GRT-0115": 1,
+	"flow__warnings__count:GRT-0118": 1,
+	"flow__warnings__count:GRT-0305": 2,
+	"flow__warnings__type_count": 4
+}

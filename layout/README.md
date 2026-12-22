@@ -41,7 +41,7 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   T1 item 2 is not cited. See that directory's `NOTES.md`.
 - `records/20261111-*`: floorplan iterations (orientation, channel width, halo,
   wider channel). None routes; lowest unverified reading is 3229 global-routing
-  congestion cells (counts not re-derived, logs not committed) (`20261111-wider-channel`, which `par-request.json` now holds).
+  congestion cells (counts not re-derived, logs not committed) (`20261111-wider-channel`, which `par-request.json` held until the 2026-12-22 retry).
   Halo and placement density cannot be set through the klt 0.8.0 request.
 - `flow/runner-lib.sh` reads the klt pin from `flow/toolchain.json`.
   Version 0.10.8 adds a checked detour when global routing encounters a
@@ -55,8 +55,8 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
 - The [klt 0.9.2 wider-channel baseline](records/20261120-klt092-baseline/NOTES.md)
   reached global routing and stopped at `GRT-0116` with total overflow 3,229.
   The worst 20 GCell centers are inside bank 0 (12) and bank 1 (8). This run
-  uses the `20261115-sky130-hd` netlist. `layout/par-request.json` retains this
-  baseline for subsequent experiments.
+  uses the `20261115-sky130-hd` netlist. `layout/par-request.json` held this
+  baseline until the 2026-12-22 retry; the frozen request stays in that record.
 
 - `records/20261111-macro-pin-geometry/`: analysis, no run. The macro LEF puts
   port 0 data pins (`din0`, `dout0`) on the south edge and port 1's data output
@@ -92,5 +92,14 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   reproduced the baseline's 3,229 overflow. Klt identified 3,161 blocked
   edges across 56 nets and rejected its CUGR detour for fractional overflow.
   The run ended before detailed routing. T1 item 2 remains unmet.
+
+- The [eight-row west-channel retry](records/20261222-west-channel-8row/NOTES.md)
+  moved bank 1 north by 40.8 um, which widened the channel between the two
+  west banks from two GCell rows to eight and grew the die to 2800 x 1450.8 um.
+  FastRoute overflow fell from 3,229 to 133, and no overflow record remains in
+  that channel, in bank 1 or on bank 1's nets. **Not routed**: `GRT-0116`, with
+  the remainder at bank 0's south edge, 12 um above the die boundary. Klt
+  rejected its CUGR detour and detailed routing did not start.
+  `layout/par-request.json` now holds this floorplan. T1 item 2 remains unmet.
 
 Liberty for the macros is TT-only analytical (`reuse.lock.json`).

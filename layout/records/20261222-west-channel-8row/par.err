@@ -1,0 +1,574 @@
+{
+  "schema_version": 1,
+  "error": {
+    "command": "place-and-route",
+    "message": "openroad 'route' stage failed: [ERROR GRT-0116] Global routing finished with congestion. Check the congestion regions in the DRC Viewer. -- global-route congestion: total overflow 133 (max H 1 / max V 1); worst layer met1 with overflow 88 -- route_blocked_gcell_overflow: 123 blocked edge(s), 4 named net(s). These edges have zero capacity on every signal routing layer: u_banks/g_bank\\[0\\].rw_wdata[12] (48 edge(s), edge overflow 48, inside u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro); clknet_1_0_0_clk (39 edge(s), edge overflow 39, inside u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro); u_banks/g_bank\\[0\\].rw_wdata[21] (26 edge(s), edge overflow 26, inside u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro); u_banks/g_bank\\[0\\].r_addr[7] (10 edge(s), edge overflow 10, inside u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro). `route_allow_congestion` cannot waive it. -- openroad invocation: {\"argv\": [\"openroad\", \"-no_init\", \"-exit\", \"-threads\", \"1\", \"-metrics\", \"<external>\", \"<external>\"], \"container_id\": null, \"directory\": {\"path\": null, \"scope\": \"external\"}, \"env_overrides\": {\"KLT_OPENROAD_CIDFILE\": \"<external>\", \"KLT_OPENROAD_INVOCATION_ID\": \"c10bacedac25486bb08b776e6c32e2b9\"}, \"invocation_id\": \"c10bacedac25486bb08b776e6c32e2b9\", \"metadata_path\": {\"path\": null, \"scope\": \"external\"}, \"metrics_path\": {\"path\": null, \"scope\": \"external\"}, \"outcome\": \"exited\", \"retention_errors\": [], \"returncode\": 1, \"script_name\": \"pnr_npu_top_route.tcl\", \"script_path\": {\"path\": null, \"scope\": \"external\"}, \"script_sha256\": \"9b2ad18a6def7fdbb0139a3086b19ef8102a924f35f4b38c126a67bac76fcd12\", \"stderr_path\": {\"path\": null, \"scope\": \"external\"}, \"stdout_path\": {\"path\": null, \"scope\": \"external\"}}",
+    "code": "route_blocked_gcell_overflow",
+    "congestion": {
+      "global_route": {
+        "total_overflow": 133,
+        "max_horizontal_overflow": 1,
+        "max_vertical_overflow": 1,
+        "usage_pct": 19.9,
+        "max_layer_usage_pct": 31.7,
+        "overflow_per_layer": {
+          "li1": {
+            "resource": 0,
+            "demand": 0,
+            "usage_pct": 0.0,
+            "max_horizontal_overflow": 0,
+            "max_vertical_overflow": 0,
+            "total_overflow": 0
+          },
+          "met1": {
+            "resource": 730839,
+            "demand": 231673,
+            "usage_pct": 31.7,
+            "max_horizontal_overflow": 1,
+            "max_vertical_overflow": 0,
+            "total_overflow": 88
+          },
+          "met2": {
+            "resource": 580976,
+            "demand": 132855,
+            "usage_pct": 22.87,
+            "max_horizontal_overflow": 0,
+            "max_vertical_overflow": 1,
+            "total_overflow": 45
+          },
+          "met3": {
+            "resource": 432746,
+            "demand": 41217,
+            "usage_pct": 9.52,
+            "max_horizontal_overflow": 0,
+            "max_vertical_overflow": 0,
+            "total_overflow": 0
+          },
+          "met4": {
+            "resource": 286418,
+            "demand": 8599,
+            "usage_pct": 3.0,
+            "max_horizontal_overflow": 0,
+            "max_vertical_overflow": 0,
+            "total_overflow": 0
+          },
+          "met5": {
+            "resource": 63669,
+            "demand": 2462,
+            "usage_pct": 3.87,
+            "max_horizontal_overflow": 0,
+            "max_vertical_overflow": 0,
+            "total_overflow": 0
+          }
+        },
+        "routed_net_count": 69418,
+        "overflow_regions": [
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              538.2,
+              20.7,
+              545.1,
+              27.6
+            ],
+            "capacity": 0,
+            "usage": 1,
+            "overflow": 1,
+            "macro": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+            "where": "inside_footprint",
+            "nets": [
+              "clknet_1_0_0_clk"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              683.1,
+              20.7,
+              690.0,
+              27.6
+            ],
+            "capacity": 0,
+            "usage": 1,
+            "overflow": 1,
+            "macro": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+            "where": "inside_footprint",
+            "nets": [
+              "u_banks/g_bank\\[0\\].r_addr[7]"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              676.2,
+              103.5,
+              683.1,
+              110.4
+            ],
+            "capacity": 0,
+            "usage": 1,
+            "overflow": 1,
+            "macro": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+            "where": "inside_footprint",
+            "nets": [
+              "clknet_1_0_0_clk"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              655.5,
+              96.6,
+              662.4,
+              103.5
+            ],
+            "capacity": 0,
+            "usage": 1,
+            "overflow": 1,
+            "macro": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+            "where": "inside_footprint",
+            "nets": [
+              "clknet_1_0_0_clk"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              669.3,
+              6.9,
+              676.2,
+              13.8
+            ],
+            "capacity": 23,
+            "usage": 24,
+            "overflow": 1,
+            "macro": null,
+            "where": null,
+            "nets": [
+              "u_banks/g_bank\\[0\\].r_addr[8]",
+              "u_banks/g_bank\\[0\\].r_addr[9]",
+              "u_banks/g_bank\\[0\\].rw_wdata[18]",
+              "u_banks/g_bank\\[0\\].rw_wdata[31]",
+              "u_banks/g_bank\\[0\\].rw_wdata[4]",
+              "u_banks/g_bank\\[0\\].rw_wdata[5]",
+              "u_banks/g_bank\\[0\\].rw_wdata[7]",
+              "u_banks/g_bank\\[0\\].rw_wdata[8]",
+              "u_banks/g_bank\\[0\\].rw_wdata[9]",
+              "u_banks/g_bank\\[0\\].rw_we[0]",
+              "u_banks/g_bank\\[0\\].rw_we[1]",
+              "u_banks/g_bank\\[0\\].rw_we[2]",
+              "u_banks/g_bank\\[0\\].u_bank/dout0[11]",
+              "u_banks/g_bank\\[0\\].u_bank/dout0[15]",
+              "u_banks/g_bank\\[0\\].u_bank/dout0[17]",
+              "u_banks/g_bank\\[0\\].u_bank/dout0[19]",
+              "u_banks/g_bank\\[0\\].u_bank/dout0[20]",
+              "u_banks/g_bank\\[0\\].u_bank/dout0[22]",
+              "u_banks/g_bank\\[0\\].u_bank/dout0[24]",
+              "u_banks/g_bank\\[0\\].u_bank/dout0[26]",
+              "u_banks/g_bank\\[0\\].u_bank/dout0[27]",
+              "u_banks/g_bank\\[0\\].u_bank/dout0[30]",
+              "u_banks/g_bank\\[0\\].u_bank/dout0[31]",
+              "u_banks/g_bank\\[0\\].u_bank/dout0[6]"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              600.3,
+              62.1,
+              607.2,
+              69.0
+            ],
+            "capacity": 0,
+            "usage": 1,
+            "overflow": 1,
+            "macro": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+            "where": "inside_footprint",
+            "nets": [
+              "clknet_1_0_0_clk"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              634.8,
+              62.1,
+              641.7,
+              69.0
+            ],
+            "capacity": 0,
+            "usage": 1,
+            "overflow": 1,
+            "macro": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+            "where": "inside_footprint",
+            "nets": [
+              "u_banks/g_bank\\[0\\].rw_wdata[21]"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              600.3,
+              138.0,
+              607.2,
+              144.9
+            ],
+            "capacity": 0,
+            "usage": 1,
+            "overflow": 1,
+            "macro": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+            "where": "inside_footprint",
+            "nets": [
+              "u_banks/g_bank\\[0\\].rw_wdata[12]"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              572.7,
+              117.3,
+              579.6,
+              124.2
+            ],
+            "capacity": 0,
+            "usage": 1,
+            "overflow": 1,
+            "macro": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+            "where": "inside_footprint",
+            "nets": [
+              "u_banks/g_bank\\[0\\].rw_wdata[12]"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              634.8,
+              138.0,
+              641.7,
+              144.9
+            ],
+            "capacity": 0,
+            "usage": 1,
+            "overflow": 1,
+            "macro": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+            "where": "inside_footprint",
+            "nets": [
+              "u_banks/g_bank\\[0\\].rw_wdata[12]"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              676.2,
+              6.9,
+              683.1,
+              13.8
+            ],
+            "capacity": 23,
+            "usage": 24,
+            "overflow": 1,
+            "macro": null,
+            "where": null,
+            "nets": [
+              "u_banks/g_bank\\[0\\].r_addr[8]",
+              "u_banks/g_bank\\[0\\].r_addr[9]",
+              "u_banks/g_bank\\[0\\].rw_wdata[18]",
+              "u_banks/g_bank\\[0\\].rw_wdata[31]",
+              "u_banks/g_bank\\[0\\].rw_wdata[4]",
+              "u_banks/g_bank\\[0\\].rw_wdata[5]",
+              "u_banks/g_bank\\[0\\].rw_wdata[7]",
+              "u_banks/g_bank\\[0\\].rw_wdata[8]",
+              "u_banks/g_bank\\[0\\].rw_wdata[9]",
+              "u_banks/g_bank\\[0\\].rw_we[0]",
+              "u_banks/g_bank\\[0\\].rw_we[1]",
+              "u_banks/g_bank\\[0\\].rw_we[2]",
+              "u_banks/g_bank\\[0\\].u_bank/dout0[11]",
+              "u_banks/g_bank\\[0\\].u_bank/dout0[15]",
+              "u_banks/g_bank\\[0\\].u_bank/dout0[17]",
+              "u_banks/g_bank\\[0\\].u_bank/dout0[19]",
+              "u_banks/g_bank\\[0\\].u_bank/dout0[20]",
+              "u_banks/g_bank\\[0\\].u_bank/dout0[22]",
+              "u_banks/g_bank\\[0\\].u_bank/dout0[24]",
+              "u_banks/g_bank\\[0\\].u_bank/dout0[26]",
+              "u_banks/g_bank\\[0\\].u_bank/dout0[27]",
+              "u_banks/g_bank\\[0\\].u_bank/dout0[30]",
+              "u_banks/g_bank\\[0\\].u_bank/dout0[31]",
+              "u_banks/g_bank\\[0\\].u_bank/dout0[6]"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              545.1,
+              89.7,
+              552.0,
+              96.6
+            ],
+            "capacity": 0,
+            "usage": 1,
+            "overflow": 1,
+            "macro": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+            "where": "inside_footprint",
+            "nets": [
+              "u_banks/g_bank\\[0\\].rw_wdata[12]"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              627.9,
+              96.6,
+              634.8,
+              103.5
+            ],
+            "capacity": 0,
+            "usage": 1,
+            "overflow": 1,
+            "macro": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+            "where": "inside_footprint",
+            "nets": [
+              "clknet_1_0_0_clk"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              593.4,
+              62.1,
+              600.3,
+              69.0
+            ],
+            "capacity": 0,
+            "usage": 1,
+            "overflow": 1,
+            "macro": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+            "where": "inside_footprint",
+            "nets": [
+              "clknet_1_0_0_clk"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              621.0,
+              138.0,
+              627.9,
+              144.9
+            ],
+            "capacity": 0,
+            "usage": 1,
+            "overflow": 1,
+            "macro": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+            "where": "inside_footprint",
+            "nets": [
+              "u_banks/g_bank\\[0\\].rw_wdata[12]"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              690.0,
+              69.0,
+              696.9,
+              75.9
+            ],
+            "capacity": 0,
+            "usage": 1,
+            "overflow": 1,
+            "macro": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+            "where": "inside_footprint",
+            "nets": [
+              "u_banks/g_bank\\[0\\].rw_wdata[21]"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              641.7,
+              62.1,
+              648.6,
+              69.0
+            ],
+            "capacity": 0,
+            "usage": 1,
+            "overflow": 1,
+            "macro": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+            "where": "inside_footprint",
+            "nets": [
+              "u_banks/g_bank\\[0\\].rw_wdata[21]"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              607.2,
+              138.0,
+              614.1,
+              144.9
+            ],
+            "capacity": 0,
+            "usage": 1,
+            "overflow": 1,
+            "macro": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+            "where": "inside_footprint",
+            "nets": [
+              "u_banks/g_bank\\[0\\].rw_wdata[12]"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              655.5,
+              144.9,
+              662.4,
+              151.8
+            ],
+            "capacity": 0,
+            "usage": 1,
+            "overflow": 1,
+            "macro": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+            "where": "inside_footprint",
+            "nets": [
+              "u_banks/g_bank\\[0\\].rw_wdata[12]"
+            ]
+          },
+          {
+            "direction": "horizontal",
+            "layer": null,
+            "bbox_um": [
+              586.5,
+              138.0,
+              593.4,
+              144.9
+            ],
+            "capacity": 0,
+            "usage": 1,
+            "overflow": 1,
+            "macro": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+            "where": "inside_footprint",
+            "nets": [
+              "u_banks/g_bank\\[0\\].rw_wdata[12]"
+            ]
+          }
+        ],
+        "overflow_by_region": {
+          "horizontal": {
+            "inside_footprint": {
+              "overflow_sum": 78,
+              "violation_tile_count": 78,
+              "zero_capacity_tile_count": 78,
+              "zero_capacity_overflow_sum": 78
+            },
+            "keepout_band": {
+              "overflow_sum": 0,
+              "violation_tile_count": 0,
+              "zero_capacity_tile_count": 0,
+              "zero_capacity_overflow_sum": 0
+            },
+            "elsewhere": {
+              "overflow_sum": 10,
+              "violation_tile_count": 10,
+              "zero_capacity_tile_count": 0,
+              "zero_capacity_overflow_sum": 0
+            }
+          },
+          "vertical": {
+            "inside_footprint": {
+              "overflow_sum": 41,
+              "violation_tile_count": 41,
+              "zero_capacity_tile_count": 41,
+              "zero_capacity_overflow_sum": 41
+            },
+            "keepout_band": {
+              "overflow_sum": 0,
+              "violation_tile_count": 0,
+              "zero_capacity_tile_count": 0,
+              "zero_capacity_overflow_sum": 0
+            },
+            "elsewhere": {
+              "overflow_sum": 4,
+              "violation_tile_count": 4,
+              "zero_capacity_tile_count": 4,
+              "zero_capacity_overflow_sum": 4
+            }
+          }
+        },
+        "blocked_gcell_segments": {
+          "edge_count": 123,
+          "overflow_sum": 123,
+          "net_count": 4,
+          "nets": [
+            {
+              "net": "u_banks/g_bank\\[0\\].rw_wdata[12]",
+              "edge_count": 48,
+              "edge_overflow_sum": 48,
+              "macros": {
+                "inside_footprint": [
+                  "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro"
+                ],
+                "keepout_band": []
+              }
+            },
+            {
+              "net": "clknet_1_0_0_clk",
+              "edge_count": 39,
+              "edge_overflow_sum": 39,
+              "macros": {
+                "inside_footprint": [
+                  "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro"
+                ],
+                "keepout_band": []
+              }
+            },
+            {
+              "net": "u_banks/g_bank\\[0\\].rw_wdata[21]",
+              "edge_count": 26,
+              "edge_overflow_sum": 26,
+              "macros": {
+                "inside_footprint": [
+                  "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro"
+                ],
+                "keepout_band": []
+              }
+            },
+            {
+              "net": "u_banks/g_bank\\[0\\].r_addr[7]",
+              "edge_count": 10,
+              "edge_overflow_sum": 10,
+              "macros": {
+                "inside_footprint": [
+                  "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro"
+                ],
+                "keepout_band": []
+              }
+            }
+          ]
+        },
+        "max_gcell_usage_pct": null,
+        "congestion_report_path": "<repo>/layout/build/.klt/place-and-route/npu_top_route_congestion.rpt"
+      },
+      "null_reasons": {
+        "global_route.max_gcell_usage_pct": "OpenROAD's global router reports usage per routing layer, not per GCell"
+      }
+    }
+  }
+}
