@@ -9,6 +9,19 @@ triage agent; entries are grouped by date, newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-21
+
+- **PR #237**: docs: refresh the roadmap to 2026-12-21
+- **PR #236**: chore(layout): pin klt 0.10.8 and record the blocked routing retry
+
+### 2026-12-20
+
+- **PR #234**: docs(layout): record macro keep-out run; overflow up 3,229 to 3,366
+
+### 2026-12-19
+
+- **PR #111**: layout: record sandwich floorplan attempt (not routed, GRT-0116)
+
 ### 2026-12-17
 
 - **PR #232**: Bump Repo Skills 0.26.1 -> 0.29.20
@@ -203,8 +216,4 @@ triage agent; entries are grouped by date, newest first.
 - **PR #32**: feat: record item 6 not_applicable statement for the digital spec
 - **Issue #31** (closed): T1 item 10: complete the README reproduction steps and attest repo hygiene with klt signoff --attest 10
 - **Issue #30** (closed): T1 item 6: record the bound not_applicable statement for the digital spec (no statistical row)
-
-### 2026-10-21
-
-- **PR #28**: Bump Repo Skills 0.24.3 -> 0.24.7
 
