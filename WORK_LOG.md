@@ -9,6 +9,10 @@ triage agent; entries are grouped by date, newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-23
+
+- **Issue #152** (closed): README status lines are stale: say where the block is and re-attest T1 item 10
+
 ### 2026-12-21
 
 - **PR #237**: docs: refresh the roadmap to 2026-12-21
@@ -209,11 +213,4 @@ triage agent; entries are grouped by date, newest first.
 - **Issue #25** (closed): Pin the SRAM macro and write the npu_sram_bank wrapper (reuse.lock.json owner)
 - **Issue #12** (closed): Bit-exact cocotb testbenches against the golden model
 - **Issue #11** (closed): Parameterised NPU RTL with array size as one parameter
-
-### 2026-10-23
-
-- **PR #33**: docs(signoff): attest repo hygiene and extend README reproduction steps
-- **PR #32**: feat: record item 6 not_applicable statement for the digital spec
-- **Issue #31** (closed): T1 item 10: complete the README reproduction steps and attest repo hygiene with klt signoff --attest 10
-- **Issue #30** (closed): T1 item 6: record the bound not_applicable statement for the digital spec (no statistical row)
 
