@@ -114,4 +114,17 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   still reported no macro pin without an access point, so the effect on routing
   is untested. No routed GDS; item 2 stays unmet. `layout/par-request.json` now holds this floorplan.
 
+- The [track-aligned origins run](records/20261224-track-aligned-origins/NOTES.md)
+  (operator ruling `r49-w05` on #43) moved each bank by at most 0.18 um on
+  either axis to the nearest origin with all 125 pins on OpenROAD's
+  routing-track grid, and ran OpenROAD on two threads. **Global routing
+  closes: overflow 0. No macro terminal is off the routing grid** (`DRT-0418`
+  202 to 0). Detailed routing completed two optimization iterations for the
+  first time on this block, 108,986 violations after the first and 80,336
+  after the second at about 35 to 39 minutes each, and was stopped 13 minutes
+  into the third. No routed GDS; item 2 stays unmet. The record's
+  `pin-grid-exact.py` is the pin-on-track check in integer DBU; the previous
+  record's float model cannot decide a pin whose edge lies on a track.
+  `layout/par-request.json` now holds these origins and `threads: 2`.
+
 Liberty for the macros is TT-only analytical (`reuse.lock.json`).
