@@ -1,0 +1,17 @@
+125 signal pins; met3 pitch 0.68 um offset 0.34 um horizontal, met4 pitch 0.92 um offset 0.46 um vertical; manufacturing grid 5 nm; integer DBU
+either track direction (USENONPREFTRACKS): bank 0: 0 off-grid | bank 1: 0 off-grid | bank 2: 0 off-grid | bank 3: 0 off-grid | total 0 of 500
+versus the route log (0 DRT-0418 lines): identical per bank
+layer direction only: bank 0: 66 off-grid | bank 1: 68 off-grid | bank 2: 70 off-grid | bank 3: 69 off-grid | total 273 of 500
+versus the route log (0 DRT-0418 lines): DIFFERENT
+bank 0 at (11.06, 52.8): 0 off-grid; off: 
+  on-grid only through a track on a pin edge: 0; of these in the route log's list: 0
+  nearest origin with every pin's track strictly inside, within 0.2 um: (11.060, 52.800), shift (+0.000, +0.000) um, worst margin 10 nm
+bank 1 at (11.06, 786.68): 0 off-grid; off: 
+  on-grid only through a track on a pin edge: 42; of these in the route log's list: 0
+  nearest origin with every pin's track strictly inside, within 0.2 um: (11.060, 786.685), shift (+0.000, +0.005) um, worst margin 5 nm
+bank 2 at (759.9, 712.18): 0 off-grid; off: 
+  on-grid only through a track on a pin edge: 5; of these in the route log's list: 0
+  nearest origin with every pin's track strictly inside, within 0.2 um: (759.895, 712.180), shift (-0.005, +0.000) um, worst margin 5 nm
+bank 3 at (1560.1, 712.18): 0 off-grid; off: 
+  on-grid only through a track on a pin edge: 0; of these in the route log's list: 0
+  nearest origin with every pin's track strictly inside, within 0.2 um: (1560.100, 712.180), shift (+0.000, +0.000) um, worst margin 10 nm

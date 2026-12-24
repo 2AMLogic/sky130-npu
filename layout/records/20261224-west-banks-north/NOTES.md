@@ -195,6 +195,14 @@ about congestion or whether detailed routing closes. To regenerate:
       layout/records/20261224-west-banks-north/par-request.json \
       rtl/pdk/sky130/macro/sky130_sram_4kbyte_1rw1r_32x1024_8/sky130_sram_4kbyte_1rw1r_32x1024_8.lef
 
+Added 2026-12-24 with the [track-aligned run](../20261224-track-aligned-origins/NOTES.md):
+`pin-grid.py` works in floating point and cannot decide a pin whose edge
+lies exactly on a track. Read the origins it recommends for bank 1 from a
+file and it reports 40 of that bank's pins off-grid at (11.06, 786.68).
+`pin-grid-exact.py` in that record is the same check in integer DBU, taken
+from the OpenROAD source; on this record's request and route log it
+reproduces the same 202 names.
+
 ### Time
 
 The runner gives OpenROAD one thread (`ORD-0030`). In this build
