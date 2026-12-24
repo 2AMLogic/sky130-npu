@@ -110,7 +110,8 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   builder step (one OpenROAD thread, 53 min for 70 % of its first iteration).
   202 of the 500 macro terminals are off the routing-track grid at these
   origins (`DRT-0418`); the record's `pin-grid.py` reproduces that list and
-  finds all-on-grid origins within 0.2 um of each bank. No routed GDS; item 2
-  stays unmet. `layout/par-request.json` now holds this floorplan.
+  finds all-on-grid origins at most 0.18 um away on either axis. Pin access
+  still reported no macro pin without an access point, so the effect on routing
+  is untested. No routed GDS; item 2 stays unmet. `layout/par-request.json` now holds this floorplan.
 
 Liberty for the macros is TT-only analytical (`reuse.lock.json`).

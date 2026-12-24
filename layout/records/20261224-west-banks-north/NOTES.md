@@ -11,11 +11,12 @@ remains unmet. [Error envelope](par.err)
 Two things learned in the detailed-route half matter for the next run:
 
 - **202 of the 500 macro terminals have no pin on the routing-track grid**
-  (OpenROAD `DRT-0418`). At this request's macro origins those pins have no
-  access point, so detailed routing would leave them open however long it
-  ran. A model of pin against track reproduces OpenROAD's list for all 500
-  pins and finds, within 0.2 µm of each current origin, an origin where all
-  125 pins of a bank are on-grid. [Model](pin-grid.py) · [Output](pin-grid.txt)
+  (OpenROAD `DRT-0418`). This is not a lack of access points: pin access ran
+  afterwards, completed, and reported `#macroNoAp = 0`. Whether the off-grid
+  terminals would route cleanly is untested. A model of pin against track
+  reproduces OpenROAD's list for all 500 pins and finds, shifted at most
+  0.18 µm on either axis from each current origin, an origin where all 125
+  pins of a bank are on-grid. [Model](pin-grid.py) · [Output](pin-grid.txt)
 - **One OpenROAD thread is slow on this block.** The first detailed-route
   iteration reached 70 % in 53 minutes on a loaded host.
   [Detailed-route log](openroad-a23793d2b4264ab4ad90fe58d430d97b-stdout.log.gz)
@@ -71,8 +72,14 @@ y = 786.600 to 1464.165 µm.
 | Whole GCell rows in that channel | 8 (rows 100 to 107) | **8** (rows 106 to 113) |
 | Bank 1 north edge to core edge | 17.435 µm | 17.435 µm |
 
-The router's GCell grid starts at (0, 0) with 6.9 µm squares (`GRT-0023` in
-the route log). The eight-row channel is kept, as the ruling required.
+The two core-edge rows are measured against the requested `core_area_um`.
+OpenROAD snaps the core to (10.12, 10.88) at the lower left (`IFP-0028`), and
+its north edge is at 1438.88 µm in the previous run and 1479.68 µm in this one
+(`IFP-0101`). Against the snapped core, bank 1's gap is 15.515 µm in both.
+
+The router's GCell grid starts at (0, 0) (`GRT-0023` in the route log) with
+6.9 µm squares (`DRT-0177`, `GCELLGRID Y 0 DO 216 STEP 6900`, in the same
+log). The eight-row channel is kept, as the ruling required.
 
 ## Global routing
 
@@ -132,7 +139,7 @@ stages, not inside one. A `klt place-and-route --resume` from this build
 directory would reuse floorplan, placement and CTS and start detailed
 routing again from the beginning.
 
-### 202 macro pins are off the routing grid
+### 202 macro terminals are off the routing grid
 
 Every signal pin of the SRAM abstract is a 0.38 × 0.38 µm square: 108 on
 met4 and 17 on met3. Before routing, OpenROAD checks each macro pin for a
@@ -142,6 +149,15 @@ prints `DRT-0418 Term ... has no pins on routing grid` for each miss. In
 this design the tracks are 0.92 µm apart on met4 and 0.68 µm apart on met3
 (route log, `GRT-0088`). A 0.38 µm square contains a track only where the
 macro origin happens to put it.
+
+The warning is about tracks, not access points. Pin access runs after it, and
+in this run reported `#macroGenAp = 1043`, `#macroValidPlanarAp = 877`,
+`#macroValidViaAp = 0` and `#macroNoAp = 0`, then completed (`DRT-0166`). At
+the same commit, a connected signal terminal of a macro that gets no access
+point is a fatal error, `DRT-0073` (`genInstAccessPoints` in
+`drt/src/pa/FlexPA_acc_point.cpp`), and macro pins may take access points off
+the track grid. So every such terminal got at least one access point,
+including the 202.
 
 | Bank | Origin (µm) | Off-grid terminals | On-grid terminals |
 |---|---|---:|---:|
@@ -163,7 +179,7 @@ design of it: 40.8 µm is not a whole number of 0.92 µm met4 pitches.
 identical to the route log's for all four banks. It then finds, within
 1.5 µm of each origin, the origins at which every pin is on-grid:
 
-| Bank | Nearest all-on-grid origin (µm) | Shift (µm) |
+| Bank | Nearest all-on-grid origin (µm) | Shift in x, y (µm) |
 |---|---|---:|
 | 0 | (11.06, 52.80) | +0.06, 0 |
 | 1 | (11.06, 786.68) | +0.06, +0.08 |
@@ -216,6 +232,10 @@ The floorplan has 99,692 instances, of which 99,688 are standard cells on
 
 - That the block closes detailed routing. Detailed routing did not finish,
   and no iteration after the first ran.
+- That the 202 off-grid terminals cause opens or violations, or that moving
+  the origins onto the tracks would help. They have access points, the first
+  iteration never finished, and its violation counts were not attributed to
+  any pin.
 - That moving bank 0 off the die edge is what closed global routing, rather
   than the taller die or the new placement. They changed together, as the
   ruling intended.
