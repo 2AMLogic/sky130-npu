@@ -6,13 +6,13 @@
   "pdk": { "cell_library": "sky130_fd_sc_hd", "corner": "tt_025C_1v80" },
   "floorplan": {
     "method": "explicit",
-    "die_area_um": [0, 0, 2800, 1450.8],
-    "core_area_um": [10, 10, 2790, 1440.8],
+    "die_area_um": [0, 0, 2800, 1491.6],
+    "core_area_um": [10, 10, 2790, 1481.6],
     "site": "unithd"
   },
   "macros": [
-    { "instance": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro", "lef": "inputs/macro.lef", "gds": "inputs/macro.gds", "x_um": 11,   "y_um": 12,   "orientation": "R0" },
-    { "instance": "u_banks/g_bank\\[1\\].u_bank/genblk1.g_macro.u_macro", "lef": "inputs/macro.lef", "gds": "inputs/macro.gds", "x_um": 11,   "y_um": 745.8, "orientation": "R0" },
+    { "instance": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro", "lef": "inputs/macro.lef", "gds": "inputs/macro.gds", "x_um": 11,   "y_um": 52.8, "orientation": "R0" },
+    { "instance": "u_banks/g_bank\\[1\\].u_bank/genblk1.g_macro.u_macro", "lef": "inputs/macro.lef", "gds": "inputs/macro.gds", "x_um": 11,   "y_um": 786.6, "orientation": "R0" },
     { "instance": "u_banks/g_bank\\[2\\].u_bank/genblk1.g_macro.u_macro", "lef": "inputs/macro.lef", "gds": "inputs/macro.gds", "x_um": 760,  "y_um": 712,  "orientation": "R0" },
     { "instance": "u_banks/g_bank\\[3\\].u_bank/genblk1.g_macro.u_macro", "lef": "inputs/macro.lef", "gds": "inputs/macro.gds", "x_um": 1560, "y_um": 712,  "orientation": "R0" }
   ],
