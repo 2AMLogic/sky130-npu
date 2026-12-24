@@ -11,6 +11,8 @@ triage agent; entries are grouped by date, newest first.
 
 ### 2026-12-24
 
+- **PR #245**: docs(roadmap): bring the routing status up to the operator rulings
+- **Issue #243** (closed): ROADMAP's #43 'Blocked and waiting' section is two operator rulings out of date
 - **PR #239**: chore(layout): widen the west SRAM channel to eight GCell rows and record the retry
 
 ### 2026-12-23
