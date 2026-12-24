@@ -102,4 +102,15 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   rejected its CUGR detour and detailed routing did not start.
   `layout/par-request.json` now holds this floorplan. T1 item 2 remains unmet.
 
+- The [west banks moved north](records/20261224-west-banks-north/NOTES.md)
+  by 40.8 um together (operator ruling `r49-q61` on #43), so bank 0's south
+  edge has seven GCell rows to the die edge; the die is 2800 x 1491.6 um and
+  the eight-row channel is kept. **Global routing closes: overflow 0, against
+  133.** Detailed routing ran for the first time and did not finish in one
+  builder step (one OpenROAD thread, 53 min for 70 % of its first iteration).
+  202 of the 500 macro terminals are off the routing-track grid at these
+  origins (`DRT-0418`); the record's `pin-grid.py` reproduces that list and
+  finds all-on-grid origins within 0.2 um of each bank. No routed GDS; item 2
+  stays unmet. `layout/par-request.json` now holds this floorplan.
+
 Liberty for the macros is TT-only analytical (`reuse.lock.json`).
