@@ -9,6 +9,10 @@ triage agent; entries are grouped by date, newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-24
+
+- **PR #239**: chore(layout): widen the west SRAM channel to eight GCell rows and record the retry
+
 ### 2026-12-23
 
 - **Issue #152** (closed): README status lines are stale: say where the block is and re-attest T1 item 10
@@ -203,14 +207,4 @@ triage agent; entries are grouped by date, newest first.
 - **Issue #42** (closed): T1 item 1 (design sources): synthesize npu_top to sky130_fd_sc_hd with SRAM macros black-boxed, and attest the netlist
 - **PR #53**: feat(manifests): attest T1 item 9 testbenches shipped
 - **Issue #49** (closed): T1 item 9 (testbenches shipped): testbench inventory and klt signoff --attest 9
-
-### 2026-10-24
-
-- **PR #39**: fix(rtl): qualify BIAS decode with in_regs so bank writes never alias it
-- **PR #38**: feat(verification): bit-exact cocotb suite for npu_top with mutation check and ledger records
-- **PR #36**: feat(rtl): pin OpenRAM sky130 SRAM macros and add macro wrapper for npu_sram_bank
-- **Issue #37** (closed): bug(rtl): bank-window write at offset 0x100-0x13F also writes BIAS
-- **Issue #25** (closed): Pin the SRAM macro and write the npu_sram_bank wrapper (reuse.lock.json owner)
-- **Issue #12** (closed): Bit-exact cocotb testbenches against the golden model
-- **Issue #11** (closed): Parameterised NPU RTL with array size as one parameter
 
