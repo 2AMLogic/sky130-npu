@@ -1,0 +1,16 @@
+macro footprint 699.89 x 677.565 um; signal pins per edge: north 35, south 73, west 11, east 6
+west channel: bank 0 north edge y=689.565, bank 1 south edge y=745.800, gap 56.235 um = 8.15 GCell heights; GCell rows 100..107 (y 690.0..745.2) lie wholly between the footprints: 8 rows
+west channel pins: bank 0 north 35 + bank 1 south 73 = 108
+bank 0 south edge to die edge: 12.000 um = 1.74 GCell heights, 73 pins; bank 0 west edge to die edge: 11.000 um = 1.59 GCell widths, 11 pins
+records=133 units=133 units_at_capacity_0=123
+units by region of the GCell centre:
+     119  inside bank 0 footprint
+      14  strip south of bank 0
+units by pin edge of the first bank net named (nets= distinct nets on that edge named anywhere):
+      94  bank 0 south edge  [din0 75, addr1 19]  nets=58
+      39  clock net  [clk 39]
+units by pin edge -> region:
+      81  bank 0 south edge -> inside bank 0 footprint
+      38  clock net -> inside bank 0 footprint
+      13  bank 0 south edge -> strip south of bank 0
+       1  clock net -> strip south of bank 0

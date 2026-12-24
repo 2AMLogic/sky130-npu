@@ -1,0 +1,35 @@
+macro footprint 699.89 x 677.565 um; signal pins per edge: north 35, south 73, west 11, east 6
+west channel: bank 0 north edge y=689.565, bank 1 south edge y=705.000, gap 15.435 um = 2.24 GCell heights; GCell rows 100..101 (y 690.0..703.8) lie wholly between the footprints: 2 rows
+west channel pins: bank 0 north 35 + bank 1 south 73 = 108
+bank 0 south edge to die edge: 12.000 um = 1.74 GCell heights, 73 pins; bank 0 west edge to die edge: 11.000 um = 1.59 GCell widths, 11 pins
+records=3220 units=3229 units_at_capacity_0=3169
+units by region of the GCell centre:
+    1643  inside bank 1 footprint
+    1525  inside bank 0 footprint
+      27  strip south of bank 0
+      22  west channel (between banks 0 and 1)
+      12  strip west of banks 0 and 1
+units by pin edge of the first bank net named (nets= distinct nets on that edge named anywhere):
+    1364  bank 0 north edge  [dout1 1339, addr1 25]  nets=34
+     994  bank 0 south edge  [din0 735, addr0 157, wmask0 59, dout0 28, addr1 15]  nets=72
+     600  bank 0 west edge  [addr0 600]  nets=8
+     271  bank 1 south edge  [dout0 158, din0 75, addr1 20, addr0 18]  nets=61
+units by pin edge -> region:
+     948  bank 0 north edge -> inside bank 1 footprint
+     736  bank 0 south edge -> inside bank 0 footprint
+     410  bank 0 north edge -> inside bank 0 footprint
+     351  bank 0 west edge -> inside bank 1 footprint
+     243  bank 0 west edge -> inside bank 0 footprint
+     229  bank 0 south edge -> inside bank 1 footprint
+     136  bank 1 south edge -> inside bank 0 footprint
+     115  bank 1 south edge -> inside bank 1 footprint
+      25  bank 0 south edge -> strip south of bank 0
+      18  bank 1 south edge -> west channel (between banks 0 and 1)
+       4  bank 0 north edge -> strip west of banks 0 and 1
+       4  bank 0 south edge -> strip west of banks 0 and 1
+       3  bank 0 west edge -> strip west of banks 0 and 1
+       2  bank 0 north edge -> west channel (between banks 0 and 1)
+       2  bank 0 west edge -> west channel (between banks 0 and 1)
+       1  bank 0 west edge -> strip south of bank 0
+       1  bank 1 south edge -> strip south of bank 0
+       1  bank 1 south edge -> strip west of banks 0 and 1
