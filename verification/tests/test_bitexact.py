@@ -31,7 +31,7 @@ RANDOM_RUNS = int(os.environ.get("NPU_RANDOM_RUNS", "8"))
 # instance to read a localparam from. The runner flags those runs with
 # ``NPU_NETLIST=1``, and the seam check below -- which needs exactly that
 # read -- skips itself there (cocotb records the skip in the results XML and
-# the ledger excludes skipped cases, so a gate-level run counts 14, not 15).
+# the ledger excludes skipped cases, so a gate-level run counts 15, not 16).
 GATE_LEVEL = os.environ.get("NPU_NETLIST") == "1"
 print(f"NPU_SEED={SEED}")
 nb.record_result("seed", SEED)
