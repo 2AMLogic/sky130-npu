@@ -1,0 +1,1244 @@
+{
+  "schema_version": 2,
+  "engine": "openroad",
+  "engine_version": "26Q3-1510-g6cb3f2b704",
+  "hdl_toplevel": "npu_top",
+  "status": "ok",
+  "def_path": null,
+  "verilog_path": {
+    "path": null,
+    "scope": "external"
+  },
+  "geometry_source": "netlist_estimate",
+  "wire_load_model": null,
+  "wire_load_mode": null,
+  "macros": [
+    {
+      "cell": "sky130_sram_4kbyte_1rw1r_32x1024_8",
+      "lef": "<repo>/layout/sta/build/inputs/macro.lef",
+      "lib": {
+        "ff_n40C_1v95": "<repo>/layout/sta/build/inputs/macro_tt.lib",
+        "ss_100C_1v60": "<repo>/layout/sta/build/inputs/macro_tt.lib",
+        "tt_025C_1v80": "<repo>/layout/sta/build/inputs/macro_tt.lib"
+      },
+      "gds": null,
+      "verilog_blackbox": null
+    }
+  ],
+  "blackboxed_cells": [],
+  "clock_mode": "ideal",
+  "clock_targets": {
+    "clocks": [
+      {
+        "port": "clk",
+        "period_ns": 20.0
+      }
+    ],
+    "clock_groups": []
+  },
+  "clock_uncertainty": {
+    "applied": false
+  },
+  "clock_transition": {
+    "applied": false
+  },
+  "timing_derate": {
+    "applied": false
+  },
+  "spef_path": null,
+  "provenance": {
+    "klt_version": "0.10.8",
+    "klt_git_commit": "205088af99a38965ab88a173db25aa76df4f1d8d",
+    "klt_reinstall_spec": "klayout-tools==0.10.8",
+    "klayout_version": "0.30.14",
+    "pdk": {
+      "name": "sky130A",
+      "source": "search root: ~/.ciel",
+      "version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+      "install": {
+        "sha256": "655ebdc75356ff8fc848a3238e6216453dfa3bbcbd8caa34ae4f3298156abeb8",
+        "version": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+        "via": "artifact-broker",
+        "synced": "2026-12-11T08:36:34Z"
+      },
+      "store_layout": "manager_family"
+    },
+    "deck": null,
+    "input": {
+      "content_hash": "sha256:0eef5aff70680d5da761fdf0adf85eef81d7e7970ae14761209ad53e88a04fef",
+      "role": "netlist"
+    }
+  },
+  "corners": [
+    {
+      "corner": "tt_025C_1v80",
+      "engine_log": {
+        "invocation_id": "aa725b98d7a14da8b951e7ef9652dea6",
+        "script_name": "sta_npu_top_synth__tt_025C_1v80.tcl",
+        "script_path": {
+          "path": null,
+          "scope": "external"
+        },
+        "script_sha256": "7aded68daed0aa73c5a3b4ba655065397b47b240e1b13f5c006cb69221e03a3c",
+        "metrics_path": {
+          "path": null,
+          "scope": "external"
+        },
+        "argv": [
+          "openroad",
+          "-no_init",
+          "-exit",
+          "-metrics",
+          "<external>",
+          "<external>"
+        ],
+        "env_overrides": {
+          "KLT_OPENROAD_INVOCATION_ID": "aa725b98d7a14da8b951e7ef9652dea6",
+          "KLT_OPENROAD_CIDFILE": "<external>"
+        },
+        "outcome": "exited",
+        "returncode": 0,
+        "container_id": "1a62c8f5a9c52c740037945df772e002a1e99aaef52b29b2ed82ce2977b6afa4",
+        "directory": {
+          "path": null,
+          "scope": "external"
+        },
+        "stdout_path": {
+          "path": null,
+          "scope": "external"
+        },
+        "stderr_path": {
+          "path": null,
+          "scope": "external"
+        },
+        "metadata_path": {
+          "path": null,
+          "scope": "external"
+        },
+        "retention_errors": []
+      },
+      "worst_slack_ns": -0.98389,
+      "total_negative_slack_ns": -1458.52,
+      "worst_hold_slack_ns": 0.30959,
+      "total_negative_hold_slack_ns": 0,
+      "fmax_mhz": 47.6556,
+      "timing_status": "constrained",
+      "constraint_completeness": {
+        "status": "incomplete",
+        "unconstrained_endpoints": {
+          "status": "ok",
+          "count": 37,
+          "sample": [
+            "irq",
+            "wb_ack_o",
+            "wb_dat_o[0]",
+            "wb_dat_o[10]",
+            "wb_dat_o[11]",
+            "wb_dat_o[12]",
+            "wb_dat_o[13]",
+            "wb_dat_o[14]",
+            "wb_dat_o[15]",
+            "wb_dat_o[16]",
+            "wb_dat_o[17]",
+            "wb_dat_o[18]",
+            "wb_dat_o[19]",
+            "wb_dat_o[1]",
+            "wb_dat_o[20]",
+            "wb_dat_o[21]",
+            "wb_dat_o[22]",
+            "wb_dat_o[23]",
+            "wb_dat_o[24]",
+            "wb_dat_o[25]"
+          ],
+          "truncated": true,
+          "reason": null
+        },
+        "unclocked_registers": {
+          "status": "ok",
+          "count": 0,
+          "sample": [],
+          "truncated": false,
+          "reason": null
+        },
+        "sample_limit": 20
+      },
+      "liberty_warnings": {
+        "count": 0,
+        "by_code": {
+          "STA-1253": 0,
+          "STA-1311": 0
+        },
+        "sample": [],
+        "sample_limit": 5,
+        "truncated": false
+      },
+      "setup_violation_count": 1984,
+      "hold_violation_count": 0,
+      "worst_setup_path": {
+        "status": "ok",
+        "check_type": "setup",
+        "engine_check_role": "setup",
+        "startpoint": "u_ctrl/_1992_/Q",
+        "endpoint": "u_array/g_row[0].g_col[0].u_pe/_1470_/D",
+        "slack_ns": -0.98389,
+        "consistent_with_aggregate": true,
+        "reason": null,
+        "stages": {
+          "status": "ok",
+          "reason": null,
+          "stages": [
+            {
+              "pin": "u_ctrl/_1992_/Q",
+              "cell": "sky130_fd_sc_hd__dfxtp_1",
+              "incr_ns": 0.288239,
+              "path_ns": 0.288239
+            },
+            {
+              "pin": "u_ctrl/_0939_/X",
+              "cell": "sky130_fd_sc_hd__buf_2",
+              "incr_ns": 0.16506,
+              "path_ns": 0.453299
+            },
+            {
+              "pin": "u_ctrl/_1581_/Y",
+              "cell": "sky130_fd_sc_hd__nor3_1",
+              "incr_ns": 0.178569,
+              "path_ns": 0.631868
+            },
+            {
+              "pin": "u_ctrl/_1582_/Y",
+              "cell": "sky130_fd_sc_hd__nand3_1",
+              "incr_ns": 0.098007,
+              "path_ns": 0.729875
+            },
+            {
+              "pin": "u_ctrl/_1583_/X",
+              "cell": "sky130_fd_sc_hd__or3_1",
+              "incr_ns": 0.314008,
+              "path_ns": 1.043883
+            },
+            {
+              "pin": "u_ctrl/_1584_/Y",
+              "cell": "sky130_fd_sc_hd__nor4_1",
+              "incr_ns": 18.725389,
+              "path_ns": 19.769274
+            },
+            {
+              "pin": "u_array/g_row[0].g_col[0].u_pe/_1328_/Y",
+              "cell": "sky130_fd_sc_hd__nand2b_1",
+              "incr_ns": 1.005381,
+              "path_ns": 20.774654
+            },
+            {
+              "pin": "u_array/g_row[0].g_col[0].u_pe/_1329_/Y",
+              "cell": "sky130_fd_sc_hd__a21oi_1",
+              "incr_ns": 0.062187,
+              "path_ns": 20.83684
+            },
+            {
+              "pin": "u_array/g_row[0].g_col[0].u_pe/_1470_/D",
+              "cell": "sky130_fd_sc_hd__dfxtp_1",
+              "incr_ns": 0.0,
+              "path_ns": 20.83684
+            }
+          ]
+        }
+      },
+      "worst_hold_path": {
+        "status": "ok",
+        "check_type": "hold",
+        "engine_check_role": "hold",
+        "startpoint": "u_array/_008_/Q",
+        "endpoint": "u_array/_000_/D",
+        "slack_ns": 0.30959,
+        "consistent_with_aggregate": true,
+        "reason": null,
+        "stages": {
+          "status": "ok",
+          "reason": null,
+          "stages": [
+            {
+              "pin": "u_array/_008_/Q",
+              "cell": "sky130_fd_sc_hd__dfxtp_1",
+              "incr_ns": 0.274937,
+              "path_ns": 0.274937
+            },
+            {
+              "pin": "u_array/_000_/D",
+              "cell": "sky130_fd_sc_hd__dfxtp_1",
+              "incr_ns": 0.0,
+              "path_ns": 0.274937
+            }
+          ]
+        }
+      },
+      "worst_paths_by_group": {
+        "status": "ok",
+        "reason": null,
+        "setup": [
+          {
+            "check_type": "setup",
+            "engine_check_role": "setup",
+            "startpoint": "u_ctrl/_1992_/Q",
+            "endpoint": "u_array/g_row[0].g_col[0].u_pe/_1470_/D",
+            "slack_ns": -0.98389
+          }
+        ],
+        "hold": [
+          {
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "u_array/_008_/Q",
+            "endpoint": "u_array/_000_/D",
+            "slack_ns": 0.30959
+          }
+        ]
+      },
+      "clock_skew_ns": 0,
+      "estimated_power_mw": 161578000000.0,
+      "power_basis": {
+        "activity_source": "engine_default",
+        "activity": null,
+        "duty": null,
+        "parasitics": "estimate_only"
+      },
+      "wire_load": {
+        "model": null,
+        "model_source": "none",
+        "mode": null,
+        "mode_source": "none"
+      },
+      "spef_annotation": null,
+      "electrical_checks": {
+        "parasitics_source": "none",
+        "max_transition": {
+          "coverage": "checked",
+          "limit_source": "liberty",
+          "unit": "ns",
+          "violation_count": 399,
+          "net_count": 2,
+          "worst_excess": 23.37332,
+          "worst_pin": "u_ctrl/_1584_/Y"
+        },
+        "max_capacitance": {
+          "coverage": "checked",
+          "limit_source": "liberty",
+          "unit": "pF",
+          "violation_count": 2,
+          "net_count": 2,
+          "worst_excess": 0.6419,
+          "worst_pin": "u_ctrl/_1584_/Y"
+        },
+        "min_pulse_width": {
+          "coverage": "checked",
+          "limit_source": "liberty",
+          "unit": "ns",
+          "violation_count": 0,
+          "worst_slack_ns": null,
+          "worst_pin": null
+        },
+        "min_period": {
+          "coverage": "checked",
+          "limit_source": "liberty",
+          "unit": "ns",
+          "violation_count": 0,
+          "worst_slack_ns": null,
+          "worst_pin": null
+        }
+      },
+      "clock_propagation": null,
+      "sdf": null,
+      "deck": {
+        "name": "sky130_fd_sc_hd__tt_025C_1v80",
+        "content_hash": "sha256:8e78e14442062dba34d414fca6490b2f6b96038d4510d1438ca44fee31487135",
+        "released": false,
+        "path": {
+          "path": null,
+          "scope": "external"
+        }
+      }
+    },
+    {
+      "corner": "ss_100C_1v60",
+      "engine_log": {
+        "invocation_id": "d8af63f661454778946f7acab49078bc",
+        "script_name": "sta_npu_top_synth__ss_100C_1v60.tcl",
+        "script_path": {
+          "path": null,
+          "scope": "external"
+        },
+        "script_sha256": "0208973a01e4c9b29b74699722591b18b79587a573c5000162f586336f61735f",
+        "metrics_path": {
+          "path": null,
+          "scope": "external"
+        },
+        "argv": [
+          "openroad",
+          "-no_init",
+          "-exit",
+          "-metrics",
+          "<external>",
+          "<external>"
+        ],
+        "env_overrides": {
+          "KLT_OPENROAD_INVOCATION_ID": "d8af63f661454778946f7acab49078bc",
+          "KLT_OPENROAD_CIDFILE": "<external>"
+        },
+        "outcome": "exited",
+        "returncode": 0,
+        "container_id": "e531eacd5df079d24e355aa77fc8c953680f1954d5c2248c6acfeadafae4dbf5",
+        "directory": {
+          "path": null,
+          "scope": "external"
+        },
+        "stdout_path": {
+          "path": null,
+          "scope": "external"
+        },
+        "stderr_path": {
+          "path": null,
+          "scope": "external"
+        },
+        "metadata_path": {
+          "path": null,
+          "scope": "external"
+        },
+        "retention_errors": []
+      },
+      "worst_slack_ns": -22.0732,
+      "total_negative_slack_ns": -39947,
+      "worst_hold_slack_ns": 0.64204,
+      "total_negative_hold_slack_ns": 0,
+      "fmax_mhz": 23.7681,
+      "timing_status": "constrained",
+      "constraint_completeness": {
+        "status": "incomplete",
+        "unconstrained_endpoints": {
+          "status": "ok",
+          "count": 37,
+          "sample": [
+            "irq",
+            "wb_ack_o",
+            "wb_dat_o[0]",
+            "wb_dat_o[10]",
+            "wb_dat_o[11]",
+            "wb_dat_o[12]",
+            "wb_dat_o[13]",
+            "wb_dat_o[14]",
+            "wb_dat_o[15]",
+            "wb_dat_o[16]",
+            "wb_dat_o[17]",
+            "wb_dat_o[18]",
+            "wb_dat_o[19]",
+            "wb_dat_o[1]",
+            "wb_dat_o[20]",
+            "wb_dat_o[21]",
+            "wb_dat_o[22]",
+            "wb_dat_o[23]",
+            "wb_dat_o[24]",
+            "wb_dat_o[25]"
+          ],
+          "truncated": true,
+          "reason": null
+        },
+        "unclocked_registers": {
+          "status": "ok",
+          "count": 0,
+          "sample": [],
+          "truncated": false,
+          "reason": null
+        },
+        "sample_limit": 20
+      },
+      "liberty_warnings": {
+        "count": 0,
+        "by_code": {
+          "STA-1253": 0,
+          "STA-1311": 0
+        },
+        "sample": [],
+        "sample_limit": 5,
+        "truncated": false
+      },
+      "setup_violation_count": 2150,
+      "hold_violation_count": 0,
+      "worst_setup_path": {
+        "status": "ok",
+        "check_type": "setup",
+        "engine_check_role": "setup",
+        "startpoint": "u_ctrl/_1945_/Q",
+        "endpoint": "u_rq/_28407_/D",
+        "slack_ns": -22.0732,
+        "consistent_with_aggregate": true,
+        "reason": null,
+        "stages": {
+          "status": "ok",
+          "reason": null,
+          "stages": [
+            {
+              "pin": "u_ctrl/_1945_/Q",
+              "cell": "sky130_fd_sc_hd__edfxtp_1",
+              "incr_ns": 0.983595,
+              "path_ns": 0.983595
+            },
+            {
+              "pin": "u_rq/_25670_/X",
+              "cell": "sky130_fd_sc_hd__or4_1",
+              "incr_ns": 1.438079,
+              "path_ns": 2.421674
+            },
+            {
+              "pin": "u_rq/_25672_/Y",
+              "cell": "sky130_fd_sc_hd__o21ai_2",
+              "incr_ns": 0.340395,
+              "path_ns": 2.762069
+            },
+            {
+              "pin": "u_rq/_25770_/Y",
+              "cell": "sky130_fd_sc_hd__a211oi_2",
+              "incr_ns": 0.343489,
+              "path_ns": 3.105558
+            },
+            {
+              "pin": "u_rq/_27780_/X",
+              "cell": "sky130_fd_sc_hd__maj3_2",
+              "incr_ns": 0.726121,
+              "path_ns": 3.831679
+            },
+            {
+              "pin": "u_rq/_27781_/X",
+              "cell": "sky130_fd_sc_hd__maj3_2",
+              "incr_ns": 0.674848,
+              "path_ns": 4.506527
+            },
+            {
+              "pin": "u_rq/_27782_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.850877,
+              "path_ns": 5.357404
+            },
+            {
+              "pin": "u_rq/_27783_/X",
+              "cell": "sky130_fd_sc_hd__maj3_2",
+              "incr_ns": 0.699386,
+              "path_ns": 6.056789
+            },
+            {
+              "pin": "u_rq/_27784_/X",
+              "cell": "sky130_fd_sc_hd__maj3_2",
+              "incr_ns": 0.686461,
+              "path_ns": 6.74325
+            },
+            {
+              "pin": "u_rq/_27787_/Y",
+              "cell": "sky130_fd_sc_hd__a211oi_1",
+              "incr_ns": 0.501094,
+              "path_ns": 7.244345
+            },
+            {
+              "pin": "u_rq/_27789_/Y",
+              "cell": "sky130_fd_sc_hd__o31ai_1",
+              "incr_ns": 0.297767,
+              "path_ns": 7.542112
+            },
+            {
+              "pin": "u_rq/_27790_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.861832,
+              "path_ns": 8.403944
+            },
+            {
+              "pin": "u_rq/_27791_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.862428,
+              "path_ns": 9.266373
+            },
+            {
+              "pin": "u_rq/_27792_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.862428,
+              "path_ns": 10.128801
+            },
+            {
+              "pin": "u_rq/_27793_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.861241,
+              "path_ns": 10.990042
+            },
+            {
+              "pin": "u_rq/_27794_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.862095,
+              "path_ns": 11.852138
+            },
+            {
+              "pin": "u_rq/_27795_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.862429,
+              "path_ns": 12.714566
+            },
+            {
+              "pin": "u_rq/_27796_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.862428,
+              "path_ns": 13.576995
+            },
+            {
+              "pin": "u_rq/_27797_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.869355,
+              "path_ns": 14.44635
+            },
+            {
+              "pin": "u_rq/_27798_/X",
+              "cell": "sky130_fd_sc_hd__maj3_2",
+              "incr_ns": 0.706997,
+              "path_ns": 15.153347
+            },
+            {
+              "pin": "u_rq/_27801_/Y",
+              "cell": "sky130_fd_sc_hd__a211oi_1",
+              "incr_ns": 0.501094,
+              "path_ns": 15.654442
+            },
+            {
+              "pin": "u_rq/_27803_/Y",
+              "cell": "sky130_fd_sc_hd__o31ai_1",
+              "incr_ns": 0.296572,
+              "path_ns": 15.951014
+            },
+            {
+              "pin": "u_rq/_27804_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.88046,
+              "path_ns": 16.831474
+            },
+            {
+              "pin": "u_rq/_27806_/Y",
+              "cell": "sky130_fd_sc_hd__a221oi_1",
+              "incr_ns": 0.578229,
+              "path_ns": 17.409702
+            },
+            {
+              "pin": "u_rq/_27808_/Y",
+              "cell": "sky130_fd_sc_hd__o31ai_1",
+              "incr_ns": 0.318508,
+              "path_ns": 17.72821
+            },
+            {
+              "pin": "u_rq/_27809_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.861306,
+              "path_ns": 18.589516
+            },
+            {
+              "pin": "u_rq/_27810_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.860556,
+              "path_ns": 19.450073
+            },
+            {
+              "pin": "u_rq/_27811_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.861904,
+              "path_ns": 20.311977
+            },
+            {
+              "pin": "u_rq/_27812_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.870543,
+              "path_ns": 21.18252
+            },
+            {
+              "pin": "u_rq/_27813_/X",
+              "cell": "sky130_fd_sc_hd__maj3_2",
+              "incr_ns": 0.695747,
+              "path_ns": 21.878267
+            },
+            {
+              "pin": "u_rq/_27814_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.842755,
+              "path_ns": 22.721022
+            },
+            {
+              "pin": "u_rq/_27815_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.870211,
+              "path_ns": 23.591232
+            },
+            {
+              "pin": "u_rq/_27816_/X",
+              "cell": "sky130_fd_sc_hd__maj3_2",
+              "incr_ns": 0.695062,
+              "path_ns": 24.286295
+            },
+            {
+              "pin": "u_rq/_27817_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.843759,
+              "path_ns": 25.130053
+            },
+            {
+              "pin": "u_rq/_27818_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.860556,
+              "path_ns": 25.99061
+            },
+            {
+              "pin": "u_rq/_27819_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.861904,
+              "path_ns": 26.852514
+            },
+            {
+              "pin": "u_rq/_27820_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.868671,
+              "path_ns": 27.721184
+            },
+            {
+              "pin": "u_rq/_27821_/X",
+              "cell": "sky130_fd_sc_hd__maj3_2",
+              "incr_ns": 0.69519,
+              "path_ns": 28.416374
+            },
+            {
+              "pin": "u_rq/_27822_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.843945,
+              "path_ns": 29.260319
+            },
+            {
+              "pin": "u_rq/_27823_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.86243,
+              "path_ns": 30.122749
+            },
+            {
+              "pin": "u_rq/_27824_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.862428,
+              "path_ns": 30.985178
+            },
+            {
+              "pin": "u_rq/_27825_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.860556,
+              "path_ns": 31.845734
+            },
+            {
+              "pin": "u_rq/_27826_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.861903,
+              "path_ns": 32.707638
+            },
+            {
+              "pin": "u_rq/_27827_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.862428,
+              "path_ns": 33.570065
+            },
+            {
+              "pin": "u_rq/_27828_/X",
+              "cell": "sky130_fd_sc_hd__maj3_1",
+              "incr_ns": 0.870543,
+              "path_ns": 34.440609
+            },
+            {
+              "pin": "u_rq/_27829_/X",
+              "cell": "sky130_fd_sc_hd__maj3_2",
+              "incr_ns": 0.700425,
+              "path_ns": 35.141033
+            },
+            {
+              "pin": "u_rq/_27830_/X",
+              "cell": "sky130_fd_sc_hd__maj3_2",
+              "incr_ns": 0.713534,
+              "path_ns": 35.854565
+            },
+            {
+              "pin": "u_rq/_27926_/Y",
+              "cell": "sky130_fd_sc_hd__xnor2_1",
+              "incr_ns": 0.324231,
+              "path_ns": 36.178799
+            },
+            {
+              "pin": "u_rq/_27977_/X",
+              "cell": "sky130_fd_sc_hd__mux4_2",
+              "incr_ns": 1.076717,
+              "path_ns": 37.255516
+            },
+            {
+              "pin": "u_rq/_27978_/Y",
+              "cell": "sky130_fd_sc_hd__a21boi_1",
+              "incr_ns": 0.297472,
+              "path_ns": 37.552986
+            },
+            {
+              "pin": "u_rq/_27984_/Y",
+              "cell": "sky130_fd_sc_hd__a21oi_1",
+              "incr_ns": 0.206494,
+              "path_ns": 37.759483
+            },
+            {
+              "pin": "u_rq/_28000_/Y",
+              "cell": "sky130_fd_sc_hd__a21oi_1",
+              "incr_ns": 0.250029,
+              "path_ns": 38.00951
+            },
+            {
+              "pin": "u_rq/_28278_/X",
+              "cell": "sky130_fd_sc_hd__and2_0",
+              "incr_ns": 0.26581,
+              "path_ns": 38.275322
+            },
+            {
+              "pin": "u_rq/_28279_/Y",
+              "cell": "sky130_fd_sc_hd__o311ai_1",
+              "incr_ns": 0.192831,
+              "path_ns": 38.468151
+            },
+            {
+              "pin": "u_rq/_28282_/X",
+              "cell": "sky130_fd_sc_hd__or4_1",
+              "incr_ns": 1.105164,
+              "path_ns": 39.573315
+            },
+            {
+              "pin": "u_rq/_28288_/Y",
+              "cell": "sky130_fd_sc_hd__nor4_1",
+              "incr_ns": 0.469623,
+              "path_ns": 40.042938
+            },
+            {
+              "pin": "u_rq/_28298_/Y",
+              "cell": "sky130_fd_sc_hd__a41oi_1",
+              "incr_ns": 0.669559,
+              "path_ns": 40.712498
+            },
+            {
+              "pin": "u_rq/_28335_/Y",
+              "cell": "sky130_fd_sc_hd__a2111oi_0",
+              "incr_ns": 0.859554,
+              "path_ns": 41.572052
+            },
+            {
+              "pin": "u_rq/_28336_/Y",
+              "cell": "sky130_fd_sc_hd__nor2_1",
+              "incr_ns": 0.195431,
+              "path_ns": 41.767483
+            },
+            {
+              "pin": "u_rq/_28407_/D",
+              "cell": "sky130_fd_sc_hd__dfxtp_1",
+              "incr_ns": 0.0,
+              "path_ns": 41.767483
+            }
+          ]
+        }
+      },
+      "worst_hold_path": {
+        "status": "ok",
+        "check_type": "hold",
+        "engine_check_role": "hold",
+        "startpoint": "u_array/_008_/Q",
+        "endpoint": "u_array/_000_/D",
+        "slack_ns": 0.64204,
+        "consistent_with_aggregate": true,
+        "reason": null,
+        "stages": {
+          "status": "ok",
+          "reason": null,
+          "stages": [
+            {
+              "pin": "u_array/_008_/Q",
+              "cell": "sky130_fd_sc_hd__dfxtp_1",
+              "incr_ns": 0.531214,
+              "path_ns": 0.531214
+            },
+            {
+              "pin": "u_array/_000_/D",
+              "cell": "sky130_fd_sc_hd__dfxtp_1",
+              "incr_ns": 0.0,
+              "path_ns": 0.531214
+            }
+          ]
+        }
+      },
+      "worst_paths_by_group": {
+        "status": "ok",
+        "reason": null,
+        "setup": [
+          {
+            "check_type": "setup",
+            "engine_check_role": "setup",
+            "startpoint": "u_ctrl/_1945_/Q",
+            "endpoint": "u_rq/_28407_/D",
+            "slack_ns": -22.0732
+          }
+        ],
+        "hold": [
+          {
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "u_array/_008_/Q",
+            "endpoint": "u_array/_000_/D",
+            "slack_ns": 0.64204
+          }
+        ]
+      },
+      "clock_skew_ns": 0,
+      "estimated_power_mw": 161578000000.0,
+      "power_basis": {
+        "activity_source": "engine_default",
+        "activity": null,
+        "duty": null,
+        "parasitics": "estimate_only"
+      },
+      "wire_load": {
+        "model": null,
+        "model_source": "none",
+        "mode": null,
+        "mode_source": "none"
+      },
+      "spef_annotation": null,
+      "electrical_checks": {
+        "parasitics_source": "none",
+        "max_transition": {
+          "coverage": "checked",
+          "limit_source": "liberty",
+          "unit": "ns",
+          "violation_count": 717,
+          "net_count": 40,
+          "worst_excess": 40.11275,
+          "worst_pin": "u_ctrl/_1584_/Y"
+        },
+        "max_capacitance": {
+          "coverage": "checked",
+          "limit_source": "liberty",
+          "unit": "pF",
+          "violation_count": 13,
+          "net_count": 13,
+          "worst_excess": 0.63854,
+          "worst_pin": "u_ctrl/_1584_/Y"
+        },
+        "min_pulse_width": {
+          "coverage": "checked",
+          "limit_source": "liberty",
+          "unit": "ns",
+          "violation_count": 0,
+          "worst_slack_ns": null,
+          "worst_pin": null
+        },
+        "min_period": {
+          "coverage": "checked",
+          "limit_source": "liberty",
+          "unit": "ns",
+          "violation_count": 0,
+          "worst_slack_ns": null,
+          "worst_pin": null
+        }
+      },
+      "clock_propagation": null,
+      "sdf": null,
+      "deck": {
+        "name": "sky130_fd_sc_hd__ss_100C_1v60",
+        "content_hash": "sha256:9b24f0db3967ac67b4cae1f74bb480fd47922d18d0ed577e3c121739b412c361",
+        "released": false,
+        "path": {
+          "path": null,
+          "scope": "external"
+        }
+      }
+    },
+    {
+      "corner": "ff_n40C_1v95",
+      "engine_log": {
+        "invocation_id": "8fc74669aa554a059dd94474fabb6fd6",
+        "script_name": "sta_npu_top_synth__ff_n40C_1v95.tcl",
+        "script_path": {
+          "path": null,
+          "scope": "external"
+        },
+        "script_sha256": "989c4e1ff9f0110252d51b52c561337094c49ab7cab271040a584dd65453f7c2",
+        "metrics_path": {
+          "path": null,
+          "scope": "external"
+        },
+        "argv": [
+          "openroad",
+          "-no_init",
+          "-exit",
+          "-metrics",
+          "<external>",
+          "<external>"
+        ],
+        "env_overrides": {
+          "KLT_OPENROAD_INVOCATION_ID": "8fc74669aa554a059dd94474fabb6fd6",
+          "KLT_OPENROAD_CIDFILE": "<external>"
+        },
+        "outcome": "exited",
+        "returncode": 0,
+        "container_id": "90cb2a7ab135a5cab08e91693aeb88d2527c99002edc957c71e351b64011b6a3",
+        "directory": {
+          "path": null,
+          "scope": "external"
+        },
+        "stdout_path": {
+          "path": null,
+          "scope": "external"
+        },
+        "stderr_path": {
+          "path": null,
+          "scope": "external"
+        },
+        "metadata_path": {
+          "path": null,
+          "scope": "external"
+        },
+        "retention_errors": []
+      },
+      "worst_slack_ns": 7.20202,
+      "total_negative_slack_ns": 0,
+      "worst_hold_slack_ns": 0.18747,
+      "total_negative_hold_slack_ns": 0,
+      "fmax_mhz": 78.1373,
+      "timing_status": "constrained",
+      "constraint_completeness": {
+        "status": "incomplete",
+        "unconstrained_endpoints": {
+          "status": "ok",
+          "count": 37,
+          "sample": [
+            "irq",
+            "wb_ack_o",
+            "wb_dat_o[0]",
+            "wb_dat_o[10]",
+            "wb_dat_o[11]",
+            "wb_dat_o[12]",
+            "wb_dat_o[13]",
+            "wb_dat_o[14]",
+            "wb_dat_o[15]",
+            "wb_dat_o[16]",
+            "wb_dat_o[17]",
+            "wb_dat_o[18]",
+            "wb_dat_o[19]",
+            "wb_dat_o[1]",
+            "wb_dat_o[20]",
+            "wb_dat_o[21]",
+            "wb_dat_o[22]",
+            "wb_dat_o[23]",
+            "wb_dat_o[24]",
+            "wb_dat_o[25]"
+          ],
+          "truncated": true,
+          "reason": null
+        },
+        "unclocked_registers": {
+          "status": "ok",
+          "count": 0,
+          "sample": [],
+          "truncated": false,
+          "reason": null
+        },
+        "sample_limit": 20
+      },
+      "liberty_warnings": {
+        "count": 0,
+        "by_code": {
+          "STA-1253": 0,
+          "STA-1311": 0
+        },
+        "sample": [],
+        "sample_limit": 5,
+        "truncated": false
+      },
+      "setup_violation_count": 0,
+      "hold_violation_count": 0,
+      "worst_setup_path": {
+        "status": "ok",
+        "check_type": "setup",
+        "engine_check_role": "setup",
+        "startpoint": "u_ctrl/_1992_/Q",
+        "endpoint": "u_array/g_row[0].g_col[0].u_pe/_1470_/D",
+        "slack_ns": 7.20202,
+        "consistent_with_aggregate": true,
+        "reason": null,
+        "stages": {
+          "status": "ok",
+          "reason": null,
+          "stages": [
+            {
+              "pin": "u_ctrl/_1992_/Q",
+              "cell": "sky130_fd_sc_hd__dfxtp_1",
+              "incr_ns": 0.185001,
+              "path_ns": 0.185001
+            },
+            {
+              "pin": "u_ctrl/_0939_/X",
+              "cell": "sky130_fd_sc_hd__buf_2",
+              "incr_ns": 0.107938,
+              "path_ns": 0.292939
+            },
+            {
+              "pin": "u_ctrl/_1581_/Y",
+              "cell": "sky130_fd_sc_hd__nor3_1",
+              "incr_ns": 0.117843,
+              "path_ns": 0.410782
+            },
+            {
+              "pin": "u_ctrl/_1582_/Y",
+              "cell": "sky130_fd_sc_hd__nand3_1",
+              "incr_ns": 0.052371,
+              "path_ns": 0.463153
+            },
+            {
+              "pin": "u_ctrl/_1583_/X",
+              "cell": "sky130_fd_sc_hd__or3_1",
+              "incr_ns": 0.177377,
+              "path_ns": 0.640531
+            },
+            {
+              "pin": "u_ctrl/_1584_/Y",
+              "cell": "sky130_fd_sc_hd__nor4_1",
+              "incr_ns": 13.093692,
+              "path_ns": 13.734222
+            },
+            {
+              "pin": "u_array/g_row[0].g_col[0].u_pe/_1328_/Y",
+              "cell": "sky130_fd_sc_hd__nand2b_1",
+              "incr_ns": -1.019876,
+              "path_ns": 12.714346
+            },
+            {
+              "pin": "u_array/g_row[0].g_col[0].u_pe/_1329_/Y",
+              "cell": "sky130_fd_sc_hd__a21oi_1",
+              "incr_ns": 0.001754,
+              "path_ns": 12.716101
+            },
+            {
+              "pin": "u_array/g_row[0].g_col[0].u_pe/_1470_/D",
+              "cell": "sky130_fd_sc_hd__dfxtp_1",
+              "incr_ns": 0.0,
+              "path_ns": 12.716101
+            }
+          ]
+        }
+      },
+      "worst_hold_path": {
+        "status": "ok",
+        "check_type": "hold",
+        "engine_check_role": "hold",
+        "startpoint": "u_array/_008_/Q",
+        "endpoint": "u_array/_000_/D",
+        "slack_ns": 0.18747,
+        "consistent_with_aggregate": true,
+        "reason": null,
+        "stages": {
+          "status": "ok",
+          "reason": null,
+          "stages": [
+            {
+              "pin": "u_array/_008_/Q",
+              "cell": "sky130_fd_sc_hd__dfxtp_1",
+              "incr_ns": 0.16992,
+              "path_ns": 0.16992
+            },
+            {
+              "pin": "u_array/_000_/D",
+              "cell": "sky130_fd_sc_hd__dfxtp_1",
+              "incr_ns": 0.0,
+              "path_ns": 0.16992
+            }
+          ]
+        }
+      },
+      "worst_paths_by_group": {
+        "status": "ok",
+        "reason": null,
+        "setup": [
+          {
+            "check_type": "setup",
+            "engine_check_role": "setup",
+            "startpoint": "u_ctrl/_1992_/Q",
+            "endpoint": "u_array/g_row[0].g_col[0].u_pe/_1470_/D",
+            "slack_ns": 7.20202
+          }
+        ],
+        "hold": [
+          {
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "u_array/_008_/Q",
+            "endpoint": "u_array/_000_/D",
+            "slack_ns": 0.18747
+          }
+        ]
+      },
+      "clock_skew_ns": 0,
+      "estimated_power_mw": 161578000000.0,
+      "power_basis": {
+        "activity_source": "engine_default",
+        "activity": null,
+        "duty": null,
+        "parasitics": "estimate_only"
+      },
+      "wire_load": {
+        "model": null,
+        "model_source": "none",
+        "mode": null,
+        "mode_source": "none"
+      },
+      "spef_annotation": null,
+      "electrical_checks": {
+        "parasitics_source": "none",
+        "max_transition": {
+          "coverage": "checked",
+          "limit_source": "liberty",
+          "unit": "ns",
+          "violation_count": 399,
+          "net_count": 2,
+          "worst_excess": 16.19421,
+          "worst_pin": "u_ctrl/_1584_/Y"
+        },
+        "max_capacitance": {
+          "coverage": "checked",
+          "limit_source": "liberty",
+          "unit": "pF",
+          "violation_count": 2,
+          "net_count": 2,
+          "worst_excess": 0.64554,
+          "worst_pin": "u_ctrl/_1584_/Y"
+        },
+        "min_pulse_width": {
+          "coverage": "checked",
+          "limit_source": "liberty",
+          "unit": "ns",
+          "violation_count": 0,
+          "worst_slack_ns": null,
+          "worst_pin": null
+        },
+        "min_period": {
+          "coverage": "checked",
+          "limit_source": "liberty",
+          "unit": "ns",
+          "violation_count": 0,
+          "worst_slack_ns": null,
+          "worst_pin": null
+        }
+      },
+      "clock_propagation": null,
+      "sdf": null,
+      "deck": {
+        "name": "sky130_fd_sc_hd__ff_n40C_1v95",
+        "content_hash": "sha256:fb61d91c55a7f85b1989e8149d040b13ba5e7f5478f5bf0c3c16c5da30720139",
+        "released": false,
+        "path": {
+          "path": null,
+          "scope": "external"
+        }
+      }
+    }
+  ]
+}
