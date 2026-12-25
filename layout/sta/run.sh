@@ -1,38 +1,39 @@
 #!/usr/bin/env bash
 #
 # layout/sta/run.sh -- standalone pre-route STA read of npu_top from the
-# committed gate-level netlist, single local typical corner, at the clock
-# period the request pins (20 ns: the 50 MHz target's cycle). Answers one
-# question before a routed layout exists (#154): does the SRAM macro read
-# access time fit the cycle at all, and what actually binds at 20 ns.
+# committed gate-level netlist, at the three spec corners (tt, ss, ff) of the
+# standard cells, at the clock period the request pins (20 ns: the 50 MHz
+# target's cycle). The SRAM macro is held at its TT view at EVERY corner: the
+# SS and FF macro views are not usable for signoff (reuse.lock.json), so only
+# paths that touch no macro pin mean anything at ss and ff.
 #
 #   ./layout/sta/run.sh                 # run, scratch under layout/sta/build/
 #   ./layout/sta/run.sh --record ID     # same, then copy report + probe + logs
 #                                       # to layout/sta/records/ID/ (append-only)
 #
 # Two sources, kept apart in the record:
-#   1. `klt sta` in verilog (netlist) mode -- the committed response, whose
-#      `worst_setup_path` is always the GLOBAL worst path (the generated Tcl
-#      asks for one path per check type; `constraints.report_ports` cannot
-#      select an internal pin). Labelled `netlist_estimate` by the tool.
-#   2. `macro-paths.tcl`, a direct OpenROAD `report_checks` probe over the
-#      same decks -- the only way to get the worst path through a macro pin
-#      (klayout-tools has no through/from/to selector for sta; the gap is
-#      filed upstream, see the record's NOTES.md). Its output is labelled as
-#      coming from the probe, never presented as `klt sta` output.
+#   1. `klt sta` in verilog (netlist) mode, `pdk.corners` -- one worst path per
+#      corner and check type, labelled `netlist_estimate` by the tool.
+#   2. `paths-probe.tcl`, a direct OpenROAD probe over the same decks, one run
+#      per corner: macro / other slack split, and fanout, load and slew per net
+#      on the controller and requantizer paths (klt sta has no through/from/to
+#      selector and its path stages carry no fanout or load; see the record
+#      NOTES.md). `breakdown.py` tabulates it into summary.md. Probe output is
+#      labelled as such, never presented as `klt sta` output.
 #
 # Cold start: needs only the pinned klt (run through uvx, never a host
-# install), openroad, jq and sky130A at the open_pdks commit in flow/pdk.json
-# (PDK_ROOT). The pin checks and the record preamble are shared with the
-# other flow runners in flow/runner-lib.sh. Inputs are staged into scratch as
-# inputs/ so the committed sta-request.json runs byte-for-byte unchanged:
+# install), openroad, jq, python3 and sky130A at the open_pdks commit in
+# flow/pdk.json (PDK_ROOT). The pin checks and the record preamble are shared
+# with the other flow runners in flow/runner-lib.sh. Inputs are staged into
+# scratch as inputs/ so the committed sta-request.json runs byte-for-byte
+# unchanged:
 #   inputs/npu_top_synth.v  <- the current synthesis record, resolved by
 #                              rtl/synth/current-netlist.sh (never a record id here)
 #   inputs/macro.lef        <- rtl/pdk/sky130/macro/.../*.lef (abstract view)
 #   inputs/macro_tt.lib     <- the same directory's TT Liberty, the view
 #                              reuse.lock.json pins (OpenRAM analytical model)
-# Single unit: one STA run, local, ideal clock, no wire-load model, tt only.
-# Not a corner grid, not post-route STA (#46), and no Fmax claim.
+# Three STA units, local, ideal clock, no wire-load model. Not post-route STA
+# (#46), and no Fmax claim.
 # Result is informational, not closure: CLAUDE.md "Throughput honesty".
 
 set -uo pipefail
@@ -47,7 +48,7 @@ MACRO=sky130_sram_4kbyte_1rw1r_32x1024_8
 MACRO_LIB_TT="${MACRO}_TT_1p8V_25C.lib"   # the view reuse.lock.json pins (TT only; ss/ff is #153)
 
 runner_parse_record "${HERE}/records" "$@"
-runner_require_tools openroad sha256sum
+runner_require_tools openroad sha256sum python3 gzip
 
 # Which netlist: rtl/synth/current-netlist.sh resolves the current synthesis
 # record from rtl/synth/synth-request.json, so a new record moves this runner
@@ -61,7 +62,7 @@ runner_check_pins
 # std-cell deck lookup below) stay in sync with it -- one source, not two.
 CLOCK_PORT="$(jq -r '.constraints.clock_port' "${HERE}/sta-request.json")"
 CLOCK_PERIOD_NS="$(jq -r '.constraints.clock_period_ns' "${HERE}/sta-request.json")"
-CORNER="$(jq -r '.pdk.corner' "${HERE}/sta-request.json")"
+mapfile -t CORNERS < <(jq -r '.pdk.corners[]' "${HERE}/sta-request.json")
 CELL_LIB="$(jq -r '.pdk.cell_library' "${HERE}/sta-request.json")"
 
 # The decks the probe needs, resolved the same way the generated klt sta Tcl
@@ -69,10 +70,19 @@ CELL_LIB="$(jq -r '.pdk.cell_library' "${HERE}/sta-request.json")"
 # not fail deep inside openroad).
 STD_TLEF="${PDK_ROOT_RESOLVED}/${PDK_VARIANT}/libs.ref/${CELL_LIB}/techlef/${CELL_LIB}__nom.tlef"
 STD_LEF="${PDK_ROOT_RESOLVED}/${PDK_VARIANT}/libs.ref/${CELL_LIB}/lef/${CELL_LIB}.lef"
-STD_LIB="${PDK_ROOT_RESOLVED}/${PDK_VARIANT}/libs.ref/${CELL_LIB}/lib/${CELL_LIB}__${CORNER}.lib"
-for F in "${STD_TLEF}" "${STD_LEF}" "${STD_LIB}"; do
+std_lib() { echo "${PDK_ROOT_RESOLVED}/${PDK_VARIANT}/libs.ref/${CELL_LIB}/lib/${CELL_LIB}__$1.lib"; }
+[ "${#CORNERS[@]}" -gt 0 ] || { echo "error: sta-request.json has no pdk.corners" >&2; exit 2; }
+for F in "${STD_TLEF}" "${STD_LEF}" $(for C in "${CORNERS[@]}"; do std_lib "${C}"; done); do
   [ -f "${F}" ] || { echo "error: ${F} not found under the pinned PDK" >&2; exit 2; }
 done
+
+# The one macro Liberty any corner may load: the TT view reuse.lock.json pins.
+# Checked before anything runs, so an SS / FF view can never stand in for it.
+MACRO_LIB_PIN="$(jq -r --arg f "${MACRO_LIB_TT}" '.pins[].views // {} | to_entries[] | select(.key | endswith("/" + $f)) | .value.sha256' "${REPO_ROOT}/reuse.lock.json")"
+[ "$(sha256sum "${MACRO_DIR}/${MACRO_LIB_TT}" | cut -d' ' -f1)" = "${MACRO_LIB_PIN}" ] \
+  || { echo "error: ${MACRO_LIB_TT} does not match its reuse.lock.json sha256" >&2; exit 2; }
+jq -e '[.macros[].lib[]] | all(. == "inputs/macro_tt.lib")' "${HERE}/sta-request.json" >/dev/null \
+  || { echo "error: sta-request.json maps a corner to a macro Liberty other than inputs/macro_tt.lib" >&2; exit 2; }
 
 # Inputs staged beside the request (a macros[] path that resolves outside the
 # request's directory can fail under the sandboxed openroad), and the probe
@@ -85,12 +95,15 @@ cp "${NETLIST_SRC}" "${OUT}/inputs/npu_top_synth.v"
 cp "${MACRO_DIR}/${MACRO}.lef" "${OUT}/inputs/macro.lef"
 cp "${MACRO_DIR}/${MACRO_LIB_TT}" "${OUT}/inputs/macro_tt.lib"
 cp "${HERE}/sta-request.json" "${OUT}/sta-request.json"
-sed -e "s#@STA_STD_LIB@#${STD_LIB}#" \
-    -e "s#@STA_STD_TLEF@#${STD_TLEF}#" \
-    -e "s#@STA_STD_LEF@#${STD_LEF}#" \
-    -e "s#@STA_CLK_PERIOD@#${CLOCK_PERIOD_NS}#" \
-    -e "s#@STA_CLK_PORT@#${CLOCK_PORT}#" \
-    "${HERE}/macro-paths.tcl" > "${OUT}/macro-paths-run.tcl"
+for C in "${CORNERS[@]}"; do
+  sed -e "s#@STA_STD_LIB@#$(std_lib "${C}")#" \
+      -e "s#@STA_STD_TLEF@#${STD_TLEF}#" \
+      -e "s#@STA_STD_LEF@#${STD_LEF}#" \
+      -e "s#@STA_CLK_PERIOD@#${CLOCK_PERIOD_NS}#" \
+      -e "s#@STA_CLK_PORT@#${CLOCK_PORT}#" \
+      -e "s#@STA_CORNER@#${C}#" \
+      "${HERE}/paths-probe.tcl" > "${OUT}/probe-${C}.tcl"
+done
 cd "${OUT}"
 
 echo "== klt sta (pre-route, netlist mode) =="
@@ -102,47 +115,63 @@ jq -e '.status' sta.json >/dev/null 2>&1 || fail "sta (no parseable response: $(
 # The macro must have been TIMED, not blackboxed: request.macros[] with a lef
 # but no lib is legal and still exits 0, timing the instance as an untimed
 # blackbox -- a vacuous result that looks plausible. STA-0198 is OpenSTA's
-# "creating black box" warning; the committed generated-sta.tcl is the proof
-# the macro Liberty was loaded (AC3b).
+# "creating black box" warning.
 if grep -q 'STA-0198' .klt/sta/openroad-logs/*/stdout.log .klt/sta/openroad-logs/*/stderr.log 2>/dev/null; then
   fail "STA-0198 (black box) in the OpenROAD log: the macro was timed as an untimed blackbox; the timing is vacuous"
 fi
-
-echo "== macro-pin probe (report_checks) =="
-openroad -no_init -exit macro-paths-run.tcl > macro-paths-report.txt 2> macro-paths.err \
-  || fail "macro-paths probe exit=$?"
-grep -q 'PROBE macro instances found: 4' macro-paths-report.txt || fail "probe: expected 4 macro instances"
-for M in PROBE_SETUP_INTO_MACRO_END PROBE_SETUP_OUT_OF_MACRO_END PROBE_SETUP_VIOLATORS_END; do
-  grep -q "===${M}===" macro-paths-report.txt || fail "probe: marker ${M} missing"
+# What each corner actually loaded, read back from the Tcl klt generated: its
+# own std-cell deck plus the TT macro view, and nothing else; and the response's
+# deck hash is that file's.
+: > liberty-loaded.txt
+for C in "${CORNERS[@]}"; do
+  TCL=".klt/sta/sta_npu_top_synth__${C}.tcl"
+  WANT="$(printf '%s\n%s' "$(std_lib "${C}")" "${OUT}/inputs/macro_tt.lib")"
+  [ "$(awk '$1 == "read_liberty" {print $2}' "${TCL}")" = "${WANT}" ] || fail "${C}: generated Tcl does not load exactly the ${C} std-cell deck and the TT macro view"
+  LIB_SHA="$(sha256sum "$(std_lib "${C}")" | cut -d' ' -f1)"
+  [ "sha256:${LIB_SHA}" = "$(jq -r --arg c "${C}" '.corners[] | select(.corner == $c) | .deck.content_hash' sta.json)" ] || fail "${C}: sta deck hash does not match ${CELL_LIB}__${C}.lib"
+  {
+    echo "${C} std-cell ${CELL_LIB}__${C}.lib sha256:${LIB_SHA}"
+    echo "${C} macro ${MACRO_LIB_TT} sha256:${MACRO_LIB_PIN}"
+  } >> liberty-loaded.txt
 done
-# Honesty gate: if a macro pin ever lands in the violator set, the headline
-# below ("the binding path is not the macro") would be false -- fail loudly.
-if sed -n '/PROBE_SETUP_VIOLATORS_BEGIN/,/PROBE_SETUP_VIOLATORS_END/p' macro-paths-report.txt \
-     | grep -q "${MACRO}"; then
-  fail "probe: a macro pin appears in the setup-violator listing"
-fi
+
+echo "== probe (one OpenROAD run per corner) =="
+for C in "${CORNERS[@]}"; do
+  openroad -no_init -exit "probe-${C}.tcl" > "probe-${C}.txt" 2> "probe-${C}.err" || fail "${C}: probe exit=$?"
+  grep -q 'PROBE macro instances found: 4' "probe-${C}.txt" || fail "${C}: probe: expected 4 macro instances"
+  grep -q '^PROBE done' "probe-${C}.txt" || fail "${C}: probe did not finish"
+done
+# Also checks probe against klt sta (worst setup / hold per corner) and that
+# every path's stage delays add up to its arrival.
+python3 -I "${HERE}/breakdown.py" sta.json $(printf 'probe-%s.txt ' "${CORNERS[@]}") > summary.md \
+  || fail "breakdown.py"
+
+# Control against the first pre-route read (#154). Reported, not gated: a later
+# netlist is expected to differ.
+BASE="${HERE}/records/20261114-pre-route-tt-20ns/sta.json"
+{
+  echo "netlist sha256, this run:  $(jq -r '.provenance.input.content_hash' sta.json)"
+  echo "netlist sha256, 20261114:  $(jq -r '.provenance.input.content_hash' "${BASE}")"
+  echo "tt worst_slack_ns, this run: $(jq -r '.corners[] | select(.corner == "tt_025C_1v80") | .worst_slack_ns' sta.json)"
+  echo "tt worst_slack_ns, 20261114: $(jq -r '.worst_slack_ns' "${BASE}")"
+} > control.txt
 
 echo "== summary =="
-jq -r '"sta:   \(.status) geometry=\(.geometry_source) clock=\(.clock_mode) wire_load=\(.wire_load_model) worst_slack_ns=\(.worst_slack_ns) setup_violations=\(.setup_violation_count) hold_violations=\(.hold_violation_count) fmax_mhz(estimate, no claim)=\(.fmax_mhz)"' sta.json 2>/dev/null
-jq -r '"worst setup path (global, klt sta): \(.worst_setup_path.startpoint) -> \(.worst_setup_path.endpoint) \(.worst_setup_path.slack_ns) ns"' sta.json 2>/dev/null
-INTO_SLACK="$(awk '/===PROBE_SETUP_INTO_MACRO_BEGIN===/{f=1} f && /slack \(/{print $1; exit}' macro-paths-report.txt)"
-OUT_SLACK="$(awk '/===PROBE_SETUP_OUT_OF_MACRO_BEGIN===/{f=1} f && /slack \(/{print $1; exit}' macro-paths-report.txt)"
-echo "worst setup into a macro pin (probe): ${INTO_SLACK:-n/a} ns"
-echo "worst setup out of a macro pin (probe): ${OUT_SLACK:-n/a} ns"
+cat control.txt
+jq -r '.corners[] | "sta \(.corner): worst_slack_ns=\(.worst_slack_ns) setup_violations=\(.setup_violation_count) worst_hold_slack_ns=\(.worst_hold_slack_ns) hold_violations=\(.hold_violation_count) path=\(.worst_setup_path.startpoint) -> \(.worst_setup_path.endpoint)"' sta.json
+sed -n '/^## Slack split/,/^## Endpoints/p' summary.md
 
-LIB_SHA="$(sha256sum "${STD_LIB}" | cut -d' ' -f1)"
-[ "sha256:${LIB_SHA}" = "$(jq -r '.provenance.deck.content_hash' sta.json 2>/dev/null)" ] || fail "sta liberty hash does not match ${CELL_LIB}__${CORNER}.lib"
 {
   echo "openroad $(openroad -version)"
   echo "klt ${KLT_VERSION}"
   echo "open_pdks ${PDK_WANT}"
   # What was timed: netlist, macro Liberty + LEF (the views reuse.lock.json
-  # pins) and the std-cell deck, each with its sha256 -- a result through a
+  # pins) and the std-cell decks, each with its sha256 -- a result through a
   # macro is only as good as the view behind it (spec section 7).
   echo "netlist ${NETLIST_REL} sha256:$(sha256sum "${NETLIST_SRC}" | cut -d' ' -f1)"
-  echo "macro-lib rtl/pdk/sky130/macro/${MACRO}/${MACRO_LIB_TT} sha256:$(sha256sum "${MACRO_DIR}/${MACRO_LIB_TT}" | cut -d' ' -f1)"
   echo "macro-lef rtl/pdk/sky130/macro/${MACRO}/${MACRO}.lef sha256:$(sha256sum "${MACRO_DIR}/${MACRO}.lef" | cut -d' ' -f1)"
-  echo "std-cell-deck libs.ref/${CELL_LIB}/lib/${CELL_LIB}__${CORNER}.lib (PDK-root-relative) sha256:${LIB_SHA}"
+  echo "liberty loaded per corner:"
+  cat liberty-loaded.txt
 } > tool-versions.txt
 
 if [ -n "${RECORD_ID}" ]; then
@@ -154,12 +183,19 @@ if [ -n "${RECORD_ID}" ]; then
   # AC3b evidence that inputs/macro_tt.lib was read_liberty'd.
   scrub sta.json > "${DEST}/sta.json"
   scrub sta.err > "${DEST}/sta.err"
-  scrub macro-paths-report.txt > "${DEST}/macro-paths-report.txt"
-  scrub macro-paths.err > "${DEST}/macro-paths.err"
-  scrub .klt/sta/sta_*.tcl > "${DEST}/generated-sta.tcl"
-  cp "${HERE}/macro-paths.tcl" sta-request.json tool-versions.txt "${DEST}/" || fail "record copy"
-  for L in .klt/sta/openroad-logs/*/stdout.log .klt/sta/openroad-logs/*/stderr.log; do
-    [ -f "${L}" ] && scrub "${L}" | gzip -9n > "${DEST}/openroad-klt-sta-$(basename "${L}").gz"
+  cp summary.md control.txt "${DEST}/" || fail "record copy"
+  for C in "${CORNERS[@]}"; do
+    scrub "probe-${C}.txt" > "${DEST}/probe-${C}.txt"
+    scrub "probe-${C}.err" > "${DEST}/probe-${C}.err"
+    scrub ".klt/sta/sta_npu_top_synth__${C}.tcl" > "${DEST}/generated-sta-${C}.tcl"
+  done
+  cp "${HERE}/paths-probe.tcl" sta-request.json tool-versions.txt "${DEST}/" || fail "record copy"
+  # One log pair per corner; invocation.json names the corner's script.
+  for D in .klt/sta/openroad-logs/*/; do
+    C="$(grep -o 'sta_npu_top_synth__[A-Za-z0-9_]*\.tcl' "${D}invocation.json" | head -1 | sed 's/.*__//; s/\.tcl$//')"
+    for L in stdout stderr; do
+      scrub "${D}${L}.log" | gzip -9n > "${DEST}/openroad-klt-sta-${C}-${L}.log.gz"
+    done
   done
   klt env-provenance lint-envelope "${DEST}"/sta.json || FAIL=1
   echo "recorded -> layout/sta/records/${RECORD_ID}/"

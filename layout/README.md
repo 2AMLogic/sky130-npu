@@ -23,12 +23,18 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   `tool-versions.txt` names the netlist it routed and its sha256.
 - `sta/`: standalone **pre-route** STA reads of the committed netlist
   (netlist mode, no DEF — `geometry_source: "netlist_estimate"`). `sta/run.sh`
-  runs the pinned `klt sta` plus a direct OpenROAD `report_checks` probe for
-  the worst paths through a macro pin (`klt sta` itself cannot select paths
-  through an internal pin — only top-level ports; gap filed at
-  klayout-tools#5754). Informational readings, never closure: ideal clock, no
-  wire-load model, tt only, analytical macro delay model; post-route
-  multi-corner STA is #46.
+  runs the pinned `klt sta` at the tt, ss and ff standard-cell corners, plus a
+  direct OpenROAD probe per corner (`sta/paths-probe.tcl`, tabulated by
+  `sta/breakdown.py`) for what `klt sta` cannot report: the macro / other
+  slack split, and fanout and load per net on the controller and requantizer
+  paths (from/to selection gap filed at klayout-tools#5754). The macro stays at
+  its TT view at every corner, so macro paths at ss and ff are not graded.
+  Informational readings, never closure: ideal clock, no wire-load model,
+  analytical macro delay model; post-route multi-corner STA is #46.
+  - `sta/records/20261225-pre-route-3corner-20ns/`: tt / ss / ff, 20 ns. At ss
+    the cycle misses by up to 22.07 ns: the control-to-array paths from load
+    (one net with fanout 320), the requantizer paths from logic depth. See that
+    directory's `NOTES.md`.
   - `sta/records/20261114-pre-route-tt-20ns/`: first read, tt, 20 ns.
     Headline: 20 ns does **not** close (worst slack -0.984 ns, 1984 setup
     violations, hold clean) but the binding path is control-to-array — zero

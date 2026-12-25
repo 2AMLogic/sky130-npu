@@ -42,7 +42,9 @@ Done and evidenced:
 - **Pre-route timing read**: `layout/sta/records/20261114-pre-route-tt-20ns/`.
   At tt the 20 ns cycle does not close (worst slack -0.984 ns); the binding
   path is control-to-array, not the macro. Informational; #46 owns post-route
-  STA.
+  STA. Three corners and the cause of each miss:
+  `layout/sta/records/20261225-pre-route-3corner-20ns/` (at ss, control-to-array
+  is load and the requantizer paths are logic depth).
 - **Toolchain pinned**: `flow/toolchain.json` (klt 0.10.8), `flow/pdk.json`.
 
 T1 checklist, as graded in `manifests/sky130-npu.signoff.json` (3 `met`,
