@@ -9,6 +9,11 @@ triage agent; entries are grouped by date, newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-25
+
+- **PR #255**: Time the netlist at tt/ss/ff and explain the paths that miss 20 ns
+- **Issue #251** (closed): Time the current netlist at the slow corner and explain the control-to-array and control-to-requantizer paths that miss 20 ns
+
 ### 2026-12-24
 
 - **PR #248**: layout: track-aligned SRAM origins on two threads; detailed routing completes two iterations, not routed (r49-w05)
