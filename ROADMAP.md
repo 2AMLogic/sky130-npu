@@ -8,7 +8,7 @@ driving toward `klt signoff` grading all eleven T1 evidence items for the
 whose architecture, golden model and testbenches are stamped into the
 `asap7-npu` port ([README](README.md), [CLAUDE.md](CLAUDE.md)).
 
-Status as of 2026-12-24, `main` @ `8d09143`. This file orders the work.
+Status as of 2026-12-25, `main` @ `4bcb2dd`. This file orders the work.
 [WORK_PLAN.md](WORK_PLAN.md) is the label-generated queue, not direction; the
 graded verdict of record is `manifests/sky130-npu.signoff.json`, tracked in #4,
 and the routing evidence is indexed in [layout/README.md](layout/README.md).
@@ -65,7 +65,7 @@ T1 checklist, as graded in `manifests/sky130-npu.signoff.json` (3 `met`,
 | 11. Power delivery | `unmet` | #50, needs #43 and #45 |
 
 **The whole remaining gap sits behind item 2.** `layout/records/` holds
-seventeen records (sixteen runs and one analysis) and none routes; no routed
+nineteen records (eighteen runs and one analysis) and none routes; no routed
 GDS exists. Tried so far, one lever at a time and each recorded append-only:
 macro orientation, channel width, halo, placement density, the sandwich
 floorplan (`20261111-sandwich/`, 33,110 total overflow), a 5 um macro
@@ -75,32 +75,70 @@ keep-out (`20261219-klt092-keepout-5/`, which worsened overflow from 3,229 to
 named 3,161 blocked zero-capacity edges across 56 nets and stopped before
 detailed routing, and a west SRAM channel widened to eight GCell rows
 (`20261222-west-channel-8row/`), which cut overflow from 3,229 to 133 and
-still stopped at `GRT-0116`. The 133 that remain sit at bank 0's south edge,
-12 um above the die boundary.
+still stopped at `GRT-0116`, with the 133 that remained at bank 0's south
+edge, 12 um above the die boundary.
 
-The recorded cause (`layout/records/20261111-macro-pin-geometry/`) is
+**Global routing now closes; detailed routing has not finished.** The two
+runs of 2026-12-24 each ended global routing with zero overflow on every
+layer, and each stopped inside detailed routing:
+
+- `layout/records/20261224-west-banks-north/` (PR #247, ruling `r49-q61`):
+  banks 0 and 1 moved north together. Detailed routing ran for the first time
+  and was stopped 53 minutes in, at 70 % of its first iteration, with 48,694
+  violations reported. 202 of the 500 macro terminals were off the
+  routing-track grid (`DRT-0418`).
+- `layout/records/20261224-track-aligned-origins/` (PR #248, ruling
+  `r49-w05`): SRAM origins moved onto the routing-track grid, two OpenROAD
+  threads. No terminal off-grid. Detailed routing completed two optimization
+  iterations, with 108,986 violations left after the first and 80,336 after
+  the second, and was stopped 13 minutes into the third.
+
+Neither produced a routed GDS, DEF or post-route netlist. What remains
+between the block and item 2:
+
+- **Detailed routing has not finished on this block.** The latest run was
+  stopped 103 minutes after launch, in its third iteration. Whether it
+  converges, and in how many iterations, is not established.
+- **The macro supply pins are unconnected.** Each macro's `vccd1` and `vssd1`
+  pins are left floating (`PDN-0189`, in every record): the `sky130hd` power
+  preset has no rule for a hard macro's supply pins, and klt 0.10.8's
+  `request.power` has no field for one (read in the package source, not
+  exercised). A routed block with floating SRAM supply pins is not
+  power-complete, so this has to be settled before item 2 is signed off
+  (klayout-tools#10923).
+
+The recorded cause of the global-route overflow that kept the block out of
+detailed routing (`layout/records/20261111-macro-pin-geometry/`) is
 structural: the macro puts port 0 data pins on its south edge and port 1's
 data output on its north edge, both ports carry array traffic, so no
 orientation faces both at the logic. The keep-out record adds that about 97 %
-of the overflow sits in zero-capacity GCells inside the two west bank
-footprints.
+of that overflow sat in zero-capacity GCells inside the two west bank
+footprints. That analysis is of the global-route overflow, which the two runs
+above closed; it does not say whether detailed routing closes.
 
 ## Now
 
-The issue that gates the rest (#43) is not parked. The one attempt that
-operator ruling `r49-q61` authorizes is in flight (a Builder holds #43 as
-`loom:building`), and `main` does not yet hold its record. Behind it, the T1
-owner issues (#44 to #48, #50) and #52 carry `loom:blocked`, each parked on
-#43. Nothing else is dispatchable, and no further routing run is authorized
-until the operator rules again. See
-[Blocked and waiting](#blocked-and-waiting).
+The issue that gates the rest (#43) is open and parked on
+klayout-tools#10923. **No routing run is under way and none is authorized
+now.** The runs that operator rulings `r49-q61` and `r49-w05` allowed are
+both spent, and `main` holds both records. The operator ruling of 2026-12-24
+on #43 allows one run, detached to completion with a 12-hour limit, only once
+klayout-tools#10923 (macro supply pins) is released; until then no run, and
+an agent must not start one. Behind #43, the T1 owner issues (#44 to #48,
+#50) and #52 carry `loom:blocked`, each parked on #43. Work that needs no
+routed block is not held: at the stamp #250 (a standalone DRC and LVS
+baseline for the SRAM macro) and #252 (a host-fill and compute overlap test)
+are being built, and #251 (three-corner pre-route timing) closed on
+2026-12-25. See [Blocked and waiting](#blocked-and-waiting).
 
 ## Next
 
 In this order, each when its blocker clears:
 
-- **Item 2, routed GDS (#43)**: the `r49-q61` attempt is in flight. What may
-  run after it is stated once, under
+- **Item 2, routed GDS (#43)**: no run is authorized now. The next run is
+  the one the operator ruling of 2026-12-24 allows, once
+  klayout-tools#10923 is released: one detached run to completion with a
+  12-hour limit. What may run is stated once, under
   [Blocked and waiting](#blocked-and-waiting). Done when `klt signoff` grades
   item 2 `met` from a committed flow, with the routed stream, DEF and
   post-route netlist in an append-only record.
@@ -131,7 +169,7 @@ In this order, each when its blocker clears:
 
 - **#43, routing: one attempt at a time, each authorized by an operator
   ruling on #43.** This is the one place that says when the block may be
-  routed:
+  routed. No run is authorized and none is under way. The rulings, in order:
   1. The operator ruling on #43 of 2026-12-19 (`r44-q03`) was to fix the
      router once instead of tuning more floorplans, and it allowed one retry.
      That retry is spent: it ran on klt 0.10.8 on 2026-12-21 and failed
@@ -145,26 +183,30 @@ In this order, each when its blocker clears:
      FastRoute overflow from 3,229 to 133 and still stopped at `GRT-0116`,
      with all that remains at bank 0's south edge, 12 um above the die
      boundary (`layout/records/20261222-west-channel-8row/`, PR #239).
-  4. The operator ruling of 2026-12-23 (`r49-q61`) allows one run that moves
-     banks 0 and 1 north together, so that bank 0's south edge has at least
-     five GCell rows to the die boundary while the eight-row channel is kept
-     and the die grows north by the same amount. Nothing else changes. As of
-     the stamp above that run is in flight and `main` holds no record of it.
-     It is the only run authorized, and it is spent once its record is under
-     `layout/records/`. If it does not route, or does not finish, the outcome
-     is recorded on #43 and the issue returns to the operator: another
-     attempt needs a new ruling.
-  5. Any other full-block run needs a ruling on #43 first. Changing the macro
+  4. The operator ruling of 2026-12-23 (`r49-q61`) allowed one run that
+     moves banks 0 and 1 north together, so that bank 0's south edge has at
+     least five GCell rows to the die boundary while the eight-row channel is
+     kept and the die grows north by the same amount. It is spent:
+     `layout/records/20261224-west-banks-north/` (PR #247) closed global
+     routing with zero overflow, and detailed routing was stopped 70 % into
+     its first iteration. No routed GDS.
+  5. The operator ruling of 2026-12-23 (`r49-w05`) allowed one run with each
+     bank moved at most 0.2 um onto the routing-track grid and two OpenROAD
+     threads. It is spent: `layout/records/20261224-track-aligned-origins/`
+     (PR #248) closed global routing with zero overflow, reported no macro
+     terminal off-grid, and completed two detailed-route iterations before it
+     was stopped in the third. No routed GDS.
+  6. The operator ruling of 2026-12-24 replaces the decision those two left
+     open: wait until 2AMLogic/klayout-tools#10923 (macro supply pins) is
+     released, then do one detached run to completion with a 12-hour limit.
+     No run before that. #43 is parked on klayout-tools#10923 until that
+     release exists.
+  7. Any other full-block run needs a ruling on #43 first. Changing the macro
      interface (decision 0002) and falling back to 4 x 4 at 25 MHz both stay
      off the table under the 2026-12-19 ruling; neither is open to an agent.
      No later ruling has reopened either.
 - **#44, #45, #46 (STA half), #47, #48, #50**: on #43, as above.
 - **#52**: on #43, by the ruling recorded there.
-- **#152**: parked `loom:blocked`. Triage on the issue found its premise
-  already met by PR #143, which rewrote the README status lines and
-  re-attested item 10. One part of its second acceptance criterion is still
-  unmet: the README says no routed GDS exists but does not link #43. Closing
-  or rescoping it is the operator's choice; see the open questions.
 - **#4**: the tracker; it closes when `klt signoff` grades T1.
 - **Gaps G1 and G2** (slow- and fast-corner macro Liberty): no owner in this
   repository; see the open questions.
@@ -193,14 +235,10 @@ In this order, each when its blocker clears:
    50 MHz target is not met until the slow-corner view exists. Who produces
    that view, or is the slow corner to be reported as a standing gap?
 3. While #43 is open, every other T1 issue is blocked and each routing
-   attempt needs an operator ruling. Should new work be proposed here in the
-   meantime (for example the spec section 9 rows marked "to file"), or
-   nothing until routing closes?
+   attempt needs an operator ruling. #250 and #252 are new work that needs no
+   routed block. Should more be proposed here in the meantime (for example
+   the spec section 9 rows marked "to file"), or nothing until routing
+   closes?
 4. Does this canary end at T1, or are the README ladder's top two rungs
    (shuttle seat, measured silicon) intended? Nothing in the repository plans
    them.
-5. #152 is satisfied by PR #143 except for one thing its second acceptance
-   criterion asks for: a link from the README to #43, which `README.md` still
-   lacks. Does the operator close #152 accepting the missing link, or keep it
-   open, rescoped to adding the link and refreshing the item-10 attestation
-   (`README.md` is in the item-10 inventory, so any edit to it needs one)?
