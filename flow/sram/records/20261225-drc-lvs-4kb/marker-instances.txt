@@ -1,0 +1,8 @@
+sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw markers 1 instances 1 flat 1
+sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain markers 20 instances 2 flat 40
+sky130_sram_4kbyte_1rw1r_32x1024_8_hierarchical_predecode2x4_0 markers 1 instances 2 flat 2
+flat total 43
+sky130_fd_bd_sram__openram_dp_cell 32768
+sky130_fd_bd_sram__openram_dp_cell_replica 514
+sky130_fd_bd_sram__openram_dp_cell_dummy 258
+areaid_ce ['(144295,102595;556555,612805)']
