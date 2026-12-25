@@ -1,0 +1,7 @@
+scratch: <scratch>
+pdk: open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7
+overlay ready
+  export OPENRAM_HOME=<scratch>/OpenRAM/compiler OPENRAM_TECH=<scratch>/OpenRAM/technology
+  export PYTHONPATH=<scratch>/OpenRAM/compiler   # python: <scratch>/venv/bin/python
+  macro configs: <scratch>/sky130_sram_macros/configs (pinned)
+gen_4kb_1rw1r_32x1024 exit=0 wall=2775s log=<scratch>/gen_4kb_1rw1r_32x1024.log

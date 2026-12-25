@@ -1,0 +1,3 @@
+nsdm all=181000 not_sram=0 layout_not_sram=0
+psdm all=113444 not_sram=0 layout_not_sram=0
+nwell all=45976 not_sram=0 layout_not_sram=0

@@ -1,0 +1,7 @@
+# How many polygons does sky130A_mr.drc's `not_sram` selection keep on this layout?
+source($input, $top_cell)
+report("sel", $report)
+not_sram = layout(source.cell_obj).select("-*sky130_sram_*kbyte_*")
+[["nsdm", "93/44"], ["psdm", "94/20"], ["nwell", "64/20"]].each do |n, l|
+  puts "#{n} all=#{input(l).data.count} not_sram=#{not_sram.input(l).data.count} layout_not_sram=#{layout(source.cell_obj).select('-*sky130_sram_*kbyte_*').input(l).data.count}"
+end

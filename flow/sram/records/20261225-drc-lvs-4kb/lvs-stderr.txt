@@ -1,0 +1,7 @@
+klt extract: extract_layout started (0s total)
+klt extract: read_layout started (0s total)
+klt extract: read_layout finished in 0.0s (0s total)
+klt extract: device_extraction started (0s total)
+klt extract: device_extraction still running (30s in stage, 30s total)
+klt extract: device_extraction still running (61s in stage, 61s total)
+klt extract: l2n_extract_netlist started (81s total) -- no further output until it returns

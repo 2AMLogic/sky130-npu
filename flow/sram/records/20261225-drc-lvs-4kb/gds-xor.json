@@ -1,0 +1,283 @@
+{
+ "top": [
+  "sky130_sram_4kbyte_1rw1r_32x1024_8",
+  "sky130_sram_4kbyte_1rw1r_32x1024_8"
+ ],
+ "layers": {
+  "22/21": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 0,
+   "labels_differ": 0
+  },
+  "22/22": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 0,
+   "labels_differ": 0
+  },
+  "33/42": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 0,
+   "labels_differ": 0
+  },
+  "33/43": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 0,
+   "labels_differ": 0
+  },
+  "64/18": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 0,
+   "labels_differ": 0
+  },
+  "64/20": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 0,
+   "labels_differ": 0
+  },
+  "65/5": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 48,
+   "labels_differ": 0
+  },
+  "65/20": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 0,
+   "labels_differ": 0
+  },
+  "65/44": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 0,
+   "labels_differ": 0
+  },
+  "66/5": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 4096,
+   "labels_differ": 0
+  },
+  "66/20": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 0,
+   "labels_differ": 0
+  },
+  "66/44": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 0,
+   "labels_differ": 0
+  },
+  "66/83": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 602688,
+   "labels_differ": 0
+  },
+  "67/5": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 21218,
+   "labels_differ": 0
+  },
+  "67/16": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 3742,
+   "labels_differ": 0
+  },
+  "67/20": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 0,
+   "labels_differ": 0
+  },
+  "67/44": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 0,
+   "labels_differ": 0
+  },
+  "68/5": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 189644,
+   "labels_differ": 0
+  },
+  "68/16": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 171672,
+   "labels_differ": 0
+  },
+  "68/20": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 0,
+   "labels_differ": 0
+  },
+  "68/44": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 0,
+   "labels_differ": 0
+  },
+  "69/5": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 145696,
+   "labels_differ": 0
+  },
+  "69/16": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 134420,
+   "labels_differ": 0
+  },
+  "69/20": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 2064,
+   "labels_differ": 0
+  },
+  "69/44": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 0,
+   "labels_differ": 0
+  },
+  "70/5": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 467,
+   "labels_differ": 0
+  },
+  "70/20": {
+   "xor_polygons": 45,
+   "xor_area_um2": 105.8462,
+   "bbox": "(7850,7850;692040,151260)",
+   "labels": 0,
+   "labels_differ": 0
+  },
+  "70/44": {
+   "xor_polygons": 68,
+   "xor_area_um2": 2.528,
+   "bbox": "(7940,1450;691950,150540)",
+   "labels": 0,
+   "labels_differ": 0
+  },
+  "71/5": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 202,
+   "labels_differ": 0
+  },
+  "71/20": {
+   "xor_polygons": 42,
+   "xor_area_um2": 128.2605,
+   "bbox": "(7850,1360;692040,669715)",
+   "labels": 0,
+   "labels_differ": 0
+  },
+  "78/44": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 0,
+   "labels_differ": 0
+  },
+  "81/2": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 0,
+   "labels_differ": 0
+  },
+  "81/4": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 0,
+   "labels_differ": 0
+  },
+  "83/44": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 838500,
+   "labels_differ": 0
+  },
+  "93/44": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 0,
+   "labels_differ": 0
+  },
+  "94/20": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 0,
+   "labels_differ": 0
+  },
+  "95/20": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 0,
+   "labels_differ": 0
+  },
+  "235/0": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 0,
+   "labels_differ": 0
+  },
+  "235/4": {
+   "xor_polygons": 0,
+   "xor_area_um2": 0.0,
+   "bbox": null,
+   "labels": 0,
+   "labels_differ": 0
+  }
+ },
+ "geometry_identical": false,
+ "labels_identical": true
+}
