@@ -17,6 +17,7 @@ from pathlib import Path
 
 import cocotb
 from cocotb.triggers import ClockCycles, FallingEdge, RisingEdge
+from cocotb.utils import get_sim_time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -30,7 +31,7 @@ RANDOM_RUNS = int(os.environ.get("NPU_RANDOM_RUNS", "8"))
 # instance to read a localparam from. The runner flags those runs with
 # ``NPU_NETLIST=1``, and the seam check below -- which needs exactly that
 # read -- skips itself there (cocotb records the skip in the results XML and
-# the ledger excludes skipped cases, so a gate-level run counts 14, not 15).
+# the ledger excludes skipped cases, so a gate-level run counts 15, not 16).
 GATE_LEVEL = os.environ.get("NPU_NETLIST") == "1"
 print(f"NPU_SEED={SEED}")
 nb.record_result("seed", SEED)
@@ -568,6 +569,178 @@ async def test_irq_level_and_gate(dut):
 
     await check_tile(bench, lay, a, b, bias, mult, shift, 0,
                      "tile run through the irq checks")
+
+
+# ------------------------------------------------------- host / compute overlap
+# Spec sections 2 and 5: the host fills tile t+1 while the array computes tile t.
+
+PP_TILES = 4
+# Decision 0003: at ARRAY_N=4 one bank holds the current A tile, the next one and
+# the result, so overlap holds only for K <= 254 (two 1016-byte slots + 16 B).
+PP_FALLBACK_K = 254
+
+
+def pingpong_plan(n, t):
+    """Bank plan of tile ``t`` (spec 5.1 / 5.2).
+
+    N=8: A alternates between banks 0/1, B between 2/3, and the result goes to
+    the idle A bank above the next A tile. N=4: no spare bank, so the operands
+    alternate between two offsets and the result sits beside them in bank 0.
+    """
+    if n == 8:
+        s = t % 2
+        return dict(a_bank=s, b_bank=2 + s, out_bank=1 - s,
+                    a_off=0, b_off=0, out_off=2048)
+    slot = (t % 2) * PP_FALLBACK_K * n
+    return dict(a_bank=0, b_bank=1, out_bank=0, a_off=slot, b_off=slot,
+                out_off=2 * PP_FALLBACK_K * n)
+
+
+async def run_pingpong(bench, tiles, overlap, rng=None):
+    """Run ``tiles`` in order, loading tile t+1 during (or after) tile t.
+
+    With ``rng`` the fill order, start delay and write spacing are random and
+    every tile also takes a denied write into each active operand; without it
+    writes are back to back, which is what the cycle counts are taken from.
+
+    BUSY is judged from the ``irq`` port alone (so this holds on a netlist too):
+    with IRQ_EN set and DONE cleared before START, ``irq`` still low at the
+    falling edge that shows ACK means the write was accepted before the tile
+    finished.
+
+    Returns ``(outputs, cycles, perf_cycles, busy_acks)``. ``cycles`` runs from
+    the first operand write to the last DONE, result read-back excluded.
+    """
+    dut, n = bench.dut, bench.n
+    busy_acks = [{"A": 0, "B": 0} for _ in tiles]
+
+    async def fill(t, running):
+        lay = pingpong_plan(n, t)
+        tile = tiles[t]
+        words = [
+            (role, bench.bank_addr(bank, off + i),
+             int.from_bytes(data[i:i + 4], "little"))
+            for role, bank, off, data in (
+                ("A", lay["a_bank"], lay["a_off"], pack_a(tile["a"], n)),
+                ("B", lay["b_bank"], lay["b_off"], pack_b(tile["b"], n)))
+            for i in range(0, len(data), 4)
+        ]
+        # Interleave A and B (equal in size), so both are written while BUSY:
+        # a whole A tile alone already takes longer than one compute.
+        if rng:
+            rng.shuffle(words)
+        else:
+            half = len(words) // 2
+            words = [w for pair in zip(words[:half], words[half:]) for w in pair]
+        for role, adr, word in words:
+            gap = rng.choice((0, 0, 0, 1, 2, 7)) if rng else 0
+            if gap:
+                await ClockCycles(dut.clk, gap)
+            await bench.write(adr, word)  # raises BusError on ERR
+            if running and not int(dut.irq.value):
+                busy_acks[t][role] += 1
+
+    outputs, perf, readback_ns = [], 0, 0
+    begin = get_sim_time(unit="ns")
+    await fill(0, False)
+    for t, tile in enumerate(tiles):
+        lay, k = pingpong_plan(n, t), tile["k"]
+        # Only now: BIAS writes are dropped while the previous tile is BUSY.
+        await bench.set_bias(tile["bias"])
+        await bench.configure(k, mult=tile["mult"], shift=tile["shift"],
+                              relu=tile["relu"], **lay)
+        await bench.write(nb.CTRL, nb.CTRL_START | nb.CTRL_IRQ_EN)
+        if rng:
+            # Negative control: the last k-vector of each active operand, which
+            # the array has not read yet, so a leaked write would show.
+            for bank, off in ((lay["a_bank"], lay["a_off"]),
+                              (lay["b_bank"], lay["b_off"])):
+                adr = bench.bank_addr(bank, off + (k - 1) * n)
+                assert await bench.write_err(adr, 0x5A5A5A5A), \
+                    f"tile {t}: write into active operand {adr:#06x} was not ERR"
+                assert not int(dut.irq.value), f"tile {t}: finished too early"
+        if overlap and t + 1 < len(tiles):
+            if rng:
+                await ClockCycles(dut.clk, rng.randint(1, 128))
+            await fill(t + 1, True)
+        for _ in range(2000):
+            if int(dut.irq.value):
+                break
+            await FallingEdge(dut.clk)
+
+        mark = get_sim_time(unit="ns")
+        end = mark
+        st = await bench.read(nb.STATUS)
+        assert st & nb.ST_DONE and not st & nb.ST_ERR, f"tile {t}: STATUS={st:#x}"
+        perf += await bench.read(nb.PERF_CYCLES)
+        raw = await bench.load_bytes(lay["out_bank"], lay["out_off"], n * n)
+        outputs.append(
+            [[nb.to_s8(raw[r * n + c]) for c in range(n)] for r in range(n)])
+        await bench.write(nb.STATUS, nb.ST_DONE)
+        if t + 1 < len(tiles):
+            readback_ns += get_sim_time(unit="ns") - mark
+            if not overlap:
+                await fill(t + 1, False)
+    cycles = round((end - begin - readback_ns) / 10)  # 10 ns: nb clock period
+    return outputs, cycles, perf, busy_acks
+
+
+@cocotb.test()
+async def test_overlapped_fill(dut):
+    """Load tile t+1 while tile t computes, over several ping-pong swaps.
+
+    Three passes over the same tiles, each compared byte for byte: a randomized
+    overlapped one, then back-to-back overlapped and serialized ones that give
+    ``U_e2e`` (spec section 8).
+    """
+    bench = await setup(dut)
+    n = bench.n
+    k_cap = 256 if n == 8 else PP_FALLBACK_K
+    rng = random.Random(SEED ^ 0x0F111)
+    tiles = []
+    for t in range(PP_TILES):
+        k = k_cap if t == 0 else rng.randint(192, k_cap)
+        tiles.append(dict(
+            k=k,
+            a=[[rng.randint(-128, 127) for _ in range(k)] for _ in range(n)],
+            b=[[rng.randint(-128, 127) for _ in range(n)] for _ in range(k)],
+            bias=[rng.randint(-5000, 5000) for _ in range(n)],
+            mult=rng.randint(1, 7), shift=rng.randint(8, 11), relu=rng.randint(0, 1)))
+    want = [gemm_int8(x["a"], x["b"], x["bias"], x["mult"], x["shift"], x["relu"])[1]
+            for x in tiles]
+
+    async def run(what, overlap, pass_rng=None):
+        outputs, cycles, perf, acks = await run_pingpong(bench, tiles, overlap, pass_rng)
+        for t, (got, exp) in enumerate(zip(outputs, want)):
+            check(got, exp, f"{what} tile {t} seed={SEED}")
+        if overlap:
+            for t in range(1, PP_TILES):
+                assert sum(acks[t].values()) > 0, \
+                    f"{what}: no write of tile {t} was ACKed while BUSY"
+            for role in "AB":
+                assert sum(x[role] for x in acks) > 0, \
+                    f"{what}: no next-tile {role} write was ACKed while BUSY"
+        return cycles, perf, sum(sum(x.values()) for x in acks)
+
+    _, _, random_acks = await run("random overlapped", True, rng)
+    over_cycles, over_perf, over_acks = await run("overlapped", True)
+    ser_cycles, ser_perf, _ = await run("serialized", False)
+
+    # Overlap moves host loads under the compute; it does not change the compute.
+    assert over_perf == ser_perf, f"PERF_CYCLES {over_perf} != {ser_perf}"
+    assert over_cycles < ser_cycles, \
+        f"overlap saved nothing: {over_cycles} >= {ser_cycles} cycles"
+    macs = sum(n * x["k"] * n for x in tiles)
+    nb.record_result("overlapped_fill", {
+        "array_n": n, "tiles": PP_TILES, "K": [x["k"] for x in tiles],
+        "busy_write_acks_random": random_acks,
+        "busy_write_acks_back_to_back": over_acks,
+        "cycles_overlapped": over_cycles, "cycles_serialized": ser_cycles,
+        "u_e2e_overlapped": macs / (over_cycles * n * n),
+        "u_e2e_serialized": macs / (ser_cycles * n * n),
+        "u_array": macs / (over_perf * n * n),
+        "seed": SEED, "mismatches": 0, "basis": "simulated",
+    })
 
 
 # ------------------------------------------------- drain-FSM / requantizer seam
