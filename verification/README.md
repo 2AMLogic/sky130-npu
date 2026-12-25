@@ -43,7 +43,7 @@ exported to the test as environment variables.
 | `check-all.sh` | the one gate: the single copy of verification.yml's step commands, one group per CI job — `./verification/check-all.sh [bitexact\|golden\|rtl-elaborate]`, no argument for every group |
 | `requirements.txt` | pinned cocotb |
 | `tests/npu_bench.py` | Wishbone master, bank load/store, tiling, utilization accounting (touches only `npu_top` ports) |
-| `tests/test_bitexact.py` | the four reference workloads, requantization edge vectors, K extremes, back-to-back, reset mid-run, `ERR_CODE` 1..5, constrained random, bus error on a denied or unmapped access, `CTRL.SOFT_RESET`, the `irq` / `IRQ_EN` gate, the `npu_ctrl`/requantizer latency seam (RTL-only, skips at gate level) |
+| `tests/test_bitexact.py` | the four reference workloads, requantization edge vectors, K extremes, back-to-back, reset mid-run, `ERR_CODE` 1..5, constrained random, overlapped fill across ping-pong swaps, bus error on a denied or unmapped access, `CTRL.SOFT_RESET`, the `irq` / `IRQ_EN` gate, the `npu_ctrl`/requantizer latency seam (RTL-only, skips at gate level) |
 | `check_mutation.sh` | corrupts one RTL output bit in a temp copy and passes only if the suite fails |
 | `check_mutation_gl.sh` | the same negative control on a copy of the synthesized netlist (gate-level run) |
 | `golden/` | bit-exact integer golden model and workload generator (spec sections 3, 4, 8) |
@@ -54,13 +54,25 @@ exported to the test as environment variables.
 ## What the suite checks
 
 Every output byte is compared with `==` to `expected_out.hex` and to a live
-`golden.gemm_int8` call; there is no tolerance. Each tile is loaded through the
-Wishbone bank windows, run, and read back (serialized load-then-compute, valid
-at every K up to 256). The section 5.3 access rules are exercised while a tile
-runs (a denied access answers `ERR` and leaves the bank unwritten, a permitted
-one completes), but no test fills a next tile while one computes, so
-host/compute overlap itself is still not exercised. The random run
-takes its seed from `NPU_SEED` (drawn fresh if unset), prints it, and the
+`golden.gemm_int8` call; there is no tolerance. The workload and directed tests
+load each tile through the Wishbone bank windows, run it and read it back
+(serialized load-then-compute, valid at every K up to 256). The section 5.3
+access rules are exercised while a tile runs (a denied access answers `ERR` and
+leaves the bank unwritten, a permitted one completes).
+
+`test_overlapped_fill` covers host/compute overlap (spec section 2): four tiles
+with different data, where tile t+1 is written while tile t computes and the
+fill finishes after `DONE`. At `ARRAY_N = 8` A alternates between banks 0/1, B
+between 2/3, and each result goes to the idle A bank. At `ARRAY_N = 4` the
+operands alternate between two offsets with `K <= 254` (decision 0003). One
+pass randomizes the write order, start delay and spacing from `NPU_SEED` and
+writes into both active operands while busy, expecting `ERR`. The test fails if
+no next-tile write is ACKed while busy (judged from `irq`, so it also works on
+the netlist). Two further back-to-back passes, overlapped and serialized, record
+`U_e2e` for each (spec section 8; cycles from the first operand write to the
+last `DONE`, result read-back excluded), labelled `simulated`.
+
+The random run takes its seed from `NPU_SEED` (drawn fresh if unset), prints it, and the
 runner stores it in the record. Per-workload `U_array` (spec section 8), the
 summed `PERF_CYCLES`, `ARRAY_N`, and the RTL commit go into the record,
 labelled `simulated`; simulation uses the behavioral `npu_sram_bank`, not a
@@ -88,8 +100,8 @@ via `environment.env.NPU_SEED`. The repeat run on that release reproduced all 14
 `test_constrained_random` at `56500.0` (`records/20261114-functional-verification-n8/`
 is the prior envelope it was compared against; wall-clock and log hashes differ
 as expected). Taken before #158's seam check joined the suite; that check runs
-here too (RTL sources, no `NPU_NETLIST` in the request's `env`), bringing the
-suite to 15 tests. The command below reads its klt version from
+here too (RTL sources, no `NPU_NETLIST` in the request's `env`), as does
+`test_overlapped_fill`, bringing the suite to 16 tests. The command below reads its klt version from
 `flow/toolchain.json` (the one place the pin lives) with `jq`, so a pin bump
 changes it with no edit here. Run it from the repository root.
 
@@ -201,7 +213,7 @@ What this is, and is not:
   because the seam check `test_requant_latency_matches_req_lat` reads
   `u_ctrl`'s `REQ_LAT` localparam, which the netlist does not carry: it skips
   itself on this run (a `<skipped>` case in the results XML, which the ledger
-  does not count), so a gate-level run is 14 pass + 1 skip, not 15/15. The RTL
+  does not count), so a gate-level run is 15 pass + 1 skip, not 16/16. The RTL
   run keeps it and its assertions unchanged.
 - Do not add the macro's Verilog (`rtl/pdk/sky130/macro/*/*.v`) to this source list; it declares
   the same macro module as the netlist's black box. The netlist already contains the bank
