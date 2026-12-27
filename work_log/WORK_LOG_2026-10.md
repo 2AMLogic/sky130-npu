@@ -2,6 +2,16 @@
 
 Sections moved byte-for-byte from [WORK_LOG.md](../WORK_LOG.md) by `loom-daemon work-docs archive`.
 
+### 2026-10-27
+
+- **PR #59**: build: pin klayout-tools to the 0.8.0 PyPI release
+- **Issue #58** (closed): Bump klayout-tools pin 67e684ed9b2b → 0.8.0
+- **PR #55**: feat(synth): commit sky130 gate-level netlist with SRAM black boxes and attest T1 item 1
+- **PR #54**: test(verification): add klt functional-verification request and ARRAY_N=8 envelope
+- **Issue #42** (closed): T1 item 1 (design sources): synthesize npu_top to sky130_fd_sc_hd with SRAM macros black-boxed, and attest the netlist
+- **PR #53**: feat(manifests): attest T1 item 9 testbenches shipped
+- **Issue #49** (closed): T1 item 9 (testbenches shipped): testbench inventory and klt signoff --attest 9
+
 ### 2026-10-24
 
 - **PR #39**: fix(rtl): qualify BIAS decode with in_regs so bank writes never alias it
