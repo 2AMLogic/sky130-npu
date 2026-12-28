@@ -33,17 +33,17 @@
       "reason": null,
       "graded_by_build": true,
       "citation": {
-        "file": "manifests/attestations/item-1-klt091-20261115.json",
+        "file": "manifests/attestations/item-1-klt01014-20261228.json",
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:b15eb91dce0b37f48ba7a8358b45c612fe68699fe0d1aa816c39e2840c073c79",
+        "content_hash": "sha256:36f33ea0e6ca7978c7ebfe075978761f67e55315f3df09bda1431730ad269b33",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
           "t1_item": 1,
           "path": null,
-          "content_hash": "sha256:b15eb91dce0b37f48ba7a8358b45c612fe68699fe0d1aa816c39e2840c073c79",
+          "content_hash": "sha256:36f33ea0e6ca7978c7ebfe075978761f67e55315f3df09bda1431730ad269b33",
           "input_verified": true,
           "members": [
             {
@@ -51,7 +51,7 @@
                 "path": "manifests/inventories/item-1.json",
                 "scope": "repo"
               },
-              "content_hash": "sha256:97013a4403cda1aab52fceb2bd6b14274febb2abbf4225c4aa714dd3b90c32be",
+              "content_hash": "sha256:a6e161c5e3654baf3f4f4f718c593a6cbb8722e6b8a5c07351ae4849d57c1e7c",
               "status": "verified"
             },
             {
@@ -75,7 +75,7 @@
                 "path": "rtl/npu_ctrl.v",
                 "scope": "repo"
               },
-              "content_hash": "sha256:30e5d08fc40012533f4a66356816ebedc94e226307697c19abd7492e36b73971",
+              "content_hash": "sha256:bfc46452b20bb2be18e85994b7e19447fe2a2169ebc8a7233f7db6cb89025da2",
               "status": "verified"
             },
             {
@@ -83,7 +83,7 @@
                 "path": "rtl/npu_host.v",
                 "scope": "repo"
               },
-              "content_hash": "sha256:7005dac142273330ecebae9116958b143e2370d88f21f6c5cd77ad50ccd92c8e",
+              "content_hash": "sha256:c7c25f731c127e7e39bd98823decc31c02182af3f45374da70953eb5ae1dd5f3",
               "status": "verified"
             },
             {
@@ -120,10 +120,10 @@
             },
             {
               "path": {
-                "path": "rtl/synth/records/20261115-sky130-hd/npu_top_synth.v",
+                "path": "rtl/synth/records/20261228-sky130-hd/npu_top_synth.v",
                 "scope": "repo"
               },
-              "content_hash": "sha256:0eef5aff70680d5da761fdf0adf85eef81d7e7970ae14761209ad53e88a04fef",
+              "content_hash": "sha256:63d5d2248fcebfbfc7cc71d913e9e11b2bab064a9133de29d761c7f528fd5a73",
               "status": "verified"
             },
             {
@@ -131,7 +131,7 @@
                 "path": "rtl/synth/synth-request.json",
                 "scope": "repo"
               },
-              "content_hash": "sha256:71e8c22ad165b9027c518f560ac863868e3c29ee8e534aff906cee45706953ec",
+              "content_hash": "sha256:62ebeb39ac155680e9264d899fbf03615ac42310934bc03d6cefd5a29ef5efd6",
               "status": "verified"
             }
           ],
@@ -141,7 +141,8 @@
             "producer": "klt signoff --attest",
             "inventory_schema_version": 1,
             "check_count": 11,
-            "passed_count": 11
+            "passed_count": 11,
+            "description": "Design sources: the RTL at ARRAY_N = 8 plus the sky130_fd_sc_hd gate-level netlist klt synthesize derived from it, with the SRAM macro left as a black box. The check re-hashes the request's RTL and the Liberty against the committed report and fails when the RTL changed without a new netlist."
           }
         }
       }
@@ -318,7 +319,7 @@
       "reason": null,
       "graded_by_build": true,
       "citation": {
-        "file": "manifests/attestations/item-9-klt0108-20261225.json",
+        "file": "manifests/attestations/item-9-klt01014-20261228.json",
         "command": null,
         "kind": "generic",
         "check_status": "pass",

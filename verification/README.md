@@ -242,7 +242,12 @@ What this is, and is not:
   regression; compare hashes by value, not by key.
 - Wall time on one core is about 75 minutes for the whole suite (about 630 simulated ns per second), plus a few minutes of simulator teardown before the record is written.
 
-Latest run: `records/20261113T155441Z-2441991e/` — 14/14 pass on
+**The current netlist has no full gate-level run.**
+`rtl/synth/records/20261228-sky130-hd/` (#265) changed the logic, so the runs
+below are evidence for the earlier netlist only. Re-running the suite and
+`check_mutation_gl.sh` on the current one is outstanding.
+
+Latest full run: `records/20261113T155441Z-2441991e/` — 14/14 pass on
 `rtl/synth/records/20261111-sky130-hd/npu_top_synth.v` (sha256 `0eef5aff…`, in
 the record's `source_sha256`). `synth-request.json` and
 `manifests/inventories/item-1.json` have since moved to
