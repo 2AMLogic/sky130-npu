@@ -228,6 +228,9 @@ What this is, and is not:
   carries: they skip themselves on this run (a `<skipped>` case in the results
   XML, which the ledger does not count), so a gate-level run is 15 pass + 4
   skip, not 19/19. The RTL run keeps them and their assertions unchanged.
+  That is the unfiltered run: a `--testcase` filter puts cocotb in a mode that
+  runs the selected test even when it is marked to skip, so
+  `TESTCASE=<one of these four>` with `--netlist` executes it.
 - Do not add the macro's Verilog (`rtl/pdk/sky130/macro/*/*.v`) to this source list; it declares
   the same macro module as the netlist's black box. The netlist already contains the bank
   wrapper.
