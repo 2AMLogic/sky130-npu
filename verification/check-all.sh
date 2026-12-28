@@ -31,12 +31,13 @@
 #     4. runner.py --param ARRAY_N=4   (EXPECT_ICARUS=13.0)
 #     5. check_mutation.sh 8
 #     6. check_mutation.sh 4
+#     7. runner.py test_sram_bank      (EXPECT_ICARUS=13.0)
 #   golden:
-#     7. check_workflows.py            (uv run --with pyyaml==6.0.3)
-#     8. unittest test_golden.py
+#     8. check_workflows.py            (uv run --with pyyaml==6.0.3)
+#     9. unittest test_golden.py
 #   rtl-elaborate:
-#     9. rtl/check.sh
-#    10. unittest test_relocated_layout.py  (python3 -I)
+#    10. rtl/check.sh
+#    11. unittest test_relocated_layout.py  (python3 -I)
 #
 # verification/check_mutation_gl.sh is deliberately absent: it is PDK-specific
 # and not part of the workflow. Every step runs even after an earlier failure
@@ -113,6 +114,12 @@ if [ "${WANT_BITEXACT}" = 1 ]; then
 
   step "check_mutation.sh 8" "${HERE}/check_mutation.sh" 8
   step "check_mutation.sh 4" "${HERE}/check_mutation.sh" 4
+
+  # The bank on its own: read data held between reads (the seam file only).
+  SEAM="$(. "${REPO}/rtl/sources.sh"; REPO_ROOT="${REPO}"; npu_seam_dirs; npu_seam_file "${PDK_DIR}")"
+  step "runner.py test_sram_bank" \
+    env EXPECT_ICARUS=13.0 "${PY}" verification/runner.py --toplevel npu_sram_bank \
+      --sources "${SEAM}" --param DEPTH_WORDS=1024 --test-module test_sram_bank
 fi
 
 if [ "${WANT_GOLDEN}" = 1 ]; then
