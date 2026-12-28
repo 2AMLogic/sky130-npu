@@ -1,0 +1,23 @@
+{
+  "schema": "sky130-npu.layout.batch-submit/1",
+  "record": "20261228-spot-macro-supply",
+  "group": "rs-20261228T061848Z-f4c2861f",
+  "jobs": [
+    "rs-20261228T061848Z-f4c2861f-s00"
+  ],
+  "commit": "f4c2861f6f99dd965cb4d048d9a8939e3bd41778",
+  "image_profile": "heavylong",
+  "job_timeout_s": 28800,
+  "klt": "klayout-tools==0.10.14",
+  "openroad": "26Q4-1310-g98c6045c72",
+  "request_sha256": "48a9d2f6e74c74b165b8250e2a3806cd5673daa4ceb79c8c8af37f5e9f4fbfbe",
+  "submitted_at": "2026-12-28T06:29:21Z",
+  "submit_exit_code": 1,
+  "command": "/home/ubuntu/GitHub/2am/infra/aws/repo-script-submit.py --source-dir /home/ubuntu/GitHub/sky130-npu/.loom/worktrees/issue-43 --commit f4c2861f6f99dd965cb4d048d9a8939e3bd41778 --script layout/run-batch.sh --shard --record 20261228-spot-macro-supply --image-profile heavylong --timeout 28800 --pip klayout-tools==0.10.14 --needs tool:openroad --needs pdk:sky130A --wait-for-capacity 600 --no-wait --out /home/ubuntu/GitHub/sky130-npu/.loom/worktrees/issue-43/layout/build/batch/20261228-spot-macro-supply --output layout/records/20261228-spot-macro-supply --output layout/build/.klt/place-and-route/openroad-logs --issue 43",
+  "launches": [
+    {
+      "at": "2026-12-28T06:36:19Z",
+      "exit_code": 0
+    }
+  ]
+}

@@ -4,6 +4,7 @@
 # and collect what it wrote.
 #
 #   ./layout/batch.sh submit  --record ID [--issue N] [--timeout SECONDS] [--commit SHA]
+#   ./layout/batch.sh launch  --record ID
 #   ./layout/batch.sh collect --record ID [--wait SECONDS] [--allow-partial]
 #
 # Where it runs: 2am's `repo-script` job kind on the Spot heavy image
@@ -29,12 +30,16 @@
 # by the job's timeout still comes back with every line OpenROAD printed.
 #
 # `submit` writes layout/records/ID/batch-submit.json (group, job id, commit,
-# request digest) as soon as the job is launched, so the next session collects
-# instead of submitting the same run twice. `collect` reads the group back out
-# of that file, waits up to --wait seconds (default 0: one read) and copies
-# the shard's files into layout/records/ID/: the record layout/run.sh wrote on
-# the instance, the raw stage logs when the record has none, and the fleet's
-# own run.json and harness.log beside them.
+# request digest) as soon as the shard is uploaded, so the next session collects
+# instead of submitting the same run twice. A shard the 600 s capacity wait
+# left NOT launched is already on S3: `launch` checks that it never started
+# (the recorded refusal, the fleet inventory, its stored state; 2am#9957) and
+# launches it again on the same job id, waiting another 600 s.
+#
+# `collect` reads the group back out of that file, waits up to --wait seconds
+# (default 0: one read) and copies the shard's files into layout/records/ID/:
+# the record layout/run.sh wrote on the instance, the raw stage logs when the
+# record has none, and the fleet's own run.json and harness.log beside them.
 
 set -uo pipefail
 
@@ -125,7 +130,69 @@ cmd_submit() {
     > "${dest}/batch-submit.json" || exit 2
   cp "${out}/submit.log" "${dest}/batch-submit.log"
   echo "submitted -> layout/records/${RECORD_ID}/batch-submit.json (group ${group})"
-  [ "${rc}" -eq 0 ] || echo "error: a shard did not launch (submitter exit ${rc}); see batch-submit.log" >&2
+  [ "${rc}" -eq 0 ] || echo "error: a shard did not launch (submitter exit ${rc}); see batch-submit.log, then: layout/batch.sh launch --record ${RECORD_ID}" >&2
+  exit "${rc}"
+}
+
+# Launch a shard the submitter's capacity wait left NOT launched, on its own
+# job id and already-uploaded inputs (2am#9957): `submit` stages and uploads
+# first, so a shard refused for vCPU budget before create-fleet can be launched
+# later without staging again. The launcher does not check whether the job is
+# already running, so the three checks that say "unlaunched" are made here
+# first and the launch is refused unless all three can be answered.
+cmd_launch() {
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --record) record_id "$2"; shift 2 ;;
+      *) echo "launch: unknown argument '$1'" >&2; usage ;;
+    esac
+  done
+  [ -n "${RECORD_ID}" ] || { echo "launch: --record ID is required" >&2; usage; }
+  local submit="${RECORDS}/${RECORD_ID}/batch-submit.json"
+  [ -f "${submit}" ] || { echo "error: ${submit} not found" >&2; exit 2; }
+  local fleet="${SUBMITTER%/*}/batch-fleet-provision.sh" config="${SUBMITTER%/*}/batch-fleet.env"
+  if [ ! -x "${fleet}" ] || [ ! -f "${config}" ]; then
+    echo "error: ${fleet} or ${config} not found beside repo-script-submit.py" >&2; exit 2
+  fi
+  command -v aws >/dev/null || { echo "error: aws not on PATH" >&2; exit 2; }
+
+  local group profile aws_profile job jobs
+  group="$(jq -er '.group' "${submit}")" || exit 2
+  profile="$(jq -er '.image_profile' "${submit}")" || exit 2
+  aws_profile="${BATCH_SUBMIT_PROFILE:-batch-runner-submit}"
+  read -r -a jobs <<< "$(jq -r '.jobs | join(" ")' "${submit}")" || exit 2
+  [ "${#jobs[@]}" -eq 1 ] || { echo "error: expected one job in ${submit}, found ${#jobs[@]}" >&2; exit 2; }
+  job="${jobs[0]}"
+  local bucket
+  bucket="$(sed -n 's/^BATCH_JOB_BUCKET="\(.*\)"$/\1/p' "${config}")"
+  [ -n "${bucket}" ] || { echo "error: no BATCH_JOB_BUCKET in ${config}" >&2; exit 2; }
+
+  # 1. The submission log names this shard's pre-launch capacity refusal.
+  grep -q "\[repo-script-submit\] ${job}: capacity wait exhausted" "${RECORDS}/${RECORD_ID}/batch-submit.log" || {
+    echo "refused: ${RECORD_ID}/batch-submit.log does not record a capacity refusal of ${job}; its launch outcome is unknown, so it is not retried" >&2; exit 1; }
+  # 2. No instance in the fleet inventory carries the job id.
+  local inventory
+  inventory="$(timeout 300 "${fleet}" status --profile "${aws_profile}" 2>&1)" || { echo "refused: fleet status read failed" >&2; exit 1; }
+  if grep -q "job=${job}" <<< "${inventory}"; then
+    echo "refused: ${job} has an instance in the fleet inventory; let it run and collect" >&2; exit 1; fi
+  # 3. No stored job state that says it started.
+  local state
+  state="$(aws --profile "${aws_profile}" s3 cp "s3://${bucket}/jobs/${job}/status.json" - 2>/dev/null | jq -r '.state // empty' 2>/dev/null)" || state=""
+  case "${state}" in
+    "") echo "checks: capacity refusal on record, no instance, no status record -- ${job} is unlaunched" ;;
+    *) echo "refused: ${job} has status state '${state}'; leave a running shard alone and collect a terminal one" >&2; exit 1 ;;
+  esac
+
+  local cmd=("${fleet}" launch --config "${config}" --image-profile "${profile}" --job "${job}"
+    --instances 1 --apply --profile "${aws_profile}" --wait-for-capacity 600)
+  echo "+ ${cmd[*]}"
+  "${cmd[@]}" 2>&1 | tee -a "${HERE}/build/batch/${RECORD_ID}/launch.log"
+  local rc="${PIPESTATUS[0]}"
+  local tmp
+  tmp="$(jq --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --arg exit "${rc}" \
+    '.launches = ((.launches // []) + [{at: $at, exit_code: ($exit | tonumber)}])' "${submit}")" || exit 2
+  printf '%s\n' "${tmp}" > "${submit}"
+  [ "${rc}" -eq 0 ] || echo "error: launch of ${job} refused (exit ${rc}); retry with: layout/batch.sh launch --record ${RECORD_ID}" >&2
   exit "${rc}"
 }
 
@@ -185,6 +252,7 @@ cmd_collect() {
 sub="$1"; shift
 case "${sub}" in
   submit) cmd_submit "$@" ;;
+  launch) cmd_launch "$@" ;;
   collect) cmd_collect "$@" ;;
   *) echo "unknown command '${sub}'" >&2; usage ;;
 esac
