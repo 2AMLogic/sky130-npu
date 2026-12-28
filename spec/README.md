@@ -10,3 +10,4 @@ through a new decision record; nothing here is relaxed to make a result pass.
 | [decisions/0001-dataflow.md](decisions/0001-dataflow.md) | Output-stationary dataflow, with the SRAM bandwidth arithmetic |
 | [decisions/0002-sram-source.md](decisions/0002-sram-source.md) | SRAM macro source (adopt-or-record) |
 | [decisions/0006-weight-streaming-evaluation.md](decisions/0006-weight-streaming-evaluation.md) | Weight-streaming MVM architecture: three lessons evaluated, not adopted (adopt-or-record) |
+| [decisions/0007-status-event-precedence.md](decisions/0007-status-event-precedence.md) | `STATUS` events on one clock edge: reset and a new operation over `DONE`, `DONE` over the `RW1C` write |

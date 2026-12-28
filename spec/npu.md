@@ -263,6 +263,15 @@ Registers (reset value 0 unless noted):
 index; 3 = the result range overlaps the `A` or `B` operand range in a shared bank (section 5.2); 4 = `shift > 47`; 5 = `START`
 while BUSY. On ERR no bank is written.
 
+`STATUS` events that land on one clock edge resolve, highest first (decision
+[0007](decisions/0007-status-event-precedence.md)): `SOFT_RESET` and the clear
+that comes with an accepted `START` clear `DONE` and `ERR`, a completion
+arriving on that same edge included; a completion arriving on that edge
+survives a `STATUS` write, since `RW1C` clears only what was already set; an
+error reported by a `START` stands over the clear that comes with it. So a
+`STATUS.DONE` write in the cycle the block sets `DONE` leaves `DONE` set, and
+`SOFT_RESET` or `START` in that cycle leaves it clear.
+
 ## 7. PVT corners and STA
 
 Corner names are taken from the original issue; library file names follow the
