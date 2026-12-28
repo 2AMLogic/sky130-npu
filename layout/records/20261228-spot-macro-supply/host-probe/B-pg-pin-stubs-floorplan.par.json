@@ -1,0 +1,1070 @@
+{
+  "clock_mode": "ideal",
+  "clock_roots": [
+    {
+      "port": "clk",
+      "period_ns": 20,
+      "clocked_registers": 4849
+    }
+  ],
+  "generated_clocks": [],
+  "timing_coverage": {
+    "unclocked_registers": 0,
+    "corner_sweep_excludes_unclocked_registers": false
+  },
+  "schema_version": 1,
+  "engine": "openroad",
+  "engine_version": "26Q3-1510-g6cb3f2b704",
+  "engine_logs": [
+    {
+      "invocation_id": "a4d0f49f4bd948d7975bdf75adf0cbc8",
+      "script_name": "pnr_npu_top_floorplan.tcl",
+      "script_path": {
+        "path": null,
+        "scope": "external"
+      },
+      "script_sha256": "b02b9cd511b786577398ce4964d8db73c2e5409fffe3c5b0357535e5fce05e4e",
+      "metrics_path": {
+        "path": null,
+        "scope": "external"
+      },
+      "argv": [
+        "openroad",
+        "-no_init",
+        "-exit",
+        "-threads",
+        "2",
+        "-metrics",
+        "<external>",
+        "<external>"
+      ],
+      "env_overrides": {
+        "KLT_OPENROAD_INVOCATION_ID": "a4d0f49f4bd948d7975bdf75adf0cbc8",
+        "KLT_OPENROAD_CIDFILE": "<external>"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "container_id": "d9d58bac0a22c46372f1cd574a5430f1b3e2d8a9e459d2d223f3217b14054ca4",
+      "directory": {
+        "path": null,
+        "scope": "external"
+      },
+      "stdout_path": {
+        "path": null,
+        "scope": "external"
+      },
+      "stderr_path": {
+        "path": null,
+        "scope": "external"
+      },
+      "metadata_path": {
+        "path": null,
+        "scope": "external"
+      },
+      "retention_errors": []
+    },
+    {
+      "invocation_id": "4d3c3b3d38b143bf8111399831c59971",
+      "script_name": "pnr_npu_top_floorplan_macro_gaps.tcl",
+      "script_path": {
+        "path": null,
+        "scope": "external"
+      },
+      "script_sha256": "1ef33f7bb1563d3efa1ca1a71a11e04dde1b00ee01ac75e9b1921a3e89bb2b5f",
+      "metrics_path": {
+        "path": null,
+        "scope": "external"
+      },
+      "argv": [
+        "openroad",
+        "-no_init",
+        "-exit",
+        "-threads",
+        "2",
+        "-metrics",
+        "<external>",
+        "<external>"
+      ],
+      "env_overrides": {
+        "KLT_OPENROAD_INVOCATION_ID": "4d3c3b3d38b143bf8111399831c59971",
+        "KLT_OPENROAD_CIDFILE": "<external>"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "container_id": "23782ca05ecec586d98f298b325d06c3f03290767a94253bd25b3664816f345b",
+      "directory": {
+        "path": null,
+        "scope": "external"
+      },
+      "stdout_path": {
+        "path": null,
+        "scope": "external"
+      },
+      "stderr_path": {
+        "path": null,
+        "scope": "external"
+      },
+      "metadata_path": {
+        "path": null,
+        "scope": "external"
+      },
+      "retention_errors": []
+    }
+  ],
+  "hdl_toplevel": "npu_top",
+  "netlist": {
+    "path": null,
+    "scope": "external"
+  },
+  "status": "ok",
+  "stage_reached": "floorplan",
+  "environment": {
+    "threads": 2
+  },
+  "seed": 1,
+  "power_basis": {
+    "activity_source": "engine_default",
+    "activity": null,
+    "duty": null,
+    "parasitics": "estimate_only"
+  },
+  "timing_repair": {
+    "setup_margin_ns": null,
+    "hold_margin_ns": null,
+    "parasitic_basis": null
+  },
+  "applied": {
+    "placement_density": 0.6,
+    "route_congestion_iterations": null,
+    "route_allow_congestion": false,
+    "antenna_repair_ratio_margin": 0,
+    "signal_layers": "met1-met5"
+  },
+  "coverage": {
+    "metal_density_fill": {
+      "status": "unsupported",
+      "inserted": false,
+      "reason": "no metal density fill is inserted at any stage; standard-cell gap fillers are not metal fill"
+    },
+    "density_compliance": {
+      "status": "unsupported",
+      "evaluated": false,
+      "reason": "metal density rules are not evaluated by place-and-route; a zero route_drc_violation_count does not imply density compliance"
+    }
+  },
+  "lef_rule_coverage": {
+    "scope": "lef_rule_skips",
+    "schema_version": 1,
+    "known": true,
+    "checked": [
+      "lef_rule_skip_scan:[\"floorplan\"]"
+    ],
+    "skipped": [],
+    "inapplicable": [],
+    "unknown": [],
+    "nothing_checked": false,
+    "nothing_checked_reasons": [],
+    "skipped_rules": []
+  },
+  "interconnect_corner": "nom",
+  "die_area_um2": 4176480.0,
+  "core_area_um2": 4082940.0,
+  "utilization_pct": 61.2226,
+  "wirelength_um": null,
+  "worst_slack_ns": -0.98389,
+  "total_negative_slack_ns": -1458.52,
+  "fmax_mhz": null,
+  "setup_violation_count": null,
+  "hold_violation_count": null,
+  "nominal_hold_slack_ns": null,
+  "antenna_violation_count": null,
+  "antenna_violations": null,
+  "antenna_violation_entry_count": null,
+  "antenna_report_path": null,
+  "route_drc_violation_count": null,
+  "estimated_power_mw": null,
+  "clock_skew_ns": null,
+  "worst_setup_slack_ns": null,
+  "worst_hold_slack_ns": null,
+  "corners": null,
+  "congestion": null,
+  "max_transition_violation_count": null,
+  "max_capacitance_violation_count": null,
+  "max_transition_violation_count_vs_library": null,
+  "max_capacitance_violation_count_vs_library": null,
+  "library_limit_report_path": null,
+  "timing_status": "constrained",
+  "stages": [
+    {
+      "name": "floorplan",
+      "die_area_um2": 4176480.0,
+      "core_area_um2": 4082940.0,
+      "utilization_pct": 61.2226,
+      "worst_slack_ns": -0.98389,
+      "total_negative_slack_ns": -1458.52,
+      "timing_status": "constrained",
+      "threads": 2,
+      "clock_roots": [
+        {
+          "port": "clk",
+          "period_ns": 20,
+          "clocked_registers": 4849
+        }
+      ],
+      "generated_clocks": [],
+      "unclocked_registers": 0,
+      "clock_mode": "ideal",
+      "macro_pin_tracks": {
+        "status": "measured",
+        "reason": null,
+        "off_track_pin_count": 0,
+        "off_track_macro_count": 0,
+        "macros": [
+          {
+            "instance": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+            "cell": "sky130_sram_4kbyte_1rw1r_32x1024_8",
+            "status": "measured",
+            "reason": null,
+            "checked_pin_count": 125,
+            "off_track_pin_count": 0,
+            "off_track_pins": [],
+            "on_track_offset_um": [
+              0.0,
+              0.0
+            ],
+            "on_track_origin_um": [
+              11.06,
+              52.8
+            ]
+          },
+          {
+            "instance": "u_banks/g_bank\\[1\\].u_bank/genblk1.g_macro.u_macro",
+            "cell": "sky130_sram_4kbyte_1rw1r_32x1024_8",
+            "status": "measured",
+            "reason": null,
+            "checked_pin_count": 125,
+            "off_track_pin_count": 0,
+            "off_track_pins": [],
+            "on_track_offset_um": [
+              0.0,
+              0.0
+            ],
+            "on_track_origin_um": [
+              11.06,
+              786.68
+            ]
+          },
+          {
+            "instance": "u_banks/g_bank\\[2\\].u_bank/genblk1.g_macro.u_macro",
+            "cell": "sky130_sram_4kbyte_1rw1r_32x1024_8",
+            "status": "measured",
+            "reason": null,
+            "checked_pin_count": 125,
+            "off_track_pin_count": 0,
+            "off_track_pins": [],
+            "on_track_offset_um": [
+              0.0,
+              0.0
+            ],
+            "on_track_origin_um": [
+              759.9,
+              712.18
+            ]
+          },
+          {
+            "instance": "u_banks/g_bank\\[3\\].u_bank/genblk1.g_macro.u_macro",
+            "cell": "sky130_sram_4kbyte_1rw1r_32x1024_8",
+            "status": "measured",
+            "reason": null,
+            "checked_pin_count": 125,
+            "off_track_pin_count": 0,
+            "off_track_pins": [],
+            "on_track_offset_um": [
+              0.0,
+              0.0
+            ],
+            "on_track_origin_um": [
+              1560.1,
+              712.18
+            ]
+          }
+        ]
+      },
+      "unconnected_supplies": {
+        "count": 0,
+        "sample": [],
+        "reason": null
+      },
+      "crossed_supplies": {
+        "count": 0,
+        "sample": [],
+        "reason": null
+      },
+      "macro_pg_stubs": [
+        {
+          "instance": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+          "pin": "vccd1",
+          "outcome": "drawn",
+          "net": "VDD",
+          "layer": "met4",
+          "bbox_um": [
+            710.95,
+            52.8,
+            716.56,
+            730.365
+          ],
+          "reason": null
+        },
+        {
+          "instance": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+          "pin": "vssd1",
+          "outcome": "failed",
+          "net": "VSS",
+          "layer": "met3,met4",
+          "bbox_um": null,
+          "reason": "no wiring of the pin's net on met3,met4 lies straight out from a boundary edge of the pin"
+        },
+        {
+          "instance": "u_banks/g_bank\\[1\\].u_bank/genblk1.g_macro.u_macro",
+          "pin": "vccd1",
+          "outcome": "drawn",
+          "net": "VDD",
+          "layer": "met4",
+          "bbox_um": [
+            710.95,
+            786.68,
+            716.56,
+            1464.245
+          ],
+          "reason": null
+        },
+        {
+          "instance": "u_banks/g_bank\\[1\\].u_bank/genblk1.g_macro.u_macro",
+          "pin": "vssd1",
+          "outcome": "failed",
+          "net": "VSS",
+          "layer": "met3,met4",
+          "bbox_um": null,
+          "reason": "no wiring of the pin's net on met3,met4 lies straight out from a boundary edge of the pin"
+        },
+        {
+          "instance": "u_banks/g_bank\\[2\\].u_bank/genblk1.g_macro.u_macro",
+          "pin": "vccd1",
+          "outcome": "drawn",
+          "net": "VDD",
+          "layer": "met3",
+          "bbox_um": [
+            759.9,
+            709.755,
+            1459.79,
+            712.18
+          ],
+          "reason": null
+        },
+        {
+          "instance": "u_banks/g_bank\\[2\\].u_bank/genblk1.g_macro.u_macro",
+          "pin": "vssd1",
+          "outcome": "failed",
+          "net": "VSS",
+          "layer": "met3,met4",
+          "bbox_um": null,
+          "reason": "no wiring of the pin's net on met3,met4 lies straight out from a boundary edge of the pin"
+        },
+        {
+          "instance": "u_banks/g_bank\\[3\\].u_bank/genblk1.g_macro.u_macro",
+          "pin": "vccd1",
+          "outcome": "drawn",
+          "net": "VDD",
+          "layer": "met4",
+          "bbox_um": [
+            2259.99,
+            712.18,
+            2263.54,
+            1389.745
+          ],
+          "reason": null
+        },
+        {
+          "instance": "u_banks/g_bank\\[3\\].u_bank/genblk1.g_macro.u_macro",
+          "pin": "vssd1",
+          "outcome": "failed",
+          "net": "VSS",
+          "layer": "met3,met4",
+          "bbox_um": null,
+          "reason": "no wiring of the pin's net on met3,met4 lies straight out from a boundary edge of the pin"
+        }
+      ],
+      "macro_pin_gaps": {
+        "status": "measured",
+        "reason": null,
+        "undersized_count": 0,
+        "gaps": [
+          {
+            "kind": "die",
+            "direction": "vertical",
+            "edges": [
+              {
+                "instance": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+                "side": "east",
+                "pin_count": 6,
+                "connected_pin_count": 6
+              }
+            ],
+            "pin_count": 6,
+            "connected_pin_count": 6,
+            "gap_um": 2089.05,
+            "gcell_count": 301,
+            "tracks": 5828,
+            "tracks_by_layer": {
+              "met2": 3899,
+              "met4": 1929
+            },
+            "pins_exceed_tracks": false
+          },
+          {
+            "kind": "macro",
+            "direction": "horizontal",
+            "edges": [
+              {
+                "instance": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+                "side": "north",
+                "pin_count": 35,
+                "connected_pin_count": 35
+              },
+              {
+                "instance": "u_banks/g_bank\\[1\\].u_bank/genblk1.g_macro.u_macro",
+                "side": "south",
+                "pin_count": 73,
+                "connected_pin_count": 73
+              }
+            ],
+            "pin_count": 108,
+            "connected_pin_count": 108,
+            "gap_um": 56.315,
+            "gcell_count": 8,
+            "tracks": 213,
+            "tracks_by_layer": {
+              "met1": 133,
+              "met3": 73,
+              "met5": 7
+            },
+            "pins_exceed_tracks": false
+          },
+          {
+            "kind": "die",
+            "direction": "horizontal",
+            "edges": [
+              {
+                "instance": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+                "side": "south",
+                "pin_count": 73,
+                "connected_pin_count": 73
+              }
+            ],
+            "pin_count": 73,
+            "connected_pin_count": 73,
+            "gap_um": 52.8,
+            "gcell_count": 7,
+            "tracks": 197,
+            "tracks_by_layer": {
+              "met1": 120,
+              "met3": 65,
+              "met5": 12
+            },
+            "pins_exceed_tracks": false
+          },
+          {
+            "kind": "die",
+            "direction": "vertical",
+            "edges": [
+              {
+                "instance": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+                "side": "west",
+                "pin_count": 11,
+                "connected_pin_count": 11
+              }
+            ],
+            "pin_count": 11,
+            "connected_pin_count": 11,
+            "gap_um": 11.06,
+            "gcell_count": 1,
+            "tracks": 22,
+            "tracks_by_layer": {
+              "met2": 15,
+              "met4": 7
+            },
+            "pins_exceed_tracks": false
+          },
+          {
+            "kind": "die",
+            "direction": "vertical",
+            "edges": [
+              {
+                "instance": "u_banks/g_bank\\[1\\].u_bank/genblk1.g_macro.u_macro",
+                "side": "east",
+                "pin_count": 1,
+                "connected_pin_count": 1
+              }
+            ],
+            "pin_count": 1,
+            "connected_pin_count": 1,
+            "gap_um": 2089.05,
+            "gcell_count": 301,
+            "tracks": 5828,
+            "tracks_by_layer": {
+              "met2": 3899,
+              "met4": 1929
+            },
+            "pins_exceed_tracks": false
+          },
+          {
+            "kind": "macro",
+            "direction": "vertical",
+            "edges": [
+              {
+                "instance": "u_banks/g_bank\\[1\\].u_bank/genblk1.g_macro.u_macro",
+                "side": "east",
+                "pin_count": 5,
+                "connected_pin_count": 5
+              },
+              {
+                "instance": "u_banks/g_bank\\[2\\].u_bank/genblk1.g_macro.u_macro",
+                "side": "west",
+                "pin_count": 8,
+                "connected_pin_count": 8
+              }
+            ],
+            "pin_count": 13,
+            "connected_pin_count": 13,
+            "gap_um": 48.95,
+            "gcell_count": 6,
+            "tracks": 117,
+            "tracks_by_layer": {
+              "met2": 78,
+              "met4": 39
+            },
+            "pins_exceed_tracks": false
+          },
+          {
+            "kind": "die",
+            "direction": "horizontal",
+            "edges": [
+              {
+                "instance": "u_banks/g_bank\\[1\\].u_bank/genblk1.g_macro.u_macro",
+                "side": "north",
+                "pin_count": 35,
+                "connected_pin_count": 35
+              }
+            ],
+            "pin_count": 35,
+            "connected_pin_count": 35,
+            "gap_um": 27.355,
+            "gcell_count": 3,
+            "tracks": 101,
+            "tracks_by_layer": {
+              "met1": 64,
+              "met3": 32,
+              "met5": 5
+            },
+            "pins_exceed_tracks": false
+          },
+          {
+            "kind": "die",
+            "direction": "vertical",
+            "edges": [
+              {
+                "instance": "u_banks/g_bank\\[1\\].u_bank/genblk1.g_macro.u_macro",
+                "side": "west",
+                "pin_count": 11,
+                "connected_pin_count": 11
+              }
+            ],
+            "pin_count": 11,
+            "connected_pin_count": 11,
+            "gap_um": 11.06,
+            "gcell_count": 1,
+            "tracks": 22,
+            "tracks_by_layer": {
+              "met2": 15,
+              "met4": 7
+            },
+            "pins_exceed_tracks": false
+          },
+          {
+            "kind": "macro",
+            "direction": "vertical",
+            "edges": [
+              {
+                "instance": "u_banks/g_bank\\[2\\].u_bank/genblk1.g_macro.u_macro",
+                "side": "east",
+                "pin_count": 6,
+                "connected_pin_count": 6
+              },
+              {
+                "instance": "u_banks/g_bank\\[3\\].u_bank/genblk1.g_macro.u_macro",
+                "side": "west",
+                "pin_count": 11,
+                "connected_pin_count": 11
+              }
+            ],
+            "pin_count": 17,
+            "connected_pin_count": 17,
+            "gap_um": 100.31,
+            "gcell_count": 14,
+            "tracks": 271,
+            "tracks_by_layer": {
+              "met2": 181,
+              "met4": 90
+            },
+            "pins_exceed_tracks": false
+          },
+          {
+            "kind": "die",
+            "direction": "horizontal",
+            "edges": [
+              {
+                "instance": "u_banks/g_bank\\[2\\].u_bank/genblk1.g_macro.u_macro",
+                "side": "north",
+                "pin_count": 35,
+                "connected_pin_count": 35
+              }
+            ],
+            "pin_count": 35,
+            "connected_pin_count": 35,
+            "gap_um": 101.855,
+            "gcell_count": 14,
+            "tracks": 388,
+            "tracks_by_layer": {
+              "met1": 237,
+              "met3": 130,
+              "met5": 21
+            },
+            "pins_exceed_tracks": false
+          },
+          {
+            "kind": "die",
+            "direction": "horizontal",
+            "edges": [
+              {
+                "instance": "u_banks/g_bank\\[2\\].u_bank/genblk1.g_macro.u_macro",
+                "side": "south",
+                "pin_count": 73,
+                "connected_pin_count": 73
+              }
+            ],
+            "pin_count": 73,
+            "connected_pin_count": 73,
+            "gap_um": 712.18,
+            "gcell_count": 103,
+            "tracks": 2767,
+            "tracks_by_layer": {
+              "met1": 1676,
+              "met3": 942,
+              "met5": 149
+            },
+            "pins_exceed_tracks": false
+          },
+          {
+            "kind": "die",
+            "direction": "vertical",
+            "edges": [
+              {
+                "instance": "u_banks/g_bank\\[2\\].u_bank/genblk1.g_macro.u_macro",
+                "side": "west",
+                "pin_count": 3,
+                "connected_pin_count": 3
+              }
+            ],
+            "pin_count": 3,
+            "connected_pin_count": 3,
+            "gap_um": 759.9,
+            "gcell_count": 110,
+            "tracks": 2125,
+            "tracks_by_layer": {
+              "met2": 1422,
+              "met4": 703
+            },
+            "pins_exceed_tracks": false
+          },
+          {
+            "kind": "die",
+            "direction": "vertical",
+            "edges": [
+              {
+                "instance": "u_banks/g_bank\\[3\\].u_bank/genblk1.g_macro.u_macro",
+                "side": "east",
+                "pin_count": 6,
+                "connected_pin_count": 6
+              }
+            ],
+            "pin_count": 6,
+            "connected_pin_count": 6,
+            "gap_um": 540.01,
+            "gcell_count": 77,
+            "tracks": 1508,
+            "tracks_by_layer": {
+              "met2": 1009,
+              "met4": 499
+            },
+            "pins_exceed_tracks": false
+          },
+          {
+            "kind": "die",
+            "direction": "horizontal",
+            "edges": [
+              {
+                "instance": "u_banks/g_bank\\[3\\].u_bank/genblk1.g_macro.u_macro",
+                "side": "north",
+                "pin_count": 35,
+                "connected_pin_count": 35
+              }
+            ],
+            "pin_count": 35,
+            "connected_pin_count": 35,
+            "gap_um": 101.855,
+            "gcell_count": 14,
+            "tracks": 388,
+            "tracks_by_layer": {
+              "met1": 237,
+              "met3": 130,
+              "met5": 21
+            },
+            "pins_exceed_tracks": false
+          },
+          {
+            "kind": "die",
+            "direction": "horizontal",
+            "edges": [
+              {
+                "instance": "u_banks/g_bank\\[3\\].u_bank/genblk1.g_macro.u_macro",
+                "side": "south",
+                "pin_count": 73,
+                "connected_pin_count": 73
+              }
+            ],
+            "pin_count": 73,
+            "connected_pin_count": 73,
+            "gap_um": 712.18,
+            "gcell_count": 103,
+            "tracks": 2768,
+            "tracks_by_layer": {
+              "met1": 1676,
+              "met3": 943,
+              "met5": 149
+            },
+            "pins_exceed_tracks": false
+          }
+        ]
+      }
+    }
+  ],
+  "macros": [
+    {
+      "instance": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+      "lef": "<repo>/layout/build/probe/B/inputs/macro.lef",
+      "x_um": 11.06,
+      "y_um": 52.8,
+      "orientation": "R0",
+      "cell": "sky130_sram_4kbyte_1rw1r_32x1024_8",
+      "lib": null,
+      "halo": null,
+      "keepout": null
+    },
+    {
+      "instance": "u_banks/g_bank\\[1\\].u_bank/genblk1.g_macro.u_macro",
+      "lef": "<repo>/layout/build/probe/B/inputs/macro.lef",
+      "x_um": 11.06,
+      "y_um": 786.68,
+      "orientation": "R0",
+      "cell": "sky130_sram_4kbyte_1rw1r_32x1024_8",
+      "lib": null,
+      "halo": null,
+      "keepout": null
+    },
+    {
+      "instance": "u_banks/g_bank\\[2\\].u_bank/genblk1.g_macro.u_macro",
+      "lef": "<repo>/layout/build/probe/B/inputs/macro.lef",
+      "x_um": 759.9,
+      "y_um": 712.18,
+      "orientation": "R0",
+      "cell": "sky130_sram_4kbyte_1rw1r_32x1024_8",
+      "lib": null,
+      "halo": null,
+      "keepout": null
+    },
+    {
+      "instance": "u_banks/g_bank\\[3\\].u_bank/genblk1.g_macro.u_macro",
+      "lef": "<repo>/layout/build/probe/B/inputs/macro.lef",
+      "x_um": 1560.1,
+      "y_um": 712.18,
+      "orientation": "R0",
+      "cell": "sky130_sram_4kbyte_1rw1r_32x1024_8",
+      "lib": null,
+      "halo": null,
+      "keepout": null
+    }
+  ],
+  "def_path": null,
+  "pins": null,
+  "pin_abutment": null,
+  "instance_groups": null,
+  "unrouted_def_path": null,
+  "gds_path": null,
+  "layer_map": null,
+  "def_net_names": null,
+  "min_area_repair": null,
+  "via_pad_trim": null,
+  "power_stack_repair": null,
+  "m4_grid_repair": null,
+  "pin_conductor": null,
+  "physical_only_well_overlap": null,
+  "gds_dbu_um": null,
+  "verilog_path": null,
+  "spef_sta": null,
+  "power": {
+    "preset": "sky130hd",
+    "connects_overridden": false,
+    "pdn": true,
+    "global_connect": true,
+    "power_net": "VDD",
+    "ground_net": "VSS",
+    "tapcell_master": "sky130_fd_sc_hd__tapvpwrvgnd_1",
+    "tapless": false,
+    "endcap_master": null,
+    "tapcell_distance_um": 14,
+    "row_cut_halo_um": null,
+    "filler_masters": [],
+    "straps": [
+      {
+        "layer": "met1",
+        "width_um": 0.48,
+        "pitch_um": 5.44,
+        "offset_um": 0.0,
+        "spacing_um": null,
+        "followpins": true,
+        "extend_to_boundary": false
+      },
+      {
+        "layer": "met4",
+        "width_um": 1.6,
+        "pitch_um": 27.14,
+        "offset_um": 13.57,
+        "spacing_um": null,
+        "followpins": false,
+        "extend_to_boundary": false
+      },
+      {
+        "layer": "met5",
+        "width_um": 1.6,
+        "pitch_um": 27.2,
+        "offset_um": 13.6,
+        "spacing_um": null,
+        "followpins": false,
+        "extend_to_boundary": false
+      }
+    ],
+    "connects": [
+      {
+        "layers": [
+          "met1",
+          "met4"
+        ],
+        "max_columns": null,
+        "ongrid": null,
+        "split_cuts": null
+      },
+      {
+        "layers": [
+          "met4",
+          "met5"
+        ],
+        "max_columns": null,
+        "ongrid": null,
+        "split_cuts": null
+      }
+    ],
+    "global_connections": [
+      {
+        "net_role": "power",
+        "pin_pattern": "^vccd1$",
+        "inst_pattern": ".*"
+      },
+      {
+        "net_role": "ground",
+        "pin_pattern": "^vssd1$",
+        "inst_pattern": ".*"
+      }
+    ],
+    "unconnected_supplies": {
+      "count": 0,
+      "sample": [],
+      "reason": null
+    },
+    "crossed_supplies": {
+      "count": 0,
+      "sample": [],
+      "reason": null
+    },
+    "row_rail": {
+      "emitted": false,
+      "layer": null,
+      "power_net": null,
+      "ground_net": null,
+      "filler_masters": []
+    },
+    "library_rail_labels": {
+      "VPWR": "VDD",
+      "VGND": "VSS"
+    },
+    "placed": {
+      "evidence": "unavailable",
+      "def_path": null,
+      "unavailable_reason": "no DEF is written at the 'floorplan' stage",
+      "status": "unknown",
+      "missing": [],
+      "components": null,
+      "tapcells": null,
+      "endcaps": null,
+      "fillers": null,
+      "special_nets": null,
+      "tapcells_in_blockage": null,
+      "endcaps_in_blockage": null
+    },
+    "split_cuts_drc": null,
+    "macro_pg_pins": {
+      "status": "unmeasured",
+      "reason": "no DEF is written at this stage",
+      "untouched": null,
+      "stubs": [
+        {
+          "instance": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+          "pin": "vccd1",
+          "outcome": "drawn",
+          "net": "VDD",
+          "layer": "met4",
+          "bbox_um": [
+            710.95,
+            52.8,
+            716.56,
+            730.365
+          ],
+          "reason": null
+        },
+        {
+          "instance": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro",
+          "pin": "vssd1",
+          "outcome": "failed",
+          "net": "VSS",
+          "layer": "met3,met4",
+          "bbox_um": null,
+          "reason": "no wiring of the pin's net on met3,met4 lies straight out from a boundary edge of the pin"
+        },
+        {
+          "instance": "u_banks/g_bank\\[1\\].u_bank/genblk1.g_macro.u_macro",
+          "pin": "vccd1",
+          "outcome": "drawn",
+          "net": "VDD",
+          "layer": "met4",
+          "bbox_um": [
+            710.95,
+            786.68,
+            716.56,
+            1464.245
+          ],
+          "reason": null
+        },
+        {
+          "instance": "u_banks/g_bank\\[1\\].u_bank/genblk1.g_macro.u_macro",
+          "pin": "vssd1",
+          "outcome": "failed",
+          "net": "VSS",
+          "layer": "met3,met4",
+          "bbox_um": null,
+          "reason": "no wiring of the pin's net on met3,met4 lies straight out from a boundary edge of the pin"
+        },
+        {
+          "instance": "u_banks/g_bank\\[2\\].u_bank/genblk1.g_macro.u_macro",
+          "pin": "vccd1",
+          "outcome": "drawn",
+          "net": "VDD",
+          "layer": "met3",
+          "bbox_um": [
+            759.9,
+            709.755,
+            1459.79,
+            712.18
+          ],
+          "reason": null
+        },
+        {
+          "instance": "u_banks/g_bank\\[2\\].u_bank/genblk1.g_macro.u_macro",
+          "pin": "vssd1",
+          "outcome": "failed",
+          "net": "VSS",
+          "layer": "met3,met4",
+          "bbox_um": null,
+          "reason": "no wiring of the pin's net on met3,met4 lies straight out from a boundary edge of the pin"
+        },
+        {
+          "instance": "u_banks/g_bank\\[3\\].u_bank/genblk1.g_macro.u_macro",
+          "pin": "vccd1",
+          "outcome": "drawn",
+          "net": "VDD",
+          "layer": "met4",
+          "bbox_um": [
+            2259.99,
+            712.18,
+            2263.54,
+            1389.745
+          ],
+          "reason": null
+        },
+        {
+          "instance": "u_banks/g_bank\\[3\\].u_bank/genblk1.g_macro.u_macro",
+          "pin": "vssd1",
+          "outcome": "failed",
+          "net": "VSS",
+          "layer": "met3,met4",
+          "bbox_um": null,
+          "reason": "no wiring of the pin's net on met3,met4 lies straight out from a boundary edge of the pin"
+        }
+      ]
+    }
+  },
+  "warnings": [
+    "request.power was supplied but what it placed could not be verified (no DEF is written at the 'floorplan' stage). Treat this run's power delivery as unconfirmed.",
+    "macro P/G pin (issue #11122): pg_pin_stubs could not connect u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro.vssd1 (no wiring of the pin's net on met3,met4 lies straight out from a boundary edge of the pin); u_banks/g_bank\\[1\\].u_bank/genblk1.g_macro.u_macro.vssd1 (no wiring of the pin's net on met3,met4 lies straight out from a boundary edge of the pin); u_banks/g_bank\\[2\\].u_bank/genblk1.g_macro.u_macro.vssd1 (no wiring of the pin's net on met3,met4 lies straight out from a boundary edge of the pin); u_banks/g_bank\\[3\\].u_bank/genblk1.g_macro.u_macro.vssd1 (no wiring of the pin's net on met3,met4 lies straight out from a boundary edge of the pin) (power.macro_pg_pins.stubs)",
+    "macro P/G pin (issue #11122): whether wiring touches the macro supply pins was not measured: no DEF is written at this stage"
+  ],
+  "provenance": {
+    "klt_version": "0.10.14",
+    "klt_git_commit": "06e558f074904665748c3c4c62f544a0a5dba083",
+    "klt_reinstall_spec": "klayout-tools==0.10.14",
+    "klayout_version": "0.30.14",
+    "pdk": {
+      "name": "sky130A",
+      "source": "search root: ~/.ciel",
+      "version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+      "install": {
+        "sha256": "655ebdc75356ff8fc848a3238e6216453dfa3bbcbd8caa34ae4f3298156abeb8",
+        "version": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+        "via": "artifact-broker",
+        "synced": "2026-12-26T06:19:48Z"
+      },
+      "store_layout": "manager_family"
+    },
+    "deck": {
+      "name": "sky130_fd_sc_hd__tt_025C_1v80",
+      "content_hash": "sha256:8e78e14442062dba34d414fca6490b2f6b96038d4510d1438ca44fee31487135",
+      "released": false,
+      "path": {
+        "path": null,
+        "scope": "external"
+      }
+    },
+    "input": {
+      "content_hash": "sha256:0eef5aff70680d5da761fdf0adf85eef81d7e7970ae14761209ad53e88a04fef",
+      "role": "netlist"
+    }
+  }
+}
