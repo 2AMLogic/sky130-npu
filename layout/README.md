@@ -9,8 +9,16 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   the four paths here end in `genblk1.g_macro.u_macro`, the macro instance name in
   the netlist selected by `rtl/synth/current-netlist.sh`. A mismatch is loud, not silent — OpenROAD stops
   the floorplan stage with `[ERROR MPL-0020] Couldn't find a macro named ...`.
+  Since the 2026-12-28 run the request also powers the macros
+  (`power.global_connections` ties each macro's `vccd1`/`vssd1` to `VDD`/`VSS`,
+  `require_connected_supplies` fails the floorplan stage if any is left off a
+  net, and `macros[].halo` 2.0 µm gives `pdngen` a macro grid whose met4-to-met5
+  stacks reach the rings), holds the macros to the routing grid
+  (`macros[].require_pins_on_track`), applies the sky130hd platform's routing
+  settings (`route_layer_adjustments` 0.2 on met1 to met5, clock nets on met3
+  to met5) and runs OpenROAD on 32 threads, the `heavylong` instance's count.
 - `run.sh`: cold-start runner (inputs staged into `layout/build/`). The record
-  id, the pinned klt via `uvx`, the klt and PDK checks and the host-path scrub come
+  id, the pinned klt, the klt and PDK checks and the host-path scrub come
   from `flow/runner-lib.sh`, shared with the other flow runners. The netlist it
   stages is whichever record `rtl/synth/synth-request.json` points at, resolved
   by `rtl/synth/current-netlist.sh` — no record id is written down here.
@@ -19,8 +27,23 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   and, when emitted, the raw GCell congestion report and detour metrics.
   `inputs.sha256` hashes the request, staged netlist, macro LEF and
   uncompressed macro GDS. The runner checks the OpenROAD version against
-  `flow/toolchain.json` before staging inputs. The record's
+  `flow/toolchain.json` before staging inputs (the host lane's docker build,
+  or the fleet image's on the batch lane). The record's
   `tool-versions.txt` names the netlist it routed and its sha256.
+- `batch.sh` and `run-batch.sh`: the Spot lane. `./layout/batch.sh submit
+  --record ID --issue N` archives the committed tree and runs `layout/run-batch.sh
+  --record ID` on the fleet's heavy image as one `repo-script` job on the
+  `heavylong` profile (32 vCPU, up to 8 h, `flow/toolchain.json` `batch`), so a
+  route is cut off by neither a builder step's time limit nor the heavy
+  profile's two hours. klt is the same pin (installed into the job's venv);
+  OpenROAD is the image's own build (`.batch.openroad`), checked by `run.sh`.
+  The job declares the record directory and the OpenROAD stage logs as outputs,
+  so a run the job timeout cuts off still returns every line OpenROAD printed.
+  `submit` writes `records/ID/batch-submit.json` (group, job id, commit,
+  request digest); `./layout/batch.sh collect --record ID [--wait S]` reads
+  it back, collects the shard and copies its files into `records/ID/`. A
+  dispatch worker never runs the route itself: `run.sh` on a host lane is for
+  short stages (`target_stage` probes), not for the full route.
 - `sta/`: standalone **pre-route** STA reads of the committed netlist
   (netlist mode, no DEF — `geometry_source: "netlist_estimate"`). `sta/run.sh`
   runs the pinned `klt sta` at the tt, ss and ff standard-cell corners, plus a
