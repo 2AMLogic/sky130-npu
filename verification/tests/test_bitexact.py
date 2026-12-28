@@ -31,7 +31,7 @@ RANDOM_RUNS = int(os.environ.get("NPU_RANDOM_RUNS", "8"))
 # instance to read a localparam from. The runner flags those runs with
 # ``NPU_NETLIST=1``, and the seam check below -- which needs exactly that
 # read -- skips itself there (cocotb records the skip in the results XML and
-# the ledger excludes skipped cases, so a gate-level run counts 15, not 16).
+# the ledger excludes skipped cases).
 GATE_LEVEL = os.environ.get("NPU_NETLIST") == "1"
 print(f"NPU_SEED={SEED}")
 nb.record_result("seed", SEED)
@@ -362,6 +362,49 @@ async def check_tile(bench, lay, a, b, bias, mult, shift, relu, what):
     got = [[nb.to_s8(raw[r * n + c]) for c in range(n)] for r in range(n)]
     _, want = gemm_int8(a, b, bias, mult, shift, relu)
     check(got, want, what)
+
+
+@cocotb.test(skip=nb.array_n() != 4)
+@cocotb.parametrize(shared=("A", "B"), side=("below", "above"))
+async def test_shared_bank_boundary(dut, shared, side):
+    """At N=4, moving an adjacent result one word into either operand is illegal."""
+    bench = await setup(dut)
+    n, k = bench.n, 3
+    a_bank, b_bank = (1, 0) if shared == "A" else (0, 1)
+    a_off, b_off = 0x44, 0x80  # A starts on an odd word
+    operand_off = a_off if shared == "A" else b_off
+    if side == "below":
+        adjacent = operand_off - n * n
+        overlap = adjacent + 4
+    else:
+        adjacent = operand_off + k * n
+        overlap = adjacent - 4
+    lay = dict(a_bank=a_bank, b_bank=b_bank, out_bank=1, a_off=a_off, b_off=b_off)
+
+    # B copies the three distinct A columns into the result and sums them
+    # in the fourth column. A shifted or swapped k-vector stays observable.
+    a = [[r * k + i - 6 for i in range(k)] for r in range(n)]
+    b = [[1, 0, 0, 1], [0, 1, 0, 1], [0, 0, 1, 1]]
+    bias = [0] * n
+    await bench.set_bias(bias)
+    await bench.store_bytes(a_bank, a_off - 4, b"\xa5" * 4 + pack_a(a, n))
+    await bench.store_bytes(b_bank, b_off, pack_b(b, n))
+    await bench.store_bytes(lay["out_bank"], adjacent, b"\xa5" * (n * n))
+
+    await bench.configure(k, mult=1, shift=0, relu=0, out_off=overlap, **lay)
+    regions = [(a_bank, a_off, k * n), (b_bank, b_off, k * n),
+               (lay["out_bank"], overlap, n * n)]
+    before = [await bench.load_bytes(*region) for region in regions]
+    await bench.start()
+    st = await bench.wait_done()
+    assert st & nb.ST_ERR and not st & nb.ST_DONE, f"overlap {side} {shared}: STATUS={st:#x}"
+    assert (st >> 8) & 0xF == 3, f"overlap {side} {shared}: STATUS={st:#x}, want ERR_CODE=3"
+    for region, original in zip(regions, before):
+        assert await bench.load_bytes(*region) == original, f"rejected START changed {region}"
+
+    lay["out_off"] = adjacent
+    await bench.run_tile(k, mult=1, shift=0, relu=0, lay=lay)
+    await check_tile(bench, lay, a, b, bias, 1, 0, 0, f"result {side} {shared}")
 
 
 async def assert_busy(bench, what):
