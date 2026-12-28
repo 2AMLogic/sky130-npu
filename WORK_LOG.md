@@ -9,8 +9,22 @@ triage agent; entries are grouped by date, newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-28
+
+- **PR #271**: test(verification): make test_k_extremes outputs depend on the accumulation
+- **PR #263**: feat(layout): power the SRAM macros on klt 0.10.14 and run the route on Spot
+- **PR #262**: fix(verification): let check_mutation_gl.sh take another netlist's models and defines (#261)
+- **Issue #269** (closed): test_k_extremes: the bias hides the accumulation it is meant to check
+- **Issue #261** (closed): check_mutation_gl.sh: cell and macro model files are hard-coded, so it cannot check another netlist
+
 ### 2026-12-25
 
+- **PR #257**: docs(sram): DRC/LVS baseline for the pinned 4 KB SRAM macro
+- **PR #258**: Test loading the next tile while the array computes
+- **PR #259**: docs(roadmap): record both December 24 runs as spent; no routing run is authorized
+- **Issue #250** (closed): Record a standalone DRC and LVS baseline for the pinned 4 KB SRAM macro
+- **Issue #252** (closed): Test loading the next tile while the array computes: the suite never overlaps host fill and compute
+- **Issue #253** (closed): ROADMAP says a routing run is in flight and authorized; both December 24 runs are recorded and spent
 - **PR #255**: Time the netlist at tt/ss/ff and explain the paths that miss 20 ns
 - **Issue #251** (closed): Time the current netlist at the slow corner and explain the control-to-array and control-to-requantizer paths that miss 20 ns
 
