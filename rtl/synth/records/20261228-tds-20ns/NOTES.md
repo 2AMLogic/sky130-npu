@@ -139,11 +139,12 @@ with OpenROAD's own export, which lost the same aliases, so they pass.
 Filed as [klayout-tools#11770](https://github.com/2AMLogic/klayout-tools/issues/11770).
 
 The netlist this record times and verifies is therefore
-**`repair/npu_top_preplacement.aliasfix.v`** (`9cfcd7df...`): the export byte
-for byte with those two `assign`s added before the final `endmodule`,
-written by `repair-alias.sh` (which refuses a result with an undriven bit or
-a different hash). Committed gzip (`gzip -9n`), as the two 16 MB exports are;
-the sha256s are of the uncompressed text. The repair itself was sound; the
+**`repair/npu_top_preplacement.aliasfix.v.gz`** (`9cfcd7df...` for the text,
+`gzip -dc`): the export byte for byte with those two `assign`s added before
+the final `endmodule`, written by `repair-alias.sh` from the committed export
+(which refuses a result with an undriven bit or a different hash). All three
+flat netlists are committed gzip (`gzip -9n`, about 1.1 MB each); the sha256s
+are of the uncompressed text. The repair itself was sound; the
 alias loss is in the flattening.
 
 ### `adders`: what `arithmetic.adders` does, and the workaround it needed
@@ -169,9 +170,10 @@ with `-nowb` as a blackbox, and accepts the `-lib` re-read in the mapping
 script, so the macro instance survives as one cell (`cells_without_area`
 names it, as in every record).
 
-`acc_clr` gets worse on this variant because the clear fanout is larger
-(`nor4_1` on 0.72 pF at ss against 0.66 pF): the PE accumulators are 32-bit
-adds too, and the prefix form puts more gate on each clear input.
+`acc_clr` gets worse on this variant: the same `nor4_1` drives 0.72 pF at ss
+against 0.66 pF. Its sinks are the PE accumulators' clear, and those
+accumulators are 32-bit adds that took the prefix form too; the cause was not
+traced further.
 
 ## Area, one method
 
@@ -201,8 +203,8 @@ Liberty and the macro's blackbox declaration, `timeout_s: 600`
 
 | Netlist | `klt equiv` | Gate-level suite (`gl/`) | Negative control |
 |---|---|---|---|
-| target | **inconclusive**: stage 1 (`equiv_make` / `equiv_induct`) killed at 600 s; register-transition check `unsupported` (`check -assert`: 512 macro-output wires with no driver, the declared blackbox) | **run in flight** at this commit; its record is added when it ends | caught (`gl/target/mutation.log`) |
-| repair (aliasfix) | **inconclusive**: same two diagnostics as target (`flatten_separator: "/"` on both sides, the gate read flat) | **run in flight** at this commit; its record is added when it ends | caught (`gl/repair/mutation.log`) |
+| target | **inconclusive**: stage 1 (`equiv_make` / `equiv_induct`) killed at 600 s; register-transition check `unsupported` (`check -assert`: 512 macro-output wires with no driver, the declared blackbox) | **pass**: 15 passed, 0 failed, 1 skipped (the seam check, by design), 3 246 095 ns in 5 709 s | caught (`gl/target/mutation.log`) |
+| repair (aliasfix) | **inconclusive**: same two diagnostics as target (`flatten_separator: "/"` on both sides, the gate read flat) | **pass**: 15 passed, 0 failed, 1 skipped (the seam check, by design), 3 246 095 ns in 7 109 s | caught (`gl/repair/mutation.log`) |
 | adders | **inconclusive**: same two diagnostics as target | **run in flight** at this commit; its record is added when it ends | caught (`gl/adders/mutation.log`) |
 
 No netlist is **proven** equivalent: the proof stops at the hard macro (no
@@ -218,6 +220,12 @@ each netlist inverted the one driver of `npu_requant.out_word[0]` and the
 suite caught it every time (`row 0 col 0 got 18 want 19`); it needed the flat
 form for the repair netlist, which it now takes (`rq_word[0]` in `npu_top`).
 
+The two finished runs took 95 and 118 minutes on this shared host (568 and
+455 simulated ns per second; the committed record's 43 minutes was taken at
+1 140). The repair record's `sources` names
+`repair/npu_top_preplacement.aliasfix.v`: the text of the committed `.gz`,
+the same `source_sha256`.
+
 ## What was and was not tried
 
 Tried: `constraints.clock_period_ns: 20.0` (all three);
@@ -226,11 +234,11 @@ Tried: `constraints.clock_period_ns: 20.0` (all three);
 
 Not tried: `arithmetic.adders: "auto"` (six full trial mappings) and the
 other four architectures; **`arithmetic` together with `preplacement_repair`**
-(the two remedies this record points at); `max_fanout` other than 16;
+(the two remedies this record points at: #278); `max_fanout` other than 16;
 `synthesis.abc_script` (a delay-oriented `map`); `--restructure-timing`
 (needs the native `sta` extension, not in the published package);
-`constraints.dont_use`, `constraints.abc_constr`, `synthesis.memory_nordff`,
-`yosys -nordff`; a klt 0.10.14 control with a null target (above); a formal
+`constraints.dont_use`, `constraints.abc_constr`, `synthesis.memory_nordff`;
+a klt 0.10.14 control with a null target (above); a formal
 proof per module (the macro-free `npu_requant`, `npu_ctrl`, `npu_host`,
 `npu_array` would pair by name, and would still leave the top unproven).
 
@@ -269,3 +277,4 @@ proof per module (the macro-free `npu_requant`, `npu_ctrl`, `npu_host`,
 Tool gaps filed from this record, described for the tool:
 klayout-tools#11766 (`arithmetic` probe ignores `macros`),
 klayout-tools#11770 (`preplacement_repair` export drops port aliases).
+Next step filed from it: #278 (the two options together).
