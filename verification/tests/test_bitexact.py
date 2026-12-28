@@ -7,7 +7,8 @@ Utilization is recorded per workload, labelled ``simulated``.
 
 Env: ``ARRAY_N`` (4 or 8, set by the runner), ``NPU_SEED`` (random-test seed,
 printed and recorded), ``NPU_RANDOM_RUNS`` (random GEMM count, default 8),
-``NPU_NETLIST`` (``1`` on a netlist run: the RTL-only seam check below skips).
+``NPU_NETLIST`` (``1`` on a netlist run: the RTL-only tests below, the requantizer
+seam check and the status-precedence tests, skip).
 """
 
 import os
@@ -16,7 +17,7 @@ import sys
 from pathlib import Path
 
 import cocotb
-from cocotb.triggers import ClockCycles, FallingEdge, RisingEdge
+from cocotb.triggers import ClockCycles, FallingEdge, RisingEdge, Timer
 from cocotb.utils import get_sim_time
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -29,9 +30,11 @@ SEED = int(os.environ.get("NPU_SEED", random.SystemRandom().getrandbits(32)))
 RANDOM_RUNS = int(os.environ.get("NPU_RANDOM_RUNS", "8"))
 # The gate-level run synthesizes the hierarchy away: there is no ``u_ctrl``
 # instance to read a localparam from. The runner flags those runs with
-# ``NPU_NETLIST=1``, and the seam check below -- which needs exactly that
-# read -- skips itself there (cocotb records the skip in the results XML and
-# the ledger excludes skipped cases, so a gate-level run counts 15, not 16).
+# ``NPU_NETLIST=1``, and the tests that read the behavioral hierarchy -- the
+# seam check below (``u_ctrl.REQ_LAT``) and the status-precedence tests (``done_set``
+# and ``u_ctrl``'s state) -- skip themselves there (cocotb records the skip in the
+# results XML and the ledger excludes skipped cases, so a gate-level run counts 15,
+# not 19).
 GATE_LEVEL = os.environ.get("NPU_NETLIST") == "1"
 print(f"NPU_SEED={SEED}")
 nb.record_result("seed", SEED)
@@ -336,12 +339,13 @@ async def test_bank_window_does_not_alias_bias(dut):
 # They use nb.write_err / nb.read_err, which expect ERR rather than raising on it.
 
 
-async def load_tile(bench, rng, k, mult, shift, relu=0):
+async def load_tile(bench, rng, k, mult, shift, relu=0, lay=None):
     """Store one random A/B tile plus bias and configure it; return the inputs.
 
     Leaves the block configured and idle, so the caller issues its own CTRL
     write (``bench.start()`` or a raw value when other CTRL bits matter).
-    Returns ``(a, b, bias, lay)`` with ``lay`` the bank plan actually used.
+    Returns ``(a, b, bias, lay)`` with ``lay`` the bank plan used: the caller's
+    (``lay``) or ``bench.layout(k)``.
     """
     n = bench.n
     a = [[rng.randint(-128, 127) for _ in range(k)] for _ in range(n)]
@@ -350,7 +354,7 @@ async def load_tile(bench, rng, k, mult, shift, relu=0):
     await bench.store_bytes(0, 0, pack_a(a, n))
     await bench.store_bytes(1, 0, pack_b(b, n))
     await bench.set_bias(bias)
-    lay = bench.layout(k)
+    lay = lay or bench.layout(k)
     await bench.configure(k, mult=mult, shift=shift, relu=relu, **lay)
     return a, b, bias, lay
 
@@ -569,6 +573,216 @@ async def test_irq_level_and_gate(dut):
 
     await check_tile(bench, lay, a, b, bias, mult, shift, 0,
                      "tile run through the irq checks")
+
+
+# ---------------------------------------------------------- status event precedence
+# Issue #265. done_set is a one-cycle pulse, and the host register file samples
+# it at the rising edge that ends the cycle it is high in. A bus write accepted
+# at that same edge takes effect together with it, and the precedence is
+#
+#   SOFT_RESET, or the clear that comes with a valid START   over   DONE arriving
+#   DONE arriving                                            over   a STATUS RW1C write
+#
+# so a reset or a new operation never shows the previous tile's completion, and
+# a RW1C write only ever clears what STATUS already held: the completion that
+# arrives with it is kept, because the host cannot have seen it yet.
+#
+# start and soft_reset are registered in npu_host, so a CTRL write accepted in
+# the last TAIL cycle puts its pulse in the cycle done_set is sampled -- where
+# the controller is already idle, so that START is valid. Each test parks on
+# falling edges, where every signal holds the value the next rising edge will
+# sample, until the cycle it needs is running, issues the write through
+# Bench.write_now so that edge accepts it, and asserts the two events coincided
+# before judging STATUS. RTL-only: a netlist has no done_set or u_ctrl to
+# observe (see GATE_LEVEL above).
+
+# K = 1, both operands at offset 0, result at offset 64 of bank 0: legal at
+# ARRAY_N = 4 (two banks) and at 8, and the shortest tile there is.
+STATUS_LAY = dict(a_bank=0, b_bank=1, out_bank=0, a_off=0, b_off=0, out_off=64)
+
+
+def bit(sig):
+    return int(sig.value)
+
+
+async def park_until(dut, cond, what, limit=20000):
+    """Park on falling edges until ``cond()`` holds; return at that edge.
+
+    What ``cond`` reads there is what the next rising edge samples, so a
+    ``Bench.write_now`` issued right after the return is accepted by exactly
+    that edge.
+    """
+    for _ in range(limit):
+        await FallingEdge(dut.clk)
+        if cond():
+            return
+    raise TimeoutError(f"{what}: never observed")
+
+
+async def irq_level(dut):
+    """``irq`` with the outputs settled, as ``Bench._xfer`` reads ACK."""
+    await FallingEdge(dut.clk)
+    return bit(dut.irq)
+
+
+def last_tail_cycle(dut):
+    """The cycle whose rising edge returns the FSM to idle and raises done_set."""
+    ctrl = dut.u_ctrl
+    return (bit(ctrl.state) == int(ctrl.S_TAIL.value)
+            and int(ctrl.cnt.value) == int(ctrl.REQ_LAT.value) - 1)
+
+
+async def start_short_tile(bench):
+    """START the configured K = 1 tile with the irq gate open."""
+    await bench.write(nb.CTRL, nb.CTRL_START | nb.CTRL_IRQ_EN)
+
+
+async def write_on_done_set(bench, adr, dat, what):
+    """Write ``adr`` in the done_set cycle, through the bus, as a host would.
+
+    Returns once the write is ACKed, after asserting -- from the cycle the
+    write is on the bus in, before the edge that takes it -- that the write
+    was a register write there and that done_set was high.
+    """
+    dut = bench.dut
+    await park_until(dut, lambda: bit(dut.done_set), f"{what}: done_set")
+    wr = cocotb.start_soon(bench.write_now(adr, dat))
+    await Timer(1, unit="ns")
+    assert bit(dut.u_host.reg_wr) == 1, f"{what}: the write is not on the bus in the done_set cycle"
+    assert bit(dut.done_set) == 1, f"{what}: done_set is not high in the cycle the write lands in"
+    await wr
+
+
+async def write_ctrl_on_last_tail(bench, dat, pulse, what):
+    """Write CTRL in the last TAIL cycle; assert its pulse meets done_set.
+
+    ``pulse`` is the top-level net the write raises (``dut.soft_reset`` or
+    ``dut.start``). Returns at the falling edge of the done_set cycle, with
+    that edge's rising edge still ahead, after asserting both are high.
+    """
+    dut = bench.dut
+    await park_until(dut, lambda: last_tail_cycle(dut), f"{what}: the last TAIL cycle")
+    await bench.write_now(nb.CTRL, dat)
+    assert bit(pulse) == 1, f"{what}: the CTRL write did not take effect in the done_set cycle"
+    assert bit(dut.done_set) == 1, f"{what}: done_set is not high with the CTRL pulse"
+
+
+@cocotb.test(skip=GATE_LEVEL)
+async def test_done_set_beats_status_w1c(dut):
+    """A STATUS.DONE clear accepted as DONE arrives keeps DONE (issue #265).
+
+    RW1C clears what STATUS held before the write; the completion arriving
+    with it is kept. Losing it hangs a polling driver. Handler variant:
+    ERR_CODE 5 pending from a rejected START, and STATUS = 0x6 on the
+    completion edge keeps DONE while clearing ERR and ERR_CODE. An ordinary
+    clear, not coincident with anything, still clears and drops irq.
+    """
+    bench = await setup(dut)
+    rng = random.Random(SEED ^ 0x2650)
+    a, b, bias, lay = await load_tile(bench, rng, 1, 3, 9, lay=STATUS_LAY)
+
+    await start_short_tile(bench)
+    await write_on_done_set(bench, nb.STATUS, nb.ST_DONE, "a DONE clear against done_set")
+    st = await bench.read(nb.STATUS)
+    assert st == nb.ST_DONE, (
+        f"STATUS={st:#x} after a DONE clear on the done_set edge, want 0x2: "
+        f"the completion was lost")
+    assert await irq_level(dut) == 1, "irq low on a DONE kept through the RW1C write"
+    await bench.write(nb.STATUS, nb.ST_DONE)
+    assert await bench.read(nb.STATUS) == 0, "an ordinary DONE clear did not clear"
+    assert await irq_level(dut) == 0, "irq high after an ordinary DONE clear"
+
+    # The handler case: a START while BUSY is rejected and raises ERR_CODE 5;
+    # the handler clears DONE and ERR in one write as the running tile ends.
+    await start_short_tile(bench)
+    await ClockCycles(dut.clk, 4)
+    st = await bench.read(nb.STATUS)
+    assert st == nb.ST_BUSY, f"STATUS={st:#x} while the K = 1 tile runs, want BUSY alone"
+    await bench.write(nb.CTRL, nb.CTRL_START | nb.CTRL_IRQ_EN)            # rejected
+    st = await bench.read(nb.STATUS)
+    assert st == nb.ST_BUSY | nb.ST_ERR | (5 << 8), \
+        f"START while BUSY: STATUS={st:#x}, want BUSY | ERR | ERR_CODE 5"
+    await write_on_done_set(bench, nb.STATUS, nb.ST_DONE | nb.ST_ERR,
+                            "STATUS = 0x6 against done_set")
+    st = await bench.read(nb.STATUS)
+    assert st == nb.ST_DONE, (
+        f"STATUS={st:#x} after STATUS = 0x6 on the done_set edge, want 0x2: "
+        f"DONE kept, ERR and ERR_CODE cleared")
+    assert await irq_level(dut) == 1, "irq low on the kept DONE"
+    await bench.write(nb.STATUS, nb.ST_DONE)
+    assert await bench.read(nb.STATUS) == 0, "a later ordinary DONE clear did not clear"
+    assert await irq_level(dut) == 0, "irq high after the later DONE clear"
+    await check_tile(bench, lay, a, b, bias, 3, 9, 0,
+                     "tile run through a rejected START and a coincident STATUS write")
+
+
+@cocotb.test(skip=GATE_LEVEL)
+async def test_soft_reset_beats_done_set(dut):
+    """SOFT_RESET taking effect as DONE arrives leaves STATUS 0 (issue #265).
+
+    Reset wins over the completion: no DONE, irq low though the same CTRL
+    write set IRQ_EN, PERF_CYCLES 0, and nothing arrives later for the
+    aborted tile. IRQ_EN really is still set: the next tile raises irq.
+    """
+    bench = await setup(dut)
+    rng = random.Random(SEED ^ 0x2651)
+    a, b, bias, lay = await load_tile(bench, rng, 1, 3, 9, lay=STATUS_LAY)
+
+    await start_short_tile(bench)
+    await write_ctrl_on_last_tail(bench, nb.CTRL_SOFT_RESET | nb.CTRL_IRQ_EN,
+                                  dut.soft_reset, "SOFT_RESET against done_set")
+    st = await bench.read(nb.STATUS)
+    assert st == 0, (
+        f"STATUS={st:#x} after SOFT_RESET on the done_set edge, want 0: "
+        f"the aborted tile's DONE survived the reset")
+    assert await irq_level(dut) == 0, "irq high after SOFT_RESET with IRQ_EN set"
+    assert await bench.read(nb.PERF_CYCLES) == 0, "PERF_CYCLES not cleared by SOFT_RESET"
+
+    # No delayed DONE: outlast a whole K = 1 tile, then some.
+    await ClockCycles(dut.clk, 6 * bench.n + 32)
+    assert await bench.read(nb.STATUS) == 0, "the aborted tile reported STATUS after SOFT_RESET"
+    assert await irq_level(dut) == 0, "irq high after SOFT_RESET with STATUS 0"
+
+    await start_short_tile(bench)
+    st = await bench.wait_done()
+    assert st == nb.ST_DONE, f"tile after SOFT_RESET: STATUS={st:#x}"
+    assert await irq_level(dut) == 1, "irq low on DONE: SOFT_RESET did not keep IRQ_EN set"
+    await bench.write(nb.STATUS, nb.ST_DONE)
+    assert await irq_level(dut) == 0, "irq high after DONE was cleared"
+    await check_tile(bench, lay, a, b, bias, 3, 9, 0,
+                     "tile after SOFT_RESET on the done_set edge")
+
+
+@cocotb.test(skip=GATE_LEVEL)
+async def test_start_beats_done_set(dut):
+    """A valid START accepted as DONE arrives clears that DONE (issue #265).
+
+    This is the back-to-back rule, a new operation clears the previous DONE
+    and ERR, hit one cycle earlier than a polling driver can: the completion
+    must not stand into the new tile as STATUS 0x003 with irq high. The new
+    tile runs its full length and completes normally.
+    """
+    bench = await setup(dut)
+    rng = random.Random(SEED ^ 0x2652)
+    a, b, bias, lay = await load_tile(bench, rng, 1, 3, 9, lay=STATUS_LAY)
+    ref = await bench.run_tile(1, 3, 9, 0, lay)     # PERF_CYCLES of one uninterrupted tile
+
+    await start_short_tile(bench)
+    await write_ctrl_on_last_tail(bench, nb.CTRL_START | nb.CTRL_IRQ_EN,
+                                  dut.start, "START against done_set")
+    st = await bench.read(nb.STATUS)
+    assert st == nb.ST_BUSY, (
+        f"STATUS={st:#x} with START on the done_set edge, want 0x1: "
+        f"the previous tile's DONE outlived its tile")
+    assert await irq_level(dut) == 0, "irq high while the new tile is BUSY and nothing else"
+
+    st = await bench.wait_done()
+    assert st == nb.ST_DONE, f"the new tile: STATUS={st:#x}, want DONE alone"
+    assert await irq_level(dut) == 1, "irq low on the new tile's DONE"
+    assert await bench.read(nb.PERF_CYCLES) == ref, "the new tile did not run its full length"
+    await bench.write(nb.STATUS, nb.ST_DONE)
+    assert await irq_level(dut) == 0, "irq high after DONE was cleared"
+    await check_tile(bench, lay, a, b, bias, 3, 9, 0, "tile STARTed on the done_set edge")
 
 
 # ------------------------------------------------------- host / compute overlap

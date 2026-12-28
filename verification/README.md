@@ -42,8 +42,8 @@ exported to the test as environment variables.
 | `runner.py` | cocotb runner, Icarus, parameter-driven; writes the ledger record |
 | `check-all.sh` | the one gate: the single copy of verification.yml's step commands, one group per CI job — `./verification/check-all.sh [bitexact\|golden\|rtl-elaborate]`, no argument for every group |
 | `requirements.txt` | pinned cocotb |
-| `tests/npu_bench.py` | Wishbone master, bank load/store, tiling, utilization accounting (touches only `npu_top` ports) |
-| `tests/test_bitexact.py` | the four reference workloads, requantization edge vectors, K extremes, back-to-back, reset mid-run, `ERR_CODE` 1..5, constrained random, overlapped fill across ping-pong swaps, bus error on a denied or unmapped access, `CTRL.SOFT_RESET`, the `irq` / `IRQ_EN` gate, the `npu_ctrl`/requantizer latency seam (RTL-only, skips at gate level) |
+| `tests/npu_bench.py` | Wishbone master, bank load/store, tiling, utilization accounting (touches only `npu_top` ports); `write_now` puts a request on the bus at the falling edge the caller is parked on, for a write that must be accepted by a particular rising edge |
+| `tests/test_bitexact.py` | the four reference workloads, requantization edge vectors, K extremes, back-to-back, reset mid-run, `ERR_CODE` 1..5, constrained random, overlapped fill across ping-pong swaps, bus error on a denied or unmapped access, `CTRL.SOFT_RESET`, the `irq` / `IRQ_EN` gate, the `npu_ctrl`/requantizer latency seam (RTL-only, skips at gate level), the `STATUS` event precedence of issue #265 (RTL-only, skips at gate level) |
 | `check_mutation.sh` | corrupts one RTL output bit in a temp copy and passes only if the suite fails |
 | `check_mutation_gl.sh` | the same negative control on a copy of the synthesized netlist (gate-level run; the Sky130 models by default, `GL_MODELS` / `GL_DEFINES` for another netlist) |
 | `golden/` | bit-exact integer golden model and workload generator (spec sections 3, 4, 8) |
@@ -71,6 +71,16 @@ no next-tile write is ACKed while busy (judged from `irq`, so it also works on
 the netlist). Two further back-to-back passes, overlapped and serialized, record
 `U_e2e` for each (spec section 8; cycles from the first operand write to the
 last `DONE`, result read-back excluded), labelled `simulated`.
+
+`test_done_set_beats_status_w1c`, `test_soft_reset_beats_done_set` and
+`test_start_beats_done_set` pin the precedence of `STATUS` events that land on
+one clock edge (spec section 6, decision 0007; issue #265). `done_set` is a
+one-cycle pulse, and each test parks on the falling edge of the cycle it needs
+-- the one `done_set` is high in, or the last TAIL cycle before it -- issues
+its write through `Bench.write_now` so the rising edge that samples `done_set`
+accepts it, and asserts the two events coincided before reading `STATUS` and
+`irq` back over the bus. A `K = 1` tile at both sizes keeps each case short.
+They read `done_set` and `u_ctrl`'s state, so they skip on a netlist.
 
 The random run takes its seed from `NPU_SEED` (drawn fresh if unset), prints it, and the
 runner stores it in the record. Per-workload `U_array` (spec section 8), the
@@ -101,7 +111,9 @@ via `environment.env.NPU_SEED`. The repeat run on that release reproduced all 14
 is the prior envelope it was compared against; wall-clock and log hashes differ
 as expected). Taken before #158's seam check joined the suite; that check runs
 here too (RTL sources, no `NPU_NETLIST` in the request's `env`), as does
-`test_overlapped_fill`, bringing the suite to 16 tests. The command below reads its klt version from
+`test_overlapped_fill`, bringing the suite to 16 tests. The three `STATUS`
+precedence tests of issue #265 run there too (RTL sources, so they do not
+skip), bringing it to 19. The command below reads its klt version from
 `flow/toolchain.json` (the one place the pin lives) with `jq`, so a pin bump
 changes it with no edit here. Run it from the repository root.
 
@@ -211,10 +223,11 @@ What this is, and is not:
   `-P` to Icarus: the netlist has no parameters left.
 - `--netlist` exports `NPU_NETLIST=1` to the tests and records `netlist_sources`,
   because the seam check `test_requant_latency_matches_req_lat` reads
-  `u_ctrl`'s `REQ_LAT` localparam, which the netlist does not carry: it skips
-  itself on this run (a `<skipped>` case in the results XML, which the ledger
-  does not count), so a gate-level run is 15 pass + 1 skip, not 16/16. The RTL
-  run keeps it and its assertions unchanged.
+  `u_ctrl`'s `REQ_LAT` localparam, and the three status-precedence tests
+  (issue #265) read `done_set` and `u_ctrl`'s state, none of which the netlist
+  carries: they skip themselves on this run (a `<skipped>` case in the results
+  XML, which the ledger does not count), so a gate-level run is 15 pass + 4
+  skip, not 19/19. The RTL run keeps them and their assertions unchanged.
 - Do not add the macro's Verilog (`rtl/pdk/sky130/macro/*/*.v`) to this source list; it declares
   the same macro module as the netlist's black box. The netlist already contains the bank
   wrapper.
