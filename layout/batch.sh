@@ -45,8 +45,8 @@ set -uo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${HERE}/.." && pwd)"
-TOOLCHAIN="${REPO_ROOT}/flow/toolchain.json"
 RECORDS="${HERE}/records"
+RECORD_ID=""
 SUBMITTER="${REPO_SCRIPT_SUBMIT:-${HOME}/GitHub/2am/infra/aws/repo-script-submit.py}"
 
 usage() {
@@ -69,7 +69,7 @@ cmd_submit() {
   local issue="" timeout="" commit=""
   while [ $# -gt 0 ]; do
     case "$1" in
-      --record) record_id "$2"; shift 2 ;;
+      --record) record_id "${2:-}"; shift 2 ;;
       --issue) issue="$2"; shift 2 ;;
       --timeout) timeout="$2"; shift 2 ;;
       --commit) commit="$2"; shift 2 ;;
@@ -84,22 +84,30 @@ cmd_submit() {
   # The job archives a commit, so nothing uncommitted can reach it.
   [ -z "$(git -C "${REPO_ROOT}" status --porcelain)" ] || {
     echo "error: working tree is dirty; commit the request and runners first" >&2; exit 2; }
-  local head
-  head="$(git -C "${REPO_ROOT}" rev-parse HEAD)" || exit 2
-  local sha="${commit:-${head}}"
-  git -C "${REPO_ROOT}" cat-file -e "${sha}^{commit}" 2>/dev/null || { echo "error: no commit ${sha}" >&2; exit 2; }
+  local sha archived_record
+  sha="$(git -C "${REPO_ROOT}" rev-parse --verify --end-of-options "${commit:-HEAD}^{commit}")" || exit 2
+  archived_record="$(git -C "${REPO_ROOT}" ls-tree --name-only "${sha}" -- "layout/records/${RECORD_ID}")" || exit 2
+  [ -z "${archived_record}" ] || { echo "error: ${archived_record} already exists in commit ${sha}" >&2; exit 2; }
 
-  local profile klt
-  profile="$(jq -er '.batch.profile' "${TOOLCHAIN}")" || exit 2
-  klt="$(jq -er '.klayout_tools.pypi' "${TOOLCHAIN}")" || exit 2
-  timeout="${timeout:-$(jq -er '.batch.timeout_s // 28800' "${TOOLCHAIN}")}" || exit 2
+  # The job and its receipt must describe the same archived inputs, including
+  # when --commit selects an older request or toolchain.
+  local toolchain profile klt openroad variant request_sha256
+  toolchain="$(git -C "${REPO_ROOT}" show "${sha}:flow/toolchain.json")" || exit 2
+  profile="$(jq -er '.batch.profile' <<< "${toolchain}")" || exit 2
+  klt="$(jq -er '.klayout_tools.pypi' <<< "${toolchain}")" || exit 2
+  openroad="$(jq -er '.batch.openroad' <<< "${toolchain}")" || exit 2
+  if [ -z "${timeout}" ]; then
+    timeout="$(jq -er '.batch.timeout_s // 28800' <<< "${toolchain}")" || exit 2
+  fi
+  variant="$(git -C "${REPO_ROOT}" show "${sha}:flow/pdk.json" | jq -er '.variant')" || exit 2
+  request_sha256="$(git -C "${REPO_ROOT}" show "${sha}:layout/par-request.json" | sha256sum | cut -d' ' -f1)" || exit 2
 
   local out="${HERE}/build/batch/${RECORD_ID}"
   rm -rf "${out}"; mkdir -p "${out}"
   local cmd=("${SUBMITTER}" --source-dir "${REPO_ROOT}" --commit "${sha}"
     --script layout/run-batch.sh --shard "--record ${RECORD_ID}"
     --image-profile "${profile}" --timeout "${timeout}"
-    --pip "${klt}" --needs tool:openroad --needs "pdk:$(jq -er '.variant' "${REPO_ROOT}/flow/pdk.json")"
+    --pip "${klt}" --needs tool:openroad --needs "pdk:${variant}"
     --wait-for-capacity 600 --no-wait --out "${out}")
   local o
   for o in $(outputs); do cmd+=(--output "$o"); done
@@ -119,8 +127,8 @@ cmd_submit() {
   mkdir -p "${dest}"
   jq -n --arg record "${RECORD_ID}" --arg group "${group}" --arg jobs "${jobs% }" \
     --arg commit "${sha}" --arg profile "${profile}" --arg timeout "${timeout}" --arg klt "${klt}" \
-    --arg openroad "$(jq -er '.batch.openroad' "${TOOLCHAIN}")" \
-    --arg request_sha256 "$(sha256sum "${HERE}/par-request.json" | cut -d' ' -f1)" \
+    --arg openroad "${openroad}" \
+    --arg request_sha256 "${request_sha256}" \
     --arg submitted_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --arg exit_code "${rc}" \
     --arg command "${cmd[*]}" \
     '{schema: "sky130-npu.layout.batch-submit/1", record: $record, group: $group, jobs: ($jobs | split(" ")),
@@ -143,7 +151,7 @@ cmd_submit() {
 cmd_launch() {
   while [ $# -gt 0 ]; do
     case "$1" in
-      --record) record_id "$2"; shift 2 ;;
+      --record) record_id "${2:-}"; shift 2 ;;
       *) echo "launch: unknown argument '$1'" >&2; usage ;;
     esac
   done
@@ -175,13 +183,18 @@ cmd_launch() {
   inventory="$(timeout 300 "${fleet}" status --profile "${aws_profile}" 2>&1)" || { echo "refused: fleet status read failed" >&2; exit 1; }
   if grep -q "job=${job}" <<< "${inventory}"; then
     echo "refused: ${job} has an instance in the fleet inventory; let it run and collect" >&2; exit 1; fi
-  # 3. No stored job state that says it started.
-  local state
-  state="$(aws --profile "${aws_profile}" s3 cp "s3://${bucket}/jobs/${job}/status.json" - 2>/dev/null | jq -r '.state // empty' 2>/dev/null)" || state=""
-  case "${state}" in
-    "") echo "checks: capacity refusal on record, no instance, no status record -- ${job} is unlaunched" ;;
-    *) echo "refused: ${job} has status state '${state}'; leave a running shard alone and collect a terminal one" >&2; exit 1 ;;
+  # 3. Only S3's explicit missing-key response proves no status was stored.
+  # Even an empty or unreadable status object is enough to refuse a retry.
+  local status_error
+  if status_error="$(aws --profile "${aws_profile}" s3api get-object --bucket "${bucket}" \
+      --key "jobs/${job}/status.json" /dev/null 2>&1 >/dev/null)"; then
+    echo "refused: ${job} has a stored status.json; collect the shard" >&2; exit 1
+  fi
+  case "${status_error}" in
+    *"An error occurred (NoSuchKey) when calling the GetObject operation:"*) ;;
+    *) echo "refused: could not determine whether ${job} has a status record: ${status_error}" >&2; exit 1 ;;
   esac
+  echo "checks: capacity refusal on record, no instance, no status record -- ${job} is unlaunched"
 
   local cmd=("${fleet}" launch --config "${config}" --image-profile "${profile}" --job "${job}"
     --instances 1 --apply --profile "${aws_profile}" --wait-for-capacity 600)
@@ -200,7 +213,7 @@ cmd_collect() {
   local wait=0 partial=""
   while [ $# -gt 0 ]; do
     case "$1" in
-      --record) record_id "$2"; shift 2 ;;
+      --record) record_id "${2:-}"; shift 2 ;;
       --wait) wait="$2"; shift 2 ;;
       --allow-partial) partial=1; shift ;;
       *) echo "collect: unknown argument '$1'" >&2; usage ;;
@@ -224,26 +237,29 @@ cmd_collect() {
   "${cmd[@]}" 2>&1 | tee "${out}/collect.log"
   local rc="${PIPESTATUS[0]}"
 
-  local dest="${RECORDS}/${RECORD_ID}" shard="" files="" raw=""
+  local dest="${RECORDS}/${RECORD_ID}" shard files raw name
   for shard in "${out}"/s[0-9][0-9]; do
-    [ -d "${shard}/files" ] || continue
+    [ -d "${shard}" ] || continue
     files="${shard}/files"
     # What layout/run.sh wrote on the instance, at its committed path.
     if [ -d "${files}/layout/records/${RECORD_ID}" ]; then
-      cp -n "${files}/layout/records/${RECORD_ID}/." "${dest}/" || exit 2
+      cp -Rn "${files}/layout/records/${RECORD_ID}/." "${dest}/" || exit 2
     fi
     # The raw stage logs, when the record carries none: a run the job's
     # timeout cut off never reached layout/run.sh's own recording.
     raw="${files}/layout/build/.klt/place-and-route/openroad-logs"
     if [ -d "${raw}" ] && ! ls "${dest}"/*.log.gz >/dev/null 2>&1; then
       mkdir -p "${dest}/openroad-logs"
-      cp -n "${raw}/." "${dest}/openroad-logs/" || exit 2
+      cp -Rn "${raw}/." "${dest}/openroad-logs/" || exit 2
     fi
-    [ ! -f "${shard}/run.json" ] || cp "${shard}/run.json" "${dest}/batch-run.json"
-    [ ! -f "${shard}/harness.log" ] || cp "${shard}/harness.log" "${dest}/batch-harness.log"
-    [ ! -f "${shard}/status.json" ] || cp "${shard}/status.json" "${dest}/batch-status.json"
+    for name in run.json harness.log status.json; do
+      [ -f "${shard}/${name}" ] || continue
+      cp "${shard}/${name}" "${dest}/batch-${name}" || exit 2
+    done
   done
-  cp "${out}/group.json" "${dest}/batch-group.json" 2>/dev/null
+  if [ -f "${out}/group.json" ]; then
+    cp "${out}/group.json" "${dest}/batch-group.json" || exit 2
+  fi
   echo "collected -> layout/records/${RECORD_ID}/ (collect exit ${rc})"
   exit "${rc}"
 }

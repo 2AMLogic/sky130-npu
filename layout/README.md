@@ -46,6 +46,8 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   short stages (`target_stage` probes), not for the full route, and it runs
   OpenROAD on at most `LAYOUT_HOST_THREADS` threads (default 2) whatever the
   request's `threads` says; the batch lane takes the request's own count.
+  Run `python3 layout/test_batch.py` to check submission, relaunch and collection
+  against local fixtures.
 - `sta/`: standalone **pre-route** STA reads of the committed netlist
   (netlist mode, no DEF — `geometry_source: "netlist_estimate"`). `sta/run.sh`
   runs the pinned `klt sta` at the tt, ss and ff standard-cell corners, plus a
