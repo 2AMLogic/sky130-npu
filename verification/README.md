@@ -43,7 +43,8 @@ exported to the test as environment variables.
 | `check-all.sh` | the one gate: the single copy of verification.yml's step commands, one group per CI job — `./verification/check-all.sh [bitexact\|golden\|rtl-elaborate]`, no argument for every group |
 | `requirements.txt` | pinned cocotb |
 | `tests/npu_bench.py` | Wishbone master, bank load/store, tiling, utilization accounting (touches only `npu_top` ports) |
-| `tests/test_bitexact.py` | the four reference workloads, requantization edge vectors, K extremes, back-to-back, reset mid-run, `ERR_CODE` 1..5, constrained random, overlapped fill across ping-pong swaps, bus error on a denied or unmapped access, `CTRL.SOFT_RESET`, the `irq` / `IRQ_EN` gate, the `npu_ctrl`/requantizer latency seam (RTL-only, skips at gate level) |
+| `tests/test_bitexact.py` | the four reference workloads, requantization edge vectors, K extremes, back-to-back, reset mid-run, `ERR_CODE` 1..5, constrained random, overlapped fill across ping-pong swaps, bus error on a denied or unmapped access, `CTRL.SOFT_RESET`, the `irq` / `IRQ_EN` gate, the `npu_ctrl`/requantizer latency seam (RTL-only, skips at gate level), partial-`SEL` writes to bank windows, registers, `CTRL` and `STATUS` |
+| `tests/test_sram_bank.py` | read data of `npu_sram_bank` holds until the next enabled read, on both ports; run by `check-all.sh` on the behavioral body and on the `NPU_SRAM_MACRO` wrapper over the macro's Verilog model (RTL only, not part of the gate-level run) |
 | `check_mutation.sh` | corrupts one RTL output bit in a temp copy and passes only if the suite fails |
 | `check_mutation_gl.sh` | the same negative control on a copy of the synthesized netlist (gate-level run; the Sky130 models by default, `GL_MODELS` / `GL_DEFINES` for another netlist) |
 | `golden/` | bit-exact integer golden model and workload generator (spec sections 3, 4, 8) |

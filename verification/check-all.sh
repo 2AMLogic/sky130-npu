@@ -29,14 +29,16 @@
 #     2. unittest test_source_list.py
 #     3. runner.py --param ARRAY_N=8   (EXPECT_ICARUS=13.0)
 #     4. runner.py --param ARRAY_N=4   (EXPECT_ICARUS=13.0)
-#     5. check_mutation.sh 8
-#     6. check_mutation.sh 4
+#     5. runner.py npu_sram_bank, behavioral body   (EXPECT_ICARUS=13.0)
+#     6. runner.py npu_sram_bank, macro wrapper     (EXPECT_ICARUS=13.0)
+#     7. check_mutation.sh 8
+#     8. check_mutation.sh 4
 #   golden:
-#     7. check_workflows.py            (uv run --with pyyaml==6.0.3)
-#     8. unittest test_golden.py
+#     9. check_workflows.py            (uv run --with pyyaml==6.0.3)
+#    10. unittest test_golden.py
 #   rtl-elaborate:
-#     9. rtl/check.sh
-#    10. unittest test_relocated_layout.py  (python3 -I)
+#    11. rtl/check.sh
+#    12. unittest test_relocated_layout.py  (python3 -I)
 #
 # verification/check_mutation_gl.sh is deliberately absent: it is PDK-specific
 # and not part of the workflow. Every step runs even after an earlier failure
@@ -110,6 +112,23 @@ if [ "${WANT_BITEXACT}" = 1 ]; then
 
   step "runner.py --param ARRAY_N=4" \
     env EXPECT_ICARUS=13.0 "${PY}" verification/runner.py --param ARRAY_N=4
+
+  # npu_sram_bank on its own ports (read hold), both bodies of the wrapper.
+  REPO_ROOT="${REPO}"
+  . "${REPO}/rtl/sources.sh"
+  npu_seam_dirs
+  BANK="$(npu_seam_file "${PDK_DIR}")"
+  MACRO=sky130_sram_4kbyte_1rw1r_32x1024_8
+  BANK_RUN=(env EXPECT_ICARUS=13.0 "${PY}" verification/runner.py
+    --toplevel npu_sram_bank --test-module test_sram_bank
+    --param DEPTH_WORDS=1024)
+
+  step "runner.py npu_sram_bank (behavioral)" \
+    "${BANK_RUN[@]}" --sources "${BANK}"
+
+  step "runner.py npu_sram_bank (macro wrapper)" \
+    "${BANK_RUN[@]}" --sources "${BANK}" "${PDK_DIR}/macro/${MACRO}/${MACRO}.v" \
+    --define NPU_SRAM_MACRO
 
   step "check_mutation.sh 8" "${HERE}/check_mutation.sh" 8
   step "check_mutation.sh 4" "${HERE}/check_mutation.sh" 4
