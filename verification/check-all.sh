@@ -116,7 +116,7 @@ if [ "${WANT_BITEXACT}" = 1 ]; then
   step "check_mutation.sh 4" "${HERE}/check_mutation.sh" 4
 
   # The bank on its own: read data held between reads (the seam file only).
-  SEAM="$(. "${REPO}/rtl/sources.sh"; REPO_ROOT="${REPO}"; npu_seam_dirs; npu_seam_file "${PDK_DIR}")"
+  SEAM="$(REPO_ROOT="${REPO}"; . "${REPO}/rtl/sources.sh"; npu_seam_dirs; npu_seam_file "${PDK_DIR}")"
   step "runner.py test_sram_bank" \
     env EXPECT_ICARUS=13.0 "${PY}" verification/runner.py --toplevel npu_sram_bank \
       --sources "${SEAM}" --param DEPTH_WORDS=1024 --test-module test_sram_bank
