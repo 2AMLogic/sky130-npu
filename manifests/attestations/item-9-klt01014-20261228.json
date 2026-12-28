@@ -52,7 +52,7 @@
         "role": "testbench",
         "path": "verification/tests/test_bitexact.py",
         "passed": true,
-        "content_hash": "sha256:d2e49120606641d4d7765226bf95ac10825c50b71aac632a2242ac6a26173d02"
+        "content_hash": "sha256:d8e54629756aead42ce286042b5962ec1426207965e290b0bd23777f0317fdc2"
       },
       {
         "check": "present",
