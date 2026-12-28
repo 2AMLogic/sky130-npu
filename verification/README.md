@@ -60,6 +60,13 @@ load each tile through the Wishbone bank windows, run it and read it back
 access rules are exercised while a tile runs (a denied access answers `ERR` and
 leaves the bank unwritten, a permitted one completes).
 
+The register tests read back complementary patterns in every writable field,
+check every BIAS entry after each individual write, and read the register map
+after resetting a configured block. At both array sizes the suite checks that
+each high offset bit raises `ERR_CODE` 2 with all banks intact, and that a
+register or bank write with `STB` high and `CYC` low gets no response and
+preserves the addressed word.
+
 `test_overlapped_fill` covers host/compute overlap (spec section 2): four tiles
 with different data, where tile t+1 is written while tile t computes and the
 fill finishes after `DONE`. At `ARRAY_N = 8` A alternates between banks 0/1, B
@@ -101,7 +108,7 @@ via `environment.env.NPU_SEED`. The repeat run on that release reproduced all 14
 is the prior envelope it was compared against; wall-clock and log hashes differ
 as expected). Taken before #158's seam check joined the suite; that check runs
 here too (RTL sources, no `NPU_NETLIST` in the request's `env`), as does
-`test_overlapped_fill`, bringing the suite to 16 tests. The command below reads its klt version from
+`test_overlapped_fill` and the host register tests. The command below reads its klt version from
 `flow/toolchain.json` (the one place the pin lives) with `jq`, so a pin bump
 changes it with no edit here. Run it from the repository root.
 
@@ -213,8 +220,7 @@ What this is, and is not:
   because the seam check `test_requant_latency_matches_req_lat` reads
   `u_ctrl`'s `REQ_LAT` localparam, which the netlist does not carry: it skips
   itself on this run (a `<skipped>` case in the results XML, which the ledger
-  does not count), so a gate-level run is 15 pass + 1 skip, not 16/16. The RTL
-  run keeps it and its assertions unchanged.
+  does not count). The RTL run executes the seam check.
 - Do not add the macro's Verilog (`rtl/pdk/sky130/macro/*/*.v`) to this source list; it declares
   the same macro module as the netlist's black box. The netlist already contains the bank
   wrapper.
