@@ -43,7 +43,9 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   request digest); `./layout/batch.sh collect --record ID [--wait S]` reads
   it back, collects the shard and copies its files into `records/ID/`. A
   dispatch worker never runs the route itself: `run.sh` on a host lane is for
-  short stages (`target_stage` probes), not for the full route.
+  short stages (`target_stage` probes), not for the full route, and it runs
+  OpenROAD on at most `LAYOUT_HOST_THREADS` threads (default 2) whatever the
+  request's `threads` says; the batch lane takes the request's own count.
 - `sta/`: standalone **pre-route** STA reads of the committed netlist
   (netlist mode, no DEF — `geometry_source: "netlist_estimate"`). `sta/run.sh`
   runs the pinned `klt sta` at the tt, ss and ff standard-cell corners, plus a

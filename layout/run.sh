@@ -61,8 +61,15 @@ gzip -dc "${MACRO_DIR}/${MACRO}.gds.gz" > "${OUT}/inputs/macro.gds"
 cp "${HERE}/par-request.json" "${OUT}/par-request.json"
 cd "${OUT}"
 
+# A host lane is a shared dispatch worker, so it runs OpenROAD on at most
+# LAYOUT_HOST_THREADS threads (default 2) whatever the request says: the host
+# lane is for short stages, and the request's own `threads` is the batch
+# lane's. The response's stages[].threads records what ran.
+THREAD_ARGS=()
+[ "${FLOW_LANE:-local}" = "batch" ] || THREAD_ARGS=(--threads "${LAYOUT_HOST_THREADS:-2}")
+
 echo "== klt place-and-route =="
-klt place-and-route par-request.json --backend local --pdk "${PDK_VARIANT}" --format json > par.json 2> par.err
+klt place-and-route par-request.json --backend local --pdk "${PDK_VARIANT}" ${THREAD_ARGS[@]+"${THREAD_ARGS[@]}"} --format json > par.json 2> par.err
 GDS="$(jq -r '.gds_path // empty' par.json 2>/dev/null)"
 DEF="$(jq -r '.def_path // empty' par.json 2>/dev/null)"
 VLOG="$(jq -r '.verilog_path // empty' par.json 2>/dev/null)"
