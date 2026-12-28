@@ -156,4 +156,18 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   record's float model cannot decide a pin whose edge lies on a track.
   `layout/par-request.json` now holds these origins and `threads: 2`.
 
+- The [macro-power run on Spot](records/20261228-spot-macro-supply/NOTES.md)
+  is the first under the operator ruling of 2026-12-28 on #43 (attempts run
+  on Spot until the wiring completes). klt 0.10.14 ties each macro's
+  `vccd1`/`vssd1` to `VDD`/`VSS` and fails the floorplan stage if any supply
+  pin is left off a net; a 2.0 µm `macros[].halo` gives `pdngen` a macro grid
+  whose met4-to-met5 stacks reach the rings (the record's `host-probe/` shows
+  every ring touched on the DEF written at `place`, and why `pg_pin_stubs`
+  cannot reach the inner one); `macros[].require_pins_on_track` holds the
+  origins to the routing grid; `route_layer_adjustments` 0.2 and clock nets
+  on met3 to met5 are the sky130hd platform's routing settings, absent from
+  every earlier record; 32 threads. It ran as one `repo-script` job on the
+  `heavylong` profile with OpenROAD `26Q4-1310-g98c6045c72`, the image's
+  build. `layout/par-request.json` now holds this request.
+
 Liberty for the macros is TT-only analytical (`reuse.lock.json`).
