@@ -118,17 +118,20 @@ if [ "${WANT_BITEXACT}" = 1 ]; then
   . "${REPO}/rtl/sources.sh"
   npu_seam_dirs
   BANK="$(npu_seam_file "${PDK_DIR}")"
-  MACRO=sky130_sram_4kbyte_1rw1r_32x1024_8
   BANK_RUN=(env EXPECT_ICARUS=13.0 "${PY}" verification/runner.py
     --toplevel npu_sram_bank --test-module test_sram_bank
     --param DEPTH_WORDS=1024)
 
+  check_bank_macro() {
+    local model
+    model="$(npu_macro_model "${PDK_DIR}")" || return 1
+    "${BANK_RUN[@]}" --sources "${BANK}" "${model}" --define NPU_SRAM_MACRO
+  }
+
   step "runner.py npu_sram_bank (behavioral)" \
     "${BANK_RUN[@]}" --sources "${BANK}"
 
-  step "runner.py npu_sram_bank (macro wrapper)" \
-    "${BANK_RUN[@]}" --sources "${BANK}" "${PDK_DIR}/macro/${MACRO}/${MACRO}.v" \
-    --define NPU_SRAM_MACRO
+  step "runner.py npu_sram_bank (macro wrapper)" check_bank_macro
 
   step "check_mutation.sh 8" "${HERE}/check_mutation.sh" 8
   step "check_mutation.sh 4" "${HERE}/check_mutation.sh" 4

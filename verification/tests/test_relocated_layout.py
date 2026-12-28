@@ -1,9 +1,8 @@
 """The harness finds the RTL through NPU_RTL_DIR / NPU_PDK_DIR, not fixed paths.
 
 Copies the RTL into a layout that matches neither default (a ``common/``
-directory and an unrelated, non-nested seam directory), then runs
-``rtl/check.sh`` against it. A wrong variable must fail, so the pass is not the
-defaults answering by accident.
+directory and an unrelated, non-nested seam directory with a renamed SRAM
+model), then runs ``rtl/check.sh`` against it.
 """
 
 import os
@@ -29,9 +28,15 @@ class RelocatedLayout(unittest.TestCase):
         self.seam.mkdir(parents=True)
         for f in (REPO / "rtl").glob("*.v"):
             shutil.copy(f, self.common)
-        for f in (REPO / "rtl" / "pdk" / "sky130").glob("*.v"):
-            shutil.copy(f, self.seam)
-        shutil.copytree(REPO / "rtl" / "pdk" / "sky130" / "macro", self.seam / "macro")
+        pdk = REPO / "rtl" / "pdk" / "sky130"
+        source_model, = (pdk / "macro").glob("*/*.v")
+        macro = "alternate_sram"
+        self.model = self.seam / "macro" / macro / f"{macro}.v"
+        self.model.parent.mkdir(parents=True)
+        self.model.write_text(source_model.read_text().replace(source_model.stem, macro))
+        wrapper = pdk / "npu_sram_bank.v"
+        (self.seam / wrapper.name).write_text(
+            wrapper.read_text().replace(source_model.stem, macro))
 
     def run_check(self, rtl, pdk):
         env = {k: v for k, v in os.environ.items()
@@ -53,6 +58,19 @@ class RelocatedLayout(unittest.TestCase):
     def test_missing_seam_fails(self):
         r = self.run_check(self.common, self.tmp / "nope")
         self.assertNotEqual(r.returncode, 0)
+
+    def test_missing_macro_model_fails(self):
+        self.model.unlink()
+        r = self.run_check(self.common, self.seam)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("PASS  ARRAY_N=4", r.stdout)
+        self.assertIn("expected exactly one SRAM Verilog model", r.stderr)
+
+    def test_multiple_macro_models_fail(self):
+        shutil.copy(self.model, self.model.with_name("other.v"))
+        r = self.run_check(self.common, self.seam)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("expected exactly one SRAM Verilog model", r.stderr)
 
 
 if __name__ == "__main__":

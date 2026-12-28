@@ -101,8 +101,9 @@ via `environment.env.NPU_SEED`. The repeat run on that release reproduced all 14
 `test_constrained_random` at `56500.0` (`records/20261114-functional-verification-n8/`
 is the prior envelope it was compared against; wall-clock and log hashes differ
 as expected). Taken before #158's seam check joined the suite; that check runs
-here too (RTL sources, no `NPU_NETLIST` in the request's `env`), as does
-`test_overlapped_fill`, bringing the suite to 16 tests. The command below reads its klt version from
+here too (RTL sources, no `NPU_NETLIST` in the request's `env`), along with
+`test_overlapped_fill` and the three partial-`SEL` cases, bringing the suite
+to 19 tests. The command below reads its klt version from
 `flow/toolchain.json` (the one place the pin lives) with `jq`, so a pin bump
 changes it with no edit here. Run it from the repository root.
 
@@ -214,8 +215,8 @@ What this is, and is not:
   because the seam check `test_requant_latency_matches_req_lat` reads
   `u_ctrl`'s `REQ_LAT` localparam, which the netlist does not carry: it skips
   itself on this run (a `<skipped>` case in the results XML, which the ledger
-  does not count), so a gate-level run is 15 pass + 1 skip, not 16/16. The RTL
-  run keeps it and its assertions unchanged.
+  does not count). The current suite has 18 cases eligible at gate level and
+  one skip. The RTL run executes all 19 cases.
 - Do not add the macro's Verilog (`rtl/pdk/sky130/macro/*/*.v`) to this source list; it declares
   the same macro module as the netlist's black box. The netlist already contains the bank
   wrapper.
@@ -365,23 +366,25 @@ section for its own PDK rather than repointing paths in it.
 
 ## Pointing the harness at another layout
 
-`rtl/check.sh`, `runner.py` and `check_mutation.sh` read two variables, so a
-stamped port edits no script:
+`rtl/check.sh`, `verification/check-all.sh`, `runner.py` and
+`check_mutation.sh` use two directory variables:
 
 - `NPU_RTL_DIR` (default `rtl`): the 7 PDK-independent RTL files.
-- `NPU_PDK_DIR` (default `rtl/pdk/sky130`): `npu_sram_bank.v` and
-  `macro/<macro>/<macro>.v`.
+- `NPU_PDK_DIR` (default `rtl/pdk/sky130`): `npu_sram_bank.v` and one
+  SRAM Verilog model under `macro/*/*.v`. The wrapper instantiates that
+  model when built with `NPU_SRAM_MACRO`. The macro checks fail if the
+  model is missing or the pattern matches multiple files.
 
 Relative values resolve against the repo root; absolute values are used as given.
 The two directories need not be nested. `verification.yml` sets both in its
 workflow-level `env:`, which is the one place a port changes.
-`tests/test_relocated_layout.py` runs `rtl/check.sh` against a relocated copy.
+`tests/test_relocated_layout.py` runs `rtl/check.sh` against a relocated
+copy with a renamed SRAM model.
 
-The rule itself is written once, in `rtl/sources.sh`: the 7 module basenames,
-the seam file's basename, and the resolution above. `rtl/check.sh` and
-`check_mutation.sh` source it, so the three scripts named here still read the
-two variables and no other script gains them (`rtl/synth/synth.sh` takes the
-file set from it but stays cd-relative). `runner.py` builds the same list in
-Python -- a cocotb entry point must not need a shell -- and
+The shell entry points source `rtl/sources.sh` for the 7 module basenames,
+the seam file's basename, and directory resolution. The simulation and
+elaboration gates also use it to locate the macro model.
+`rtl/synth/synth.sh` takes the file set from it and stays cd-relative.
+`runner.py` builds the RTL list in Python and
 `tests/test_source_list.py` asserts the two agree, under the defaults and
 under a relocated layout.

@@ -3,14 +3,14 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 19/19 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 17/17 attestation checks passed (klt signoff --attest)",
   "source": "manifests/inventories/item-9.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 19,
-    "passed_count": 19,
+    "check_count": 17,
+    "passed_count": 17,
     "checks": [
       {
         "check": "present",
@@ -24,7 +24,7 @@
         "role": "testbench",
         "path": "verification/check-all.sh",
         "passed": true,
-        "content_hash": "sha256:70bb652a616992bfe13e728fafdd0f939b85f854a5f777405cb1294ec11f99f3"
+        "content_hash": "sha256:1f87b983cb723a9b437ff6245caa2e093017eb9d0af616cb5cfa3d770ff95563"
       },
       {
         "check": "present",
@@ -52,7 +52,7 @@
         "role": "testbench",
         "path": "verification/tests/test_bitexact.py",
         "passed": true,
-        "content_hash": "sha256:9984433a399f5d73646db61fb78802c0dcac014b6d48c8d15f873a8debcf233f"
+        "content_hash": "sha256:d8e54629756aead42ce286042b5962ec1426207965e290b0bd23777f0317fdc2"
       },
       {
         "check": "present",
@@ -60,13 +60,6 @@
         "path": "verification/tests/test_golden.py",
         "passed": true,
         "content_hash": "sha256:2bf10619e9047fb969eecb0d70cf4b5ddb7711ef26349419bb9df763cab39b83"
-      },
-      {
-        "check": "present",
-        "role": "testbench",
-        "path": "verification/tests/test_sram_bank.py",
-        "passed": true,
-        "content_hash": "sha256:a7c364ddb9c7e63ed9d138ed45e2c111b2dac10118c414f4f8e8d74ebb2d0eca"
       },
       {
         "check": "command",
@@ -130,13 +123,6 @@
         "passed": true
       },
       {
-        "check": "dependency_binding",
-        "role": "testbench",
-        "testbench": "verification/tests/test_sram_bank.py",
-        "declared": 0,
-        "passed": true
-      },
-      {
         "check": "pin",
         "role": "pdk",
         "passed": true,
@@ -155,7 +141,7 @@
         }
       }
     ],
-    "description": "Testbenches shipped: the bit-exact, golden-model and SRAM-bank benches, the mutation check, the runner, the verification gate script (verification/check-all.sh, the single source of the gate's step commands) and the verification workflow that calls it one group per job, with the cold-start run from verification/README.md in a fresh venv."
+    "description": "Testbenches shipped: the bit-exact and golden-model benches, the mutation check, the runner, the verification gate script (verification/check-all.sh, the single source of the gate's step commands) and the verification workflow that calls it one group per job, with the cold-start run from verification/README.md in a fresh venv."
   },
   "provenance": {
     "klt_version": "0.10.14",
@@ -169,7 +155,7 @@
         "path": "manifests/inventories/item-9.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:c2d3eb6c33b6381b4a2cb40d0d12ad9823547fa28c47831d5b6fe1adb0f64e14"
+      "content_hash": "sha256:f83595ccd6d166353fca78addcb6d05e4b210bdedb45fd05532838244e1b6b26"
     }
   }
 }

@@ -18,6 +18,7 @@
 #   npu_seam_dirs        sets RTL_DIR and PDK_DIR from NPU_RTL_DIR / NPU_PDK_DIR
 #   npu_rtl_files [DIR]  one `DIR/<module>.v` per line
 #   npu_seam_file [DIR]  `DIR/<bank>.v`
+#   npu_macro_model DIR  the unique SRAM Verilog model under `DIR/macro/*/*.v`
 #
 # This is the only copy of the file set in executable shell, so adding or
 # renaming an RTL module is an edit here and not in three other scripts.
@@ -75,3 +76,14 @@ npu_seam_file() {
   local dir="${1-}"
   printf '%s%s.v\n' "${dir:+${dir}/}" "${NPU_SEAM_BANK}"
 }
+
+npu_macro_model() (
+  local dir="$1"
+  shopt -s nullglob
+  local -a models=("${dir}"/macro/*/*.v)
+  if [ "${#models[@]}" -ne 1 ] || [ ! -f "${models[0]}" ]; then
+    printf 'error: expected exactly one SRAM Verilog model under %s/macro/*/*.v\n' "${dir}" >&2
+    return 1
+  fi
+  printf '%s\n' "${models[0]}"
+)

@@ -139,6 +139,29 @@ async def test_requant_edges(dut):
         assert all(v == scalar for row in out for v in row), f"{what}: != {scalar}"
 
 
+def accumulation_tile(rng, n, k):
+    """Operands and bias whose outputs at mult=65535, shift=29 track the sum.
+
+    Every operand magnitude is in [100, 127] and every step of output column c
+    has sign ``sign[c]``, so each step adds 10000..16129: more than one output
+    LSB (about 8192). The bias cancels the mid-range sum, leaving at most
+    256 * 3065 < 2^20, which does not saturate.
+    """
+    sign = [rng.choice((-1, 1)) for _ in range(n)]
+    step = [rng.choice((-1, 1)) for _ in range(k)]  # both signs in A and B
+    a = [[step[i] * rng.randint(100, 127) for i in range(k)] for _ in range(n)]
+    b = [[step[i] * s * rng.randint(100, 127) for s in sign] for i in range(k)]
+    bias = [-s * k * 13064 for s in sign]
+    return a, b, bias
+
+
+def check_all_differ(want, other, what):
+    """Sensitivity guard: every element of the two expectations must differ."""
+    same = [(r, c) for r, row in enumerate(want)
+            for c, v in enumerate(row) if v == other[r][c]]
+    assert not same, f"{what}: insensitive at (row, col) {same}"
+
+
 @cocotb.test()
 async def test_k_extremes(dut):
     """K = 1 and K = K_MAX = 256, shift 0 and 47, extreme operand values."""
@@ -154,6 +177,18 @@ async def test_k_extremes(dut):
             bias = [rng.randint(-2**30, 2**30 - 1) for _ in range(n)]
             await gemm_vs_golden(bench, a, b, bias, 65535, shift, 0,
                                  f"K={k} shift={shift}")
+    # The random biases above dwarf the accumulator, so those outputs do not
+    # depend on it. These cases do, for every seed (K=256 included).
+    for k in (1, 2, 255, 256):
+        a, b, bias = accumulation_tile(rng, n, k)
+        _, want = gemm_int8(a, b, bias, 65535, 29, 0)
+        zero_a = [[0] * k for _ in range(n)]
+        check_all_differ(want, gemm_int8(zero_a, b, bias, 65535, 29, 0)[1],
+                         f"K={k} vs A all zero")
+        if k > 1:
+            short = gemm_int8([row[:-1] for row in a], b[:-1], bias, 65535, 29, 0)[1]
+            check_all_differ(want, short, f"K={k} vs first {k - 1} steps")
+        await gemm_vs_golden(bench, a, b, bias, 65535, 29, 0, f"K={k} accumulation")
     # all -128 x -128 at K=256: the largest accumulator magnitude (2^22).
     a = [[-128] * 256 for _ in range(n)]
     b = [[-128] * n for _ in range(256)]
@@ -898,19 +933,21 @@ async def test_partial_sel_registers(dut):
 
 @cocotb.test()
 async def test_partial_sel_ctrl_status(dut):
-    """CTRL and STATUS live in lane 0: with SEL[0]=0 a write has no effect."""
+    """CTRL and STATUS accept lane 0 alone and ignore writes without it."""
     bench = await setup(dut)
     rng = random.Random(SEED ^ 0x5E1)
     lane0_off = range(0, 16, 2)  # every SEL value with SEL[0]=0
 
-    # IRQ_EN can be neither set nor cleared.
-    for irq_en in (0, nb.CTRL_IRQ_EN):
-        await bench.write(nb.CTRL, irq_en)
+    # Set and then clear IRQ_EN with lane 0 alone. A write without lane 0
+    # must leave the last value in place.
+    for irq_en in (nb.CTRL_IRQ_EN, 0):
+        await bench.write(nb.CTRL, irq_en, sel=0x1)
+        got = await bench.read(nb.CTRL)
+        assert got == irq_en, f"CTRL SEL=0b0001: read {got:#x}, want {irq_en:#x}"
         for sel in lane0_off:
             await bench.write(nb.CTRL, irq_en ^ nb.CTRL_IRQ_EN, sel=sel)
             got = await bench.read(nb.CTRL)
             assert got == irq_en, f"CTRL SEL={sel:#06b}: read {got:#x}, want {irq_en:#x}"
-    await bench.write(nb.CTRL, 0)
 
     # A second START while BUSY leaves DONE, ERR and ERR_CODE=5 all set, so
     # every clearable STATUS field has something to lose.

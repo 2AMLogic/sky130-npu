@@ -23,10 +23,6 @@ REPO_ROOT="$(dirname "${HERE}")"
 npu_seam_dirs
 
 mapfile -t SRC < <(npu_rtl_files "${RTL_DIR}"; npu_seam_file "${PDK_DIR}")
-# Synthesis view: the same wrapper with -DNPU_SRAM_MACRO (the define
-# rtl/synth/synth-request.json sets), over the pinned 1024-word macro's Verilog.
-MACRO=sky130_sram_4kbyte_1rw1r_32x1024_8
-MACRO_V="${PDK_DIR}/macro/${MACRO}/${MACRO}.v"
 TOP=npu_top
 GOOD=("$@"); [ "${#GOOD[@]}" -gt 0 ] || GOOD=(8 4)
 BAD=(6 16)
@@ -53,7 +49,8 @@ done
 # kernel/fmt.cc on the model's $display calls, and the synthesis flow treats the
 # macro as a blackbox anyway.
 for n in 8; do
-  if iverilog -g2012 -Wall -DNPU_SRAM_MACRO -P"${TOP}.ARRAY_N=${n}" -s "${TOP}" -o /dev/null "${SRC[@]}" "${MACRO_V}" \
+  if MACRO_V="$(npu_macro_model "${PDK_DIR}")" \
+     && iverilog -g2012 -Wall -DNPU_SRAM_MACRO -P"${TOP}.ARRAY_N=${n}" -s "${TOP}" -o /dev/null "${SRC[@]}" "${MACRO_V}" \
      && yosys -q -p "read_verilog -sv -lib ${MACRO_V}; read_verilog -sv -defer -DNPU_SRAM_MACRO ${SRC[*]}; chparam -set ARRAY_N ${n} ${TOP}; hierarchy -check -top ${TOP}"; then
     say "PASS  ARRAY_N=${n}: synthesis view (-DNPU_SRAM_MACRO over the macro) elaborates"
   else
