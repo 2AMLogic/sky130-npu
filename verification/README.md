@@ -44,6 +44,7 @@ exported to the test as environment variables.
 | `requirements.txt` | pinned cocotb |
 | `tests/npu_bench.py` | Wishbone master, bank load/store, tiling, utilization accounting (touches only `npu_top` ports) |
 | `tests/test_bitexact.py` | the four reference workloads, requantization edge vectors, K extremes, back-to-back, reset mid-run, `ERR_CODE` 1..5, constrained random, overlapped fill across ping-pong swaps, bus error on a denied or unmapped access, `CTRL.SOFT_RESET`, the `irq` / `IRQ_EN` gate, the `npu_ctrl`/requantizer latency seam (RTL-only, skips at gate level) |
+| `tests/test_sram_bank.py` | drives `npu_sram_bank` alone: each port holds its read data until its next enabled read (command below) |
 | `check_mutation.sh` | corrupts one RTL output bit in a temp copy and passes only if the suite fails |
 | `check_mutation_gl.sh` | the same negative control on a copy of the synthesized netlist (gate-level run; the Sky130 models by default, `GL_MODELS` / `GL_DEFINES` for another netlist) |
 | `golden/` | bit-exact integer golden model and workload generator (spec sections 3, 4, 8) |
@@ -80,6 +81,16 @@ macro. No throughput figure is quoted from them (that needs the clock corner).
 
 Both sizes run every workload; wall time on one core is about 30 s (N=8) and
 55 s (N=4) for the whole suite.
+
+The suite sees only the read data the NPU consumes. That a bank port *holds* its
+read data between reads is checked on the behavioral model by itself (also a
+step of `check-all.sh bitexact`):
+
+```sh
+.venv/bin/python verification/runner.py --toplevel npu_sram_bank \
+    --sources rtl/pdk/sky130/npu_sram_bank.v \
+    --param DEPTH_WORDS=1024 --test-module test_sram_bank
+```
 
 ## `klt functional-verification` envelope (pre-layout RTL)
 
