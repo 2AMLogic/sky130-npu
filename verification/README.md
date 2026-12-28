@@ -76,9 +76,10 @@ last `DONE`, result read-back excluded), labelled `simulated`.
 `test_start_beats_done_set` pin the precedence of `STATUS` events that land on
 one clock edge (spec section 6, decision 0007; issue #265). `done_set` is a
 one-cycle pulse, and each test parks on the falling edge of the cycle it needs
--- the one `done_set` is high in, or the last TAIL cycle before it -- issues
-its write through `Bench.write_now` so the rising edge that samples `done_set`
-accepts it, and asserts the two events coincided before reading `STATUS` and
+-- the one `done_set` is high in, or the last TAIL cycle before it -- and
+issues its write through `Bench.write_now`. The `STATUS` write is accepted on
+the rising edge that samples `done_set`; a `CTRL` write is accepted one edge
+earlier, so that its registered pulse is what coincides. Each test asserts the two events coincided before reading `STATUS` and
 `irq` back over the bus. A `K = 1` tile at both sizes keeps each case short.
 They read `done_set` and `u_ctrl`'s state, so they skip on a netlist.
 

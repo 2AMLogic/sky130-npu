@@ -722,7 +722,7 @@ async def test_soft_reset_beats_done_set(dut):
 
     Reset wins over the completion: no DONE, irq low though the same CTRL
     write set IRQ_EN, PERF_CYCLES 0, and nothing arrives later for the
-    aborted tile. IRQ_EN really is still set: the next tile raises irq.
+    aborted tile. CTRL reads IRQ_EN still set, and the next tile raises irq.
     """
     bench = await setup(dut)
     rng = random.Random(SEED ^ 0x2651)
@@ -737,6 +737,9 @@ async def test_soft_reset_beats_done_set(dut):
         f"the aborted tile's DONE survived the reset")
     assert await irq_level(dut) == 0, "irq high after SOFT_RESET with IRQ_EN set"
     assert await bench.read(nb.PERF_CYCLES) == 0, "PERF_CYCLES not cleared by SOFT_RESET"
+    # Read IRQ_EN here: the next START writes it again and would hide a loss.
+    ctrl = await bench.read(nb.CTRL)
+    assert ctrl & nb.CTRL_IRQ_EN, f"CTRL={ctrl:#x}: SOFT_RESET did not keep IRQ_EN set"
 
     # No delayed DONE: outlast a whole K = 1 tile, then some.
     await ClockCycles(dut.clk, 6 * bench.n + 32)
@@ -746,7 +749,7 @@ async def test_soft_reset_beats_done_set(dut):
     await start_short_tile(bench)
     st = await bench.wait_done()
     assert st == nb.ST_DONE, f"tile after SOFT_RESET: STATUS={st:#x}"
-    assert await irq_level(dut) == 1, "irq low on DONE: SOFT_RESET did not keep IRQ_EN set"
+    assert await irq_level(dut) == 1, "irq low on DONE after SOFT_RESET"
     await bench.write(nb.STATUS, nb.ST_DONE)
     assert await irq_level(dut) == 0, "irq high after DONE was cleared"
     await check_tile(bench, lay, a, b, bias, 3, 9, 0,

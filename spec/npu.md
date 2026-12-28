@@ -265,7 +265,8 @@ while BUSY. On ERR no bank is written.
 
 `STATUS` events that land on one clock edge resolve, highest first (decision
 [0007](decisions/0007-status-event-precedence.md)): `SOFT_RESET` and the clear
-that comes with an accepted `START` clear `DONE` and `ERR`, a completion
+that comes with a `START` taken while idle (accepted, or rejected for its
+configuration) clear `DONE` and `ERR`, a completion
 arriving on that same edge included; a completion arriving on that edge
 survives a `STATUS` write, since `RW1C` clears only what was already set; an
 error reported by a `START` stands over the clear that comes with it. So a

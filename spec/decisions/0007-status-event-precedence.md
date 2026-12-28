@@ -39,15 +39,17 @@ or its tile reads as a block that finished when it did not. A handler writing
 When several `STATUS` events land on one clock edge, the result is, highest
 first:
 
-1. `SOFT_RESET`, and the clear that comes with an accepted `START`, clear
-   `DONE` and `ERR`, a completion arriving on that same edge included.
+1. `SOFT_RESET`, and the clear that comes with a `START` taken while idle
+   (accepted, or rejected for its configuration), clear `DONE` and `ERR`, a
+   completion arriving on that same edge included.
 2. A completion arriving on that edge sets `DONE` and survives a `STATUS`
    write: `RW1C` clears only what was already set.
-3. An error reported by a `START` stands over the clear that comes with it.
+3. An error reported by a `START` stands over the clear that comes with it:
+   for `ERR` and `ERR_CODE`, this ranks above rule 1.
 
 The register layout, the `ERR_CODE` values and the `irq` gate are unchanged.
-`PERF_CYCLES` is cleared by `SOFT_RESET` and by an accepted `START` on its
-own, independently of `STATUS`, as before.
+`PERF_CYCLES` is cleared by `SOFT_RESET` and by an accepted `START` (not a
+rejected one) on its own, independently of `STATUS`, as before.
 
 ## Consequences
 
