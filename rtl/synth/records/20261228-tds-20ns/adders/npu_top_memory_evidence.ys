@@ -1,0 +1,30 @@
+read_liberty -lib <pdk-root>/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+tee -q -o rtl/synth/records/20261228-tds-20ns/adders/npu_top_library_cells.txt select -list =A:blackbox
+read_verilog -nowb -D NPU_SRAM_MACRO=1 rtl/npu_top.v
+read_verilog -nowb -D NPU_SRAM_MACRO=1 rtl/npu_host.v
+read_verilog -nowb -D NPU_SRAM_MACRO=1 rtl/npu_ctrl.v
+read_verilog -nowb -D NPU_SRAM_MACRO=1 rtl/npu_banks.v
+read_verilog -nowb -D NPU_SRAM_MACRO=1 rtl/npu_array.v
+read_verilog -nowb -D NPU_SRAM_MACRO=1 rtl/npu_pe.v
+read_verilog -nowb -D NPU_SRAM_MACRO=1 rtl/npu_requant.v
+read_verilog -nowb -D NPU_SRAM_MACRO=1 rtl/pdk/sky130/npu_sram_bank.v
+read_verilog -nowb -D NPU_SRAM_MACRO=1 rtl/synth/records/20261115-sky130-hd/sky130_sram_4kbyte_1rw1r_32x1024_8_blackbox.v
+setattr -mod -unset whitebox =A:whitebox
+read_verilog -lib rtl/synth/records/20261228-tds-20ns/adders/sky130_sram_4kbyte_1rw1r_32x1024_8_blackbox.v
+chparam -set ARRAY_N 8 npu_top
+hierarchy -check -top npu_top
+tee -q -o rtl/synth/records/20261228-tds-20ns/adders/npu_top_blackboxes.txt select -list =A:blackbox =A:whitebox
+proc
+dump -o rtl/synth/records/20261228-tds-20ns/adders/npu_top_tri_state_muxes.txt t:$mux t:$pmux
+tee -q -o rtl/synth/records/20261228-tds-20ns/adders/npu_top_memory_elaborated.json stat -json
+opt_expr
+opt_clean
+read_verilog rtl/synth/records/20261228-tds-20ns/adders/arith/kogge-stone/rtl/klt_add_kogge_stone_9.v
+read_verilog rtl/synth/records/20261228-tds-20ns/adders/arith/kogge-stone/rtl/klt_add_kogge_stone_10.v
+read_verilog rtl/synth/records/20261228-tds-20ns/adders/arith/kogge-stone/rtl/klt_add_kogge_stone_13.v
+read_verilog rtl/synth/records/20261228-tds-20ns/adders/arith/kogge-stone/rtl/klt_add_kogge_stone_32.v
+read_verilog rtl/synth/records/20261228-tds-20ns/adders/arith/kogge-stone/rtl/klt_add_kogge_stone_34.v
+read_verilog rtl/synth/records/20261228-tds-20ns/adders/arith/kogge-stone/rtl/klt_add_kogge_stone_50.v
+techmap -map rtl/synth/records/20261228-tds-20ns/adders/arith/kogge-stone/rtl/kogge-stone_add_techmap.v
+synth -top npu_top -run :fine
+tee -q -o rtl/synth/records/20261228-tds-20ns/adders/npu_top_memory_pre_lowering.json stat -json

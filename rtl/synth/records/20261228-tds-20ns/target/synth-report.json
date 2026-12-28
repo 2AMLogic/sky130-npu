@@ -1,0 +1,497 @@
+{
+  "schema_version": 2,
+  "engine": "yosys",
+  "engine_version": "0.67+post",
+  "hdl_toplevel": "npu_top",
+  "parameters": {
+    "ARRAY_N": 8
+  },
+  "defines": {
+    "NPU_SRAM_MACRO": "1"
+  },
+  "run_id": "target",
+  "status": "ok",
+  "instance_count": 70838,
+  "area_um2": 557334.528,
+  "sequential_area_um2": 100426.3168,
+  "modules": [
+    {
+      "module": "$paramod$2874a37af7ccc10965383039c32784b7487c19b4\\npu_sram_bank",
+      "instances": 4,
+      "area_um2": 2084.4992,
+      "sequential_area_um2": 1321.2672,
+      "instance_count": 141
+    },
+    {
+      "module": "$paramod$76262d0a1abd3945437394a17bde00351a0ac489\\npu_banks",
+      "instances": 1,
+      "area_um2": 15080.7136,
+      "sequential_area_um2": 5345.1264,
+      "instance_count": 1815
+    },
+    {
+      "module": "$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\\npu_ctrl",
+      "instances": 1,
+      "area_um2": 9511.6224,
+      "sequential_area_um2": 3313.1776,
+      "instance_count": 1136
+    },
+    {
+      "module": "$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\\npu_host",
+      "instances": 1,
+      "area_um2": 19312.272,
+      "sequential_area_um2": 11611.136,
+      "instance_count": 1868
+    },
+    {
+      "module": "$paramod\\npu_array\\ARRAY_N=s32'00000000000000000000000000001000",
+      "instances": 1,
+      "area_um2": 391495.4752,
+      "sequential_area_um2": 70467.584,
+      "instance_count": 50048
+    },
+    {
+      "module": "npu_pe",
+      "instances": 64,
+      "area_um2": 5976.9824,
+      "sequential_area_um2": 960.9216,
+      "instance_count": 775
+    },
+    {
+      "module": "npu_requant",
+      "instances": 1,
+      "area_um2": 101772.608,
+      "sequential_area_um2": 7106.816,
+      "instance_count": 14700
+    },
+    {
+      "module": "npu_top",
+      "instances": 1,
+      "area_um2": 557334.528,
+      "sequential_area_um2": 100426.3168,
+      "instance_count": 70838
+    }
+  ],
+  "instance_counts_by_type": {
+    "sky130_fd_sc_hd__a2111oi_0": 9,
+    "sky130_fd_sc_hd__a211o_1": 4,
+    "sky130_fd_sc_hd__a211o_2": 1,
+    "sky130_fd_sc_hd__a211oi_1": 213,
+    "sky130_fd_sc_hd__a211oi_2": 1,
+    "sky130_fd_sc_hd__a21bo_2": 3,
+    "sky130_fd_sc_hd__a21boi_0": 210,
+    "sky130_fd_sc_hd__a21boi_1": 1,
+    "sky130_fd_sc_hd__a21o_1": 343,
+    "sky130_fd_sc_hd__a21o_2": 1,
+    "sky130_fd_sc_hd__a21oi_1": 5191,
+    "sky130_fd_sc_hd__a221o_1": 8,
+    "sky130_fd_sc_hd__a221o_2": 1,
+    "sky130_fd_sc_hd__a221oi_1": 41,
+    "sky130_fd_sc_hd__a222oi_1": 267,
+    "sky130_fd_sc_hd__a22o_1": 265,
+    "sky130_fd_sc_hd__a22oi_1": 239,
+    "sky130_fd_sc_hd__a2bb2oi_1": 6,
+    "sky130_fd_sc_hd__a311o_1": 1,
+    "sky130_fd_sc_hd__a311oi_1": 7,
+    "sky130_fd_sc_hd__a31o_2": 70,
+    "sky130_fd_sc_hd__a31oi_1": 245,
+    "sky130_fd_sc_hd__a32o_1": 128,
+    "sky130_fd_sc_hd__a32oi_1": 4,
+    "sky130_fd_sc_hd__a41o_1": 3,
+    "sky130_fd_sc_hd__a41oi_1": 6,
+    "sky130_fd_sc_hd__and2_0": 75,
+    "sky130_fd_sc_hd__and2_1": 1397,
+    "sky130_fd_sc_hd__and2_2": 1,
+    "sky130_fd_sc_hd__and2b_1": 1,
+    "sky130_fd_sc_hd__and3_1": 459,
+    "sky130_fd_sc_hd__and3_2": 3,
+    "sky130_fd_sc_hd__and3b_1": 2,
+    "sky130_fd_sc_hd__and4_1": 86,
+    "sky130_fd_sc_hd__and4b_1": 6,
+    "sky130_fd_sc_hd__buf_1": 445,
+    "sky130_fd_sc_hd__buf_2": 13,
+    "sky130_fd_sc_hd__buf_4": 5,
+    "sky130_fd_sc_hd__buf_6": 8,
+    "sky130_fd_sc_hd__clkbuf_1": 2491,
+    "sky130_fd_sc_hd__clkbuf_2": 3,
+    "sky130_fd_sc_hd__clkbuf_4": 2,
+    "sky130_fd_sc_hd__clkbuf_8": 23,
+    "sky130_fd_sc_hd__clkinv_1": 4,
+    "sky130_fd_sc_hd__conb_1": 1,
+    "sky130_fd_sc_hd__dfxtp_1": 4514,
+    "sky130_fd_sc_hd__dlygate4sd1_1": 1,
+    "sky130_fd_sc_hd__edfxtp_1": 335,
+    "sky130_fd_sc_hd__inv_1": 1616,
+    "sky130_fd_sc_hd__maj3_1": 4670,
+    "sky130_fd_sc_hd__maj3_2": 29,
+    "sky130_fd_sc_hd__mux2_2": 489,
+    "sky130_fd_sc_hd__mux2i_1": 485,
+    "sky130_fd_sc_hd__mux4_2": 611,
+    "sky130_fd_sc_hd__nand2_1": 8636,
+    "sky130_fd_sc_hd__nand2_2": 1,
+    "sky130_fd_sc_hd__nand2b_1": 1720,
+    "sky130_fd_sc_hd__nand3_1": 674,
+    "sky130_fd_sc_hd__nand3_2": 2,
+    "sky130_fd_sc_hd__nand3b_1": 72,
+    "sky130_fd_sc_hd__nand4_1": 246,
+    "sky130_fd_sc_hd__nand4b_1": 5,
+    "sky130_fd_sc_hd__nand4bb_1": 1,
+    "sky130_fd_sc_hd__nor2_1": 5376,
+    "sky130_fd_sc_hd__nor2_2": 15,
+    "sky130_fd_sc_hd__nor2b_1": 1097,
+    "sky130_fd_sc_hd__nor3_1": 1427,
+    "sky130_fd_sc_hd__nor3_2": 15,
+    "sky130_fd_sc_hd__nor3b_1": 80,
+    "sky130_fd_sc_hd__nor4_1": 51,
+    "sky130_fd_sc_hd__nor4_2": 3,
+    "sky130_fd_sc_hd__nor4b_1": 4,
+    "sky130_fd_sc_hd__nor4bb_1": 3,
+    "sky130_fd_sc_hd__o2111a_1": 5,
+    "sky130_fd_sc_hd__o2111ai_1": 9,
+    "sky130_fd_sc_hd__o211a_1": 6,
+    "sky130_fd_sc_hd__o211ai_1": 17,
+    "sky130_fd_sc_hd__o21a_1": 861,
+    "sky130_fd_sc_hd__o21ai_0": 2836,
+    "sky130_fd_sc_hd__o21ai_1": 1,
+    "sky130_fd_sc_hd__o21ai_2": 1,
+    "sky130_fd_sc_hd__o21ba_2": 28,
+    "sky130_fd_sc_hd__o21bai_1": 608,
+    "sky130_fd_sc_hd__o221a_2": 6,
+    "sky130_fd_sc_hd__o221ai_1": 17,
+    "sky130_fd_sc_hd__o22a_1": 164,
+    "sky130_fd_sc_hd__o22a_2": 2,
+    "sky130_fd_sc_hd__o22ai_1": 337,
+    "sky130_fd_sc_hd__o2bb2ai_1": 2,
+    "sky130_fd_sc_hd__o311ai_0": 5,
+    "sky130_fd_sc_hd__o31a_1": 50,
+    "sky130_fd_sc_hd__o31ai_1": 151,
+    "sky130_fd_sc_hd__o32a_1": 1,
+    "sky130_fd_sc_hd__o32ai_1": 133,
+    "sky130_fd_sc_hd__o41ai_1": 2,
+    "sky130_fd_sc_hd__or2_0": 1,
+    "sky130_fd_sc_hd__or2_2": 584,
+    "sky130_fd_sc_hd__or2b_2": 2,
+    "sky130_fd_sc_hd__or3_1": 267,
+    "sky130_fd_sc_hd__or3b_2": 2,
+    "sky130_fd_sc_hd__or4_1": 7,
+    "sky130_fd_sc_hd__or4_2": 1,
+    "sky130_fd_sc_hd__or4b_2": 1,
+    "sky130_fd_sc_hd__or4bb_1": 1,
+    "sky130_fd_sc_hd__xnor2_1": 13760,
+    "sky130_fd_sc_hd__xnor3_1": 719,
+    "sky130_fd_sc_hd__xor2_1": 5580,
+    "sky130_fd_sc_hd__xor3_1": 196,
+    "sky130_sram_4kbyte_1rw1r_32x1024_8": 4
+  },
+  "macros": [
+    {
+      "cell": "sky130_sram_4kbyte_1rw1r_32x1024_8",
+      "lef": {
+        "path": "rtl/pdk/sky130/macro/sky130_sram_4kbyte_1rw1r_32x1024_8/sky130_sram_4kbyte_1rw1r_32x1024_8.lef",
+        "scope": "repo"
+      },
+      "lib": null,
+      "gds": {
+        "path": null,
+        "scope": "absent"
+      },
+      "verilog_blackbox": {
+        "path": null,
+        "scope": "absent"
+      },
+      "blackbox_source": "lef",
+      "blackbox_path": {
+        "path": "rtl/synth/records/20261228-tds-20ns/target/sky130_sram_4kbyte_1rw1r_32x1024_8_blackbox.v",
+        "scope": "repo"
+      }
+    }
+  ],
+  "macro_instance_counts_by_type": {
+    "sky130_sram_4kbyte_1rw1r_32x1024_8": 4
+  },
+  "macro_instance_count": 4,
+  "cells_without_area": [
+    "sky130_sram_4kbyte_1rw1r_32x1024_8"
+  ],
+  "leakage_power_nw": 207.9389814837,
+  "leakage_by_type_nw": {
+    "sky130_fd_sc_hd__a2111oi_0": 0.0004219171,
+    "sky130_fd_sc_hd__a211o_1": 0.003137275,
+    "sky130_fd_sc_hd__a211o_2": 0.003175101,
+    "sky130_fd_sc_hd__a211oi_1": 0.0009781671,
+    "sky130_fd_sc_hd__a211oi_2": 0.001871196,
+    "sky130_fd_sc_hd__a21bo_2": 0.004714652,
+    "sky130_fd_sc_hd__a21boi_0": 0.002477802,
+    "sky130_fd_sc_hd__a21boi_1": 0.003028805,
+    "sky130_fd_sc_hd__a21o_1": 0.005903084,
+    "sky130_fd_sc_hd__a21o_2": 0.005101721,
+    "sky130_fd_sc_hd__a21oi_1": 0.001652086,
+    "sky130_fd_sc_hd__a221o_1": 0.002656795,
+    "sky130_fd_sc_hd__a221o_2": 0.00307405,
+    "sky130_fd_sc_hd__a221oi_1": 0.001777997,
+    "sky130_fd_sc_hd__a222oi_1": 0.00243475,
+    "sky130_fd_sc_hd__a22o_1": 0.004062747,
+    "sky130_fd_sc_hd__a22oi_1": 0.002575718,
+    "sky130_fd_sc_hd__a2bb2oi_1": 0.003382974,
+    "sky130_fd_sc_hd__a311o_1": 0.001566919,
+    "sky130_fd_sc_hd__a311oi_1": 0.0009691861,
+    "sky130_fd_sc_hd__a31o_2": 0.00290576,
+    "sky130_fd_sc_hd__a31oi_1": 0.001483519,
+    "sky130_fd_sc_hd__a32o_1": 0.00229652,
+    "sky130_fd_sc_hd__a32oi_1": 0.001246794,
+    "sky130_fd_sc_hd__a41o_1": 0.006608493,
+    "sky130_fd_sc_hd__a41oi_1": 0.001359811,
+    "sky130_fd_sc_hd__and2_0": 0.001922138,
+    "sky130_fd_sc_hd__and2_1": 0.002665008,
+    "sky130_fd_sc_hd__and2_2": 0.003369228,
+    "sky130_fd_sc_hd__and2b_1": 0.005299818,
+    "sky130_fd_sc_hd__and3_1": 0.005593908,
+    "sky130_fd_sc_hd__and3_2": 0.005181649,
+    "sky130_fd_sc_hd__and3b_1": 0.007056872,
+    "sky130_fd_sc_hd__and4_1": 0.003400194,
+    "sky130_fd_sc_hd__and4b_1": 0.005986822,
+    "sky130_fd_sc_hd__buf_1": 0.001181018,
+    "sky130_fd_sc_hd__buf_2": 0.003934116,
+    "sky130_fd_sc_hd__buf_4": 0.00480474,
+    "sky130_fd_sc_hd__buf_6": 0.006050182,
+    "sky130_fd_sc_hd__clkbuf_1": 0.001181018,
+    "sky130_fd_sc_hd__clkbuf_2": 0.004153631,
+    "sky130_fd_sc_hd__clkbuf_4": 0.004600773,
+    "sky130_fd_sc_hd__clkbuf_8": 0.007189902,
+    "sky130_fd_sc_hd__clkinv_1": 0.001567582,
+    "sky130_fd_sc_hd__conb_1": 0.003240037,
+    "sky130_fd_sc_hd__dfxtp_1": 0.008438635,
+    "sky130_fd_sc_hd__dlygate4sd1_1": 0.00579233,
+    "sky130_fd_sc_hd__edfxtp_1": 0.009787006,
+    "sky130_fd_sc_hd__inv_1": 0.005326682,
+    "sky130_fd_sc_hd__maj3_1": 0.002090256,
+    "sky130_fd_sc_hd__maj3_2": 0.003175086,
+    "sky130_fd_sc_hd__mux2_2": 0.003919761,
+    "sky130_fd_sc_hd__mux2i_1": 0.005890537,
+    "sky130_fd_sc_hd__mux4_2": 0.006370509,
+    "sky130_fd_sc_hd__nand2_1": 0.00211796,
+    "sky130_fd_sc_hd__nand2_2": 0.002459623,
+    "sky130_fd_sc_hd__nand2b_1": 0.002254918,
+    "sky130_fd_sc_hd__nand3_1": 0.001027398,
+    "sky130_fd_sc_hd__nand3_2": 0.002050938,
+    "sky130_fd_sc_hd__nand3b_1": 0.001398257,
+    "sky130_fd_sc_hd__nand4_1": 0.0005259485,
+    "sky130_fd_sc_hd__nand4b_1": 0.001031096,
+    "sky130_fd_sc_hd__nand4bb_1": 0.001899441,
+    "sky130_fd_sc_hd__nor2_1": 0.0019697,
+    "sky130_fd_sc_hd__nor2_2": 0.001922514,
+    "sky130_fd_sc_hd__nor2b_1": 0.002179742,
+    "sky130_fd_sc_hd__nor3_1": 0.0009251654,
+    "sky130_fd_sc_hd__nor3_2": 0.001920483,
+    "sky130_fd_sc_hd__nor3b_1": 0.001296897,
+    "sky130_fd_sc_hd__nor4_1": 0.0005011251,
+    "sky130_fd_sc_hd__nor4_2": 0.0009644675,
+    "sky130_fd_sc_hd__nor4b_1": 0.000908253,
+    "sky130_fd_sc_hd__nor4bb_1": 0.003199805,
+    "sky130_fd_sc_hd__o2111a_1": 0.003748329,
+    "sky130_fd_sc_hd__o2111ai_1": 0.0005779411,
+    "sky130_fd_sc_hd__o211a_1": 0.01065766,
+    "sky130_fd_sc_hd__o211ai_1": 0.0007028808,
+    "sky130_fd_sc_hd__o21a_1": 0.002208678,
+    "sky130_fd_sc_hd__o21ai_0": 0.001038509,
+    "sky130_fd_sc_hd__o21ai_1": 0.00104669,
+    "sky130_fd_sc_hd__o21ai_2": 0.002081691,
+    "sky130_fd_sc_hd__o21ba_2": 0.002870531,
+    "sky130_fd_sc_hd__o21bai_1": 0.002868294,
+    "sky130_fd_sc_hd__o221a_2": 0.003653867,
+    "sky130_fd_sc_hd__o221ai_1": 0.00108809,
+    "sky130_fd_sc_hd__o22a_1": 0.002758667,
+    "sky130_fd_sc_hd__o22a_2": 0.002384921,
+    "sky130_fd_sc_hd__o22ai_1": 0.001308287,
+    "sky130_fd_sc_hd__o2bb2ai_1": 0.001846366,
+    "sky130_fd_sc_hd__o311ai_0": 0.0006372847,
+    "sky130_fd_sc_hd__o31a_1": 0.002066099,
+    "sky130_fd_sc_hd__o31ai_1": 0.001699723,
+    "sky130_fd_sc_hd__o32a_1": 0.001663203,
+    "sky130_fd_sc_hd__o32ai_1": 0.001088,
+    "sky130_fd_sc_hd__o41ai_1": 0.001393058,
+    "sky130_fd_sc_hd__or2_0": 0.001256358,
+    "sky130_fd_sc_hd__or2_2": 0.002404548,
+    "sky130_fd_sc_hd__or2b_2": 0.003727983,
+    "sky130_fd_sc_hd__or3_1": 0.001284555,
+    "sky130_fd_sc_hd__or3b_2": 0.002191834,
+    "sky130_fd_sc_hd__or4_1": 0.0008534742,
+    "sky130_fd_sc_hd__or4_2": 0.001228727,
+    "sky130_fd_sc_hd__or4b_2": 0.00178558,
+    "sky130_fd_sc_hd__or4bb_1": 0.003606166,
+    "sky130_fd_sc_hd__xnor2_1": 0.002065353,
+    "sky130_fd_sc_hd__xnor3_1": 0.01561676,
+    "sky130_fd_sc_hd__xor2_1": 0.004277774,
+    "sky130_fd_sc_hd__xor3_1": 0.01521826
+  },
+  "timing": {
+    "source": "abc_stime",
+    "wire_load": null,
+    "critical_path_ps": 20070.46,
+    "delay_target_ps": 20000,
+    "regions": [
+      {
+        "module": "npu_requant",
+        "critical_path_ps": 20070.46
+      },
+      {
+        "module": "npu_pe",
+        "critical_path_ps": 7164.57
+      },
+      {
+        "module": "$paramod$76262d0a1abd3945437394a17bde00351a0ac489\\npu_banks",
+        "critical_path_ps": 2543.56
+      },
+      {
+        "module": "$paramod$2874a37af7ccc10965383039c32784b7487c19b4\\npu_sram_bank",
+        "critical_path_ps": 810.58
+      },
+      {
+        "module": "$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\\npu_ctrl",
+        "critical_path_ps": 6129.73
+      },
+      {
+        "module": "$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\\npu_host",
+        "critical_path_ps": 2970.6
+      },
+      {
+        "module": "npu_top",
+        "critical_path_ps": 2397.92
+      }
+    ],
+    "scope": "region_local",
+    "scope_note": "ABC uses the configured output load in place of actual sink load across region boundaries. Design-wide timing closure requires a separate check even when every region meets the target.",
+    "wire_load_reported": true
+  },
+  "clock_targets": {
+    "clocks": [],
+    "delay_target_ps": 20000,
+    "delay_target_basis": "clock_period_ns",
+    "per_clock_enforced": false
+  },
+  "sta": null,
+  "sta_unavailable_reason": "the optional klt_statime_native extension is not installed (it is not shipped with the published klayout-tools package), so no gate-level static timing analysis was attempted -- from a repo checkout, run `uv sync --group statime` (or `maturin develop --release` inside native/statime/) and re-run to populate `sta`; from an installed package, `klt sta` with a `verilog` request gives a netlist-level timing estimate (needs OpenSTA)",
+  "structural": {
+    "latches": 0,
+    "expected_latches": 0,
+    "unexpected_latches": 0,
+    "comb_loops": 0,
+    "multi_driven": 0,
+    "has_critical": false
+  },
+  "cell_exclusions": {
+    "mode": "additive",
+    "requested": [],
+    "library_defaults": [
+      "sky130_fd_sc_hd__lpflow_*",
+      "sky130_fd_sc_hd__probe*"
+    ],
+    "effective": [
+      "sky130_fd_sc_hd__lpflow_*",
+      "sky130_fd_sc_hd__probe*"
+    ],
+    "validated": null,
+    "engine_supports_dont_use": true
+  },
+  "abc_constr": {
+    "source": "builtin",
+    "driving_cell": "sky130_fd_sc_hd__buf_1",
+    "load_ff": 5.0
+  },
+  "warnings": {
+    "total": 45,
+    "by_category": {
+      "macro_area_excluded": 1,
+      "other": 44
+    },
+    "representatives": [
+      {
+        "category": "macro_area_excluded",
+        "count": 1,
+        "text": "area_um2 excludes the hard macro(s) sky130_sram_4kbyte_1rw1r_32x1024_8: the standard-cell liberty stat -liberty was handed has no area for them. sky130_sram_4kbyte_1rw1r_32x1024_8 has no macro liberty (response.macros[].lib is null: LEF-only, verilog_blackbox-only or abstract-less), so no area is available for it here."
+      },
+      {
+        "category": "other",
+        "count": 44,
+        "text": "Replacing memory \\g_skew_b[7].g_delay.dly with list of registers. See rtl/npu_array.v:51"
+      }
+    ]
+  },
+  "sources_unused": [],
+  "memory_mapping": {
+    "status": "lowered_to_logic",
+    "reason": null,
+    "modules": [
+      {
+        "module": "$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\\npu_host",
+        "status": "lowered_to_logic",
+        "elaborated_memories": 1,
+        "elaborated_memory_bits": 256,
+        "pre_lowering_memories": 1,
+        "final_memories": 0
+      }
+    ],
+    "script_path": {
+      "path": "rtl/synth/records/20261228-tds-20ns/target/npu_top_memory_evidence.ys",
+      "scope": "repo"
+    }
+  },
+  "blackbox_modules": [
+    "sky130_sram_4kbyte_1rw1r_32x1024_8"
+  ],
+  "netlist_path": {
+    "path": "rtl/synth/records/20261228-tds-20ns/target/npu_top_synth.v",
+    "scope": "repo"
+  },
+  "netlist_sha256": "4e74d035c2ef49ed1e258eaa7879e8b2fd6db90bc2ac0ef8679f26317877f838",
+  "netlist_sha256_banner_normalised": "d14cb02dc2089ba09ef2aec62e60b21b6521f940b5b12c2dddc00f0336547420",
+  "script_path": {
+    "path": "rtl/synth/records/20261228-tds-20ns/target/synth_npu_top.ys",
+    "scope": "repo"
+  },
+  "run_script_path": {
+    "path": "rtl/synth/records/20261228-tds-20ns/target/synth_npu_top.run.ys",
+    "scope": "repo"
+  },
+  "fsm_encoding_path": null,
+  "provenance": {
+    "klt_version": "0.10.14",
+    "klt_git_commit": "06e558f074904665748c3c4c62f544a0a5dba083",
+    "klt_reinstall_spec": "klayout-tools==0.10.14",
+    "klayout_version": "0.30.14",
+    "pdk": {
+      "name": "sky130A",
+      "source": "search root: ~/.ciel",
+      "version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+      "install": {
+        "sha256": "655ebdc75356ff8fc848a3238e6216453dfa3bbcbd8caa34ae4f3298156abeb8",
+        "version": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+        "via": "artifact-broker",
+        "synced": "2026-12-26T06:19:48Z"
+      },
+      "store_layout": "manager_family"
+    },
+    "deck": {
+      "name": "sky130_fd_sc_hd__tt_025C_1v80",
+      "content_hash": "sha256:8e78e14442062dba34d414fca6490b2f6b96038d4510d1438ca44fee31487135",
+      "released": false
+    },
+    "input": {
+      "content_hash": "sha256:8e2f39e5a7f7103af84d00edbe19318c99d2800f8bd0a9b71d4a68b4bfddafd3",
+      "ordered_content_hash": "sha256:9b682f0d65cd57910d8ec42eef8869bc84aaa540e6a434022b02a6bd2a02ddaf",
+      "role": "source"
+    },
+    "parameters": {
+      "ARRAY_N": 8
+    },
+    "defines": {
+      "NPU_SRAM_MACRO": "1"
+    },
+    "yosys_timeout_s": 1800.0
+  },
+  "yosys_timeout_s": 1800.0,
+  "equivalence": null,
+  "restructuring": null,
+  "arithmetic": null,
+  "baseline": null
+}

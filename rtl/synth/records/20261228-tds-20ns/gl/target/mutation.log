@@ -1,0 +1,14 @@
+mutation: npu_requant out_word[0] driver (out_word[0] in module npu_requant), the instance output pin .Q (line 127120), inverted
+                                                            assert mm is None, f"{what}: row {r} col {mm[0]} got {mm[1]} want {mm[2]}"
+                                                                   ^^^^^^^^^^
+                                                        AssertionError: mm-smoke vs expected_out.hex: row 0 col 0 got 18 want 19
+  6900.00ns WARNING  cocotb.regression                  test_bitexact.test_workload_mm_smoke failed
+  6900.00ns INFO     cocotb.regression                  **********************************************************************************************
+                                                        ** TEST                                  STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **********************************************************************************************
+                                                        ** test_bitexact.test_workload_mm_smoke   FAIL        6900.00           7.58        910.49  **
+                                                        **********************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                       6900.00           7.59        909.46  **
+                                                        **********************************************************************************************
+record: /tmp/loom-nt/6d6c3e697aad4e4a/tmp.m3gHfMGQGt/records/20261228T203701Z-779fff66
+PASS: the suite caught the one-bit corruption at gate level

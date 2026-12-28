@@ -10,6 +10,14 @@
 #   ./layout/sta/run.sh                 # run, scratch under layout/sta/build/
 #   ./layout/sta/run.sh --record ID     # same, then copy report + probe + logs
 #                                       # to layout/sta/records/ID/ (append-only)
+#   ./layout/sta/run.sh --netlist PATH  # time that netlist instead of the
+#                                       # current record's (a side measurement
+#                                       # of a netlist nothing routes: the
+#                                       # argument names a file, never a
+#                                       # record id, and tool-versions.txt
+#                                       # carries its path and sha256). With
+#                                       # no --netlist, the runner resolves
+#                                       # exactly the netlist it always did.
 #
 # Two sources, kept apart in the record:
 #   1. `klt sta` in verilog (netlist) mode, `pdk.corners` -- one worst path per
@@ -28,7 +36,8 @@
 # scratch as inputs/ so the committed sta-request.json runs byte-for-byte
 # unchanged:
 #   inputs/npu_top_synth.v  <- the current synthesis record, resolved by
-#                              rtl/synth/current-netlist.sh (never a record id here)
+#                              rtl/synth/current-netlist.sh (never a record id here),
+#                              or the file --netlist named
 #   inputs/macro.lef        <- rtl/pdk/sky130/macro/.../*.lef (abstract view)
 #   inputs/macro_tt.lib     <- the same directory's TT Liberty, the view
 #                              reuse.lock.json pins (OpenRAM analytical model)
@@ -47,14 +56,36 @@ MACRO_DIR="${REPO_ROOT}/rtl/pdk/sky130/macro/sky130_sram_4kbyte_1rw1r_32x1024_8"
 MACRO=sky130_sram_4kbyte_1rw1r_32x1024_8
 MACRO_LIB_TT="${MACRO}_TT_1p8V_25C.lib"   # the view reuse.lock.json pins (TT only; ss/ff is #153)
 
-runner_parse_record "${HERE}/records" "$@"
+# `--netlist PATH` is taken out of the argument list here, in any position
+# relative to `--record`; what is left goes to runner_parse_record unchanged.
+NETLIST_ARG=""
+RUN_ARGS=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --netlist) NETLIST_ARG="${2:?usage: run.sh [--netlist PATH] [--record ID]}"; shift 2 ;;
+    *) RUN_ARGS+=("$1"); shift ;;
+  esac
+done
+runner_parse_record "${HERE}/records" ${RUN_ARGS[@]+"${RUN_ARGS[@]}"}
 runner_require_tools openroad sha256sum python3 gzip
 
 # Which netlist: rtl/synth/current-netlist.sh resolves the current synthesis
 # record from rtl/synth/synth-request.json, so a new record moves this runner
-# at once instead of leaving a stale record id behind here.
-NETLIST_REL="$("${REPO_ROOT}/rtl/synth/current-netlist.sh" --relative)" || exit 2
-NETLIST_SRC="${REPO_ROOT}/${NETLIST_REL}"
+# at once instead of leaving a stale record id behind here. `--netlist PATH`
+# times one named netlist instead, without touching that resolution: the
+# file is recorded by path and sha256 in tool-versions.txt, so a record says
+# which netlist was timed even when two sit in one synthesis record.
+if [ -n "${NETLIST_ARG}" ]; then
+  NETLIST_SRC="$(cd "$(dirname -- "${NETLIST_ARG}")" && pwd)/$(basename -- "${NETLIST_ARG}")" || exit 2
+  [ -f "${NETLIST_SRC}" ] || { echo "error: --netlist ${NETLIST_ARG}: not a file" >&2; exit 2; }
+  case "${NETLIST_SRC}" in
+    "${REPO_ROOT}/"*) NETLIST_REL="${NETLIST_SRC#"${REPO_ROOT}/"}" ;;
+    *) NETLIST_REL="${NETLIST_SRC}" ;;
+  esac
+else
+  NETLIST_REL="$("${REPO_ROOT}/rtl/synth/current-netlist.sh" --relative)" || exit 2
+  NETLIST_SRC="${REPO_ROOT}/${NETLIST_REL}"
+fi
 
 runner_check_pins
 
@@ -139,6 +170,12 @@ echo "== probe (one OpenROAD run per corner) =="
 for C in "${CORNERS[@]}"; do
   openroad -no_init -exit "probe-${C}.tcl" > "probe-${C}.txt" 2> "probe-${C}.err" || fail "${C}: probe exit=$?"
   grep -q 'PROBE macro instances found: 4' "probe-${C}.txt" || fail "${C}: probe: expected 4 macro instances"
+  # The probe picks its path groups by the u_ctrl / u_array / u_rq hierarchy
+  # prefixes, and a netlist that does not carry them (a flat export spells
+  # them differently) leaves a group empty without any error: every figure
+  # for that group would then describe some other path set.
+  grep -Eq '^PROBE flip-flops: [1-9][0-9]*; u_ctrl [1-9][0-9]*, u_array [1-9][0-9]*, u_rq [1-9][0-9]*$' "probe-${C}.txt" \
+    || fail "${C}: probe: an empty path group (u_ctrl / u_array / u_rq): the netlist's hierarchy does not match paths-probe.tcl"
   grep -q '^PROBE done' "probe-${C}.txt" || fail "${C}: probe did not finish"
 done
 # Also checks probe against klt sta (worst setup / hold per corner) and that

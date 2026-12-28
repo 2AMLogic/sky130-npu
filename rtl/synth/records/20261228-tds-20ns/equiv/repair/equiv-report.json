@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "engine": "yosys-sequential",
+  "engine_version": "0.67+post",
+  "yosys_binary": "/home/ubuntu/.local/bin/yosys",
+  "sim_backend": "iverilog",
+  "status": "inconclusive",
+  "gold": {
+    "top": "npu_top",
+    "sources": [
+      "<repo>/rtl/synth/records/20261115-sky130-hd/npu_top_synth.v"
+    ],
+    "liberty": "<pdk-root>/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib",
+    "parameters": {},
+    "defines": {},
+    "flatten_separator": "/",
+    "blackbox_verilog": [
+      "<repo>/rtl/synth/records/20261115-sky130-hd/sky130_sram_4kbyte_1rw1r_32x1024_8_blackbox.v"
+    ]
+  },
+  "gate": {
+    "top": "npu_top",
+    "sources": [
+      "<repo>/rtl/synth/records/20261228-tds-20ns/repair/npu_top_preplacement.aliasfix.v"
+    ],
+    "liberty": "<pdk-root>/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib",
+    "parameters": {},
+    "defines": {},
+    "flatten_separator": "/",
+    "blackbox_verilog": [
+      "<repo>/rtl/synth/records/20261228-tds-20ns/repair/sky130_sram_4kbyte_1rw1r_32x1024_8_blackbox.v"
+    ]
+  },
+  "port_map": null,
+  "timeout_s": 600,
+  "elapsed_s": 712.472,
+  "induction_depth": 4,
+  "counterexample": null,
+  "diagnostics": [
+    {
+      "severity": "error",
+      "code": "process_timeout",
+      "message": "yosys (stage 1: equiv_make/equiv_induct) did not complete within 600s (process killed) -- stage 1 supplies no evidence of equivalence"
+    },
+    {
+      "severity": "info",
+      "code": "equiv_transition_unsupported",
+      "message": "register-transition check unsupported: yosys equivalence check failed: ERROR: Found 512 problems in 'check -assert'. -- not a mismatch verdict by itself. Stage 2 was skipped after the stage 1 timeout."
+    }
+  ],
+  "transition_check": {
+    "status": "unsupported",
+    "registers": null,
+    "register_types": null,
+    "compared": null,
+    "mapping": null,
+    "violations": null,
+    "reason": "yosys equivalence check failed: ERROR: Found 512 problems in 'check -assert'.",
+    "hierarchy_separator_normalised": false,
+    "elapsed_s": 111.754
+  },
+  "artifacts": {
+    "script_path": "<repo>/rtl/synth/records/20261228-tds-20ns/.klt/equiv/equiv_seq_stage1.ys",
+    "netlist_path": "<repo>/rtl/synth/records/20261228-tds-20ns/.klt/equiv/equiv_seq_netlist.v",
+    "log_path": "<repo>/rtl/synth/records/20261228-tds-20ns/.klt/equiv/equiv_seq_stage1.log",
+    "stage2_script_path": null,
+    "stage2_log_path": null,
+    "stage1_blacklist_path": null,
+    "transition_miter_path": null,
+    "transition_script_path": null,
+    "transition_log_path": null,
+    "attempt_dir": "<repo>/rtl/synth/records/20261228-tds-20ns/.klt/equiv/runs/run-fn837oqh"
+  },
+  "provenance": {
+    "klt_version": "0.10.14",
+    "klt_git_commit": "06e558f074904665748c3c4c62f544a0a5dba083",
+    "klt_reinstall_spec": "klayout-tools==0.10.14",
+    "klayout_version": "0.30.14",
+    "pdk": {
+      "name": "sky130A",
+      "source": "search root: ~/.ciel",
+      "version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+      "install": {
+        "sha256": "655ebdc75356ff8fc848a3238e6216453dfa3bbcbd8caa34ae4f3298156abeb8",
+        "version": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+        "via": "artifact-broker",
+        "synced": "2026-12-26T06:19:48Z"
+      },
+      "store_layout": "manager_family"
+    },
+    "deck": {
+      "name": "sky130_fd_sc_hd__tt_025C_1v80",
+      "content_hash": "sha256:8e78e14442062dba34d414fca6490b2f6b96038d4510d1438ca44fee31487135",
+      "released": false
+    },
+    "input": {
+      "content_hash": "sha256:c0096b42f8304cc62c10f6b9b14f3b079b201e00ffd0cb3802bb021d3eff5eca",
+      "role": "source",
+      "aux_content_hash": "sha256:19e41b99d6248b76d4cc673174e9578a4322a367b1b4b09a4d7ca4cbc1a5728d"
+    }
+  }
+}

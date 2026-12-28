@@ -44,7 +44,13 @@ Done and evidenced:
   path is control-to-array, not the macro. Informational; #46 owns post-route
   STA. Three corners and the cause of each miss:
   `layout/sta/records/20261225-pre-route-3corner-20ns/` (at ss, control-to-array
-  is load and the requantizer paths are logic depth).
+  is load and the requantizer paths are logic depth). What synthesis alone
+  recovers, measured on side netlists (#264,
+  `rtl/synth/records/20261228-tds-20ns/`): a 20 ns target recovers nothing
+  structural, `preplacement_repair` closes the control-to-array net at ss,
+  and `arithmetic.adders` (kogge-stone) closes every requantizer adder path at
+  ss with no RTL change, leaving 0.18 ns behind the multiplier; the two
+  options were not yet run together.
 - **Toolchain pinned**: `flow/toolchain.json` (klt 0.10.14; the Spot lane's
   OpenROAD beside the host lane's), `flow/pdk.json`.
 

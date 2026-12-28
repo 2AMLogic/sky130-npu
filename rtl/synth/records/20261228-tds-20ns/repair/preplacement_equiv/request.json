@@ -1,0 +1,25 @@
+{
+  "engine": "yosys-sequential",
+  "gold": {
+    "sources": [
+      "<repo>/rtl/synth/records/20261228-tds-20ns/repair/npu_top_synth.v"
+    ],
+    "top": "npu_top",
+    "liberty": "<pdk-root>/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib",
+    "blackbox_verilog": [
+      "<repo>/rtl/synth/records/20261228-tds-20ns/repair/sky130_sram_4kbyte_1rw1r_32x1024_8_blackbox.v"
+    ],
+    "flatten_separator": "/"
+  },
+  "gate": {
+    "sources": [
+      "<repo>/rtl/synth/records/20261228-tds-20ns/repair/npu_top_preplacement.pending.v"
+    ],
+    "top": "npu_top",
+    "liberty": "<pdk-root>/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib",
+    "blackbox_verilog": [
+      "<repo>/rtl/synth/records/20261228-tds-20ns/repair/sky130_sram_4kbyte_1rw1r_32x1024_8_blackbox.v"
+    ],
+    "flatten_separator": "/"
+  }
+}
