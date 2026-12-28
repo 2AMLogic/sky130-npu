@@ -16,8 +16,9 @@
 #                              rtl/synth/current-netlist.sh (never a record id here)
 #   inputs/macro.lef        <- rtl/pdk/sky130/macro/.../*.lef (abstract, used for placement/routing)
 #   inputs/macro.gds        <- the same directory's .gds.gz, gunzipped (merged into the stream)
-# Single unit: one P&R run, local. No corner grid.
-
+# Single unit: one P&R run, no corner grid. It runs on a host lane from here,
+# and on the Spot batch fleet through layout/run-batch.sh (FLOW_LANE=batch),
+# which is where a route long enough to outlive a builder step belongs.
 set -uo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -39,10 +40,12 @@ runner_require_tools openroad gzip sha256sum
 NETLIST_REL="$("${REPO_ROOT}/rtl/synth/current-netlist.sh" --relative)" || exit 2
 NETLIST_SRC="${REPO_ROOT}/${NETLIST_REL}"
 
-# The single klt pin is flow/toolchain.json (layout needs klt >= 0.9.0 for
-# macros[].halo and request.placement_density).
+# The klt pin is flow/toolchain.json (layout needs klt >= 0.9.0 for
+# macros[].halo and request.placement_density). The OpenROAD pin is the same
+# file's `.openroad` on a host lane and `.batch.openroad` on the batch lane
+# (FLOW_LANE=batch: the Spot heavy image, see layout/run-batch.sh).
 runner_check_pins
-OPENROAD_WANT="$(jq -er '.openroad' "${REPO_ROOT}/flow/toolchain.json")" || exit 2
+OPENROAD_WANT="$(jq -er "$(runner_openroad_pin)" "${REPO_ROOT}/flow/toolchain.json")" || exit 2
 OPENROAD_VERSION="$(openroad -version | sed 's/[[:space:]]*$//')" || exit 2
 if [ "${OPENROAD_VERSION}" != "${OPENROAD_WANT}" ]; then
   echo "error: expected OpenROAD ${OPENROAD_WANT}, found '${OPENROAD_VERSION}'" >&2
@@ -58,8 +61,15 @@ gzip -dc "${MACRO_DIR}/${MACRO}.gds.gz" > "${OUT}/inputs/macro.gds"
 cp "${HERE}/par-request.json" "${OUT}/par-request.json"
 cd "${OUT}"
 
+# A host lane is a shared dispatch worker, so it runs OpenROAD on at most
+# LAYOUT_HOST_THREADS threads (default 2) whatever the request says: the host
+# lane is for short stages, and the request's own `threads` is the batch
+# lane's. The response's stages[].threads records what ran.
+THREAD_ARGS=()
+[ "${FLOW_LANE:-local}" = "batch" ] || THREAD_ARGS=(--threads "${LAYOUT_HOST_THREADS:-2}")
+
 echo "== klt place-and-route =="
-klt place-and-route par-request.json --backend local --pdk "${PDK_VARIANT}" --format json > par.json 2> par.err
+klt place-and-route par-request.json --backend local --pdk "${PDK_VARIANT}" ${THREAD_ARGS[@]+"${THREAD_ARGS[@]}"} --format json > par.json 2> par.err
 GDS="$(jq -r '.gds_path // empty' par.json 2>/dev/null)"
 DEF="$(jq -r '.def_path // empty' par.json 2>/dev/null)"
 VLOG="$(jq -r '.verilog_path // empty' par.json 2>/dev/null)"
@@ -69,6 +79,8 @@ VLOG="$(jq -r '.verilog_path // empty' par.json 2>/dev/null)"
   echo "openroad ${OPENROAD_VERSION}"
   echo "${KLT_VERSION}"
   echo "open_pdks ${PDK_WANT}"
+  # Where it ran: nothing on a host lane; the batch lane names its fleet job.
+  [ "${FLOW_LANE:-local}" != "batch" ] || echo "lane batch job ${EDA_JOB_ID:-unknown}"
   # Which synthesis record this run routed: a routed result is only as good as
   # the netlist behind it, so the record says which one that was.
   echo "netlist ${NETLIST_REL} sha256:$(sha256sum "${NETLIST_SRC}" | cut -d' ' -f1)"

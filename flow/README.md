@@ -11,7 +11,7 @@ and nothing from it may be cited in a block manifest.
 | File | What it pins |
 |---|---|
 | `pdk.json` | `open_pdks` commit (full SHA), variant `sky130A`, library `sky130_fd_sc_hd`, smoke corner |
-| `toolchain.json` | klayout-tools PyPI release, tag and tag commit, Yosys, OpenROAD, Icarus versions |
+| `toolchain.json` | klayout-tools PyPI release, tag and tag commit, Yosys, OpenROAD, Icarus versions; `batch` pins the Spot lane (profile, image, the OpenROAD that image bakes, job timeout) |
 | `runner-lib.sh` | the preamble every flow runner sources: record id, the pinned `klt`, both pin checks, host-path scrub |
 | `smoke/` | fixture RTL, request JSONs, ERC stackup spec, `run.sh` |
 | `smoke/records/<id>/` | envelopes from one run. Append-only: `run.sh` refuses an existing id |
@@ -20,8 +20,13 @@ and nothing from it may be cited in a block manifest.
 needs a klt pin (for example the signoff workflow in #5) should read it from
 here rather than carry a second copy. For a shell runner that means sourcing
 `runner-lib.sh`: it is the only code that reads either pin file, and it runs
-`klt` through `uvx --from` the pinned release, so a runner needs `uvx` on PATH
-and never a host `klt` install. `flow/smoke/run.sh` and `layout/run.sh` both
+`klt` through `uvx --from` the pinned release, so a host-lane runner needs
+`uvx` on PATH and never a host `klt` install. With `FLOW_LANE=batch` (the Spot
+batch fleet, `layout/run-batch.sh`) it takes the `klt` on PATH instead, which
+the job's venv installed from the same pin, and checks the OpenROAD the heavy
+image bakes against `.batch.openroad` rather than the host lane's docker build
+(`.openroad`); the version check gates both lanes the same way.
+`flow/smoke/run.sh` and `layout/run.sh` both
 source it, and a new signoff runner should too rather than copy the preamble.
 
 ## Cold start

@@ -11,15 +11,24 @@
     "site": "unithd"
   },
   "macros": [
-    { "instance": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro", "lef": "inputs/macro.lef", "gds": "inputs/macro.gds", "x_um": 11.06,   "y_um": 52.80, "orientation": "R0" },
-    { "instance": "u_banks/g_bank\\[1\\].u_bank/genblk1.g_macro.u_macro", "lef": "inputs/macro.lef", "gds": "inputs/macro.gds", "x_um": 11.06,   "y_um": 786.68, "orientation": "R0" },
-    { "instance": "u_banks/g_bank\\[2\\].u_bank/genblk1.g_macro.u_macro", "lef": "inputs/macro.lef", "gds": "inputs/macro.gds", "x_um": 759.90,  "y_um": 712.18, "orientation": "R0" },
-    { "instance": "u_banks/g_bank\\[3\\].u_bank/genblk1.g_macro.u_macro", "lef": "inputs/macro.lef", "gds": "inputs/macro.gds", "x_um": 1560.10, "y_um": 712.18, "orientation": "R0" }
+    { "instance": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro", "lef": "inputs/macro.lef", "gds": "inputs/macro.gds", "x_um": 11.06,   "y_um": 52.80,  "orientation": "R0", "halo": 2.0, "require_pins_on_track": true },
+    { "instance": "u_banks/g_bank\\[1\\].u_bank/genblk1.g_macro.u_macro", "lef": "inputs/macro.lef", "gds": "inputs/macro.gds", "x_um": 11.06,   "y_um": 786.68, "orientation": "R0", "halo": 2.0, "require_pins_on_track": true },
+    { "instance": "u_banks/g_bank\\[2\\].u_bank/genblk1.g_macro.u_macro", "lef": "inputs/macro.lef", "gds": "inputs/macro.gds", "x_um": 759.90,  "y_um": 712.18, "orientation": "R0", "halo": 2.0, "require_pins_on_track": true },
+    { "instance": "u_banks/g_bank\\[3\\].u_bank/genblk1.g_macro.u_macro", "lef": "inputs/macro.lef", "gds": "inputs/macro.gds", "x_um": 1560.10, "y_um": 712.18, "orientation": "R0", "halo": 2.0, "require_pins_on_track": true }
   ],
   "io": { "layer_h": "met3", "layer_v": "met2" },
-  "power": { "preset": "sky130hd" },
+  "power": {
+    "preset": "sky130hd",
+    "global_connections": [
+      { "net_role": "power",  "pin_pattern": "^vccd1$" },
+      { "net_role": "ground", "pin_pattern": "^vssd1$" }
+    ],
+    "require_connected_supplies": true
+  },
   "constraints": { "clock_port": "clk", "clock_period_ns": 20.0 },
+  "route_layer_adjustments": { "met1-met5": 0.2 },
+  "route_clock_layers": "met3-met5",
   "seed": 1,
-  "threads": 2,
+  "threads": 32,
   "target_stage": "route"
 }

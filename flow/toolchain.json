@@ -1,12 +1,18 @@
 {
   "klayout_tools": {
     "repo": "https://github.com/2AMLogic/klayout-tools",
-    "pypi": "klayout-tools==0.10.8",
-    "tag": "v0.10.8",
-    "commit": "205088af99a38965ab88a173db25aa76df4f1d8d",
-    "reported_version": "0.10.8"
+    "pypi": "klayout-tools==0.10.14",
+    "tag": "v0.10.14",
+    "commit": "06e558f074904665748c3c4c62f544a0a5dba083",
+    "reported_version": "0.10.14"
   },
   "yosys": "0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159)",
   "openroad": "26Q3-1510-g6cb3f2b704",
-  "icarus": "13.0 (stable) (v13_0)"
+  "icarus": "13.0 (stable) (v13_0)",
+  "batch": {
+    "profile": "heavylong",
+    "image": "eda-batch-runner-heavy",
+    "openroad": "26Q4-1310-g98c6045c72",
+    "timeout_s": 28800
+  }
 }

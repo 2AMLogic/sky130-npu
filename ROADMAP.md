@@ -8,7 +8,7 @@ driving toward `klt signoff` grading all eleven T1 evidence items for the
 whose architecture, golden model and testbenches are stamped into the
 `asap7-npu` port ([README](README.md), [CLAUDE.md](CLAUDE.md)).
 
-Status as of 2026-12-25, `main` @ `4bcb2dd`. This file orders the work.
+Status as of 2026-12-28, `main` @ `5d21945`. This file orders the work.
 [WORK_PLAN.md](WORK_PLAN.md) is the label-generated queue, not direction; the
 graded verdict of record is `manifests/sky130-npu.signoff.json`, tracked in #4,
 and the routing evidence is indexed in [layout/README.md](layout/README.md).
@@ -45,7 +45,8 @@ Done and evidenced:
   STA. Three corners and the cause of each miss:
   `layout/sta/records/20261225-pre-route-3corner-20ns/` (at ss, control-to-array
   is load and the requantizer paths are logic depth).
-- **Toolchain pinned**: `flow/toolchain.json` (klt 0.10.8), `flow/pdk.json`.
+- **Toolchain pinned**: `flow/toolchain.json` (klt 0.10.14; the Spot lane's
+  OpenROAD beside the host lane's), `flow/pdk.json`.
 
 T1 checklist, as graded in `manifests/sky130-npu.signoff.json` (3 `met`,
 1 `not_applicable`, 7 `unmet`):
@@ -99,13 +100,14 @@ between the block and item 2:
 - **Detailed routing has not finished on this block.** The latest run was
   stopped 103 minutes after launch, in its third iteration. Whether it
   converges, and in how many iterations, is not established.
-- **The macro supply pins are unconnected.** Each macro's `vccd1` and `vssd1`
-  pins are left floating (`PDN-0189`, in every record): the `sky130hd` power
-  preset has no rule for a hard macro's supply pins, and klt 0.10.8's
-  `request.power` has no field for one (read in the package source, not
-  exercised). A routed block with floating SRAM supply pins is not
-  power-complete, so this has to be settled before item 2 is signed off
-  (klayout-tools#10923).
+- **The macro supply pins were unconnected in every record up to
+  2026-12-24** (`PDN-0189`): the `sky130hd` power preset has no rule for a
+  hard macro's supply pins and klt 0.10.8 had no field for one. klt 0.10.14
+  does (klayout-tools#10923, #11122), and a host probe on 2026-12-28 tied
+  `vccd1`/`vssd1` to `VDD`/`VSS` and reached every ring from a macro PDN grid
+  (`layout/records/20261228-spot-macro-supply/host-probe/`). The Spot run of
+  that request is the first full route with the macros powered; until it is
+  collected, "connected" is a floorplan and placement fact, not a routed one.
 
 The recorded cause of the global-route overflow that kept the block out of
 detailed routing (`layout/records/20261111-macro-pin-geometry/`) is
@@ -118,35 +120,39 @@ above closed; it does not say whether detailed routing closes.
 
 ## Now
 
-The issue that gates the rest (#43) is open and parked on
-klayout-tools#10923. **No routing run is under way and none is authorized
-now.** The runs that operator rulings `r49-q61` and `r49-w05` allowed are
-both spent, and `main` holds both records. The operator ruling of 2026-12-24
-on #43 allows one run, detached to completion with a 12-hour limit, only once
-klayout-tools#10923 (macro supply pins) is released; until then no run, and
-an agent must not start one. Behind #43, the T1 owner issues (#44 to #48,
-#50) and #52 carry `loom:blocked`, each parked on #43. Work that needs no
-routed block is not held: at the stamp #250 (a standalone DRC and LVS
-baseline for the SRAM macro) and #252 (a host-fill and compute overlap test)
-are being built, and #251 (three-corner pre-route timing) closed on
-2026-12-25. See [Blocked and waiting](#blocked-and-waiting).
+The issue that gates the rest (#43) is open and **no longer held**: the
+operator ruling of 2026-12-28 cleared the hold that waited on
+klayout-tools#10923 and replaced the ruling-per-attempt rule with "keep
+running layout attempts until the wiring completes". Runs go to the Spot batch
+fleet (2am's `repo-script` job kind, through `layout/batch.sh`), so a route is
+cut off by neither a builder step's time limit nor the host rules; between
+attempts an agent changes what the last run showed to be wrong and commits
+each run's evidence, failures included, and never repeats an unchanged run.
+The operator is consulted only after two attempts in a row with no
+improvement in open nets or design-rule errors, or when a step needs a spec
+change. The first run under that ruling, `layout/records/20261228-spot-macro-supply/`
+(job `rs-20261228T061848Z-f4c2861f-s00`), was in flight at the stamp. Behind
+#43, the T1 owner issues (#44 to #48, #50) and #52 carry `loom:blocked`, each
+parked on #43. Work that needs no routed block is not held: #251
+(three-corner pre-route timing) closed on 2026-12-25. See
+[Blocked and waiting](#blocked-and-waiting).
 
 ## Next
 
 In this order, each when its blocker clears:
 
-- **Item 2, routed GDS (#43)**: no run is authorized now. The next run is
-  the one the operator ruling of 2026-12-24 allows, once
-  klayout-tools#10923 is released: one detached run to completion with a
-  12-hour limit. What may run is stated once, under
+- **Item 2, routed GDS (#43)**: collect the run in flight
+  (`./layout/batch.sh collect --record 20261228-spot-macro-supply`), commit
+  its evidence, and change what it shows to be wrong before the next one.
+  What may run is stated once, under
   [Blocked and waiting](#blocked-and-waiting). Done when `klt signoff` grades
   item 2 `met` from a committed flow, with the routed stream, DEF and
   post-route netlist in an append-only record.
 - **Items 3, 4, 11 (#44, #45, #50)**: once #43 lands. Done when `klt drc` is
   clean with the coverage disclosure, `klt lvs` matches with
   `power_connectivity` evaluated, and the `klt erc` supply evidence is cited.
-  The latest run's notes record that each macro's supply pins are unconnected
-  (`PDN-0189`), which #50 inherits.
+  The runs before 2026-12-28 record each macro's supply pins unconnected
+  (`PDN-0189`), which #50 inherits until a routed record shows otherwise.
 - **Item 5 STA half (#46)**: once #43 lands. One `klt sta` report per
   section-7 corner at 50 MHz; a corner without a usable macro view is listed
   as a gap, never as closed.
@@ -167,9 +173,9 @@ In this order, each when its blocker clears:
 
 ## Blocked and waiting
 
-- **#43, routing: one attempt at a time, each authorized by an operator
-  ruling on #43.** This is the one place that says when the block may be
-  routed. No run is authorized and none is under way. The rulings, in order:
+- **#43, routing: attempts run on Spot until the wiring completes, each
+  changing what the last run showed to be wrong.** This is the one place that
+  says when the block may be routed. The rulings, in order:
   1. The operator ruling on #43 of 2026-12-19 (`r44-q03`) was to fix the
      router once instead of tuning more floorplans, and it allowed one retry.
      That retry is spent: it ran on klt 0.10.8 on 2026-12-21 and failed
@@ -196,15 +202,22 @@ In this order, each when its blocker clears:
      (PR #248) closed global routing with zero overflow, reported no macro
      terminal off-grid, and completed two detailed-route iterations before it
      was stopped in the third. No routed GDS.
-  6. The operator ruling of 2026-12-24 replaces the decision those two left
-     open: wait until 2AMLogic/klayout-tools#10923 (macro supply pins) is
-     released, then do one detached run to completion with a 12-hour limit.
-     No run before that. #43 is parked on klayout-tools#10923 until that
-     release exists.
-  7. Any other full-block run needs a ruling on #43 first. Changing the macro
-     interface (decision 0002) and falling back to 4 x 4 at 25 MHz both stay
-     off the table under the 2026-12-19 ruling; neither is open to an agent.
-     No later ruling has reopened either.
+  6. The operator ruling of 2026-12-24 held #43 until
+     2AMLogic/klayout-tools#10923 (macro supply pins) was released, for one
+     detached run with a 12-hour limit.
+  7. The operator ruling of 2026-12-28 clears that hold and replaces
+     ruling 6: keep running layout attempts until the wiring completes, with
+     no ruling per attempt. Where: Spot jobs, so a run is not cut off by a
+     builder step's time limit. Start from the track-aligned origins of
+     ruling 5, with the macro supply pins connected through klt 0.10.14 or
+     later. Between attempts: change what the last run showed to be wrong,
+     commit each run's evidence including failures, and never repeat an
+     unchanged run. Come back to the operator only after two attempts in a
+     row with no improvement in open nets or design-rule errors, or when the
+     next step needs a change to the approved spec.
+  8. Still not open to an agent: changing the macro interface (decision 0002)
+     and falling back to 4 x 4 at 25 MHz, both off the table under the
+     2026-12-19 ruling. No later ruling has reopened either.
 - **#44, #45, #46 (STA half), #47, #48, #50**: on #43, as above.
 - **#52**: on #43, by the ruling recorded there.
 - **#4**: the tracker; it closes when `klt signoff` grades T1.
@@ -234,11 +247,11 @@ In this order, each when its blocker clears:
    `reuse.lock.json` records as out of scope here, and the README says the
    50 MHz target is not met until the slow-corner view exists. Who produces
    that view, or is the slow corner to be reported as a standing gap?
-3. While #43 is open, every other T1 issue is blocked and each routing
-   attempt needs an operator ruling. #250 and #252 are new work that needs no
-   routed block. Should more be proposed here in the meantime (for example
-   the spec section 9 rows marked "to file"), or nothing until routing
-   closes?
+3. While #43 is open, every other T1 issue is blocked. Routing attempts no
+   longer need a ruling each (2026-12-28), so the question is what else to
+   build in the meantime: #250 and #252 were work that needed no routed
+   block. Should more be proposed here (for example the spec section 9 rows
+   marked "to file"), or nothing until routing closes?
 4. Does this canary end at T1, or are the README ladder's top two rungs
    (shuttle seat, measured silicon) intended? Nothing in the repository plans
    them.
