@@ -11,7 +11,8 @@
 # gzipped; default: the archived combined/npu_top_preplacement.aliasfix.v.gz.
 # To reproduce, pass a fresh synthesis export and a scratch OUT. An export or
 # result that differs from the recorded hash is an error, and OUT is replaced
-# only by a completely written archive.
+# only by a completely written archive. OUT must be a file pathname: a
+# directory, the input export and the archived export are refused.
 #
 # The defect, the two assigns and the checks are those of
 # ../20261228-tds-20ns/repair-alias.sh (klayout-tools#11770): the flat export
@@ -25,6 +26,11 @@ FIXED="${2:-${HERE}/combined/npu_top_preplacement.aliasfix.v.gz}"
 WANT_EXPORT="399b093078031c234e3698213ee944ceaaa45b7d22a3344bfbe618bfa04194ee"
 WANT="a95a320da72122340d08294aeb526b8454cd161870f8dd6f512fc14d0ed3130d"
 [ -f "${EXPORT}" ] || { echo "error: ${EXPORT} not found" >&2; exit 2; }
+# The record keeps the export as written; -ef also catches links and respellings.
+[ ! -d "${FIXED}" ] || { echo "error: output ${FIXED} is a directory" >&2; exit 2; }
+for KEEP in "${EXPORT}" "${HERE}/combined/npu_top_preplacement.v.gz"; do
+  [ ! "${FIXED}" -ef "${KEEP}" ] || { echo "error: output ${FIXED} would overwrite the export ${KEEP}" >&2; exit 2; }
+done
 
 WORK="$(mktemp -d)"
 PART=""
@@ -59,7 +65,7 @@ fi
 PART="$(mktemp "${FIXED}.XXXXXX")"
 gzip -9n -c "${WORK}/aliasfix.v" > "${PART}" || { echo "error: compressing to ${FIXED} failed" >&2; exit 1; }
 chmod 644 "${PART}"
-mv -f "${PART}" "${FIXED}"
+mv -fT "${PART}" "${FIXED}"
 PART=""
 echo "export   sha256:${EXPORT_SHA}  (${EXPORT#"${HERE}/"})"
 echo "aliasfix sha256:${FIXED_SHA}  (${FIXED#"${HERE}/"})"
