@@ -6,12 +6,12 @@ PDK — an INT8 multiply-accumulate array fed by banked SRAM — designed by AI
 agents driving [klayout-tools](https://github.com/2AMLogic/klayout-tools) and
 the open-source cocotb + Icarus, Yosys and OpenROAD flow.
 
-**Status: bit-exact at gate level; place-and-route does not close.** The
-golden model, the RTL and the cocotb suite are committed, and the synthesized
-`sky130_fd_sc_hd` gate-level netlist passes the full 14-test bit-exact suite at
-`ARRAY_N = 8` ([verification/README.md](verification/README.md)). Place-and-route
-is the open front: no routed GDS exists, because global routing fails `GRT-0116`
-on every floorplan tried so far ([layout/README.md](layout/README.md)). `klt
+**The RTL passes bit-exact verification.** At `ARRAY_N = 8`, all 14 tests in the
+[2026-11-13 gate-level run](verification/records/20261113T155441Z-2441991e/record.json)
+passed on the 20261111 netlist (SHA-256 prefix `0eef5aff`). The current
+20261228 netlist (`63d5d224`) includes the STATUS fix and awaits a full
+gate-level run. Place-and-route has yet to produce a routed GDS
+([layout/README.md](layout/README.md)). `klt
 signoff` grades 3 of the 11 T1 evidence items `met` and 1 `not_applicable`
 ([manifests/README.md](manifests/README.md)).
 
@@ -71,10 +71,9 @@ a stated workload.
 Maturity ladder: spec ratified → golden model and RTL bit-exact on the
 reference workloads → synthesized with timing met → placed and routed with
 the SRAM banks, DRC/LVS-clean → post-route multi-corner STA closed →
-shuttle seat → measured silicon. **Current position: bit-exact at RTL and at
-gate level on the synthesized sky130 netlist. Synthesis claims no timing (there
-is no macro Liberty view behind it), and place-and-route does not route yet, so
-no DRC, LVS or post-route STA result exists.**
+shuttle seat → measured silicon. **The block is bit-exact at RTL and has been
+synthesized for sky130.** Synthesis claims no timing. DRC, LVS and post-route
+STA await a routed block.
 
 ## Repo layout
 

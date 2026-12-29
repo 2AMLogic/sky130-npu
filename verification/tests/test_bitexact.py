@@ -481,10 +481,10 @@ async def load_tile(bench, rng, k, mult, shift, relu=0, lay=None):
     a = [[rng.randint(-128, 127) for _ in range(k)] for _ in range(n)]
     b = [[rng.randint(-128, 127) for _ in range(n)] for _ in range(k)]
     bias = [rng.randint(-1000, 1000) for _ in range(n)]
-    await bench.store_bytes(0, 0, pack_a(a, n))
-    await bench.store_bytes(1, 0, pack_b(b, n))
-    await bench.set_bias(bias)
     lay = lay or bench.layout(k)
+    await bench.store_bytes(lay["a_bank"], lay["a_off"], pack_a(a, n))
+    await bench.store_bytes(lay["b_bank"], lay["b_off"], pack_b(b, n))
+    await bench.set_bias(bias)
     await bench.configure(k, mult=mult, shift=shift, relu=relu, **lay)
     return a, b, bias, lay
 
@@ -897,9 +897,21 @@ async def test_start_beats_done_set(dut):
     """
     bench = await setup(dut)
     rng = random.Random(SEED ^ 0x2652)
-    a, b, bias, lay = await load_tile(bench, rng, 1, 3, 9, lay=STATUS_LAY)
-    ref = await bench.run_tile(1, 3, 9, 0, lay)     # PERF_CYCLES of one uninterrupted tile
+    # Measure an uninterrupted tile with its operands in different banks and
+    # offsets from the collision case. Equal-size tiles take the same cycles.
+    ref_lay = dict(a_bank=1, b_bank=0, out_bank=0, a_off=16, b_off=32, out_off=128)
+    # A missed operand write must produce a reproducible mismatch even if
+    # earlier tests left data in SRAM.
+    await bench.store_bytes(ref_lay["a_bank"], ref_lay["a_off"], bytes(bench.n))
+    await bench.store_bytes(ref_lay["b_bank"], ref_lay["b_off"], bytes(bench.n))
+    a, b, bias, _ = await load_tile(bench, random.Random(265), 1, 3, 9, lay=ref_lay)
+    await bench.start()
+    assert await bench.wait_done() == nb.ST_DONE
+    ref = await bench.read(nb.PERF_CYCLES)
+    await check_tile(bench, ref_lay, a, b, bias, 3, 9, 0, "uninterrupted reference tile")
+    await bench.write(nb.STATUS, nb.ST_DONE)
 
+    a, b, bias, lay = await load_tile(bench, rng, 1, 3, 9, lay=STATUS_LAY)
     await start_short_tile(bench)
     await write_ctrl_on_last_tail(bench, nb.CTRL_START | nb.CTRL_IRQ_EN,
                                   dut.start, "START against done_set")

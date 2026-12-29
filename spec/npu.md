@@ -271,7 +271,9 @@ arriving on that same edge included; a completion arriving on that edge
 survives a `STATUS` write, since `RW1C` clears only what was already set; an
 error reported by a `START` stands over the clear that comes with it. So a
 `STATUS.DONE` write in the cycle the block sets `DONE` leaves `DONE` set, and
-`SOFT_RESET` or `START` in that cycle leaves it clear.
+`SOFT_RESET` or `START` in that cycle leaves it clear. A driver that needs the
+previous tile's completion must observe `DONE` before issuing the next
+`START`, even if the new configuration is rejected.
 
 ## 7. PVT corners and STA
 

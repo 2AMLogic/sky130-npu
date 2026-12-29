@@ -244,10 +244,10 @@ What this is, and is not:
   because the seam check `test_requant_latency_matches_req_lat` reads
   `u_ctrl`'s `REQ_LAT` localparam, and the three status-precedence tests
   (issue #265) read `done_set` and `u_ctrl`'s state, none of which the netlist
-  carries: they skip themselves on this run (a `<skipped>` case in the results
-  XML, which the ledger does not count), so a gate-level run is 18 pass + 4
-  skip, not 22/22. The RTL run keeps them and their assertions unchanged.
-  That is the unfiltered run: a `--testcase` filter puts cocotb in a mode that
+  carries. In an unfiltered gate-level run, 18 of the 22 cases are eligible
+  to execute. The four RTL-only cases are marked `<skipped>` in the results
+  XML and excluded from the ledger count. All 22 run on RTL.
+  A `--testcase` filter puts cocotb in a mode that
   runs the selected test even when it is marked to skip, so
   `TESTCASE=<one of these four>` with `--netlist` executes it.
 - Do not add the macro's Verilog (`rtl/pdk/sky130/macro/*/*.v`) to this source list; it declares
@@ -261,24 +261,18 @@ What this is, and is not:
 - Wall time on one core is about 75 minutes for the whole suite (about 630 simulated ns per second), plus a few minutes of simulator teardown before the record is written.
 
 **The current netlist has no full gate-level run.**
-`rtl/synth/records/20261228-sky130-hd/` (#265) changed the logic, so the runs
-below are evidence for the earlier netlist only. Re-running the suite and
-`check_mutation_gl.sh` on the current one is outstanding.
+`rtl/synth/records/20261228-sky130-hd/` (#265) contains the STATUS logic
+change. Its netlist has SHA-256 prefix `63d5d224`. The full suite and
+`check_mutation_gl.sh` are outstanding on this netlist.
 
-Latest full run: `records/20261113T155441Z-2441991e/` — 14/14 pass on
-`rtl/synth/records/20261111-sky130-hd/npu_top_synth.v` (sha256 `0eef5aff…`, in
-the record's `source_sha256`). `synth-request.json` and
-`manifests/inventories/item-1.json` have since moved to
-`records/20261114-sky130-hd/` (#149), whose `npu_top_synth.v` is byte-identical
-(same `0eef5aff…`), so this run is still gate-level evidence for the current
-netlist — it was taken against the old path, and was not re-run.
-Unfiltered (`testcase: null`, `sources_dirty: false`), so the 14 was the whole
-suite as it stood when the run was taken: this is the first gate-level evidence
-on this netlist for `test_bus_error_denied_and_unmapped`,
-`test_soft_reset_mid_run` and `test_irq_level_and_gate`. #149's seam check
-post-dates it and skips at gate level (a post-#149 gate-level run is 14 pass
-+ 1 skip, not 15/15), so the evidence here is not stale — but the seam check
-itself has never had a gate-level run, by design. Wall time about 43
+The [2026-11-13 run](records/20261113T155441Z-2441991e/record.json) passed
+all 14 tests then in the suite at `ARRAY_N = 8` (`testcase: null`,
+`sources_dirty: false`). Its `source_sha256` identifies
+`rtl/synth/records/20261111-sky130-hd/npu_top_synth.v` (`0eef5aff…`).
+The 20261114 and 20261115 synthesis records contain byte-identical copies.
+This run first covered `test_bus_error_denied_and_unmapped`,
+`test_soft_reset_mid_run` and `test_irq_level_and_gate` on that netlist.
+Wall time was about 43
 minutes on one core for this run (2602 s of simulator time, about 1140 simulated
 ns per second), so the ~75 min / ~630 ns per second above is an earlier
 measurement and the figure is host-dependent.
