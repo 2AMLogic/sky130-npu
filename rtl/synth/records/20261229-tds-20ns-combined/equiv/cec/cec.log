@@ -1,0 +1,11 @@
+$ python3 ../20261228-tds-20ns/cec.py ../20261228-tds-20ns/adders/npu_top_synth.v combined/npu_top_preplacement.aliasfix.v WORKDIR 
+  Networks are equivalent after structural hashing.  Time =     0.53 sec
+module npu_top: equivalent; 4712 flip-flops, 4 boxed instances
+EQUIVALENT (1 modules)
+exit=0
+$ python3 ../20261228-tds-20ns/cec.py ../20261228-tds-20ns/adders/npu_top_synth.v combined/npu_top_preplacement.aliasfix.v WORKDIR --mutate
+mutation: next state of a_vec[0] inverted
+  Networks are NOT EQUIVALENT after structural hashing.  [counterexample vector cut]
+module npu_top: NOT EQUIVALENT; 4712 flip-flops, 4 boxed instances
+NOT EQUIVALENT: npu_top (1 modules)
+exit=1

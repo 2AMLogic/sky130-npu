@@ -1,0 +1,4 @@
+netlist /tmp/tmp.XHjXCnEAMQ/aliasfix.v
+instances 70172; wire bits 73037; load bits 70012; undriven load bits 0
+export   sha256:399b093078031c234e3698213ee944ceaaa45b7d22a3344bfbe618bfa04194ee  (combined/npu_top_preplacement.v.gz)
+aliasfix sha256:a95a320da72122340d08294aeb526b8454cd161870f8dd6f512fc14d0ed3130d  (combined/npu_top_preplacement.aliasfix.v.gz)

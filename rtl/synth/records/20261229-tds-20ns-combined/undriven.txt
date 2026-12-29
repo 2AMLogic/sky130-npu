@@ -1,0 +1,2 @@
+netlist combined/npu_top_preplacement.aliasfix.v
+instances 70172; wire bits 73037; load bits 70012; undriven load bits 0
