@@ -391,9 +391,8 @@ seam value (`rtl/pdk/sky130`). `tests/functional-verification-request.json` is
 stamped under that allowance rather than as a second exception: its `sources`
 array writes the default value out (`../../rtl/pdk/sky130/npu_sram_bank.v`)
 because a static JSON request has nothing to read `NPU_PDK_DIR` with, so a port
-edits that one path — the seam value, not PDK-specific content. In the rest of
-them the value is read from the variable (`runner.py`, `check_mutation.sh`) or is
-the directory copied from (`tests/test_relocated_layout.py`).
+edits that one path — the seam value, not PDK-specific content. The runner and
+mutation check read the directory from the variable.
 
 Prose is outside that claim. This README is itself stamped, but its "Gate-level
 run" section is sky130-specific: the `sky130_fd_sc_hd` cell library under
@@ -416,8 +415,9 @@ section for its own PDK rather than repointing paths in it.
 Relative values resolve against the repo root; absolute values are used as given.
 The two directories need not be nested. `verification.yml` sets both in its
 workflow-level `env:`, which is the one place a port changes.
-`tests/test_relocated_layout.py` runs `rtl/check.sh` against a relocated
-copy with a renamed SRAM model, alone and beside a second depth's model.
+`tests/test_relocated_layout.py` runs `rtl/check.sh` with relocated RTL and a
+fixture bank wrapper. It exercises single- and two-depth model directories
+whose paths contain spaces.
 
 The shell entry points source `rtl/sources.sh` for the 7 module basenames,
 the seam file's basename, and directory resolution. The simulation and

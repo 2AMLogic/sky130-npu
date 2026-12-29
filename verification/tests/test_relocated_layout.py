@@ -1,8 +1,8 @@
 """The harness finds the RTL through NPU_RTL_DIR / NPU_PDK_DIR, not fixed paths.
 
-Copies the RTL into a layout that matches neither default (a ``common/``
-directory and an unrelated, non-nested seam directory with a renamed SRAM
-model), then runs ``rtl/check.sh`` against it.
+Runs ``rtl/check.sh`` with relocated common RTL and an independent bank wrapper.
+The fixture can install either or both model depths, regardless of the models
+present in the checkout's PDK.
 """
 
 import os
@@ -22,21 +22,21 @@ class RelocatedLayout(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
-        self.common = self.tmp / "common"
-        self.seam = self.tmp / "elsewhere" / "seam"
+        self.common = self.tmp / "common RTL"
+        self.seam = self.tmp / "elsewhere" / "bank seam"
         self.common.mkdir()
         self.seam.mkdir(parents=True)
         for f in (REPO / "rtl").glob("*.v"):
             shutil.copy(f, self.common)
-        pdk = REPO / "rtl" / "pdk" / "sky130"
-        source_model, = (pdk / "macro").glob("*/*.v")
-        macro = "alternate_sram"
-        self.model = self.seam / "macro" / macro / f"{macro}.v"
-        self.model.parent.mkdir(parents=True)
-        self.model.write_text(source_model.read_text().replace(source_model.stem, macro))
-        wrapper = pdk / "npu_sram_bank.v"
-        (self.seam / wrapper.name).write_text(
-            wrapper.read_text().replace(source_model.stem, macro))
+        shutil.copy(Path(__file__).with_name("fixtures") / "npu_sram_bank.v", self.seam)
+        self.model = self.install_model(1024)
+
+    def install_model(self, depth):
+        module = f"alternate_sram_{depth}"
+        model = self.seam / "macro" / f"{depth} words" / f"{module}.v"
+        model.parent.mkdir(parents=True)
+        model.write_text(f"module {module}(input [$clog2({depth})-1:0] addr); endmodule\n")
+        return model
 
     def run_check(self, rtl, pdk):
         env = {k: v for k, v in os.environ.items()
@@ -59,24 +59,8 @@ class RelocatedLayout(unittest.TestCase):
         r = self.run_check(self.common, self.tmp / "nope")
         self.assertNotEqual(r.returncode, 0)
 
-    def add_fallback_model(self):
-        """The 512-word module beside the 1024-word one, both depths' layout.
-        Only its name and address width matter to elaboration."""
-        name = "alternate_sram_512"
-        model = self.seam / "macro" / name / f"{name}.v"
-        model.parent.mkdir()
-        text = self.model.read_text()
-        self.assertIn("ADDR_WIDTH = 10 ;", text)
-        model.write_text(text.replace("alternate_sram", name)
-                         .replace("ADDR_WIDTH = 10 ;", "ADDR_WIDTH = 9 ;"))
-        wrapper = self.seam / "npu_sram_bank.v"
-        text = wrapper.read_text()
-        self.assertIn("sky130_sram_2kbyte_1rw1r_32x512_8", text)
-        wrapper.write_text(
-            text.replace("sky130_sram_2kbyte_1rw1r_32x512_8", name))
-
     def test_one_model_per_depth(self):
-        self.add_fallback_model()
+        self.install_model(512)
         r = self.run_check(self.common, self.seam)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         models = sorted(map(str, self.seam.glob("macro/*/*.v")))
@@ -89,7 +73,7 @@ class RelocatedLayout(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_missing_required_module_fails(self):
-        self.add_fallback_model()
+        self.install_model(512)
         self.model.unlink()
         r = self.run_check(self.common, self.seam)
         self.assertNotEqual(r.returncode, 0)

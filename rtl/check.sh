@@ -34,35 +34,50 @@ for tool in iverilog yosys; do
   command -v "${tool}" >/dev/null || { say "error: ${tool} not on PATH" >&2; exit 2; }
 done
 
+# The positional model files use the library frontend. Pass the design files to
+# read_verilog as Tcl arguments so each path stays a single filename.
+check_yosys() {
+  local n="$1"; shift
+  local -a defines=()
+  if (( $# )); then
+    defines=(-DNPU_SRAM_MACRO)
+  fi
+  yosys -q -f 'verilog -sv -lib' "$@" -c /dev/stdin -- "${TOP}" "${n}" "${defines[@]}" "${SRC[@]}" <<'TCL'
+lassign $argv top n
+yosys read_verilog -sv -defer {*}[lrange $argv 2 end]
+yosys chparam -set ARRAY_N $n $top
+yosys hierarchy -check -top $top
+TCL
+}
+
 for n in "${GOOD[@]}"; do
   if iverilog -g2012 -Wall -P"${TOP}.ARRAY_N=${n}" -s "${TOP}" -o /dev/null "${SRC[@]}" \
-     && yosys -q -p "read_verilog -sv -defer ${SRC[*]}; chparam -set ARRAY_N ${n} ${TOP}; hierarchy -check -top ${TOP}"; then
+     && check_yosys "${n}"; then
     say "PASS  ARRAY_N=${n}: iverilog + yosys hierarchy -check"
   else
     say "FAIL  ARRAY_N=${n}: expected to elaborate"; FAIL=1
   fi
 done
 
-# The macro view carries the 1024-word macro only, which is the ARRAY_N=8 bank.
+# Check the ARRAY_N=8 macro view. Its 1024-word model ships with the block.
 # Icarus elaborates the macro's behavioral model; Yosys reads it with -lib (ports
 # only, body ignored), as a blackbox: the distro Yosys in CI aborts in
 # kernel/fmt.cc on the model's $display calls, and the synthesis flow treats the
 # macro as a blackbox anyway.
-for n in 8; do
-  if MODELS="$(npu_macro_models "${PDK_DIR}")" \
-     && mapfile -t MACRO_V <<<"${MODELS}" \
-     && iverilog -g2012 -Wall -DNPU_SRAM_MACRO -P"${TOP}.ARRAY_N=${n}" -s "${TOP}" -o /dev/null "${SRC[@]}" "${MACRO_V[@]}" \
-     && yosys -q -p "read_verilog -sv -lib ${MACRO_V[*]}; read_verilog -sv -defer -DNPU_SRAM_MACRO ${SRC[*]}; chparam -set ARRAY_N ${n} ${TOP}; hierarchy -check -top ${TOP}"; then
-    say "PASS  ARRAY_N=${n}: synthesis view (-DNPU_SRAM_MACRO over the macro) elaborates"
-  else
-    say "FAIL  ARRAY_N=${n}: synthesis view (-DNPU_SRAM_MACRO over the macro) expected to elaborate"; FAIL=1
-  fi
-done
+n=8
+if MODELS="$(npu_macro_models "${PDK_DIR}")" \
+   && mapfile -t MACRO_V <<<"${MODELS}" \
+   && iverilog -g2012 -Wall -DNPU_SRAM_MACRO -P"${TOP}.ARRAY_N=${n}" -s "${TOP}" -o /dev/null "${SRC[@]}" "${MACRO_V[@]}" \
+   && check_yosys "${n}" "${MACRO_V[@]}"; then
+  say "PASS  ARRAY_N=${n}: synthesis view (-DNPU_SRAM_MACRO over the macro) elaborates"
+else
+  say "FAIL  ARRAY_N=${n}: synthesis view (-DNPU_SRAM_MACRO over the macro) expected to elaborate"; FAIL=1
+fi
 
 for n in "${BAD[@]}"; do
   if iverilog -g2012 -P"${TOP}.ARRAY_N=${n}" -s "${TOP}" -o /dev/null "${SRC[@]}" >/dev/null 2>&1; then
     say "FAIL  ARRAY_N=${n}: iverilog accepted an unsupported size"; FAIL=1
-  elif yosys -q -p "read_verilog -sv -defer ${SRC[*]}; chparam -set ARRAY_N ${n} ${TOP}; hierarchy -check -top ${TOP}" >/dev/null 2>&1; then
+  elif check_yosys "${n}" >/dev/null 2>&1; then
     say "FAIL  ARRAY_N=${n}: yosys accepted an unsupported size"; FAIL=1
   else
     say "PASS  ARRAY_N=${n}: rejected at elaboration by iverilog and yosys"
