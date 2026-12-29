@@ -18,7 +18,8 @@
 #   npu_seam_dirs        sets RTL_DIR and PDK_DIR from NPU_RTL_DIR / NPU_PDK_DIR
 #   npu_rtl_files [DIR]  one `DIR/<module>.v` per line
 #   npu_seam_file [DIR]  `DIR/<bank>.v`
-#   npu_macro_model DIR  the unique SRAM Verilog model under `DIR/macro/*/*.v`
+#   npu_macro_models DIR every SRAM Verilog model under `DIR/macro/*/*.v`, one
+#                        per line; fails if there is none
 #
 # This is the only copy of the file set in executable shell, so adding or
 # renaming an RTL module is an edit here and not in three other scripts.
@@ -77,13 +78,17 @@ npu_seam_file() {
   printf '%s%s.v\n' "${dir:+${dir}/}" "${NPU_SEAM_BANK}"
 }
 
-npu_macro_model() (
+# A directory may hold one model per supported depth. Which module the wrapper
+# needs depends on its depth, so elaboration is what rejects a missing or
+# twice-defined module. Run iverilog first: `yosys read_verilog -lib` silently
+# replaces a repeated blackbox.
+npu_macro_models() (
   local dir="$1"
   shopt -s nullglob
   local -a models=("${dir}"/macro/*/*.v)
-  if [ "${#models[@]}" -ne 1 ] || [ ! -f "${models[0]}" ]; then
-    printf 'error: expected exactly one SRAM Verilog model under %s/macro/*/*.v\n' "${dir}" >&2
+  if [ "${#models[@]}" -eq 0 ]; then
+    printf 'error: no SRAM Verilog model under %s/macro/*/*.v\n' "${dir}" >&2
     return 1
   fi
-  printf '%s\n' "${models[0]}"
+  printf '%s\n' "${models[@]}"
 )

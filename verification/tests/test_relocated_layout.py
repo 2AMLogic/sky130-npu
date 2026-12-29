@@ -59,18 +59,55 @@ class RelocatedLayout(unittest.TestCase):
         r = self.run_check(self.common, self.tmp / "nope")
         self.assertNotEqual(r.returncode, 0)
 
+    def add_fallback_model(self):
+        """The 512-word module beside the 1024-word one, both depths' layout.
+        Only its name and address width matter to elaboration."""
+        name = "alternate_sram_512"
+        model = self.seam / "macro" / name / f"{name}.v"
+        model.parent.mkdir()
+        text = self.model.read_text()
+        self.assertIn("ADDR_WIDTH = 10 ;", text)
+        model.write_text(text.replace("alternate_sram", name)
+                         .replace("ADDR_WIDTH = 10 ;", "ADDR_WIDTH = 9 ;"))
+        wrapper = self.seam / "npu_sram_bank.v"
+        text = wrapper.read_text()
+        self.assertIn("sky130_sram_2kbyte_1rw1r_32x512_8", text)
+        wrapper.write_text(
+            text.replace("sky130_sram_2kbyte_1rw1r_32x512_8", name))
+
+    def test_one_model_per_depth(self):
+        self.add_fallback_model()
+        r = self.run_check(self.common, self.seam)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        models = sorted(map(str, self.seam.glob("macro/*/*.v")))
+        for depth in (1024, 512):
+            r = subprocess.run(
+                ["iverilog", "-g2012", "-DNPU_SRAM_MACRO", "-o", os.devnull,
+                 f"-Pnpu_sram_bank.DEPTH_WORDS={depth}", "-s", "npu_sram_bank",
+                 str(self.seam / "npu_sram_bank.v"), *models],
+                capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_missing_required_module_fails(self):
+        self.add_fallback_model()
+        self.model.unlink()
+        r = self.run_check(self.common, self.seam)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("FAIL  ARRAY_N=8: synthesis view", r.stdout)
+
     def test_missing_macro_model_fails(self):
         self.model.unlink()
         r = self.run_check(self.common, self.seam)
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("PASS  ARRAY_N=4", r.stdout)
-        self.assertIn("expected exactly one SRAM Verilog model", r.stderr)
+        self.assertIn("no SRAM Verilog model", r.stderr)
 
-    def test_multiple_macro_models_fail(self):
+    def test_duplicate_module_fails(self):
         shutil.copy(self.model, self.model.with_name("other.v"))
         r = self.run_check(self.common, self.seam)
         self.assertNotEqual(r.returncode, 0)
-        self.assertIn("expected exactly one SRAM Verilog model", r.stderr)
+        self.assertIn("already", r.stderr)
+        self.assertIn("FAIL  ARRAY_N=8: synthesis view", r.stdout)
 
 
 if __name__ == "__main__":

@@ -123,9 +123,11 @@ if [ "${WANT_BITEXACT}" = 1 ]; then
     --param DEPTH_WORDS=1024)
 
   check_bank_macro() {
-    local model
-    model="$(npu_macro_model "${PDK_DIR}")" || return 1
-    "${BANK_RUN[@]}" --sources "${BANK}" "${model}" --define NPU_SRAM_MACRO
+    local models
+    local -a model
+    models="$(npu_macro_models "${PDK_DIR}")" || return 1
+    mapfile -t model <<<"${models}"
+    "${BANK_RUN[@]}" --sources "${BANK}" "${model[@]}" --define NPU_SRAM_MACRO
   }
 
   step "runner.py npu_sram_bank (behavioral)" \

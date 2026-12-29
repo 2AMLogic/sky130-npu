@@ -401,16 +401,17 @@ section for its own PDK rather than repointing paths in it.
 `check_mutation.sh` use two directory variables:
 
 - `NPU_RTL_DIR` (default `rtl`): the 7 PDK-independent RTL files.
-- `NPU_PDK_DIR` (default `rtl/pdk/sky130`): `npu_sram_bank.v` and one
-  SRAM Verilog model under `macro/*/*.v`. The wrapper instantiates that
-  model when built with `NPU_SRAM_MACRO`. The macro checks fail if the
-  model is missing or the pattern matches multiple files.
+- `NPU_PDK_DIR` (default `rtl/pdk/sky130`): `npu_sram_bank.v` and the
+  SRAM Verilog models under `macro/*/*.v`, at most one definition of each
+  module (for example one per supported depth). The wrapper instantiates the
+  model for its depth when built with `NPU_SRAM_MACRO`. The macro checks fail
+  if there is no model, the needed module is absent, or one is defined twice.
 
 Relative values resolve against the repo root; absolute values are used as given.
 The two directories need not be nested. `verification.yml` sets both in its
 workflow-level `env:`, which is the one place a port changes.
 `tests/test_relocated_layout.py` runs `rtl/check.sh` against a relocated
-copy with a renamed SRAM model.
+copy with a renamed SRAM model, alone and beside a second depth's model.
 
 The shell entry points source `rtl/sources.sh` for the 7 module basenames,
 the seam file's basename, and directory resolution. The simulation and

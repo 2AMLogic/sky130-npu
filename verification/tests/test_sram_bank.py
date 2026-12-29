@@ -3,7 +3,9 @@ reads again (the timing contract at the top of the module).
 
 The bit-exact suite only sees the read data the NPU consumes, so it cannot
 catch a bank that corrupts an output between reads. This module drives the bank
-directly and compares each port's whole output on every cycle. Comparisons are
+directly and compares each port's whole output on every cycle: both ports at the
+consuming rising edge, and a port that accepted no new read also in the low
+phase before that edge and in the high phase after it. Comparisons are
 on the bit string, so an unknown (``x``/``z``) bit is a mismatch. No same-word
 read/write is ever issued in one cycle (the contract leaves it undefined).
 
@@ -34,6 +36,7 @@ class Bank:
         self.width = len(dut.rw_rdata)
         self.mem = {}
         self.held = {}
+        self.fresh = set()  # ports that accepted a read at the last edge
 
     def check(self, port, what):
         if port not in self.held:
@@ -41,6 +44,11 @@ class Bank:
         got = str(getattr(self.dut, f"{port}_rdata").value)
         want = format(self.held[port], f"0{self.width}b")
         assert got == want, f"{port} {what} mismatch: got {got}, want {want}"
+
+    def check_held(self, when):
+        for port in ("rw", "r"):
+            if port not in self.fresh:
+                self.check(port, f"hold {when}")
 
     async def cycle(self, rw_en=0, rw_we=0, rw_addr=0, rw_wdata=0,
                     r_en=0, r_addr=0):
@@ -52,14 +60,13 @@ class Bank:
         dut.r_en.value = r_en
         dut.r_addr.value = r_addr
 
-        # Allow the macro model its 3 ns delay after the falling edge.
-        await Timer(4, "ns")
-        self.check("rw", "hold (before the clock edge)")
-        self.check("r", "hold (before the clock edge)")
+        # Clock low. A fresh read may still be on its way here (the macro
+        # drives it some time after the falling edge), so skip those ports.
+        await Timer(2, "ns")
+        self.check_held("in the low phase")
 
-        # Sample as the consumer does, at the next rising edge before
-        # sequential updates. The behavioral bank updates just after the
-        # request edge. The macro updates after the falling edge.
+        # Sample as the consumer does (decision 0005), at the rising edge
+        # before sequential updates.
         await RisingEdge(dut.clk)
         for port in ("rw", "r"):
             self.check(port, "at the clock edge")
@@ -68,9 +75,19 @@ class Bank:
             self.held["rw"] = self.mem[rw_addr]
         if r_en:
             self.held["r"] = self.mem[r_addr]
+        self.fresh = set()
+        if rw_en and rw_we == 0:
+            self.fresh.add("rw")
+        if r_en:
+            self.fresh.add("r")
         if rw_en and rw_we:
             assert rw_we == 0xF, "the model here tracks full-word writes only"
             self.mem[rw_addr] = rw_wdata
+
+        # Clock high, updates settled: a port that accepted no read at this
+        # edge (idle, or an RW write) still shows its held word.
+        await Timer(4, "ns")
+        self.check_held("after the clock edge")
 
         await FallingEdge(dut.clk)
 
