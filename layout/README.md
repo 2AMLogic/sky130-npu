@@ -189,14 +189,18 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   log for the re-route after antenna repair ended at 40% of iteration 11 with
   52,816 violations.
 
-- The [no-re-route run](records/20261229-spot-no-antenna-reroute/NOTES.md)
-  sets `max_antenna_repair_iterations: 0` and retains antenna reporting.
-  The staged job uses commit `2bc858a6` and the
-  [December 28 synthesis record](../rtl/synth/records/20261228-sky130-hd/)
-  (netlist SHA-256 `63d5d224…`). Any GDS from the staged job implements that
-  revision. The target branch at `32330708` selects the December 29 netlist
-  (`51c59380…`), which includes the diagonal accumulator-clear change.
-  The job was submitted on 2026-12-29 and remains staged pending Spot
-  capacity. `layout/par-request.json` holds the request.
+- The [first no-re-route job](records/20261229-spot-no-antenna-reroute/NOTES.md)
+  was staged on the December 28 netlist and never launched. It is superseded.
+- The [no-re-route run on the current netlist](records/20261229-spot-no-antenna-current-netlist/NOTES.md)
+  sets `max_antenna_repair_iterations: 0` and uses the
+  [December 29 synthesis record](../rtl/synth/records/20261229-sky130-hd/).
+  Global routing ended with total overflow 149 (zero in the previous run), all
+  of it by the corner where the channel between banks 0 and 2 starts, so
+  detailed routing never ran. No routed GDS.
+- The [wider west channel run](records/20261229-spot-wide-west-channel/NOTES.md)
+  moves banks 2 and 3 east by 46.92 µm, widening that channel from 48.95 to
+  95.87 µm with every macro pin still on the routing grid.
+  `layout/par-request.json` holds these origins. The job is staged and was
+  refused Spot capacity on 2026-12-29; it has not run.
 
 Liberty for the macros is TT-only analytical (`reuse.lock.json`).

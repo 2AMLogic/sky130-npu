@@ -138,9 +138,12 @@ The operator is consulted only after two attempts in a row with no
 improvement in open nets or design-rule errors, or when a step needs a spec
 change. The first run under that ruling,
 `layout/records/20261228-spot-macro-supply/`, is the one above. The second,
-`layout/records/20261229-spot-no-antenna-reroute/`, turns off antenna
-repair and its re-route. It is staged on the December 28 netlist
-(`63d5d224…`) pending Spot capacity. Behind #43, the T1 owner issues
+`layout/records/20261229-spot-no-antenna-current-netlist/`, turned off antenna
+repair and its re-route on the December 29 netlist, and ended in global
+routing with total overflow 149 at the corner between banks 0 and 2. The
+third, `layout/records/20261229-spot-wide-west-channel/`, widens that channel
+and is staged pending Spot capacity.
+Behind #43, the T1 owner issues
 (#44 to #48, #50) and #52 carry `loom:blocked`, each
 parked on #43. Work that needs no routed block is not held: #251
 (three-corner pre-route timing) closed on 2026-12-25. See
@@ -150,11 +153,11 @@ parked on #43. Work that needs no routed block is not held: #251
 
 In this order, each when its blocker clears:
 
-- **Item 2, routed GDS (#43)**: launch and collect the second run
+- **Item 2, routed GDS (#43)**: launch and collect the third run
   (`./layout/batch.sh launch`, then `collect`,
-  `--record 20261229-spot-no-antenna-reroute`), commit its evidence, and
-  change what it shows to be wrong before the next one. Antenna repair is
-  the known open problem.
+  `--record 20261229-spot-wide-west-channel`),
+  commit its evidence, and change what it shows to be wrong before the next
+  one. Antenna repair's re-route is still an open problem.
   What may run is stated once, under
   [Blocked and waiting](#blocked-and-waiting). Done when `klt signoff` grades
   item 2 `met` from a committed flow, with the routed stream, DEF and
