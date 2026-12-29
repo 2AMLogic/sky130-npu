@@ -37,6 +37,12 @@ The request keeps `max_antenna_repair_iterations: 0` and 32 threads. The
 job pins klt 0.10.14, OpenROAD `26Q4-1310-g98c6045c72`, the `heavylong`
 profile and a 14,400 s cap.
 
+The archived request uses the LEF abstract for placement and routing and
+supplies the full SRAM GDS for stream merge. KLayout reads the macro GDS as
+165 cells with top cell `sky130_sram_4kbyte_1rw1r_32x1024_8`. Its bounding
+box matches the LEF size of 699.89 × 677.565 µm. The four footprints cover
+1.896884 mm² of the requested 2800 × 1491.6 µm die (45.42%).
+
 ## Where it runs
 
 Submitted with `layout/batch.sh submit` from commit `834ac25a`
@@ -61,8 +67,16 @@ A later builder session had the profile. Between 18:31 and 20:13 UTC it ran
 three unlaunched checks (recorded refusal, no instance, no stored status) and
 was then refused by one of two shared fleet limits, `BATCH_MAX_VCPU=1024` or
 `BATCH_MAX_CONCURRENT_INSTANCES=64` ([batch-launch.log](batch-launch.log),
-`launches` in the JSON). The job has not started. Resume it with the commands
-above; do not submit it again.
+`launches` in the JSON). At the last receipt the job was still staged.
+
+The 22:23 UTC Codex session verified the request digest from commit
+`834ac25a` against the submission receipt and the netlist, LEF and uncompressed
+macro GDS digests against attempt 2's input hashes. The fleet `status` command
+exited 1 at the inventory read with `The config profile (batch-runner-submit)
+could not be found`. This adds no launch receipt. Resume the same job ID
+with the commands above on a Claude or OpenCode host runtime with that profile.
+The [fleet runbook](https://github.com/2AMLogic/2am/blob/main/infra/aws/loom-worker/README.md#batch-submit-on-every-crew-worker-2am9353)
+describes where the submit identity is available.
 
 There are no open-net or design-rule measurements for this shard. The last
 completed comparison remains attempt 2, one attempt without improvement.

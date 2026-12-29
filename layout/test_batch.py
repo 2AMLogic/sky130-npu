@@ -46,7 +46,11 @@ esac""")
         shim(tools / "batch-fleet-provision.sh", """
 case "$1" in
   status) exit 0 ;;
-  launch) echo "$*" >> "$FLEET_CALLS"; echo 'fleet launched shard' ;;
+  launch)
+    echo "$*" >> "$FLEET_CALLS"
+    echo 'fleet launch'
+    exit "${LAUNCH_RC:-0}"
+    ;;
   *) exit 99 ;;
 esac""")
         write(tools / "batch-fleet.env", 'BATCH_JOB_BUCKET="test-bucket"\n')
@@ -58,7 +62,7 @@ esac""")
 
     def batch(self, *args, rc=0, **env):
         result = subprocess.run([self.layout / "batch.sh", *args], cwd=self.repo,
-                                env={**self.env, **env}, text=True, capture_output=True)
+                                env={**self.env, **env}, text=True, capture_output=True, timeout=10)
         self.assertEqual(result.returncode, rc, result.stdout + result.stderr)
         return result
 
@@ -99,18 +103,21 @@ esac""")
         self.batch("collect", "--record", "trial", "--allow-partial", COLLECT_RC="1", rc=1)
         self.assertEqual((self.record / "batch-harness.log").read_text(), "job timed out")
 
-    def test_launch_requires_confirmed_missing_status_object(self):
+    def refused_submission(self):
         self.receipt()
         write(self.record / "batch-submit.log",
-              "[repo-script-submit] rs-test-s00: capacity wait exhausted\n")
+              "[repo-script-submit] rs-test-s00: capacity wait exhausted after 600s\n")
         shim(self.aws, """
 [ "$*" = "--profile test-profile s3api get-object --bucket test-bucket --key jobs/rs-test-s00/status.json /dev/null" ]
-case "$AWS_RESULT" in
+case "${AWS_RESULT:-NoSuchKey}" in
   present) exit 0 ;;
   offline) echo "Could not connect to the endpoint URL" >&2; exit 1 ;;
-  *) echo "An error occurred ($AWS_RESULT) when calling the GetObject operation: test" >&2
+  *) echo "An error occurred (${AWS_RESULT:-NoSuchKey}) when calling the GetObject operation: test" >&2
      exit 254 ;;
 esac""")
+
+    def test_launch_requires_confirmed_missing_status_object(self):
+        self.refused_submission()
         for status in ("ExpiredToken", "SlowDown", "AccessDenied", "NoSuchBucket", "offline", "present"):
             with self.subTest(status=status):
                 self.batch("launch", "--record", "trial", rc=1, AWS_RESULT=status)
@@ -119,7 +126,56 @@ esac""")
         self.batch("launch", "--record", "trial", AWS_RESULT="NoSuchKey")
         self.assertIn("--job rs-test-s00 ", self.calls.read_text())
         self.assertEqual(len(self.calls.read_text().splitlines()), 1)
-        self.assertEqual((self.out / "launch.log").read_text(), "fleet launched shard\n")
+        self.assertEqual((self.out / "launch.log").read_text(), "fleet launch\n")
+
+    def test_only_capacity_refusals_can_be_retried(self):
+        self.refused_submission()
+        submit = self.record / "batch-submit.json"
+        original = json.loads(submit.read_text())
+
+        for outcome in (0, 1, 76, 77):
+            with self.subTest(outcome=outcome):
+                write(submit, json.dumps(original))
+                self.calls.write_text("")
+                self.batch("launch", "--record", "trial", LAUNCH_RC="75", rc=75)
+                self.batch("launch", "--record", "trial", LAUNCH_RC=str(outcome), rc=outcome)
+                # The inventory and S3 still show nothing. The local receipt
+                # already says the second call did more than refuse capacity.
+                history = submit.read_bytes()
+                self.batch("launch", "--record", "trial", rc=1)
+                self.assertEqual(submit.read_bytes(), history)
+                self.assertEqual([r["exit_code"] for r in json.loads(history)["launches"]], [75, outcome])
+                self.assertEqual(len(self.calls.read_text().splitlines()), 2)
+
+    def test_interrupted_launch_remains_pending(self):
+        self.refused_submission()
+        submit = self.record / "batch-submit.json"
+        # The fleet starts a call, but the calling shell never gets its exit
+        # code. All subsequent inventory/status checks would still be empty.
+        shim(self.submitter.with_name("batch-fleet-provision.sh"), """
+case "$1" in
+  status) exit 0 ;;
+  launch) echo "$*" >> "$FLEET_CALLS"; kill -TERM "$PPID" ;;
+esac""")
+        self.batch("launch", "--record", "trial", rc=-15)
+        pending = json.loads(submit.read_text())["launches"]
+        self.assertEqual(len(pending), 1)
+        self.assertIsNone(pending[0]["exit_code"])
+        self.batch("launch", "--record", "trial", rc=1)
+        self.assertEqual(len(self.calls.read_text().splitlines()), 1)
+
+    def test_overlap_during_inventory_check_launches_once(self):
+        self.refused_submission()
+        shim(self.submitter.with_name("batch-fleet-provision.sh"), """
+case "$1" in
+  status)
+    if [ -z "${NESTED:-}" ]; then
+      if NESTED=1 ./layout/batch.sh launch --record trial; then exit 1; fi
+    fi ;;
+  launch) echo "$*" >> "$FLEET_CALLS" ;;
+esac""")
+        self.batch("launch", "--record", "trial")
+        self.assertEqual(len(self.calls.read_text().splitlines()), 1)
 
     def git(self, *args):
         return subprocess.check_output(["git", "-c", "user.name=Test",

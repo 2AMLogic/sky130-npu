@@ -33,8 +33,10 @@
 # request digest) as soon as the shard is uploaded, so the next session collects
 # instead of submitting the same run twice. A shard the 600 s capacity wait
 # left NOT launched is already on S3: `launch` checks that it never started
-# (the recorded refusal, the fleet inventory, its stored state; 2am#9957) and
-# launches it again on the same job id, waiting another 600 s.
+# (the submission and launch receipts, the fleet inventory and its stored
+# state; 2am#9957) and retries the same job id, waiting another 600 s.
+# Launch uses flock on the local record directory. A null launches[].exit_code
+# means dispatch started but its outcome has not been recorded.
 #
 # `collect` reads the group back out of that file, waits up to --wait seconds
 # (default 0: one read) and copies the shard's files into layout/records/ID/:
@@ -164,6 +166,11 @@ cmd_launch() {
   fi
   command -v aws >/dev/null || { echo "error: aws not on PATH" >&2; exit 2; }
 
+  # Lock the directory: the receipt itself is replaced by rename. A second
+  # launch in this checkout must see the first one's outcome.
+  exec 9<"${RECORDS}/${RECORD_ID}" || exit 2
+  flock -n 9 || { echo "refused: cannot lock ${RECORD_ID} for launch" >&2; exit 1; }
+
   local group profile aws_profile job jobs
   group="$(jq -er '.group' "${submit}")" || exit 2
   profile="$(jq -er '.image_profile' "${submit}")" || exit 2
@@ -175,9 +182,16 @@ cmd_launch() {
   bucket="$(sed -n 's/^BATCH_JOB_BUCKET="\(.*\)"$/\1/p' "${config}")"
   [ -n "${bucket}" ] || { echo "error: no BATCH_JOB_BUCKET in ${config}" >&2; exit 2; }
 
-  # 1. The submission log names this shard's pre-launch capacity refusal.
-  grep -q "\[repo-script-submit\] ${job}: capacity wait exhausted" "${RECORDS}/${RECORD_ID}/batch-submit.log" || {
+  # 1. The original submission AND every subsequent call were refused for
+  # capacity. An accepted launch can precede both inventory and guest status.
+  grep -Fq "[repo-script-submit] ${job}: capacity wait exhausted" "${RECORDS}/${RECORD_ID}/batch-submit.log" || {
     echo "refused: ${RECORD_ID}/batch-submit.log does not record a capacity refusal of ${job}; its launch outcome is unknown, so it is not retried" >&2; exit 1; }
+  if ! jq -e 'if has("launches") then
+                 (.launches | type == "array" and all(.[]; .exit_code == 75))
+               else true end' "${submit}" >/dev/null; then
+    echo "refused: prior launch of ${job} lacks a capacity refusal; check the outcome of group ${group} with: layout/batch.sh collect --record ${RECORD_ID}" >&2
+    exit 1
+  fi
   # 2. No instance in the fleet inventory carries the job id.
   local inventory
   inventory="$(timeout 300 "${fleet}" status --profile "${aws_profile}" 2>&1)" || { echo "refused: fleet status read failed" >&2; exit 1; }
@@ -200,14 +214,21 @@ cmd_launch() {
     --instances 1 --apply --profile "${aws_profile}" --wait-for-capacity 600)
   local out="${HERE}/build/batch/${RECORD_ID}"
   mkdir -p "${out}" || exit 2
+  # Save the pending call before dispatch. If the launcher or this shell is
+  # interrupted, a fresh session cannot mistake an old 75 for this outcome.
+  local tmp="${submit}.tmp"
+  jq --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+    '.launches += [{at: $at, exit_code: null}]' "${submit}" > "${tmp}" && mv "${tmp}" "${submit}" || exit 2
   echo "+ ${cmd[*]}"
   "${cmd[@]}" 2>&1 | tee -a "${out}/launch.log"
   local rc="${PIPESTATUS[0]}"
-  local tmp
-  tmp="$(jq --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --arg exit "${rc}" \
-    '.launches = ((.launches // []) + [{at: $at, exit_code: ($exit | tonumber)}])' "${submit}")" || exit 2
-  printf '%s\n' "${tmp}" > "${submit}"
-  [ "${rc}" -eq 0 ] || echo "error: launch of ${job} refused (exit ${rc}); retry with: layout/batch.sh launch --record ${RECORD_ID}" >&2
+  jq --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --argjson rc "${rc}" \
+    '.launches[-1] = {at: $at, exit_code: $rc}' "${submit}" > "${tmp}" && mv "${tmp}" "${submit}" || exit 2
+  case "${rc}" in
+    0) ;;
+    75) echo "capacity refused; retry with: layout/batch.sh launch --record ${RECORD_ID}" >&2 ;;
+    *) echo "error: launch of ${job} exited ${rc}; check its outcome before taking further action" >&2 ;;
+  esac
   exit "${rc}"
 }
 
