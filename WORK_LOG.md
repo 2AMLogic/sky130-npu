@@ -9,8 +9,28 @@ triage agent; entries are grouped by date, newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-29
+
+- **PR #288**: docs(layout): record 12 more Spot capacity refusals for attempt 3
+- **PR #287**: fix(layout): widen the channel at the SRAM routing bottleneck
+- **PR #274**: test: cover partial SEL writes and SRAM bank read hold
+- **PR #285**: chore(layout): record attempt 1 routing result and stage a no-re-route attempt
+- **PR #282**: measure(synth): timing-driven synthesis of the unchanged NPU RTL at 20 ns (#264)
+- **PR #273**: test: cover N=4 bank roles and result overlap boundaries
+- **PR #283**: Fix immediate tile restart after soft or pin reset
+- **PR #272**: fix(rtl): give SOFT_RESET and START precedence over DONE, and DONE over the STATUS RW1C write (#265)
+- **PR #276**: test: verify register reset, offset bounds and Wishbone strobes
+- **Issue #266** (closed): Tests never issue a partial SEL write
+- **Issue #264** (closed): Measure timing-driven synthesis of the unchanged NPU RTL at 50 MHz
+- **Issue #267** (closed): Tests never vary bank roles or result placement at ARRAY_N=4
+- **Issue #281** (closed): A START soon after SOFT_RESET or rst during a run returns wrong results
+- **Issue #265** (closed): STATUS.DONE: a write in the done_set cycle can lose DONE, or leave it set after SOFT_RESET or START
+- **Issue #268** (closed): Tests do not observe register reset values, BIAS readback/isolation, large offsets or STB without CYC
+
 ### 2026-12-28
 
+- **PR #275**: test(verification): check SRAM bank read data is held until the next enabled read
+- **Issue #270** (closed): Tests do not check that SRAM read data is held until the next enabled read
 - **PR #271**: test(verification): make test_k_extremes outputs depend on the accumulation
 - **PR #263**: feat(layout): power the SRAM macros on klt 0.10.14 and run the route on Spot
 - **PR #262**: fix(verification): let check_mutation_gl.sh take another netlist's models and defines (#261)
