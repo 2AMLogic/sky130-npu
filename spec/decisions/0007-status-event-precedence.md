@@ -54,7 +54,7 @@ rejected one) on its own, independently of `STATUS`, as before.
 ## Consequences
 
 - A `STATUS.DONE` write in the cycle the block sets `DONE` leaves `DONE` set
-  and `irq` high; a later ordinary clear removes it.
+  and, when `IRQ_EN` is set, `irq` high; a later ordinary clear removes it.
 - A driver that issues `SOFT_RESET` or `START` in the last cycle of a tile has
   given up that tile's `DONE`, and must not also wait for it.
 - `test_done_set_beats_status_w1c`, `test_soft_reset_beats_done_set` and
