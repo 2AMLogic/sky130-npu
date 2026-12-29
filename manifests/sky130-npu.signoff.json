@@ -318,7 +318,7 @@
       "reason": null,
       "graded_by_build": true,
       "citation": {
-        "file": "manifests/attestations/item-9-klt01014-20261228T213807Z.json",
+        "file": "manifests/attestations/item-9-klt01014-20261228T222942Z.json",
         "command": null,
         "kind": "generic",
         "check_status": "pass",
