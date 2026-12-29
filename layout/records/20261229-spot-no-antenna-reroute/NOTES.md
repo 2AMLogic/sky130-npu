@@ -1,5 +1,9 @@
 # Route without the antenna repair re-route, on Spot
 
+**Superseded, never launched: do not launch it.** The same request runs on the
+current netlist in
+[`20261229-spot-no-antenna-current-netlist`](../20261229-spot-no-antenna-current-netlist/NOTES.md).
+
 **Status: staged, NOT launched. No routing has run.** Every launch between
 07:54 and 09:49 UTC on 2026-12-29 was refused for Spot capacity (exit 75).
 The next step launches this job; it does not submit a new one.
@@ -56,4 +60,7 @@ design requires a separate run.
 
 ## Result
 
-None yet.
+None. At about 13:15 UTC on 2026-12-29 the job had no stored `status.json` and
+no instance in the fleet inventory. It was not launched because its archived
+netlist (`63d5d224…`) is no longer the one `main` selects, so a routed result
+could not have been the deliverable.
