@@ -1,8 +1,8 @@
 # Wider channel between banks 0 and 2, on Spot
 
-**Last recorded fleet state: staged.** The submission and six launch retries
-between 14:41 and 15:46 UTC on 2026-12-29 were refused for Spot capacity.
-Each retry returned exit 75.
+**Last recorded fleet state: staged.** The submission and 18 later launch
+calls between 14:41 and 20:13 UTC on 2026-12-29 were refused for Spot
+capacity. Each launch call returned exit 75.
 
 This is attempt 3 under the operator ruling of 2026-12-28 on #43.
 
@@ -54,8 +54,15 @@ Submitted with `layout/batch.sh submit` from commit `834ac25a`
 No routing output has been collected. When the builder resumed at 16:48 UTC
 on December 29 it could resolve the fleet scripts and run the AWS CLI, but the
 CLI reported that the `batch-runner-submit` profile was missing. The guard
-stopped at the fleet inventory read, before the launch command. Resume the
-existing job ID above from a worker with that profile.
+stopped at the fleet inventory read, before the launch command.
+
+A later builder session had the profile. Between 18:31 and 20:13 UTC it ran
+`layout/batch.sh launch` 12 times, a few minutes apart. Each call passed the
+three unlaunched checks (recorded refusal, no instance, no stored status) and
+was then refused by one of two shared fleet limits, `BATCH_MAX_VCPU=1024` or
+`BATCH_MAX_CONCURRENT_INSTANCES=64` ([batch-launch.log](batch-launch.log),
+`launches` in the JSON). The job has not started. Resume it with the commands
+above; do not submit it again.
 
 There are no open-net or design-rule measurements for this shard. The last
 completed comparison remains attempt 2, one attempt without improvement.
