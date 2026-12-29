@@ -72,7 +72,8 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   - `sta/records/20261228-tds-20ns-{target,repair,adders}/` covers the #264
     side netlists synthesized from the pre-#265 RTL. The three runs used
     a 20 ns target alone, with `preplacement_repair`, and with
-    `arithmetic.adders`. [Comparison and verdict](../rtl/synth/records/20261228-tds-20ns/NOTES.md).
+    `arithmetic.adders`. The controller-to-array readings predate the
+    accumulator clear pipeline added in #281. [Comparison and verdict](../rtl/synth/records/20261228-tds-20ns/NOTES.md).
   - `sta/records/20261114-pre-route-tt-20ns/`: first read, tt, 20 ns.
     Headline: 20 ns does **not** close (worst slack -0.984 ns, 1984 setup
     violations, hold clean) but the binding path is control-to-array — zero

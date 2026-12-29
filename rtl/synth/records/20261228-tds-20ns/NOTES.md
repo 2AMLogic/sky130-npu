@@ -267,8 +267,15 @@ a klt 0.10.14 control with a null target (above).
 ## Control
 
 - At `0cfdfbb`, `current-netlist.sh` selected the historical baseline.
-  Main at `cb20994` selects `20261228-sky130-hd` for routing, STA and the
-  gate-level mutation check.
+  Main at `cb20994` selected `20261228-sky130-hd` for routing, STA and the
+  gate-level mutation check. After #281, main at `849553e` selects
+  `20261229-sky130-hd` (SHA-256 prefix `51c59380`). The diagonal accumulator
+  clear pipeline in that revision changes the controller-to-array path.
+  The comparison, equivalence proofs and gate-level records here remain
+  evidence for the RTL at `0cfdfbb`.
+- `python3 -m unittest discover -s rtl/synth/records/20261228-tds-20ns -p test_compare.py`
+  reproduces the comparison and verifies that substituting the current netlist
+  for the historical baseline is rejected before emitting any comparison.
 - `layout/sta/run.sh --netlist PATH` times an explicitly selected netlist.
   The runner fails when a probe path group is empty. The flat repair netlist
   has the same group sizes as the hierarchical ones (`u_ctrl` 127,
