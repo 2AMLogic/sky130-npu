@@ -57,6 +57,7 @@ DEFAULT_SOURCES = [
 
 def parse_args(argv):
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    source_override = env("HDL_SOURCES", None)
     p.add_argument(
         "--toplevel",
         default=env("HDL_TOPLEVEL", "npu_top"),
@@ -65,7 +66,7 @@ def parse_args(argv):
     p.add_argument(
         "--sources",
         nargs="+",
-        default=env("HDL_SOURCES", " ".join(DEFAULT_SOURCES)).split(),
+        default=source_override.split() if source_override is not None else DEFAULT_SOURCES.copy(),
         help="HDL source files (env HDL_SOURCES, space-separated)",
     )
     p.add_argument(

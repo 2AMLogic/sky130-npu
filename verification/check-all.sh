@@ -29,15 +29,17 @@
 #     2. unittest test_source_list.py
 #     3. runner.py --param ARRAY_N=8   (EXPECT_ICARUS=13.0)
 #     4. runner.py --param ARRAY_N=4   (EXPECT_ICARUS=13.0)
-#     5. check_mutation.sh 8
-#     6. check_mutation.sh 4
-#     7. runner.py test_sram_bank      (EXPECT_ICARUS=13.0)
+#     5. runner.py npu_sram_bank, behavioral body   (EXPECT_ICARUS=13.0)
+#     6. runner.py npu_sram_bank, macro wrapper     (EXPECT_ICARUS=13.0)
+#     7. runner.py SRAM bank timing fixture        (EXPECT_ICARUS=13.0)
+#     8. check_mutation.sh 8
+#     9. check_mutation.sh 4
 #   golden:
-#     8. check_workflows.py            (uv run --with pyyaml==6.0.3)
-#     9. unittest test_golden.py
+#    10. check_workflows.py            (uv run --with pyyaml==6.0.3)
+#    11. unittest test_golden.py
 #   rtl-elaborate:
-#    10. rtl/check.sh
-#    11. unittest test_relocated_layout.py  (python3 -I)
+#    12. rtl/check.sh
+#    13. unittest test_relocated_layout.py  (python3 -I)
 #
 # verification/check_mutation_gl.sh is deliberately absent: it is PDK-specific
 # and not part of the workflow. Every step runs even after an earlier failure
@@ -112,14 +114,34 @@ if [ "${WANT_BITEXACT}" = 1 ]; then
   step "runner.py --param ARRAY_N=4" \
     env EXPECT_ICARUS=13.0 "${PY}" verification/runner.py --param ARRAY_N=4
 
+  # npu_sram_bank on its own ports (read hold), both bodies of the wrapper.
+  REPO_ROOT="${REPO}"
+  . "${REPO}/rtl/sources.sh"
+  npu_seam_dirs
+  BANK="$(npu_seam_file "${PDK_DIR}")"
+  BANK_RUN=(env EXPECT_ICARUS=13.0 "${PY}" verification/runner.py
+    --test-module test_sram_bank --param DEPTH_WORDS=1024)
+
+  check_bank_macro() {
+    local models
+    local -a model
+    models="$(npu_macro_models "${PDK_DIR}")" || return 1
+    mapfile -t model <<<"${models}"
+    "${BANK_RUN[@]}" --toplevel npu_sram_bank \
+      --sources "${BANK}" "${model[@]}" --define NPU_SRAM_MACRO
+  }
+
+  step "runner.py npu_sram_bank (behavioral)" \
+    "${BANK_RUN[@]}" --toplevel npu_sram_bank --sources "${BANK}"
+
+  step "runner.py npu_sram_bank (macro wrapper)" check_bank_macro
+
+  step "runner.py SRAM bank (7 ns read-delay fixture)" \
+    "${BANK_RUN[@]}" --toplevel sram_bank_read_delay \
+    --sources "${HERE}/tests/fixtures/sram_bank_read_delay.v"
+
   step "check_mutation.sh 8" "${HERE}/check_mutation.sh" 8
   step "check_mutation.sh 4" "${HERE}/check_mutation.sh" 4
-
-  # The bank on its own: read data held between reads (the seam file only).
-  SEAM="$(REPO_ROOT="${REPO}"; . "${REPO}/rtl/sources.sh"; npu_seam_dirs; npu_seam_file "${PDK_DIR}")"
-  step "runner.py test_sram_bank" \
-    env EXPECT_ICARUS=13.0 "${PY}" verification/runner.py --toplevel npu_sram_bank \
-      --sources "${SEAM}" --param DEPTH_WORDS=1024 --test-module test_sram_bank
 fi
 
 if [ "${WANT_GOLDEN}" = 1 ]; then
