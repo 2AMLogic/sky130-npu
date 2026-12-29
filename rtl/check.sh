@@ -12,7 +12,7 @@
 # A stamped port points the gate at its own layout with two variables (relative
 # values resolve against the repo root, absolute values are used as given):
 #   NPU_RTL_DIR   the 7 PDK-independent files            (default: rtl)
-#   NPU_PDK_DIR   npu_sram_bank.v and macro/<macro>/<macro>.v (default: rtl/pdk/sky130)
+#   NPU_PDK_DIR   npu_sram_bank.v and macro/*/*.v (default: rtl/pdk/sky130)
 
 set -uo pipefail
 
@@ -23,10 +23,6 @@ REPO_ROOT="$(dirname "${HERE}")"
 npu_seam_dirs
 
 mapfile -t SRC < <(npu_rtl_files "${RTL_DIR}"; npu_seam_file "${PDK_DIR}")
-# Synthesis view: the same wrapper with -DNPU_SRAM_MACRO (the define
-# rtl/synth/synth-request.json sets), over the pinned 1024-word macro's Verilog.
-MACRO=sky130_sram_4kbyte_1rw1r_32x1024_8
-MACRO_V="${PDK_DIR}/macro/${MACRO}/${MACRO}.v"
 TOP=npu_top
 GOOD=("$@"); [ "${#GOOD[@]}" -gt 0 ] || GOOD=(8 4)
 BAD=(6 16)
@@ -38,33 +34,48 @@ for tool in iverilog yosys; do
   command -v "${tool}" >/dev/null || { say "error: ${tool} not on PATH" >&2; exit 2; }
 done
 
+# Yosys takes the libraries as positional filenames. Give Tcl the same
+# one-path-per-line RTL list as mapfile so read_verilog gets individual paths.
+check_yosys() {
+  local n="$1"; shift
+  local define=""
+  if (( $# )); then
+    define=-DNPU_SRAM_MACRO
+  fi
+  YOSYS_RTL="$(printf '%s\n' "${SRC[@]}")" yosys -q -f 'verilog -sv -lib' "$@" \
+    -p "tcl /dev/stdin ${define}" -p "chparam -set ARRAY_N ${n} ${TOP}; hierarchy -check -top ${TOP}" <<'TCL'
+yosys read_verilog -sv -defer {*}$argv {*}[split $::env(YOSYS_RTL) "\n"]
+TCL
+}
+
 for n in "${GOOD[@]}"; do
   if iverilog -g2012 -Wall -P"${TOP}.ARRAY_N=${n}" -s "${TOP}" -o /dev/null "${SRC[@]}" \
-     && yosys -q -p "read_verilog -sv -defer ${SRC[*]}; chparam -set ARRAY_N ${n} ${TOP}; hierarchy -check -top ${TOP}"; then
+     && check_yosys "${n}"; then
     say "PASS  ARRAY_N=${n}: iverilog + yosys hierarchy -check"
   else
     say "FAIL  ARRAY_N=${n}: expected to elaborate"; FAIL=1
   fi
 done
 
-# The macro view carries the 1024-word macro only, which is the ARRAY_N=8 bank.
+# Check the ARRAY_N=8 macro view. Its 1024-word model ships with the block.
 # Icarus elaborates the macro's behavioral model; Yosys reads it with -lib (ports
 # only, body ignored), as a blackbox: the distro Yosys in CI aborts in
 # kernel/fmt.cc on the model's $display calls, and the synthesis flow treats the
 # macro as a blackbox anyway.
-for n in 8; do
-  if iverilog -g2012 -Wall -DNPU_SRAM_MACRO -P"${TOP}.ARRAY_N=${n}" -s "${TOP}" -o /dev/null "${SRC[@]}" "${MACRO_V}" \
-     && yosys -q -p "read_verilog -sv -lib ${MACRO_V}; read_verilog -sv -defer -DNPU_SRAM_MACRO ${SRC[*]}; chparam -set ARRAY_N ${n} ${TOP}; hierarchy -check -top ${TOP}"; then
-    say "PASS  ARRAY_N=${n}: synthesis view (-DNPU_SRAM_MACRO over the macro) elaborates"
-  else
-    say "FAIL  ARRAY_N=${n}: synthesis view (-DNPU_SRAM_MACRO over the macro) expected to elaborate"; FAIL=1
-  fi
-done
+n=8
+if MODELS="$(npu_macro_models "${PDK_DIR}")" \
+   && mapfile -t MACRO_V <<<"${MODELS}" \
+   && iverilog -g2012 -Wall -DNPU_SRAM_MACRO -P"${TOP}.ARRAY_N=${n}" -s "${TOP}" -o /dev/null "${SRC[@]}" "${MACRO_V[@]}" \
+   && check_yosys "${n}" "${MACRO_V[@]}"; then
+  say "PASS  ARRAY_N=${n}: synthesis view (-DNPU_SRAM_MACRO over the macro) elaborates"
+else
+  say "FAIL  ARRAY_N=${n}: synthesis view (-DNPU_SRAM_MACRO over the macro) expected to elaborate"; FAIL=1
+fi
 
 for n in "${BAD[@]}"; do
   if iverilog -g2012 -P"${TOP}.ARRAY_N=${n}" -s "${TOP}" -o /dev/null "${SRC[@]}" >/dev/null 2>&1; then
     say "FAIL  ARRAY_N=${n}: iverilog accepted an unsupported size"; FAIL=1
-  elif yosys -q -p "read_verilog -sv -defer ${SRC[*]}; chparam -set ARRAY_N ${n} ${TOP}; hierarchy -check -top ${TOP}" >/dev/null 2>&1; then
+  elif check_yosys "${n}" >/dev/null 2>&1; then
     say "FAIL  ARRAY_N=${n}: yosys accepted an unsupported size"; FAIL=1
   else
     say "PASS  ARRAY_N=${n}: rejected at elaboration by iverilog and yosys"

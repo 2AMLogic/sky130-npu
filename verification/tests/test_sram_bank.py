@@ -3,7 +3,9 @@ reads again (the timing contract at the top of the module).
 
 The bit-exact suite only sees the read data the NPU consumes, so it cannot
 catch a bank that corrupts an output between reads. This module drives the bank
-directly and compares each port's whole output on every cycle. Comparisons are
+directly and compares each port's whole output on every cycle: both ports at the
+consuming rising edge, and a port that accepted no new read also in the low
+phase before that edge and in the high phase after it. Comparisons are
 on the bit string, so an unknown (``x``/``z``) bit is a mismatch. No same-word
 read/write is ever issued in one cycle (the contract leaves it undefined).
 
@@ -14,7 +16,7 @@ read/write is ever issued in one cycle (the contract leaves it undefined).
 
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import FallingEdge, ReadOnly, RisingEdge, Timer
+from cocotb.triggers import FallingEdge, RisingEdge, Timer
 
 # Distinct words at distinct addresses; bit 0 differs between old and new data.
 ADDR_A, ADDR_B, ADDR_C = 3, 0x155, 0x2AA
@@ -34,6 +36,7 @@ class Bank:
         self.width = len(dut.rw_rdata)
         self.mem = {}
         self.held = {}
+        self.fresh = set()  # ports that accepted a read at the last edge
 
     def check(self, port, what):
         if port not in self.held:
@@ -41,6 +44,11 @@ class Bank:
         got = str(getattr(self.dut, f"{port}_rdata").value)
         want = format(self.held[port], f"0{self.width}b")
         assert got == want, f"{port} {what} mismatch: got {got}, want {want}"
+
+    def check_held(self, when):
+        for port in ("rw", "r"):
+            if port not in self.fresh:
+                self.check(port, f"hold {when}")
 
     async def cycle(self, rw_en=0, rw_we=0, rw_addr=0, rw_wdata=0,
                     r_en=0, r_addr=0):
@@ -52,36 +60,43 @@ class Bank:
         dut.r_en.value = r_en
         dut.r_addr.value = r_addr
 
-        # Synchronous read: new inputs alone must not move either output.
-        await Timer(1, "ns")
-        self.check("rw", "hold (before the clock edge)")
-        self.check("r", "hold (before the clock edge)")
+        # Clock low. A fresh read may still be on its way here (the macro
+        # drives it some time after the falling edge), so skip those ports.
+        await Timer(2, "ns")
+        self.check_held("in the low phase")
 
+        # Sample as the consumer does (decision 0005), at the rising edge
+        # before sequential updates.
         await RisingEdge(dut.clk)
-        reads = set()
+        for port in ("rw", "r"):
+            self.check(port, "at the clock edge")
+
         if rw_en and rw_we == 0:
             self.held["rw"] = self.mem[rw_addr]
-            reads.add("rw")
         if r_en:
             self.held["r"] = self.mem[r_addr]
-            reads.add("r")
+        self.fresh = set()
+        if rw_en and rw_we == 0:
+            self.fresh.add("rw")
+        if r_en:
+            self.fresh.add("r")
         if rw_en and rw_we:
             assert rw_we == 0xF, "the model here tracks full-word writes only"
             self.mem[rw_addr] = rw_wdata
 
-        # One cycle after the address the data is there, and still is at the
-        # end of the cycle.
-        await ReadOnly()
-        for port in ("rw", "r"):
-            self.check(port, "read" if port in reads else "hold")
+        # Clock high, updates settled: a port that accepted no read at this
+        # edge (idle, or an RW write) still shows its held word.
+        await Timer(4, "ns")
+        self.check_held("after the clock edge")
+
         await FallingEdge(dut.clk)
-        for port in ("rw", "r"):
-            self.check(port, "read" if port in reads else "hold")
 
 
 @cocotb.test()
 async def test_read_data_held_until_next_read(dut):
-    cocotb.start_soon(Clock(dut.clk, 10, "ns").start())
+    # The 1024-word bank serves the 8 x 8 array at its 50 MHz target
+    # (spec section 1). A falling-edge read has 10 ns to reach the consumer.
+    cocotb.start_soon(Clock(dut.clk, 20, "ns").start())
     await FallingEdge(dut.clk)
     bank = Bank(dut)
 
@@ -99,6 +114,8 @@ async def test_read_data_held_until_next_read(dut):
             await bank.cycle(rw_we=0xF, rw_addr=addr, rw_wdata=~addr & 0xFFFF,
                              r_addr=addr)
 
+    # Write immediately after a read, then keep checking both held words.
+    await bank.cycle(rw_en=1, rw_we=0xF, rw_addr=ADDR_C, rw_wdata=WORD_B)
     await idle()
     # Overwrite the word both ports are holding, then other words back to back.
     await bank.cycle(rw_en=1, rw_we=0xF, rw_addr=ADDR_A, rw_wdata=NEW_A,

@@ -1267,3 +1267,114 @@ async def test_requant_latency_matches_req_lat(dut):
     await bench.write(nb.STATUS, nb.ST_DONE)
     await check_tile(bench, lay, a, b, bias, mult, shift, 0,
                      "tile measured for requantizer latency")
+
+
+# ------------------------------------------------------------- partial SEL
+# Spec section 6: SEL[3:0] is honored. All 16 values are driven, so every lane
+# is seen both enabled and disabled, alone and in combination (issue #266).
+
+
+def sel_merge(old, new, sel):
+    """``old`` with the bytes of ``new`` enabled by ``sel``; exact, per lane."""
+    mask = sum(0xFF << (8 * lane) for lane in range(4) if (sel >> lane) & 1)
+    return (old & ~mask | new & mask) & 0xFFFFFFFF
+
+
+# (initial word, written word): every bit is seen to go 0 -> 1 and 1 -> 0, and
+# the mixed pair differs in every byte.
+SEL_PATTERNS = (
+    (0x00000000, 0xFFFFFFFF),
+    (0xFFFFFFFF, 0x00000000),
+    (0x12345678, 0xEDCBA987),
+)
+
+
+@cocotb.test()
+async def test_partial_sel_bank_window(dut):
+    """A bank-window write changes exactly the enabled bytes; SEL=0 none."""
+    bench = await setup(dut)
+    nbanks = 4 if bench.n == 8 else 2
+    for bank in range(nbanks):
+        adr = bench.bank_addr(bank, 0x40)
+        for old, new in SEL_PATTERNS:
+            for sel in range(16):
+                await bench.write(adr, old)
+                await bench.write(adr, new, sel=sel)
+                got = await bench.read(adr)
+                want = sel_merge(old, new, sel)
+                assert got == want, (
+                    f"bank {bank} SEL={sel:#06b} {old:#010x} <- {new:#010x}: "
+                    f"read {got:#010x}, want {want:#010x}")
+
+
+@cocotb.test()
+async def test_partial_sel_registers(dut):
+    """Every writable register field keeps its disabled lanes (spec 6).
+
+    ``implemented`` is the set of bits the register holds; all others must
+    read 0 whatever was written.
+    """
+    bench = await setup(dut)
+    regs = [
+        ("K", nb.K, 0x000001FF),
+        ("BANKS", nb.BANKS, 0x00FFFFFF),
+        ("A_OFF", nb.A_OFF, 0xFFFFFFFF),
+        ("B_OFF", nb.B_OFF, 0xFFFFFFFF),
+        ("OUT_OFF", nb.OUT_OFF, 0xFFFFFFFF),
+        ("REQ_MULT", nb.REQ_MULT, 0x0000FFFF),
+        ("REQ_CTRL", nb.REQ_CTRL, 0x0000013F),
+    ] + [(f"BIAS[{j}]", nb.BIAS_BASE + 4 * j, 0xFFFFFFFF) for j in range(bench.n)]
+    for name, adr, implemented in regs:
+        for old, new in SEL_PATTERNS:
+            for sel in range(16):
+                await bench.write(adr, old)
+                await bench.write(adr, new, sel=sel)
+                got = await bench.read(adr)
+                want = sel_merge(old, new, sel) & implemented
+                assert got == want, (
+                    f"{name} SEL={sel:#06b} {old:#010x} <- {new:#010x}: "
+                    f"read {got:#010x}, want {want:#010x}")
+
+
+@cocotb.test()
+async def test_partial_sel_ctrl_status(dut):
+    """CTRL and STATUS accept lane 0 alone and ignore writes without it."""
+    bench = await setup(dut)
+    rng = random.Random(SEED ^ 0x5E1)
+    lane0_off = range(0, 16, 2)  # every SEL value with SEL[0]=0
+
+    # Set and then clear IRQ_EN with lane 0 alone. A write without lane 0
+    # must leave the last value in place.
+    for irq_en in (nb.CTRL_IRQ_EN, 0):
+        await bench.write(nb.CTRL, irq_en, sel=0x1)
+        got = await bench.read(nb.CTRL)
+        assert got == irq_en, f"CTRL SEL=0b0001: read {got:#x}, want {irq_en:#x}"
+        for sel in lane0_off:
+            await bench.write(nb.CTRL, irq_en ^ nb.CTRL_IRQ_EN, sel=sel)
+            got = await bench.read(nb.CTRL)
+            assert got == irq_en, f"CTRL SEL={sel:#06b}: read {got:#x}, want {irq_en:#x}"
+
+    # A second START while BUSY leaves DONE, ERR and ERR_CODE=5 all set, so
+    # every clearable STATUS field has something to lose.
+    await load_tile(bench, rng, 64, 5, 8)
+    await bench.start()
+    await bench.start()
+    await bench.wait_done(mask=nb.ST_DONE)
+    want = nb.ST_DONE | nb.ST_ERR | (5 << 8)
+    st = await bench.read(nb.STATUS)
+    assert st == want, f"setup: STATUS={st:#x}, want {want:#x}"
+
+    for sel in lane0_off:
+        for adr, dat, what in (
+                (nb.STATUS, 0xFFFFFFFF, "STATUS clear"),
+                (nb.CTRL, nb.CTRL_START, "START"),
+                (nb.CTRL, nb.CTRL_SOFT_RESET, "SOFT_RESET")):
+            await bench.write(adr, dat, sel=sel)
+            await ClockCycles(dut.clk, 3)  # a START/SOFT_RESET would show by now
+            st = await bench.read(nb.STATUS)
+            assert st == want, f"{what} SEL={sel:#06b}: STATUS={st:#x}, want {want:#x}"
+
+    # The same clear with SEL[0]=1 alone does take effect.
+    await bench.write(nb.STATUS, nb.ST_DONE | nb.ST_ERR, sel=0x1)
+    st = await bench.read(nb.STATUS)
+    assert st == 0, f"STATUS clear SEL=0b0001: STATUS={st:#x}"

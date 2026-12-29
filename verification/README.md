@@ -43,8 +43,8 @@ exported to the test as environment variables.
 | `check-all.sh` | the one gate: the single copy of verification.yml's step commands, one group per CI job — `./verification/check-all.sh [bitexact\|golden\|rtl-elaborate]`, no argument for every group |
 | `requirements.txt` | pinned cocotb |
 | `tests/npu_bench.py` | Wishbone master, bank load/store, tiling, utilization accounting (touches only `npu_top` ports); `write_now` puts a request on the bus at the falling edge the caller is parked on, for a write that must be accepted by a particular rising edge |
-| `tests/test_bitexact.py` | the four reference workloads, requantization edge vectors, K extremes, back-to-back, reset mid-run, `ERR_CODE` 1..5, constrained random, overlapped fill across ping-pong swaps, bus error on a denied or unmapped access, `CTRL.SOFT_RESET`, the `irq` / `IRQ_EN` gate, the `npu_ctrl`/requantizer latency seam (RTL-only, skips at gate level), the `STATUS` event precedence of issue #265 (RTL-only, skips at gate level) |
-| `tests/test_sram_bank.py` | drives `npu_sram_bank` alone: each port holds its read data until its next enabled read (command below) |
+| `tests/test_bitexact.py` | the four reference workloads, requantization edge vectors, K extremes, back-to-back, reset mid-run, `ERR_CODE` 1..5, constrained random, overlapped fill across ping-pong swaps, bus error on a denied or unmapped access, `CTRL.SOFT_RESET`, the `irq` / `IRQ_EN` gate, partial-`SEL` writes to bank windows, registers, `CTRL` and `STATUS`, and RTL-only tests for the `npu_ctrl`/requantizer latency seam and `STATUS` event precedence from #265 |
+| `tests/test_sram_bank.py` | read data of `npu_sram_bank` holds until the next enabled read, on both ports; run by `check-all.sh` on the behavioral body and on the `NPU_SRAM_MACRO` wrapper over the macro's Verilog model (RTL only, not part of the gate-level run) |
 | `check_mutation.sh` | corrupts one RTL output bit in a temp copy and passes only if the suite fails |
 | `check_mutation_gl.sh` | the same negative control on a copy of the synthesized netlist (gate-level run; the Sky130 models by default, `GL_MODELS` / `GL_DEFINES` for another netlist) |
 | `golden/` | bit-exact integer golden model and workload generator (spec sections 3, 4, 8) |
@@ -111,8 +111,11 @@ Both sizes run every workload; wall time on one core is about 30 s (N=8) and
 55 s (N=4) for the whole suite.
 
 The suite sees only the read data the NPU consumes. That a bank port *holds* its
-read data between reads is checked on the behavioral model by itself (also a
-step of `check-all.sh bitexact`):
+read data between reads is checked by `check-all.sh bitexact` on both the
+behavioral bank and the macro wrapper at the 8 x 8 target of 50 MHz. The gate
+also runs the bench on a fixture that returns read data 7 ns after the falling
+edge, within the target's 10 ns window before the consuming edge.
+To run just the behavioral bank:
 
 ```sh
 .venv/bin/python verification/runner.py --toplevel npu_sram_bank \
@@ -138,11 +141,12 @@ via `environment.env.NPU_SEED`. The repeat run on that release reproduced all 14
 `sim_time_ns` values of the `20261114` envelope one-for-one, including
 `test_constrained_random` at `56500.0` (`records/20261114-functional-verification-n8/`
 is the prior envelope it was compared against; wall-clock and log hashes differ
-as expected). Taken before #158's seam check joined the suite; that check runs
-here too (RTL sources, no `NPU_NETLIST` in the request's `env`), as does
-`test_overlapped_fill` and the host register tests. The three `STATUS`
-precedence tests of issue #265 run there too (RTL sources, so they do not
-skip). The command below reads its klt version from
+as expected). That envelope predates #158's requantizer latency check. The
+current RTL suite runs 27 cases at N=8, including that check, `test_overlapped_fill`,
+the host register tests, the three `STATUS` precedence tests from #265,
+both immediate-restart cases from #281 and the three partial-`SEL` tests.
+N=4 also runs the four shared-bank boundary cases.
+The command below reads its klt version from
 `flow/toolchain.json` (the one place the pin lives) with `jq`, so a pin bump
 changes it with no edit here. Run it from the repository root.
 
@@ -254,10 +258,10 @@ What this is, and is not:
   because the seam check `test_requant_latency_matches_req_lat` reads
   `u_ctrl`'s `REQ_LAT` localparam, and the three status-precedence tests
   (issue #265) read `done_set` and `u_ctrl`'s state, none of which the netlist
-  carries. In an unfiltered N=8 gate-level run, 20 of the 28 cases are
+  carries. In an unfiltered N=8 gate-level run, 23 of the 31 cases are
   eligible to execute. The four RTL-only cases and the four N=4-only bank
   boundary cases are marked `<skipped>` in the results XML and excluded
-  from the ledger count. On RTL, 24 cases run at N=8 and all 28 at N=4.
+  from the ledger count. On RTL, 27 cases run at N=8 and all 31 at N=4.
   A `--testcase` filter puts cocotb in a mode that
   runs the selected test even when it is marked to skip, so
   `TESTCASE=<one of the four RTL-only tests>` with `--netlist` executes it.
@@ -413,9 +417,8 @@ seam value (`rtl/pdk/sky130`). `tests/functional-verification-request.json` is
 stamped under that allowance rather than as a second exception: its `sources`
 array writes the default value out (`../../rtl/pdk/sky130/npu_sram_bank.v`)
 because a static JSON request has nothing to read `NPU_PDK_DIR` with, so a port
-edits that one path — the seam value, not PDK-specific content. In the rest of
-them the value is read from the variable (`runner.py`, `check_mutation.sh`) or is
-the directory copied from (`tests/test_relocated_layout.py`).
+edits that one path — the seam value, not PDK-specific content. The runner and
+mutation check read the directory from the variable.
 
 Prose is outside that claim. This README is itself stamped, but its "Gate-level
 run" section is sky130-specific: the `sky130_fd_sc_hd` cell library under
@@ -425,23 +428,27 @@ section for its own PDK rather than repointing paths in it.
 
 ## Pointing the harness at another layout
 
-`rtl/check.sh`, `runner.py` and `check_mutation.sh` read two variables, so a
-stamped port edits no script:
+`rtl/check.sh`, `verification/check-all.sh`, `runner.py` and
+`check_mutation.sh` use two directory variables:
 
 - `NPU_RTL_DIR` (default `rtl`): the 7 PDK-independent RTL files.
-- `NPU_PDK_DIR` (default `rtl/pdk/sky130`): `npu_sram_bank.v` and
-  `macro/<macro>/<macro>.v`.
+- `NPU_PDK_DIR` (default `rtl/pdk/sky130`): `npu_sram_bank.v` and the
+  SRAM Verilog models under `macro/*/*.v`, at most one definition of each
+  module (for example one per supported depth). The wrapper instantiates the
+  model for its depth when built with `NPU_SRAM_MACRO`. The macro checks fail
+  if there is no model, the needed module is absent, or one is defined twice.
 
 Relative values resolve against the repo root; absolute values are used as given.
 The two directories need not be nested. `verification.yml` sets both in its
 workflow-level `env:`, which is the one place a port changes.
-`tests/test_relocated_layout.py` runs `rtl/check.sh` against a relocated copy.
+`tests/test_relocated_layout.py` runs `rtl/check.sh` with relocated RTL and a
+fixture bank wrapper. It exercises single- and two-depth model directories
+whose paths contain spaces.
 
-The rule itself is written once, in `rtl/sources.sh`: the 7 module basenames,
-the seam file's basename, and the resolution above. `rtl/check.sh` and
-`check_mutation.sh` source it, so the three scripts named here still read the
-two variables and no other script gains them (`rtl/synth/synth.sh` takes the
-file set from it but stays cd-relative). `runner.py` builds the same list in
-Python -- a cocotb entry point must not need a shell -- and
+The shell entry points source `rtl/sources.sh` for the 7 module basenames,
+the seam file's basename, and directory resolution. The simulation and
+elaboration gates also use it to locate the macro model.
+`rtl/synth/synth.sh` takes the file set from it and stays cd-relative.
+`runner.py` builds the RTL list in Python and
 `tests/test_source_list.py` asserts the two agree, under the defaults and
 under a relocated layout.

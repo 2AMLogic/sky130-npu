@@ -319,11 +319,11 @@
       "reason": null,
       "graded_by_build": true,
       "citation": {
-        "file": "manifests/attestations/item-9-klt01014-20261229T082756Z.json",
+        "file": "manifests/attestations/item-9-klt01014-20261229T130715Z.json",
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:2e141ad7958d83293763a9ca859742979f71fb3b49392f1bf85d96079e545910",
+        "content_hash": "sha256:e745002aabc45350350fdc72ae03aa9fa2163a6cf979f248fa0d260d1235b859",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
@@ -332,15 +332,15 @@
             "path": "manifests/inventories/item-9.json",
             "scope": "repo"
           },
-          "content_hash": "sha256:2e141ad7958d83293763a9ca859742979f71fb3b49392f1bf85d96079e545910",
+          "content_hash": "sha256:e745002aabc45350350fdc72ae03aa9fa2163a6cf979f248fa0d260d1235b859",
           "input_verified": true,
-          "summary": "T1 item 9 (Testbenches shipped): 19/19 attestation checks passed (klt signoff --attest)",
+          "summary": "T1 item 9 (Testbenches shipped): 21/21 attestation checks passed (klt signoff --attest)",
           "source": "manifests/inventories/item-9.json",
           "attestation": {
             "producer": "klt signoff --attest",
             "inventory_schema_version": 1,
-            "check_count": 19,
-            "passed_count": 19,
+            "check_count": 21,
+            "passed_count": 21,
             "description": "Testbenches shipped: the bit-exact, golden-model and SRAM bank read-data hold benches, the mutation check, the runner, the verification gate script (verification/check-all.sh, the single source of the gate's step commands) and the verification workflow that calls it one group per job, with the cold-start run from verification/README.md in a fresh venv."
           }
         }

@@ -6,12 +6,9 @@ reads it. ``runner.py`` builds the same list in Python instead -- it is a cocotb
 entry point and must not need a shell -- so the repo carries exactly two
 implementations of the same rule, on purpose.
 
-This test is what holds the second one to the first. It asks the shell library
-for the file set, asks ``runner.py`` for its ``DEFAULT_SOURCES``, and compares
-them: under the default layout, under a relocated layout given as absolute
-paths, and under one given as paths relative to the repo root. It replaces the
-``# Same source list and directory variables as rtl/check.sh.`` comment that
-used to assert this by asking to be trusted.
+This test compares the shell library's file set with the runner's parsed
+default sources. It exercises the default layout, absolute paths containing
+spaces, and paths relative to the repo root.
 
 The list is also held to the disk, which the runner comparison cannot see:
 under a relocated copy of the RTL tree and the seam directory, the set of
@@ -39,7 +36,7 @@ import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-SEAM_VARS = ("NPU_RTL_DIR", "NPU_PDK_DIR")
+SOURCE_VARS = ("NPU_RTL_DIR", "NPU_PDK_DIR", "HDL_SOURCES")
 
 # The same question runner.py answers in Python, asked of the shell library.
 LIB_QUERY = """
@@ -53,14 +50,14 @@ npu_seam_file "${PDK_DIR}"
 
 RUNNER_QUERY = (
     "import json;"
-    " from verification.runner import DEFAULT_SOURCES;"
-    " print(json.dumps(DEFAULT_SOURCES))"
+    " from verification.runner import parse_args;"
+    " print(json.dumps(parse_args([]).sources))"
 )
 
 
 def _env(overrides):
-    """The ambient environment with the seam variables replaced, not merged."""
-    env = {k: v for k, v in os.environ.items() if k not in SEAM_VARS}
+    """Build the environment with only the source overrides for this test."""
+    env = {k: v for k, v in os.environ.items() if k not in SOURCE_VARS}
     env.update(overrides)
     return env
 
@@ -83,7 +80,7 @@ class _SeamQuery(unittest.TestCase):
             env=_env(overrides), cwd=self.elsewhere,
             capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        return r.stdout.split()
+        return r.stdout.splitlines()
 
     def runner_sources(self, **overrides):
         env = _env(overrides)
@@ -120,13 +117,17 @@ class SourceListAgrees(_SeamQuery):
         self.assertEqual(Path(lib[-1]).parent, REPO / "rtl" / "pdk" / "sky130")
 
     def test_relocated_absolute(self):
-        """Absolute seam values are used as given, by both implementations."""
+        """Both implementations preserve absolute paths containing spaces."""
         with tempfile.TemporaryDirectory() as tmp:
-            rtl, pdk = Path(tmp) / "common", Path(tmp) / "elsewhere" / "seam"
+            rtl, pdk = Path(tmp) / "common RTL", Path(tmp) / "elsewhere" / "bank seam"
             lib = self.assert_agree(NPU_RTL_DIR=str(rtl), NPU_PDK_DIR=str(pdk))
             # Neither side fell back to the defaults.
             self.assertEqual({str(Path(p).parent) for p in lib},
                              {str(rtl), str(pdk)})
+
+    def test_hdl_sources_override(self):
+        self.assertEqual(self.runner_sources(HDL_SOURCES="one.v two.v"),
+                         ["one.v", "two.v"])
 
     def test_relative_resolves_against_repo_root(self):
         """A relative seam value resolves against the repo root, not the cwd."""
