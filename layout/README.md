@@ -57,11 +57,23 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   paths (from/to selection gap filed at klayout-tools#5754). The macro stays at
   its TT view at every corner, so macro paths at ss and ff are not graded.
   Informational readings, never closure: ideal clock, no wire-load model,
-  analytical macro delay model; post-route multi-corner STA is #46.
+  analytical macro delay model; post-route multi-corner STA is #46. The probe
+  also tabulates each block-to-block set (`BLOCK`, the controller-to-array set
+  among them) and the requantizer per destination register from single-cycle
+  launches only (`LIVEDEST`: every flop but the controller's per-tile
+  `act_shift`, `act_mult`, `act_relu`). With no argument the runner times the
+  netlist `current-netlist.sh` resolves; `--netlist PATH` times one named file
+  instead (a side measurement, recorded by path and sha256), and the runner
+  fails if a probe path group comes out empty.
   - `sta/records/20261225-pre-route-3corner-20ns/`: tt / ss / ff, 20 ns. At ss
     the cycle misses by up to 22.07 ns: the control-to-array paths from load
     (one net with fanout 320), the requantizer paths from logic depth. See that
     directory's `NOTES.md`.
+  - `sta/records/20261228-tds-20ns-{target,repair,adders}/` covers the #264
+    side netlists synthesized from the pre-#265 RTL. The three runs used
+    a 20 ns target alone, with `preplacement_repair`, and with
+    `arithmetic.adders`. The controller-to-array readings predate the
+    accumulator clear pipeline added in #281. [Comparison and verdict](../rtl/synth/records/20261228-tds-20ns/NOTES.md).
   - `sta/records/20261114-pre-route-tt-20ns/`: first read, tt, 20 ns.
     Headline: 20 ns does **not** close (worst slack -0.984 ns, 1984 setup
     violations, hold clean) but the binding path is control-to-array — zero

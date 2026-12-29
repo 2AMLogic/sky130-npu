@@ -1,0 +1,37 @@
+{
+  "schema": "klt.synthesize.request/1",
+  "engine": "yosys",
+  "sources": [
+    "../../../npu_top.v",
+    "../../../npu_host.v",
+    "../../../npu_ctrl.v",
+    "../../../npu_banks.v",
+    "../../../npu_array.v",
+    "../../../npu_pe.v",
+    "../../../npu_requant.v",
+    "../../../pdk/sky130/npu_sram_bank.v"
+  ],
+  "hdl_toplevel": "npu_top",
+  "pdk": {
+    "cell_library": "sky130_fd_sc_hd",
+    "corner": "tt_025C_1v80"
+  },
+  "constraints": {
+    "clock_period_ns": 20.0
+  },
+  "yosys_timeout_s": 1800,
+  "parameters": {
+    "ARRAY_N": 8
+  },
+  "outputs": {
+    "dir": "target"
+  },
+  "defines": {
+    "NPU_SRAM_MACRO": "1"
+  },
+  "macros": [
+    {
+      "lef": "../../../pdk/sky130/macro/sky130_sram_4kbyte_1rw1r_32x1024_8/sky130_sram_4kbyte_1rw1r_32x1024_8.lef"
+    }
+  ]
+}

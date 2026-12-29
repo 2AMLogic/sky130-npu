@@ -273,8 +273,10 @@ What this is, and is not:
 
 **Current gate-level coverage.** Both immediate-restart cases passed at
 `ARRAY_N = 8` on the 20261229 netlist (SHA-256 prefix `51c59380`) with the
-pinned OpenRAM model. The full gate-level suite and its mutation control are
-outstanding on this netlist. [Restart run record](records/20261229T074624Z-b08581f6/record.json).
+pinned OpenRAM model. The full gate-level suite is outstanding on this netlist.
+The default `check_mutation_gl.sh` run on this record caught the injected
+one-bit error (`mm-smoke`, row 0 col 0 got 18 want 19).
+[Restart run record](records/20261229T074624Z-b08581f6/record.json).
 
 The [2026-11-13 run](records/20261113T155441Z-2441991e/record.json) passed
 all 14 tests then in the suite at `ARRAY_N = 8` (`testcase: null`,
@@ -295,14 +297,22 @@ gate-level records (`20261106T200613Z-ea80e04d`, `20261111T075128Z-4613a4c7`)
 hash the superseded 20261027 netlist and are evidence for that one, not for
 this one.
 
+The historical #264 gate-level evidence lives in
+[`rtl/synth/records/20261228-tds-20ns/gl/`](../rtl/synth/records/20261228-tds-20ns/gl/).
+It covers the side netlists synthesized from the RTL at `0cfdfbb` and includes
+each variant's `check_mutation_gl.sh` result.
+
 ## Gate-level negative control on another netlist
 
 `check_mutation_gl.sh` takes any synthesized 8×8 `npu_top` netlist of this RTL
-that keeps `npu_requant` as a module. What it corrupts is the one driver of
-`npu_requant.out_word[0]`, so a flattened netlist (no `npu_requant`) is
-refused, not mutated somewhere else. It recognises the three forms
-`write_verilog` gives that driver, and requires exactly one of them in the
-module:
+that keeps `npu_requant` as a module, or a flat export of one (OpenROAD
+`write_verilog`, as `klt synthesize`'s `preplacement_repair` publishes: no
+`npu_requant`; the register sits in `npu_top` under the net `npu_top.v` wires
+it to, `rq_word[0]`, with its reads beside the driver, so there only the one
+`.Q(rq_word[0])` counts and must be exactly one). What it corrupts is the one
+driver of `npu_requant.out_word[0]`, nowhere else. On the hierarchical form it
+recognises the three forms `write_verilog` gives that driver, and requires
+exactly one of them in the module:
 
 - an instance output pin connected to the bit, `.Q(out_word[0])`: the Sky130
   netlist's form, under any pin name;
@@ -316,6 +326,11 @@ the third every assignment takes the inverse instead. Anything else is exit 1
 with the reason, before anything is simulated: no driver, two drivers (a read
 connection to the bit counts as a second one), two `always` blocks, or a
 bus-wide driver such as `assign out_word = {...}`. The input is never written.
+The flat form has one driver form, the `.Q` on `rq_word[0]`: none or two is
+exit 1, and its reads are not drivers. It was taken on the `preplacement_repair`
+export of #264 (`rtl/synth/records/20261228-tds-20ns/gl/repair/mutation.log`):
+`.Q(rq_word[0])` inverted, `row 0 col 0 got 18 want 19`, exit 0, the same
+mismatch as the hierarchical form on that record's other two netlists.
 
 The models and defines come from the environment:
 
@@ -375,8 +390,9 @@ The other two forms, same procedure and same result (1/1, then
 `"$(yosys-config --datdir)/simcells.v"` plus the behavioral bank; the `assign`
 form was a copy of the Sky130 netlist with its `out_word[0]` flop output routed
 through an `assign`. The refusals were exercised on small synthetic netlists
-(a flattened one, a read and a write connection to the bit, a pin plus an
-assign, two `always` blocks, a bus-wide assign, two `npu_requant` modules) and
+(a flattened one with no `rq_word[0]` driver and one with two, a read and a
+write connection to the bit, a pin plus an `assign`, two `always` blocks, a
+bus-wide assign, two `npu_requant` modules) and
 on the generic one (a missing model file, a malformed define, and a model set
 that does not compile: exit 1, `no record written`).
 

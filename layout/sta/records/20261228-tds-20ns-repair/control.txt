@@ -1,0 +1,4 @@
+netlist sha256, this run:  sha256:9cfcd7dfc560c2864f8cc06e7fc7c7d07ff126efe2898504abc94d661a6d347f
+netlist sha256, 20261114:  sha256:0eef5aff70680d5da761fdf0adf85eef81d7e7970ae14761209ad53e88a04fef
+tt worst_slack_ns, this run: -0.4672
+tt worst_slack_ns, 20261114: -0.98389

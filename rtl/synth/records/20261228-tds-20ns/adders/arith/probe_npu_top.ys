@@ -1,0 +1,16 @@
+read_verilog -nowb -D NPU_SRAM_MACRO=1 <repo>/rtl/npu_top.v
+read_verilog -nowb -D NPU_SRAM_MACRO=1 <repo>/rtl/npu_host.v
+read_verilog -nowb -D NPU_SRAM_MACRO=1 <repo>/rtl/npu_ctrl.v
+read_verilog -nowb -D NPU_SRAM_MACRO=1 <repo>/rtl/npu_banks.v
+read_verilog -nowb -D NPU_SRAM_MACRO=1 <repo>/rtl/npu_array.v
+read_verilog -nowb -D NPU_SRAM_MACRO=1 <repo>/rtl/npu_pe.v
+read_verilog -nowb -D NPU_SRAM_MACRO=1 <repo>/rtl/npu_requant.v
+read_verilog -nowb -D NPU_SRAM_MACRO=1 <repo>/rtl/pdk/sky130/npu_sram_bank.v
+read_verilog -nowb -D NPU_SRAM_MACRO=1 <repo>/rtl/synth/records/20261115-sky130-hd/sky130_sram_4kbyte_1rw1r_32x1024_8_blackbox.v
+setattr -mod -unset whitebox =A:whitebox
+chparam -set ARRAY_N 8 npu_top
+hierarchy -check -top npu_top
+proc
+opt_expr
+opt_clean
+write_json <repo>/rtl/synth/records/20261228-tds-20ns/adders/arith/probe_npu_top.json

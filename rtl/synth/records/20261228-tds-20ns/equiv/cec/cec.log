@@ -1,0 +1,63 @@
+== committed vs target (--modules)
+  Networks are equivalent after structural hashing.  Time =     0.00 sec
+module \$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank: equivalent; 66 flip-flops, 1 boxed instances
+  Networks are equivalent after structural hashing.  Time =     0.00 sec
+module \$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks: equivalent; 2 flip-flops, 4 boxed instances
+  Networks are equivalent.  Time =     0.24 sec
+module \$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl: equivalent; 127 flip-flops, 0 boxed instances
+  Networks are equivalent after structural hashing.  Time =     0.00 sec
+module \$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host: equivalent; 452 flip-flops, 0 boxed instances
+  Networks are equivalent after structural hashing.  Time =     0.01 sec
+module \$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000: equivalent; 448 flip-flops, 64 boxed instances
+  Networks are equivalent after structural hashing.  Time =     0.00 sec
+module npu_pe: equivalent; 48 flip-flops, 0 boxed instances
+  Networks are equivalent after structural hashing.  Time =     0.01 sec
+module npu_requant: equivalent; 355 flip-flops, 0 boxed instances
+  Networks are equivalent after structural hashing.  Time =     0.01 sec
+module npu_top: equivalent; 129 flip-flops, 5 boxed instances
+EQUIVALENT (8 modules)
+exit 0
+== committed vs adders (--modules)
+  Networks are equivalent after structural hashing.  Time =     0.00 sec
+module \$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank: equivalent; 66 flip-flops, 1 boxed instances
+  Networks are equivalent.  Time =     0.22 sec
+module \$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks: equivalent; 2 flip-flops, 4 boxed instances
+  Networks are equivalent.  Time =     0.23 sec
+module \$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl: equivalent; 127 flip-flops, 0 boxed instances
+  Networks are equivalent.  Time =     0.10 sec
+module \$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host: equivalent; 452 flip-flops, 0 boxed instances
+  Networks are equivalent after structural hashing.  Time =     0.00 sec
+module \$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000: equivalent; 448 flip-flops, 64 boxed instances
+  Networks are equivalent.  Time =    53.72 sec
+module npu_pe: equivalent; 48 flip-flops, 0 boxed instances
+  Networks are equivalent.  Time =     2.85 sec
+module npu_requant: equivalent; 355 flip-flops, 0 boxed instances
+  Networks are equivalent.  Time =     0.27 sec
+module npu_top: equivalent; 129 flip-flops, 5 boxed instances
+EQUIVALENT (8 modules)
+exit 0
+== negative control: committed vs adders, one next state inverted
+mutation: next state of rw_fresh inverted
+  Networks are NOT EQUIVALENT after structural hashing.  INPUT: clk = 1'h0, m::dda5fab5::genblk1.g_macro.u_macro::dout0 = 32'h00000000, m::dda5fab5::genblk1.g_macro.u_macro::dout1 = 32'h00000000, q::r_fresh = 1'h0, q::r_hold = 32'h00000000, q::rw_fresh = 1'h0, q::rw_hold = 32'h00000000, r_addr = 10'h000, r_en = 1'h0, rw_addr = 10'h000, rw_en = 1'h0, rw_wdata = 32'h00000000, rw_we = 4'h0.  OUTPUT: d::r_fresh = 1'h0, d::r_hold = 32'h00000000, d::rw_fresh = 1'h0, d::rw_hold = 32'h00000000, m::dda5fab5::genblk1.g_macro.u_macro::addr0 = 10'h000, m::dda5fab5::genblk1.g_macro.u_macro::addr1 = 10'h000, m::dda5fab5::genblk1.g_macro.u_macro::clk0 = 1'h0, m::dda5fab5::genblk1.g_macro.u_macro::clk1 = 1'h0, m::dda5fab5::genblk1.g_macro.u_macro::csb0 = 1'h1, m::dda5fab5::genblk1.g_macro.u_macro::csb1 = 1'h1, m::dda5fab5::genblk1.g_macro.u_macro::din0 = 32'h00000000, m::dda5fab5::genblk1.g_macro.u_macro::web0 = 1'h1, m::dda5fab5::genblk1.g_macro.u_macro::wmask0 = 4'h0, r_rdata = 32'h00000000, rw_rdata = 32'h00000000 (gold), d::r_fresh = 1'h0, d::r_hold = 32'h00000000, d::rw_fresh = 1'h1, d::rw_hold = 32'h00000000, m::dda5fab5::genblk1.g_macro.u_macro::addr0 = 10'h000, m::dda5fab5::genblk1.g_macro.u_macro::addr1 = 10'h000, m::dda5fab5::genblk1.g_macro.u_macro::clk0 = 1'h0, m::dda5fab5::genblk1.g_macro.u_macro::clk1 = 1'h0, m::dda5fab5::genblk1.g_macro.u_macro::csb0 = 1'h1, m::dda5fab5::genblk1.g_macro.u_macro::csb1 = 1'h1, m::dda5fab5::genblk1.g_macro.u_macro::din0 = 32'h00000000, m::dda5fab5::genblk1.g_macro.u_macro::web0 = 1'h1, m::dda5fab5::genblk1.g_macro.u_macro::wmask0 = 4'h0, r_rdata = 32'h00000000, rw_rdata = 32'h00000000 (gate).
+module \$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank: NOT EQUIVALENT; 66 flip-flops, 1 boxed instances
+  Networks are equivalent.  Time =     0.15 sec
+module \$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks: equivalent; 2 flip-flops, 4 boxed instances
+  Networks are equivalent.  Time =     0.20 sec
+module \$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl: equivalent; 127 flip-flops, 0 boxed instances
+  Networks are equivalent.  Time =     0.09 sec
+module \$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host: equivalent; 452 flip-flops, 0 boxed instances
+  Networks are equivalent after structural hashing.  Time =     0.00 sec
+module \$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000: equivalent; 448 flip-flops, 64 boxed instances
+  Networks are equivalent.  Time =    62.10 sec
+module npu_pe: equivalent; 48 flip-flops, 0 boxed instances
+  Networks are equivalent.  Time =     3.00 sec
+module npu_requant: equivalent; 355 flip-flops, 0 boxed instances
+  Networks are equivalent.  Time =     0.25 sec
+module npu_top: equivalent; 129 flip-flops, 5 boxed instances
+NOT EQUIVALENT: \$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank (8 modules)
+exit 1
+== target vs repair aliasfix (flat)
+  Networks are equivalent after structural hashing.  Time =     0.11 sec
+module npu_top: equivalent; 4712 flip-flops, 4 boxed instances
+EQUIVALENT (1 modules)
+exit 0

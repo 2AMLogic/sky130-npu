@@ -1,0 +1,191 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)
+
+-- Executing script file `<repo>/rtl/synth/records/20261228-tds-20ns/adders/arith/kogge-stone/rtl/.klt/equiv/runs/run-jf_uz_2_/equiv.ys' --
+
+1. Executing Verilog-2005 frontend: <repo>/rtl/synth/records/20261228-tds-20ns/adders/arith/kogge-stone/rtl/klt_add_kogge_stone_13_ref.v
+Parsing Verilog input from `<repo>/rtl/synth/records/20261228-tds-20ns/adders/arith/kogge-stone/rtl/klt_add_kogge_stone_13_ref.v' to AST representation.
+Generating RTLIL representation for module `\klt_add_kogge_stone_13_ref'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \klt_add_kogge_stone_13_ref
+
+2.2. Analyzing design hierarchy..
+Top module:  \klt_add_kogge_stone_13_ref
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module klt_add_kogge_stone_13_ref.
+
+4. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \klt_add_kogge_stone_13_ref..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+6. Executing FLATTEN pass (flatten design).
+
+7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \klt_add_kogge_stone_13_ref..
+
+8. Executing Verilog-2005 frontend: <repo>/rtl/synth/records/20261228-tds-20ns/adders/arith/kogge-stone/rtl/klt_add_kogge_stone_13.v
+Parsing Verilog input from `<repo>/rtl/synth/records/20261228-tds-20ns/adders/arith/kogge-stone/rtl/klt_add_kogge_stone_13.v' to AST representation.
+Generating RTLIL representation for module `\klt_add_kogge_stone_13'.
+Successfully finished Verilog frontend.
+
+9. Executing HIERARCHY pass (managing design hierarchy).
+
+9.1. Analyzing design hierarchy..
+Top module:  \klt_add_kogge_stone_13
+
+9.2. Analyzing design hierarchy..
+Top module:  \klt_add_kogge_stone_13
+Removed 0 unused modules.
+
+10. Executing PROC pass (convert processes to netlists).
+
+10.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+10.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+10.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+10.4. Executing PROC_INIT pass (extract init attributes).
+
+10.5. Executing PROC_ARST pass (detect async resets in processes).
+
+10.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+10.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+10.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+10.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+10.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+10.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+10.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module klt_add_kogge_stone_13.
+
+11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \klt_add_kogge_stone_13..
+Removed 0 unused cells and 90 unused wires.
+<suppressed ~1 debug messages>
+
+13. Executing FLATTEN pass (flatten design).
+
+14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \klt_add_kogge_stone_13..
+
+15. Executing Verilog backend.
+
+15.1. Executing BMUXMAP pass.
+
+15.2. Executing DEMUXMAP pass.
+Dumping module `\gate'.
+Dumping module `\gold'.
+
+16. Executing MITER pass (creating miter circuit).
+Creating miter cell "miter" with gold cell "gold" and gate cell "gate".
+
+16.1. Executing FLATTEN pass (flatten design).
+<suppressed ~2 debug messages>
+
+16.2. Executing OPT_EXPR pass (perform const folding).
+Optimizing module miter.
+
+17. Executing FLATTEN pass (flatten design).
+
+18. Executing HIERARCHY pass (managing design hierarchy).
+
+18.1. Analyzing design hierarchy..
+Top module:  \miter
+
+18.2. Analyzing design hierarchy..
+Top module:  \miter
+Removing unused module `\gate'.
+Removing unused module `\gold'.
+Removed 2 unused modules.
+Module miter directly or indirectly contains formal properties -> setting "keep" attribute.
+
+19. Executing SAT pass (solving SAT problems in the circuit).
+Using SAT solver `minisat`.
+
+Setting up SAT problem:
+Final constraint equation: { } = { }
+Imported 149 cells to SAT database.
+Import proof for assert: $auto$miter.cc:268:create_miter_equiv$148 when 1'1.
+Import show expression: \in_cin
+Import show expression: \in_b
+Import show expression: \in_a
+Import show expression: \trigger
+Import show expression: \gate_sum
+Import show expression: \gold_sum
+Import show expression: \gate_cout
+Import show expression: \gold_cout
+
+Solving problem with 1276 variables and 3340 clauses..
+SAT proof finished - no model found: SUCCESS!
+
+                  /$$$$$$      /$$$$$$$$     /$$$$$$$    
+                 /$$__  $$    | $$_____/    | $$__  $$   
+                | $$  \ $$    | $$          | $$  \ $$   
+                | $$  | $$    | $$$$$       | $$  | $$   
+                | $$  | $$    | $$__/       | $$  | $$   
+                | $$/$$ $$    | $$          | $$  | $$   
+                |  $$$$$$/ /$$| $$$$$$$$ /$$| $$$$$$$//$$
+                 \____ $$$|__/|________/|__/|_______/|__/
+                       \__/                              
+
+End of script. Logfile hash: 50e6330aa6, time: 0.06s, user: 0.03s, system: 0.00s, MEM: 141.43 MB peak
+Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)
+Time spent: 48% 1x sat (0 sec), 21% 4x read_verilog (0 sec), ...

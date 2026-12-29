@@ -1,0 +1,1 @@
+klt: warning: this run's anchor directory is git-ignored (layout/sta/build/), so its output paths are reported as {"path": null, "scope": "external"}; the files are still written there, under .klt/<verb>/<run_id>/ or the named outputs.dir

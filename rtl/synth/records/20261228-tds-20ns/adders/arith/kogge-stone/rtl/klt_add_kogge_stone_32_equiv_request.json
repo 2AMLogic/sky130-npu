@@ -1,0 +1,14 @@
+{
+  "gold": {
+    "sources": [
+      "<repo>/rtl/synth/records/20261228-tds-20ns/adders/arith/kogge-stone/rtl/klt_add_kogge_stone_32_ref.v"
+    ],
+    "top": "klt_add_kogge_stone_32_ref"
+  },
+  "gate": {
+    "sources": [
+      "<repo>/rtl/synth/records/20261228-tds-20ns/adders/arith/kogge-stone/rtl/klt_add_kogge_stone_32.v"
+    ],
+    "top": "klt_add_kogge_stone_32"
+  }
+}

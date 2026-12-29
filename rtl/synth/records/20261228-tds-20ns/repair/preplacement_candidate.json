@@ -1,0 +1,9 @@
+{
+	"preplacement__area_um2": 2.45479e+06,
+	"preplacement__worst_arrival_ns": 5.91294,
+	"flow__warnings__count": 2,
+	"flow__errors__count": 0,
+	"flow__warnings__count:ODB-0220": 1,
+	"flow__warnings__count:ORD-2011": 1,
+	"flow__warnings__type_count": 2
+}

@@ -9,7 +9,10 @@
 #      launched by a macro output) and other paths (flop to flop)
 #   2. the worst controller->array, controller->requantizer and
 #      requantizer->requantizer setup paths, with fanout, load and slew per net
+#      (BLOCK: each set's worst slack and violating endpoints)
 #   3. the controller->requantizer paths again, per controller register group
+#   4. each requantizer destination register's worst setup path from every
+#      flop (DEST) and from single-cycle launches only (LIVEDEST)
 #
 # Its output is probe output, never `klt sta` output.
 #
@@ -91,6 +94,11 @@ proc breakdown {label from to} {
 breakdown ctrl_array $block(u_ctrl) $block(u_array)
 breakdown ctrl_rq $block(u_ctrl) $block(u_rq)
 breakdown rq_rq $block(u_rq) $block(u_rq)
+# The same three sets as one line each (launch flops, worst setup slack, violating
+# endpoints), so the controller->array set -- acc_clr -- is tabulated with a count.
+foreach {label from to} [list ctrl_array $block(u_ctrl) $block(u_array) ctrl_rq $block(u_ctrl) $block(u_rq) rq_rq $block(u_rq) $block(u_rq)] {
+    puts "BLOCK\t$label\t[llength $from]\t[worst_slack $from $to max]\t[violators $from $to max]"
+}
 
 foreach reg [lsort [array names group]] {
     set slack [worst_slack $group($reg) $block(u_rq) max]
@@ -108,5 +116,24 @@ foreach reg [lsort [array names rq_dest]] {
     set slack [worst_slack $flops $rq_dest($reg) max]
     puts "DEST\t$reg\t[llength $rq_dest($reg)]\t$slack\t[violators $flops $rq_dest($reg) max]"
     breakdown into_rq_${reg} $flops $rq_dest($reg)
+}
+# The same over single-cycle launches only. The controller's per-tile
+# configuration registers (act_shift, act_mult, act_relu: written only in
+# S_IDLE on an accepted START, npu_ctrl.v) hold for the whole tile, so a path
+# they launch is real but is captured many cycles later; every other flop
+# can change on any cycle. LIVE rows are the single-cycle reading.
+set live {}
+foreach cell $flops {
+    set name [get_full_name $cell]
+    set top [lindex [split $name /] 0]
+    if {$top eq "u_ctrl" && [lsearch -exact {act_shift act_mult act_relu} [held $cell]] >= 0} continue
+    lappend live $cell
+}
+puts "PROBE single-cycle launch flops (LIVE rows): [llength $live] of [llength $flops]; excluded: the controller's act_shift, act_mult, act_relu"
+puts "LIVE\t(u_rq)\t[llength $live]\t[worst_slack $live $block(u_rq) max]\t[violators $live $block(u_rq) max]"
+foreach reg [lsort [array names rq_dest]] {
+    set slack [worst_slack $live $rq_dest($reg) max]
+    if {$slack eq "none"} continue
+    puts "LIVEDEST\t$reg\t[llength $rq_dest($reg)]\t$slack\t[violators $live $rq_dest($reg) max]"
 }
 puts "PROBE done"

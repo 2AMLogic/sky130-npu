@@ -1,0 +1,33 @@
+read_liberty -ignore_miss_func <pdk-root>/ciel/sky130/versions/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_verilog -nowb <repo>/rtl/synth/records/20261115-sky130-hd/npu_top_synth.v
+setattr -mod -unset whitebox =A:whitebox
+read_verilog -lib -nowb <repo>/rtl/synth/records/20261115-sky130-hd/sky130_sram_4kbyte_1rw1r_32x1024_8_blackbox.v
+hierarchy -check -top npu_top
+proc
+memory_map
+opt_clean
+setattr -mod -unset keep_hierarchy
+setattr -unset keep_hierarchy */*
+flatten
+opt_clean
+opt -noff
+design -stash gold_design
+read_liberty -ignore_miss_func <pdk-root>/ciel/sky130/versions/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_verilog -nowb <repo>/rtl/synth/records/20261228-tds-20ns/target/npu_top_synth.v
+setattr -mod -unset whitebox =A:whitebox
+read_verilog -lib -nowb <repo>/rtl/synth/records/20261228-tds-20ns/target/sky130_sram_4kbyte_1rw1r_32x1024_8_blackbox.v
+hierarchy -check -top npu_top
+proc
+memory_map
+opt_clean
+setattr -mod -unset keep_hierarchy
+setattr -unset keep_hierarchy */*
+flatten
+opt_clean
+opt -noff
+design -stash gate_design
+design -copy-from gold_design -as gold npu_top
+design -copy-from gate_design -as gate npu_top
+simplemap
+check -assert
+write_json <repo>/rtl/synth/records/20261228-tds-20ns/.klt/equiv/runs/run-ud6usr4s/equiv_seq_transition_design.json

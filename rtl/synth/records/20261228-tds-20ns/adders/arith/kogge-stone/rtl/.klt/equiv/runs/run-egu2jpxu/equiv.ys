@@ -1,0 +1,30 @@
+read_verilog -nowb <repo>/rtl/synth/records/20261228-tds-20ns/adders/arith/kogge-stone/rtl/klt_add_kogge_stone_32_ref.v
+setattr -mod -unset whitebox =A:whitebox
+hierarchy -check -top klt_add_kogge_stone_32_ref
+proc
+memory_map -rom-only
+opt_clean
+setattr -mod -unset keep_hierarchy
+setattr -unset keep_hierarchy */*
+flatten
+opt_clean
+design -stash gold_design
+read_verilog -nowb <repo>/rtl/synth/records/20261228-tds-20ns/adders/arith/kogge-stone/rtl/klt_add_kogge_stone_32.v
+setattr -mod -unset whitebox =A:whitebox
+hierarchy -check -top klt_add_kogge_stone_32
+proc
+memory_map -rom-only
+opt_clean
+setattr -mod -unset keep_hierarchy
+setattr -unset keep_hierarchy */*
+flatten
+opt_clean
+design -stash gate_design
+design -copy-from gold_design -as gold klt_add_kogge_stone_32_ref
+design -copy-from gate_design -as gate klt_add_kogge_stone_32
+select -assert-none gold/t:$dff* gate/t:$dff* gold/t:$adff* gate/t:$adff* gold/t:$sdff* gate/t:$sdff* gold/t:$dlatch* gate/t:$dlatch* gold/t:$sr* gate/t:$sr* gold/t:$mem* gate/t:$mem* gold/t:$fsm* gate/t:$fsm*
+write_verilog -noattr <repo>/rtl/synth/records/20261228-tds-20ns/adders/arith/kogge-stone/rtl/.klt/equiv/runs/run-egu2jpxu/equiv_netlist.v
+miter -equiv -make_assert -make_outputs -flatten gold gate miter
+flatten miter
+hierarchy -top miter
+sat -prove-asserts -show-ports -timeout 60 miter

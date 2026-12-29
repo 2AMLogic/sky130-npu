@@ -1,0 +1,1557 @@
+[stdout]
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)
+
+-- Executing script file `<repo>/rtl/synth/records/20261228-tds-20ns/adders/arith/probe_npu_top.ys' --
+
+1. Executing Verilog-2005 frontend: <repo>/rtl/npu_top.v
+Parsing Verilog input from `<repo>/rtl/npu_top.v' to AST representation.
+Generating RTLIL representation for module `\npu_top'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: <repo>/rtl/npu_host.v
+Parsing Verilog input from `<repo>/rtl/npu_host.v' to AST representation.
+Generating RTLIL representation for module `\npu_host'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: <repo>/rtl/npu_ctrl.v
+Parsing Verilog input from `<repo>/rtl/npu_ctrl.v' to AST representation.
+Generating RTLIL representation for module `\npu_ctrl'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: <repo>/rtl/npu_banks.v
+Parsing Verilog input from `<repo>/rtl/npu_banks.v' to AST representation.
+Generating RTLIL representation for module `\npu_banks'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: <repo>/rtl/npu_array.v
+Parsing Verilog input from `<repo>/rtl/npu_array.v' to AST representation.
+Generating RTLIL representation for module `\npu_array'.
+Warning: Replacing memory \g_skew_b[7].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:51
+Warning: Replacing memory \g_skew_b[6].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:51
+Warning: Replacing memory \g_skew_b[5].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:51
+Warning: Replacing memory \g_skew_b[4].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:51
+Warning: Replacing memory \g_skew_b[3].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:51
+Warning: Replacing memory \g_skew_b[2].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:51
+Warning: Replacing memory \g_skew_b[1].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:51
+Warning: Replacing memory \g_skew_a[7].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:34
+Warning: Replacing memory \g_skew_a[6].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:34
+Warning: Replacing memory \g_skew_a[5].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:34
+Warning: Replacing memory \g_skew_a[4].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:34
+Warning: Replacing memory \g_skew_a[3].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:34
+Warning: Replacing memory \g_skew_a[2].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:34
+Warning: Replacing memory \g_skew_a[1].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:34
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: <repo>/rtl/npu_pe.v
+Parsing Verilog input from `<repo>/rtl/npu_pe.v' to AST representation.
+Generating RTLIL representation for module `\npu_pe'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: <repo>/rtl/npu_requant.v
+Parsing Verilog input from `<repo>/rtl/npu_requant.v' to AST representation.
+Generating RTLIL representation for module `\npu_requant'.
+Warning: Replacing memory \p_q with list of registers. See <repo>/rtl/npu_requant.v:58
+Warning: Replacing memory \t_q with list of registers. See <repo>/rtl/npu_requant.v:57
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: <repo>/rtl/pdk/sky130/npu_sram_bank.v
+Parsing Verilog input from `<repo>/rtl/pdk/sky130/npu_sram_bank.v' to AST representation.
+Generating RTLIL representation for module `\npu_sram_bank'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: <repo>/rtl/synth/records/20261115-sky130-hd/sky130_sram_4kbyte_1rw1r_32x1024_8_blackbox.v
+Parsing Verilog input from `<repo>/rtl/synth/records/20261115-sky130-hd/sky130_sram_4kbyte_1rw1r_32x1024_8_blackbox.v' to AST representation.
+Generating RTLIL representation for module `\sky130_sram_4kbyte_1rw1r_32x1024_8'.
+Successfully finished Verilog frontend.
+Parameter \ARRAY_N = 8
+
+10. Executing AST frontend in derive mode using pre-parsed AST for module `\npu_top'.
+Parameter \ARRAY_N = 8
+Generating RTLIL representation for module `$paramod\npu_top\ARRAY_N=s32'00000000000000000000000000001000'.
+
+11. Executing HIERARCHY pass (managing design hierarchy).
+
+11.1. Analyzing design hierarchy..
+Top module:  \npu_top
+Used module:     \npu_host
+Used module:     \npu_ctrl
+Used module:     \npu_banks
+Used module:         \npu_sram_bank
+Used module:     \npu_array
+Used module:         \npu_pe
+Used module:     \npu_requant
+Parameter \ARRAY_N = 8
+Parameter \NBANKS = 4
+Parameter \BANK_BYTES = 4096
+Parameter \K_MAX = 256
+
+11.2. Executing AST frontend in derive mode using pre-parsed AST for module `\npu_host'.
+Parameter \ARRAY_N = 8
+Parameter \NBANKS = 4
+Parameter \BANK_BYTES = 4096
+Parameter \K_MAX = 256
+Generating RTLIL representation for module `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host'.
+Parameter \ARRAY_N = 8
+Parameter \NBANKS = 4
+Parameter \BANK_BYTES = 4096
+Parameter \K_MAX = 256
+
+11.3. Executing AST frontend in derive mode using pre-parsed AST for module `\npu_ctrl'.
+Parameter \ARRAY_N = 8
+Parameter \NBANKS = 4
+Parameter \BANK_BYTES = 4096
+Parameter \K_MAX = 256
+Generating RTLIL representation for module `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl'.
+Parameter \ARRAY_N = 8
+Parameter \NBANKS = 4
+Parameter \BANK_BYTES = 4096
+
+11.4. Executing AST frontend in derive mode using pre-parsed AST for module `\npu_banks'.
+Parameter \ARRAY_N = 8
+Parameter \NBANKS = 4
+Parameter \BANK_BYTES = 4096
+Generating RTLIL representation for module `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks'.
+Parameter \ARRAY_N = 8
+
+11.5. Executing AST frontend in derive mode using pre-parsed AST for module `\npu_array'.
+Parameter \ARRAY_N = 8
+Generating RTLIL representation for module `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000'.
+Warning: Replacing memory \g_skew_b[7].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:51
+Warning: Replacing memory \g_skew_b[6].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:51
+Warning: Replacing memory \g_skew_b[5].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:51
+Warning: Replacing memory \g_skew_b[4].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:51
+Warning: Replacing memory \g_skew_b[3].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:51
+Warning: Replacing memory \g_skew_b[2].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:51
+Warning: Replacing memory \g_skew_b[1].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:51
+Warning: Replacing memory \g_skew_a[7].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:34
+Warning: Replacing memory \g_skew_a[6].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:34
+Warning: Replacing memory \g_skew_a[5].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:34
+Warning: Replacing memory \g_skew_a[4].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:34
+Warning: Replacing memory \g_skew_a[3].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:34
+Warning: Replacing memory \g_skew_a[2].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:34
+Warning: Replacing memory \g_skew_a[1].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:34
+Parameter \DEPTH_WORDS = 1024
+Parameter \WORD_BITS = 32
+
+11.6. Executing AST frontend in derive mode using pre-parsed AST for module `\npu_sram_bank'.
+Parameter \DEPTH_WORDS = 1024
+Parameter \WORD_BITS = 32
+Generating RTLIL representation for module `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank'.
+Parameter \DEPTH_WORDS = 1024
+Parameter \WORD_BITS = 32
+Found cached RTLIL representation for module `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank'.
+Parameter \DEPTH_WORDS = 1024
+Parameter \WORD_BITS = 32
+Found cached RTLIL representation for module `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank'.
+Parameter \DEPTH_WORDS = 1024
+Parameter \WORD_BITS = 32
+Found cached RTLIL representation for module `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank'.
+Reprocessing module npu_banks because instantiated module npu_sram_bank has become available.
+Generating RTLIL representation for module `\npu_banks'.
+Reprocessing module npu_array because instantiated module npu_pe has become available.
+Generating RTLIL representation for module `\npu_array'.
+Warning: Replacing memory \g_skew_b[7].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:51
+Warning: Replacing memory \g_skew_b[6].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:51
+Warning: Replacing memory \g_skew_b[5].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:51
+Warning: Replacing memory \g_skew_b[4].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:51
+Warning: Replacing memory \g_skew_b[3].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:51
+Warning: Replacing memory \g_skew_b[2].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:51
+Warning: Replacing memory \g_skew_b[1].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:51
+Warning: Replacing memory \g_skew_a[7].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:34
+Warning: Replacing memory \g_skew_a[6].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:34
+Warning: Replacing memory \g_skew_a[5].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:34
+Warning: Replacing memory \g_skew_a[4].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:34
+Warning: Replacing memory \g_skew_a[3].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:34
+Warning: Replacing memory \g_skew_a[2].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:34
+Warning: Replacing memory \g_skew_a[1].g_delay.dly with list of registers. See <repo>/rtl/npu_array.v:34
+
+11.7. Analyzing design hierarchy..
+Top module:  \npu_top
+Used module:     $paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host
+Used module:     $paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl
+Used module:     $paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks
+Used module:         \npu_sram_bank
+Used module:     $paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000
+Used module:         \npu_pe
+Used module:     \npu_requant
+Parameter \DEPTH_WORDS = 1024
+Parameter \WORD_BITS = 32
+Found cached RTLIL representation for module `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank'.
+Parameter \DEPTH_WORDS = 1024
+Parameter \WORD_BITS = 32
+Found cached RTLIL representation for module `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank'.
+Parameter \DEPTH_WORDS = 1024
+Parameter \WORD_BITS = 32
+Found cached RTLIL representation for module `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank'.
+Parameter \DEPTH_WORDS = 1024
+Parameter \WORD_BITS = 32
+Found cached RTLIL representation for module `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank'.
+Reprocessing module $paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks because instantiated module $paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank has become available.
+Generating RTLIL representation for module `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks'.
+
+11.8. Analyzing design hierarchy..
+Top module:  \npu_top
+Used module:     $paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host
+Used module:     $paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl
+Used module:     $paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks
+Used module:         \npu_sram_bank
+Used module:     $paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000
+Used module:         \npu_pe
+Used module:     \npu_requant
+Parameter \DEPTH_WORDS = 1024
+Parameter \WORD_BITS = 32
+Found cached RTLIL representation for module `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank'.
+Parameter \DEPTH_WORDS = 1024
+Parameter \WORD_BITS = 32
+Found cached RTLIL representation for module `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank'.
+Parameter \DEPTH_WORDS = 1024
+Parameter \WORD_BITS = 32
+Found cached RTLIL representation for module `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank'.
+Parameter \DEPTH_WORDS = 1024
+Parameter \WORD_BITS = 32
+Found cached RTLIL representation for module `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank'.
+
+11.9. Analyzing design hierarchy..
+Top module:  \npu_top
+Used module:     $paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host
+Used module:     $paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl
+Used module:     $paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks
+Used module:         $paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank
+Used module:     $paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000
+Used module:         \npu_pe
+Used module:     \npu_requant
+
+11.10. Analyzing design hierarchy..
+Top module:  \npu_top
+Used module:     $paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host
+Used module:     $paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl
+Used module:     $paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks
+Used module:         $paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank
+Used module:     $paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000
+Used module:         \npu_pe
+Used module:     \npu_requant
+Removing unused module `\npu_array'.
+Removing unused module `\npu_sram_bank'.
+Removing unused module `\npu_banks'.
+Removing unused module `\npu_ctrl'.
+Removing unused module `\npu_host'.
+Removed 5 unused modules.
+
+12. Executing PROC pass (convert processes to netlists).
+
+12.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+12.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 13 switch rules as full_case in process $proc$<repo>/rtl/npu_requant.v:55$609 in module npu_requant.
+Marked 1 switch rules as full_case in process $proc$<repo>/rtl/npu_pe.v:17$601 in module npu_pe.
+Removed 1 dead cases from process $proc$<repo>/rtl/npu_banks.v:109$2547 in module $paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.
+Marked 1 switch rules as full_case in process $proc$<repo>/rtl/npu_banks.v:109$2547 in module $paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.
+Removed 1 dead cases from process $proc$<repo>/rtl/npu_banks.v:108$2544 in module $paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.
+Marked 1 switch rules as full_case in process $proc$<repo>/rtl/npu_banks.v:108$2544 in module $paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.
+Removed 1 dead cases from process $proc$<repo>/rtl/npu_banks.v:107$2541 in module $paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.
+Marked 1 switch rules as full_case in process $proc$<repo>/rtl/npu_banks.v:107$2541 in module $paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.
+Removed 1 dead cases from process $proc$<repo>/rtl/npu_banks.v:106$2538 in module $paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.
+Marked 1 switch rules as full_case in process $proc$<repo>/rtl/npu_banks.v:106$2538 in module $paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.
+Removed 1 dead cases from process $proc$<repo>/rtl/npu_banks.v:60$2535 in module $paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.
+Marked 1 switch rules as full_case in process $proc$<repo>/rtl/npu_banks.v:60$2535 in module $paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.
+Marked 2 switch rules as full_case in process $proc$<repo>/rtl/npu_ctrl.v:151$1069 in module $paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.
+Marked 3 switch rules as full_case in process $proc$<repo>/rtl/npu_ctrl.v:130$1064 in module $paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.
+Marked 7 switch rules as full_case in process $proc$<repo>/rtl/npu_host.v:203$819 in module $paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.
+Marked 4 switch rules as full_case in process $proc$<repo>/rtl/npu_host.v:172$813 in module $paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.
+Removed a total of 5 dead cases.
+
+12.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 7 redundant assignments.
+Promoted 324 assignments to connections.
+
+12.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank.$proc$<repo>/rtl/pdk/sky130/npu_sram_bank.v:47$1759'.
+  Set init value: \r_fresh = 1'0
+Found init rule in `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank.$proc$<repo>/rtl/pdk/sky130/npu_sram_bank.v:47$1758'.
+  Set init value: \rw_fresh = 1'0
+
+12.5. Executing PROC_ARST pass (detect async resets in processes).
+
+12.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~60 debug messages>
+
+12.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1749'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1748'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1747'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1746'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1745'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1744'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1743'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1742'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1741'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1740'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1739'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1738'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1737'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1736'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1735'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1734'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:68$1733'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1732'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1731'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1730'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1729'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1728'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1727'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1726'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1725'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1724'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1723'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1722'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1721'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1720'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1719'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1718'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1717'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:68$1716'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1715'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1714'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1713'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1712'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1711'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1710'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1709'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1708'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1707'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1706'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1705'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1704'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1703'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1702'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1701'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1700'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:68$1699'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1698'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1697'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1696'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1695'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1694'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1693'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1692'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1691'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1690'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1689'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1688'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1687'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1686'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1685'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1684'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1683'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:68$1682'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1681'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1680'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1679'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1678'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1677'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1676'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1675'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1674'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1673'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1672'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1671'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1670'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1669'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1668'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1667'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1666'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:68$1665'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1664'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1663'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1662'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1661'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1660'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1659'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1658'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1657'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1656'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1655'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1654'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1653'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1652'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1651'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1650'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1649'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:68$1648'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1647'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1646'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1645'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1644'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1643'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1642'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1641'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1640'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1639'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1638'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1637'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1636'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1635'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1634'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1633'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1632'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:68$1631'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1630'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1629'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:71$1628'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1627'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1626'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:71$1625'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1624'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1623'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:71$1622'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1621'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1620'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:71$1619'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1618'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1617'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:71$1616'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1615'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1614'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:71$1613'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1612'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1611'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:71$1610'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1609'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1608'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:71$1607'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:68$1606'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:57$1605'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:57$1604'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:57$1603'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:57$1602'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:57$1601'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:57$1600'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:57$1599'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:45$1598'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:40$1597'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:40$1596'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:40$1595'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:40$1594'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:40$1593'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:40$1592'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:40$1591'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:28$1590'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1589'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1588'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1587'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1586'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1585'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1584'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:50$1583'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1582'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1581'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1580'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1579'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1578'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:50$1577'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1576'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1575'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1574'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1573'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:50$1572'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1571'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1570'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1569'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:50$1568'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1567'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1566'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:50$1565'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1564'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:50$1563'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:50$1562'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1561'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1560'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1559'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1558'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1557'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1556'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:33$1555'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1554'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1553'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1552'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1551'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1550'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:33$1549'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1548'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1547'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1546'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1545'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:33$1544'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1543'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1542'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1541'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:33$1540'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1539'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1538'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:33$1537'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1536'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:33$1535'.
+Creating decoders for process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:33$1534'.
+Creating decoders for process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+     1/15: $0\out_vld[0:0]
+     2/15: $0\v2[0:0]
+     3/15: $0\v1[0:0]
+     4/15: $3\lane_out$func$<repo>/rtl/npu_requant.v:59$608.$result[7:0]$693
+     5/15: $2\lane_out$func$<repo>/rtl/npu_requant.v:59$608.$result[7:0]$691
+     6/15: $1\lane_out$func$<repo>/rtl/npu_requant.v:59$608.$result[7:0]$689
+     7/15: $3\lane_out$func$<repo>/rtl/npu_requant.v:59$607.$result[7:0]$678
+     8/15: $2\lane_out$func$<repo>/rtl/npu_requant.v:59$607.$result[7:0]$676
+     9/15: $1\lane_out$func$<repo>/rtl/npu_requant.v:59$607.$result[7:0]$674
+    10/15: $3\lane_out$func$<repo>/rtl/npu_requant.v:59$606.$result[7:0]$663
+    11/15: $2\lane_out$func$<repo>/rtl/npu_requant.v:59$606.$result[7:0]$661
+    12/15: $1\lane_out$func$<repo>/rtl/npu_requant.v:59$606.$result[7:0]$659
+    13/15: $3\lane_out$func$<repo>/rtl/npu_requant.v:59$605.$result[7:0]$648
+    14/15: $2\lane_out$func$<repo>/rtl/npu_requant.v:59$605.$result[7:0]$646
+    15/15: $1\lane_out$func$<repo>/rtl/npu_requant.v:59$605.$result[7:0]$644
+Creating decoders for process `\npu_pe.$proc$<repo>/rtl/npu_pe.v:17$601'.
+     1/1: $0\acc[31:0]
+Creating decoders for process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:94$2557'.
+Creating decoders for process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:91$2556'.
+Creating decoders for process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:94$2555'.
+Creating decoders for process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:91$2554'.
+Creating decoders for process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:94$2553'.
+Creating decoders for process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:91$2552'.
+Creating decoders for process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:94$2551'.
+Creating decoders for process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:91$2550'.
+Creating decoders for process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:109$2547'.
+     1/1: $1$mem2reg_rd$\rw_rdata$<repo>/rtl/npu_banks.v:109$2439_DATA[31:0]$2549
+Creating decoders for process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:108$2544'.
+     1/1: $1$mem2reg_rd$\rw_rdata$<repo>/rtl/npu_banks.v:108$2438_DATA[31:0]$2546
+Creating decoders for process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:107$2541'.
+     1/1: $1$mem2reg_rd$\r_rdata$<repo>/rtl/npu_banks.v:107$2437_DATA[31:0]$2543
+Creating decoders for process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:106$2538'.
+     1/1: $1$mem2reg_rd$\r_rdata$<repo>/rtl/npu_banks.v:106$2436_DATA[31:0]$2540
+Creating decoders for process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:60$2535'.
+     1/1: $1$mem2reg_rd$\rw_rdata$<repo>/rtl/npu_banks.v:60$2435_DATA[31:0]$2537
+Creating decoders for process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:56$2442'.
+     1/1: $0\h_bank_q[1:0]
+Creating decoders for process `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank.$proc$<repo>/rtl/pdk/sky130/npu_sram_bank.v:47$1759'.
+Creating decoders for process `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank.$proc$<repo>/rtl/pdk/sky130/npu_sram_bank.v:47$1758'.
+Creating decoders for process `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank.$proc$<repo>/rtl/pdk/sky130/npu_sram_bank.v:50$1750'.
+     1/2: $0\r_hold[31:0]
+     2/2: $0\rw_hold[31:0]
+Creating decoders for process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.$proc$<repo>/rtl/npu_ctrl.v:151$1069'.
+     1/15: $0\done_set[0:0]
+     2/15: $0\wr_cnt[4:0]
+     3/15: $0\cnt[8:0]
+     4/15: $0\state[2:0]
+     5/15: $0\act_relu[0:0]
+     6/15: $0\act_shift[5:0]
+     7/15: $0\act_mult[15:0]
+     8/15: $0\act_out_off[12:0]
+     9/15: $0\act_b_off[12:0]
+    10/15: $0\act_a_off[12:0]
+    11/15: $0\act_out_bank[1:0]
+    12/15: $0\act_b_bank[1:0]
+    13/15: $0\act_a_bank[1:0]
+    14/15: $0\act_k[8:0]
+    15/15: $0\perf_cycles[31:0]
+Creating decoders for process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.$proc$<repo>/rtl/npu_ctrl.v:130$1064'.
+     1/8: $3\err_code[3:0]
+     2/8: $3\err_set[0:0]
+     3/8: $2\err_code[3:0]
+     4/8: $2\err_set[0:0]
+     5/8: $2\status_clear[0:0]
+     6/8: $1\err_code[3:0]
+     7/8: $1\err_set[0:0]
+     8/8: $1\status_clear[0:0]
+Creating decoders for process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+     1/137: $4\merge$func$<repo>/rtl/npu_host.v:294$757.sel[3:0]$981
+     2/137: $4\merge$func$<repo>/rtl/npu_host.v:294$757.new_[31:0]$980
+     3/137: $4\merge$func$<repo>/rtl/npu_host.v:294$757.old[31:0]$979
+     4/137: $4\merge$func$<repo>/rtl/npu_host.v:294$757.$result[31:0]$978
+     5/137: $4\merge$func$<repo>/rtl/npu_host.v:293$756.sel[3:0]$977
+     6/137: $4\merge$func$<repo>/rtl/npu_host.v:293$756.new_[31:0]$976
+     7/137: $4\merge$func$<repo>/rtl/npu_host.v:293$756.old[31:0]$975
+     8/137: $4\merge$func$<repo>/rtl/npu_host.v:293$756.$result[31:0]$974
+     9/137: $4\merge$func$<repo>/rtl/npu_host.v:292$755.sel[3:0]$973
+    10/137: $4\merge$func$<repo>/rtl/npu_host.v:292$755.new_[31:0]$972
+    11/137: $4\merge$func$<repo>/rtl/npu_host.v:292$755.old[31:0]$971
+    12/137: $4\merge$func$<repo>/rtl/npu_host.v:292$755.$result[31:0]$970
+    13/137: $4\merge$func$<repo>/rtl/npu_host.v:291$754.sel[3:0]$969
+    14/137: $4\merge$func$<repo>/rtl/npu_host.v:291$754.new_[31:0]$968
+    15/137: $4\merge$func$<repo>/rtl/npu_host.v:291$754.old[31:0]$967
+    16/137: $4\merge$func$<repo>/rtl/npu_host.v:291$754.$result[31:0]$966
+    17/137: $4\merge$func$<repo>/rtl/npu_host.v:285$753.sel[3:0]$965
+    18/137: $4\merge$func$<repo>/rtl/npu_host.v:285$753.new_[31:0]$964
+    19/137: $4\merge$func$<repo>/rtl/npu_host.v:285$753.old[31:0]$963
+    20/137: $4\merge$func$<repo>/rtl/npu_host.v:285$753.$result[31:0]$962
+    21/137: $4$memwr$\bias$<repo>/rtl/npu_host.v:265$766_EN[31:0]$956
+    22/137: $4$memwr$\bias$<repo>/rtl/npu_host.v:265$766_DATA[31:0]$955
+    23/137: $4$memwr$\bias$<repo>/rtl/npu_host.v:265$766_ADDR[2:0]$954
+    24/137: $4\merge$func$<repo>/rtl/npu_host.v:266$752.$result[31:0]$950
+    25/137: $4\merge$func$<repo>/rtl/npu_host.v:266$752.sel[3:0]$953
+    26/137: $4\merge$func$<repo>/rtl/npu_host.v:266$752.new_[31:0]$952
+    27/137: $4\merge$func$<repo>/rtl/npu_host.v:266$752.old[31:0]$951
+    28/137: $3$memwr$\bias$<repo>/rtl/npu_host.v:265$766_EN[31:0]$946
+    29/137: $3$memwr$\bias$<repo>/rtl/npu_host.v:265$766_DATA[31:0]$945
+    30/137: $3$memwr$\bias$<repo>/rtl/npu_host.v:265$766_ADDR[2:0]$944
+    31/137: $3\merge$func$<repo>/rtl/npu_host.v:266$752.sel[3:0]$923
+    32/137: $3\merge$func$<repo>/rtl/npu_host.v:266$752.new_[31:0]$922
+    33/137: $3\merge$func$<repo>/rtl/npu_host.v:266$752.old[31:0]$921
+    34/137: $3\merge$func$<repo>/rtl/npu_host.v:266$752.$result[31:0]$920
+    35/137: $3\merge$func$<repo>/rtl/npu_host.v:294$757.sel[3:0]$943
+    36/137: $3\merge$func$<repo>/rtl/npu_host.v:294$757.new_[31:0]$942
+    37/137: $3\merge$func$<repo>/rtl/npu_host.v:294$757.old[31:0]$941
+    38/137: $3\merge$func$<repo>/rtl/npu_host.v:294$757.$result[31:0]$940
+    39/137: $3\merge$func$<repo>/rtl/npu_host.v:293$756.sel[3:0]$939
+    40/137: $3\merge$func$<repo>/rtl/npu_host.v:293$756.new_[31:0]$938
+    41/137: $3\merge$func$<repo>/rtl/npu_host.v:293$756.old[31:0]$937
+    42/137: $3\merge$func$<repo>/rtl/npu_host.v:293$756.$result[31:0]$936
+    43/137: $3\merge$func$<repo>/rtl/npu_host.v:292$755.sel[3:0]$935
+    44/137: $3\merge$func$<repo>/rtl/npu_host.v:292$755.new_[31:0]$934
+    45/137: $3\merge$func$<repo>/rtl/npu_host.v:292$755.old[31:0]$933
+    46/137: $3\merge$func$<repo>/rtl/npu_host.v:292$755.$result[31:0]$932
+    47/137: $3\merge$func$<repo>/rtl/npu_host.v:291$754.sel[3:0]$931
+    48/137: $3\merge$func$<repo>/rtl/npu_host.v:291$754.new_[31:0]$930
+    49/137: $3\merge$func$<repo>/rtl/npu_host.v:291$754.old[31:0]$929
+    50/137: $3\merge$func$<repo>/rtl/npu_host.v:291$754.$result[31:0]$928
+    51/137: $3\merge$func$<repo>/rtl/npu_host.v:285$753.sel[3:0]$927
+    52/137: $3\merge$func$<repo>/rtl/npu_host.v:285$753.new_[31:0]$926
+    53/137: $3\merge$func$<repo>/rtl/npu_host.v:285$753.old[31:0]$925
+    54/137: $3\merge$func$<repo>/rtl/npu_host.v:285$753.$result[31:0]$924
+    55/137: $2$memwr$\bias$<repo>/rtl/npu_host.v:265$766_EN[31:0]$919
+    56/137: $2$memwr$\bias$<repo>/rtl/npu_host.v:265$766_DATA[31:0]$918
+    57/137: $2$memwr$\bias$<repo>/rtl/npu_host.v:265$766_ADDR[2:0]$917
+    58/137: $2\merge$func$<repo>/rtl/npu_host.v:294$757.sel[3:0]$916
+    59/137: $2\merge$func$<repo>/rtl/npu_host.v:294$757.new_[31:0]$915
+    60/137: $2\merge$func$<repo>/rtl/npu_host.v:294$757.old[31:0]$914
+    61/137: $2\merge$func$<repo>/rtl/npu_host.v:294$757.$result[31:0]$913
+    62/137: $2\merge$func$<repo>/rtl/npu_host.v:293$756.sel[3:0]$912
+    63/137: $2\merge$func$<repo>/rtl/npu_host.v:293$756.new_[31:0]$911
+    64/137: $2\merge$func$<repo>/rtl/npu_host.v:293$756.old[31:0]$910
+    65/137: $2\merge$func$<repo>/rtl/npu_host.v:293$756.$result[31:0]$909
+    66/137: $2\merge$func$<repo>/rtl/npu_host.v:292$755.sel[3:0]$908
+    67/137: $2\merge$func$<repo>/rtl/npu_host.v:292$755.new_[31:0]$907
+    68/137: $2\merge$func$<repo>/rtl/npu_host.v:292$755.old[31:0]$906
+    69/137: $2\merge$func$<repo>/rtl/npu_host.v:292$755.$result[31:0]$905
+    70/137: $2\merge$func$<repo>/rtl/npu_host.v:291$754.sel[3:0]$904
+    71/137: $2\merge$func$<repo>/rtl/npu_host.v:291$754.new_[31:0]$903
+    72/137: $2\merge$func$<repo>/rtl/npu_host.v:291$754.old[31:0]$902
+    73/137: $2\merge$func$<repo>/rtl/npu_host.v:291$754.$result[31:0]$901
+    74/137: $2\merge$func$<repo>/rtl/npu_host.v:285$753.sel[3:0]$900
+    75/137: $2\merge$func$<repo>/rtl/npu_host.v:285$753.new_[31:0]$899
+    76/137: $2\merge$func$<repo>/rtl/npu_host.v:285$753.old[31:0]$898
+    77/137: $2\merge$func$<repo>/rtl/npu_host.v:285$753.$result[31:0]$897
+    78/137: $2\merge$func$<repo>/rtl/npu_host.v:266$752.sel[3:0]$896
+    79/137: $2\merge$func$<repo>/rtl/npu_host.v:266$752.new_[31:0]$895
+    80/137: $2\merge$func$<repo>/rtl/npu_host.v:266$752.old[31:0]$894
+    81/137: $2\merge$func$<repo>/rtl/npu_host.v:266$752.$result[31:0]$893
+    82/137: $0\rsp_bank[0:0]
+    83/137: $0\rsp_err[0:0]
+    84/137: $0\rsp_ack[0:0]
+    85/137: $1\i[31:0]
+    86/137: $1$memwr$\bias$<repo>/rtl/npu_host.v:223$765_EN[31:0]$886
+    87/137: $1$memwr$\bias$<repo>/rtl/npu_host.v:223$764_EN[31:0]$885
+    88/137: $1$memwr$\bias$<repo>/rtl/npu_host.v:223$763_EN[31:0]$884
+    89/137: $1$memwr$\bias$<repo>/rtl/npu_host.v:223$762_EN[31:0]$883
+    90/137: $1$memwr$\bias$<repo>/rtl/npu_host.v:223$761_EN[31:0]$882
+    91/137: $1$memwr$\bias$<repo>/rtl/npu_host.v:223$760_EN[31:0]$881
+    92/137: $1$memwr$\bias$<repo>/rtl/npu_host.v:223$759_EN[31:0]$880
+    93/137: $1$memwr$\bias$<repo>/rtl/npu_host.v:223$758_EN[31:0]$879
+    94/137: $1$memwr$\bias$<repo>/rtl/npu_host.v:265$766_EN[31:0]$889
+    95/137: $1$memwr$\bias$<repo>/rtl/npu_host.v:265$766_DATA[31:0]$888
+    96/137: $1$memwr$\bias$<repo>/rtl/npu_host.v:265$766_ADDR[2:0]$887
+    97/137: $1\merge$func$<repo>/rtl/npu_host.v:294$757.sel[3:0]$878
+    98/137: $1\merge$func$<repo>/rtl/npu_host.v:294$757.new_[31:0]$877
+    99/137: $1\merge$func$<repo>/rtl/npu_host.v:294$757.old[31:0]$876
+   100/137: $1\merge$func$<repo>/rtl/npu_host.v:294$757.$result[31:0]$875
+   101/137: $1\merge$func$<repo>/rtl/npu_host.v:293$756.sel[3:0]$874
+   102/137: $1\merge$func$<repo>/rtl/npu_host.v:293$756.new_[31:0]$873
+   103/137: $1\merge$func$<repo>/rtl/npu_host.v:293$756.old[31:0]$872
+   104/137: $1\merge$func$<repo>/rtl/npu_host.v:293$756.$result[31:0]$871
+   105/137: $1\merge$func$<repo>/rtl/npu_host.v:292$755.sel[3:0]$870
+   106/137: $1\merge$func$<repo>/rtl/npu_host.v:292$755.new_[31:0]$869
+   107/137: $1\merge$func$<repo>/rtl/npu_host.v:292$755.old[31:0]$868
+   108/137: $1\merge$func$<repo>/rtl/npu_host.v:292$755.$result[31:0]$867
+   109/137: $1\merge$func$<repo>/rtl/npu_host.v:291$754.sel[3:0]$866
+   110/137: $1\merge$func$<repo>/rtl/npu_host.v:291$754.new_[31:0]$865
+   111/137: $1\merge$func$<repo>/rtl/npu_host.v:291$754.old[31:0]$864
+   112/137: $1\merge$func$<repo>/rtl/npu_host.v:291$754.$result[31:0]$863
+   113/137: $1\merge$func$<repo>/rtl/npu_host.v:285$753.sel[3:0]$862
+   114/137: $1\merge$func$<repo>/rtl/npu_host.v:285$753.new_[31:0]$861
+   115/137: $1\merge$func$<repo>/rtl/npu_host.v:285$753.old[31:0]$860
+   116/137: $1\merge$func$<repo>/rtl/npu_host.v:285$753.$result[31:0]$859
+   117/137: $1\merge$func$<repo>/rtl/npu_host.v:266$752.sel[3:0]$858
+   118/137: $1\merge$func$<repo>/rtl/npu_host.v:266$752.new_[31:0]$857
+   119/137: $1\merge$func$<repo>/rtl/npu_host.v:266$752.old[31:0]$856
+   120/137: $1\merge$func$<repo>/rtl/npu_host.v:266$752.$result[31:0]$855
+   121/137: $0\soft_reset[0:0]
+   122/137: $0\start[0:0]
+   123/137: $0\rsp_dat[31:0]
+   124/137: $0\r_relu[0:0]
+   125/137: $0\r_shift[5:0]
+   126/137: $0\r_mult[15:0]
+   127/137: $0\r_out_off[31:0]
+   128/137: $0\r_b_off[31:0]
+   129/137: $0\r_a_off[31:0]
+   130/137: $0\r_out_bank[7:0]
+   131/137: $0\r_b_bank[7:0]
+   132/137: $0\r_a_bank[7:0]
+   133/137: $0\r_k[8:0]
+   134/137: $0\st_code[3:0]
+   135/137: $0\st_err[0:0]
+   136/137: $0\st_done[0:0]
+   137/137: $0\irq_en[0:0]
+Creating decoders for process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:172$813'.
+     1/4: $4\rd[31:0]
+     2/4: $3\rd[31:0]
+     3/4: $2\rd[31:0]
+     4/4: $1\rd[31:0]
+Creating decoders for process `\npu_top.$proc$<repo>/rtl/npu_top.v:145$704'.
+Creating decoders for process `\npu_top.$proc$<repo>/rtl/npu_top.v:161$707'.
+
+12.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[71]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1749'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[71]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1748'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[70]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1747'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[70]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1746'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[69]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1745'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[69]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1744'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[68]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1743'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[68]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1742'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[67]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1741'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[67]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1740'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[66]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1739'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[66]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1738'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[65]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1737'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[65]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1736'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[64]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1735'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[64]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1734'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[63]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:68$1733'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[63]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1732'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[62]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1731'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[62]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1730'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[61]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1729'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[61]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1728'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[60]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1727'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[60]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1726'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[59]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1725'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[59]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1724'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[58]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1723'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[58]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1722'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[57]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1721'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[57]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1720'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[56]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1719'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[56]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1718'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[55]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1717'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[54]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:68$1716'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[55]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1715'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[53]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1714'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[54]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1713'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[52]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1712'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[53]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1711'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[51]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1710'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[52]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1709'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[50]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1708'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[51]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1707'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[49]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1706'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[50]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1705'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[48]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1704'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[49]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1703'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[47]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1702'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[48]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1701'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[46]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1700'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[45]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:68$1699'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[47]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1698'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[44]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1697'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[46]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1696'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[43]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1695'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[45]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1694'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[42]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1693'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[44]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1692'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[41]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1691'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[43]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1690'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[40]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1689'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[42]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1688'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[39]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1687'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[41]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1686'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[38]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1685'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[40]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1684'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[37]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1683'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[36]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:68$1682'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[39]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1681'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[35]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1680'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[38]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1679'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[34]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1678'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[37]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1677'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[33]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1676'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[36]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1675'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[32]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1674'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[35]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1673'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[31]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1672'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[34]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1671'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[30]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1670'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[33]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1669'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[29]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1668'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[32]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1667'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[28]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1666'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[27]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:68$1665'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[31]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1664'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[26]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1663'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[30]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1662'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[25]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1661'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[29]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1660'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[24]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1659'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[28]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1658'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[23]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1657'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[27]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1656'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[22]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1655'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[26]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1654'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[21]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1653'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[25]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1652'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[20]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1651'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[24]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1650'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[19]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1649'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[18]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:68$1648'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[23]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1647'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[17]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1646'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[22]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1645'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[16]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1644'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[21]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1643'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[15]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1642'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[20]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1641'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[14]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1640'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[19]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1639'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[13]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1638'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[18]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1637'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[12]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1636'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[17]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1635'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[11]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1634'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[16]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1633'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[10]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1632'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[9]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:68$1631'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[15]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1630'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[8]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1629'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[7]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:71$1628'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[14]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1627'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[7]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1626'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[6]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:71$1625'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[13]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1624'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[6]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1623'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[5]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:71$1622'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[12]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1621'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[5]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1620'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[4]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:71$1619'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[11]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1618'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[4]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1617'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[3]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:71$1616'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[10]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1615'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[3]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1614'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[2]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:71$1613'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[9]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1612'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[2]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1611'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[1]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:71$1610'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[8]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1609'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[1]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1608'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_w[0]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:71$1607'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_w[0]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:68$1606'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_edge[7]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:57$1605'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_edge[6]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:57$1604'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_edge[5]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:57$1603'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_edge[4]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:57$1602'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_edge[3]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:57$1601'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_edge[2]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:57$1600'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_edge[1]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:57$1599'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\b_edge[0]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:45$1598'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_edge[7]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:40$1597'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_edge[6]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:40$1596'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_edge[5]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:40$1595'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_edge[4]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:40$1594'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_edge[3]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:40$1593'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_edge[2]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:40$1592'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_edge[1]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:40$1591'.
+No latch inferred for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\a_edge[0]' from process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:28$1590'.
+No latch inferred for signal `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.\r_rdata[3]' from process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:94$2557'.
+No latch inferred for signal `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.\rw_rdata[3]' from process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:91$2556'.
+No latch inferred for signal `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.\r_rdata[2]' from process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:94$2555'.
+No latch inferred for signal `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.\rw_rdata[2]' from process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:91$2554'.
+No latch inferred for signal `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.\r_rdata[1]' from process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:94$2553'.
+No latch inferred for signal `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.\rw_rdata[1]' from process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:91$2552'.
+No latch inferred for signal `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.\r_rdata[0]' from process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:94$2551'.
+No latch inferred for signal `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.\rw_rdata[0]' from process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:91$2550'.
+No latch inferred for signal `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$mem2reg_rd$\rw_rdata$<repo>/rtl/npu_banks.v:109$2439_DATA' from process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:109$2547'.
+No latch inferred for signal `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$mem2reg_rd$\rw_rdata$<repo>/rtl/npu_banks.v:108$2438_DATA' from process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:108$2544'.
+No latch inferred for signal `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$mem2reg_rd$\r_rdata$<repo>/rtl/npu_banks.v:107$2437_DATA' from process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:107$2541'.
+No latch inferred for signal `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$mem2reg_rd$\r_rdata$<repo>/rtl/npu_banks.v:106$2436_DATA' from process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:106$2538'.
+No latch inferred for signal `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$mem2reg_rd$\rw_rdata$<repo>/rtl/npu_banks.v:60$2435_DATA' from process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:60$2535'.
+No latch inferred for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.\status_clear' from process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.$proc$<repo>/rtl/npu_ctrl.v:130$1064'.
+No latch inferred for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.\err_set' from process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.$proc$<repo>/rtl/npu_ctrl.v:130$1064'.
+No latch inferred for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.\err_code' from process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.$proc$<repo>/rtl/npu_ctrl.v:130$1064'.
+No latch inferred for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\rd' from process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:172$813'.
+No latch inferred for signal `\npu_top.\acc4' from process `\npu_top.$proc$<repo>/rtl/npu_top.v:161$707'.
+No latch inferred for signal `\npu_top.\bias4' from process `\npu_top.$proc$<repo>/rtl/npu_top.v:161$707'.
+No latch inferred for signal `\npu_top.\j' from process `\npu_top.$proc$<repo>/rtl/npu_top.v:161$707'.
+
+12.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[7].g_delay.dly[6]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1589'.
+  created $dff cell `$procdff$4222' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[7].g_delay.dly[5]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1588'.
+  created $dff cell `$procdff$4223' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[7].g_delay.dly[4]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1587'.
+  created $dff cell `$procdff$4224' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[7].g_delay.dly[3]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1586'.
+  created $dff cell `$procdff$4225' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[7].g_delay.dly[2]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1585'.
+  created $dff cell `$procdff$4226' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[7].g_delay.dly[1]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1584'.
+  created $dff cell `$procdff$4227' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[7].g_delay.dly[0]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:50$1583'.
+  created $dff cell `$procdff$4228' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[6].g_delay.dly[5]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1582'.
+  created $dff cell `$procdff$4229' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[6].g_delay.dly[4]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1581'.
+  created $dff cell `$procdff$4230' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[6].g_delay.dly[3]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1580'.
+  created $dff cell `$procdff$4231' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[6].g_delay.dly[2]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1579'.
+  created $dff cell `$procdff$4232' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[6].g_delay.dly[1]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1578'.
+  created $dff cell `$procdff$4233' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[6].g_delay.dly[0]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:50$1577'.
+  created $dff cell `$procdff$4234' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[5].g_delay.dly[4]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1576'.
+  created $dff cell `$procdff$4235' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[5].g_delay.dly[3]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1575'.
+  created $dff cell `$procdff$4236' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[5].g_delay.dly[2]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1574'.
+  created $dff cell `$procdff$4237' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[5].g_delay.dly[1]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1573'.
+  created $dff cell `$procdff$4238' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[5].g_delay.dly[0]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:50$1572'.
+  created $dff cell `$procdff$4239' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[4].g_delay.dly[3]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1571'.
+  created $dff cell `$procdff$4240' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[4].g_delay.dly[2]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1570'.
+  created $dff cell `$procdff$4241' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[4].g_delay.dly[1]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1569'.
+  created $dff cell `$procdff$4242' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[4].g_delay.dly[0]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:50$1568'.
+  created $dff cell `$procdff$4243' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[3].g_delay.dly[2]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1567'.
+  created $dff cell `$procdff$4244' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[3].g_delay.dly[1]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1566'.
+  created $dff cell `$procdff$4245' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[3].g_delay.dly[0]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:50$1565'.
+  created $dff cell `$procdff$4246' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[2].g_delay.dly[1]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1564'.
+  created $dff cell `$procdff$4247' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[2].g_delay.dly[0]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:50$1563'.
+  created $dff cell `$procdff$4248' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_b[1].g_delay.dly[0]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:50$1562'.
+  created $dff cell `$procdff$4249' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[7].g_delay.dly[6]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1561'.
+  created $dff cell `$procdff$4250' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[7].g_delay.dly[5]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1560'.
+  created $dff cell `$procdff$4251' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[7].g_delay.dly[4]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1559'.
+  created $dff cell `$procdff$4252' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[7].g_delay.dly[3]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1558'.
+  created $dff cell `$procdff$4253' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[7].g_delay.dly[2]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1557'.
+  created $dff cell `$procdff$4254' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[7].g_delay.dly[1]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1556'.
+  created $dff cell `$procdff$4255' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[7].g_delay.dly[0]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:33$1555'.
+  created $dff cell `$procdff$4256' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[6].g_delay.dly[5]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1554'.
+  created $dff cell `$procdff$4257' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[6].g_delay.dly[4]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1553'.
+  created $dff cell `$procdff$4258' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[6].g_delay.dly[3]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1552'.
+  created $dff cell `$procdff$4259' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[6].g_delay.dly[2]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1551'.
+  created $dff cell `$procdff$4260' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[6].g_delay.dly[1]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1550'.
+  created $dff cell `$procdff$4261' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[6].g_delay.dly[0]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:33$1549'.
+  created $dff cell `$procdff$4262' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[5].g_delay.dly[4]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1548'.
+  created $dff cell `$procdff$4263' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[5].g_delay.dly[3]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1547'.
+  created $dff cell `$procdff$4264' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[5].g_delay.dly[2]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1546'.
+  created $dff cell `$procdff$4265' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[5].g_delay.dly[1]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1545'.
+  created $dff cell `$procdff$4266' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[5].g_delay.dly[0]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:33$1544'.
+  created $dff cell `$procdff$4267' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[4].g_delay.dly[3]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1543'.
+  created $dff cell `$procdff$4268' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[4].g_delay.dly[2]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1542'.
+  created $dff cell `$procdff$4269' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[4].g_delay.dly[1]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1541'.
+  created $dff cell `$procdff$4270' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[4].g_delay.dly[0]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:33$1540'.
+  created $dff cell `$procdff$4271' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[3].g_delay.dly[2]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1539'.
+  created $dff cell `$procdff$4272' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[3].g_delay.dly[1]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1538'.
+  created $dff cell `$procdff$4273' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[3].g_delay.dly[0]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:33$1537'.
+  created $dff cell `$procdff$4274' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[2].g_delay.dly[1]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1536'.
+  created $dff cell `$procdff$4275' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[2].g_delay.dly[0]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:33$1535'.
+  created $dff cell `$procdff$4276' with positive edge clock.
+Creating register for signal `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.\g_skew_a[1].g_delay.dly[0]' using process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:33$1534'.
+  created $dff cell `$procdff$4277' with positive edge clock.
+Creating register for signal `\npu_requant.\j' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4278' with positive edge clock.
+Creating register for signal `\npu_requant.\out_vld' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4279' with positive edge clock.
+Creating register for signal `\npu_requant.\out_word' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4280' with positive edge clock.
+Creating register for signal `\npu_requant.\v1' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4281' with positive edge clock.
+Creating register for signal `\npu_requant.\v2' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4282' with positive edge clock.
+Creating register for signal `\npu_requant.\lane_out$func$<repo>/rtl/npu_requant.v:59$605.$result' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4283' with positive edge clock.
+Creating register for signal `\npu_requant.\lane_out$func$<repo>/rtl/npu_requant.v:59$605.p' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4284' with positive edge clock.
+Creating register for signal `\npu_requant.\lane_out$func$<repo>/rtl/npu_requant.v:59$605.sh' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4285' with positive edge clock.
+Creating register for signal `\npu_requant.\lane_out$func$<repo>/rtl/npu_requant.v:59$605.rl' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4286' with positive edge clock.
+Creating register for signal `\npu_requant.\lane_out$func$<repo>/rtl/npu_requant.v:59$605.half' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4287' with positive edge clock.
+Creating register for signal `\npu_requant.\lane_out$func$<repo>/rtl/npu_requant.v:59$605.r' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4288' with positive edge clock.
+Creating register for signal `\npu_requant.\lane_out$func$<repo>/rtl/npu_requant.v:59$606.$result' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4289' with positive edge clock.
+Creating register for signal `\npu_requant.\lane_out$func$<repo>/rtl/npu_requant.v:59$606.p' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4290' with positive edge clock.
+Creating register for signal `\npu_requant.\lane_out$func$<repo>/rtl/npu_requant.v:59$606.sh' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4291' with positive edge clock.
+Creating register for signal `\npu_requant.\lane_out$func$<repo>/rtl/npu_requant.v:59$606.rl' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4292' with positive edge clock.
+Creating register for signal `\npu_requant.\lane_out$func$<repo>/rtl/npu_requant.v:59$606.half' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4293' with positive edge clock.
+Creating register for signal `\npu_requant.\lane_out$func$<repo>/rtl/npu_requant.v:59$606.r' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4294' with positive edge clock.
+Creating register for signal `\npu_requant.\lane_out$func$<repo>/rtl/npu_requant.v:59$607.$result' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4295' with positive edge clock.
+Creating register for signal `\npu_requant.\lane_out$func$<repo>/rtl/npu_requant.v:59$607.p' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4296' with positive edge clock.
+Creating register for signal `\npu_requant.\lane_out$func$<repo>/rtl/npu_requant.v:59$607.sh' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4297' with positive edge clock.
+Creating register for signal `\npu_requant.\lane_out$func$<repo>/rtl/npu_requant.v:59$607.rl' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4298' with positive edge clock.
+Creating register for signal `\npu_requant.\lane_out$func$<repo>/rtl/npu_requant.v:59$607.half' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4299' with positive edge clock.
+Creating register for signal `\npu_requant.\lane_out$func$<repo>/rtl/npu_requant.v:59$607.r' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4300' with positive edge clock.
+Creating register for signal `\npu_requant.\lane_out$func$<repo>/rtl/npu_requant.v:59$608.$result' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4301' with positive edge clock.
+Creating register for signal `\npu_requant.\lane_out$func$<repo>/rtl/npu_requant.v:59$608.p' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4302' with positive edge clock.
+Creating register for signal `\npu_requant.\lane_out$func$<repo>/rtl/npu_requant.v:59$608.sh' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4303' with positive edge clock.
+Creating register for signal `\npu_requant.\lane_out$func$<repo>/rtl/npu_requant.v:59$608.rl' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4304' with positive edge clock.
+Creating register for signal `\npu_requant.\lane_out$func$<repo>/rtl/npu_requant.v:59$608.half' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4305' with positive edge clock.
+Creating register for signal `\npu_requant.\lane_out$func$<repo>/rtl/npu_requant.v:59$608.r' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4306' with positive edge clock.
+Creating register for signal `\npu_requant.\t_q[0]' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4307' with positive edge clock.
+Creating register for signal `\npu_requant.\t_q[1]' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4308' with positive edge clock.
+Creating register for signal `\npu_requant.\t_q[2]' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4309' with positive edge clock.
+Creating register for signal `\npu_requant.\t_q[3]' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4310' with positive edge clock.
+Creating register for signal `\npu_requant.\p_q[0]' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4311' with positive edge clock.
+Creating register for signal `\npu_requant.\p_q[1]' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4312' with positive edge clock.
+Creating register for signal `\npu_requant.\p_q[2]' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4313' with positive edge clock.
+Creating register for signal `\npu_requant.\p_q[3]' using process `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+  created $dff cell `$procdff$4314' with positive edge clock.
+Creating register for signal `\npu_pe.\a_out' using process `\npu_pe.$proc$<repo>/rtl/npu_pe.v:17$601'.
+  created $dff cell `$procdff$4315' with positive edge clock.
+Creating register for signal `\npu_pe.\b_out' using process `\npu_pe.$proc$<repo>/rtl/npu_pe.v:17$601'.
+  created $dff cell `$procdff$4316' with positive edge clock.
+Creating register for signal `\npu_pe.\acc' using process `\npu_pe.$proc$<repo>/rtl/npu_pe.v:17$601'.
+  created $dff cell `$procdff$4317' with positive edge clock.
+Creating register for signal `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.\h_bank_q' using process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:56$2442'.
+  created $dff cell `$procdff$4318' with positive edge clock.
+Creating register for signal `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank.\rw_fresh' using process `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank.$proc$<repo>/rtl/pdk/sky130/npu_sram_bank.v:50$1750'.
+  created $dff cell `$procdff$4319' with positive edge clock.
+Creating register for signal `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank.\r_fresh' using process `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank.$proc$<repo>/rtl/pdk/sky130/npu_sram_bank.v:50$1750'.
+  created $dff cell `$procdff$4320' with positive edge clock.
+Creating register for signal `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank.\rw_hold' using process `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank.$proc$<repo>/rtl/pdk/sky130/npu_sram_bank.v:50$1750'.
+  created $dff cell `$procdff$4321' with positive edge clock.
+Creating register for signal `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank.\r_hold' using process `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank.$proc$<repo>/rtl/pdk/sky130/npu_sram_bank.v:50$1750'.
+  created $dff cell `$procdff$4322' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.\done_set' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.$proc$<repo>/rtl/npu_ctrl.v:151$1069'.
+  created $dff cell `$procdff$4323' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.\perf_cycles' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.$proc$<repo>/rtl/npu_ctrl.v:151$1069'.
+  created $dff cell `$procdff$4324' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.\act_k' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.$proc$<repo>/rtl/npu_ctrl.v:151$1069'.
+  created $dff cell `$procdff$4325' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.\act_a_bank' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.$proc$<repo>/rtl/npu_ctrl.v:151$1069'.
+  created $dff cell `$procdff$4326' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.\act_b_bank' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.$proc$<repo>/rtl/npu_ctrl.v:151$1069'.
+  created $dff cell `$procdff$4327' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.\act_out_bank' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.$proc$<repo>/rtl/npu_ctrl.v:151$1069'.
+  created $dff cell `$procdff$4328' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.\act_a_off' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.$proc$<repo>/rtl/npu_ctrl.v:151$1069'.
+  created $dff cell `$procdff$4329' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.\act_b_off' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.$proc$<repo>/rtl/npu_ctrl.v:151$1069'.
+  created $dff cell `$procdff$4330' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.\act_out_off' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.$proc$<repo>/rtl/npu_ctrl.v:151$1069'.
+  created $dff cell `$procdff$4331' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.\act_mult' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.$proc$<repo>/rtl/npu_ctrl.v:151$1069'.
+  created $dff cell `$procdff$4332' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.\act_shift' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.$proc$<repo>/rtl/npu_ctrl.v:151$1069'.
+  created $dff cell `$procdff$4333' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.\act_relu' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.$proc$<repo>/rtl/npu_ctrl.v:151$1069'.
+  created $dff cell `$procdff$4334' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.\state' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.$proc$<repo>/rtl/npu_ctrl.v:151$1069'.
+  created $dff cell `$procdff$4335' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.\cnt' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.$proc$<repo>/rtl/npu_ctrl.v:151$1069'.
+  created $dff cell `$procdff$4336' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.\wr_cnt' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.$proc$<repo>/rtl/npu_ctrl.v:151$1069'.
+  created $dff cell `$procdff$4337' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\i' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4338' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\start' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4339' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\soft_reset' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4340' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\irq_en' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4341' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\st_done' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4342' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\st_err' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4343' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\st_code' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4344' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\r_k' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4345' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\r_a_bank' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4346' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\r_b_bank' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4347' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\r_out_bank' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4348' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\r_a_off' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4349' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\r_b_off' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4350' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\r_out_off' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4351' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\r_mult' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4352' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\r_shift' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4353' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\r_relu' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4354' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\rsp_ack' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4355' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\rsp_err' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4356' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\rsp_bank' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4357' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\rsp_dat' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4358' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\merge$func$<repo>/rtl/npu_host.v:266$752.$result' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4359' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\merge$func$<repo>/rtl/npu_host.v:266$752.old' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4360' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\merge$func$<repo>/rtl/npu_host.v:266$752.new_' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4361' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\merge$func$<repo>/rtl/npu_host.v:266$752.sel' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4362' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\merge$func$<repo>/rtl/npu_host.v:285$753.$result' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4363' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\merge$func$<repo>/rtl/npu_host.v:285$753.old' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4364' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\merge$func$<repo>/rtl/npu_host.v:285$753.new_' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4365' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\merge$func$<repo>/rtl/npu_host.v:285$753.sel' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4366' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\merge$func$<repo>/rtl/npu_host.v:291$754.$result' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4367' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\merge$func$<repo>/rtl/npu_host.v:291$754.old' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4368' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\merge$func$<repo>/rtl/npu_host.v:291$754.new_' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4369' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\merge$func$<repo>/rtl/npu_host.v:291$754.sel' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4370' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\merge$func$<repo>/rtl/npu_host.v:292$755.$result' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4371' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\merge$func$<repo>/rtl/npu_host.v:292$755.old' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4372' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\merge$func$<repo>/rtl/npu_host.v:292$755.new_' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4373' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\merge$func$<repo>/rtl/npu_host.v:292$755.sel' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4374' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\merge$func$<repo>/rtl/npu_host.v:293$756.$result' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4375' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\merge$func$<repo>/rtl/npu_host.v:293$756.old' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4376' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\merge$func$<repo>/rtl/npu_host.v:293$756.new_' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4377' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\merge$func$<repo>/rtl/npu_host.v:293$756.sel' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4378' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\merge$func$<repo>/rtl/npu_host.v:294$757.$result' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4379' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\merge$func$<repo>/rtl/npu_host.v:294$757.old' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4380' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\merge$func$<repo>/rtl/npu_host.v:294$757.new_' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4381' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.\merge$func$<repo>/rtl/npu_host.v:294$757.sel' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4382' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$memwr$\bias$<repo>/rtl/npu_host.v:223$758_EN' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4383' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$memwr$\bias$<repo>/rtl/npu_host.v:223$759_EN' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4384' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$memwr$\bias$<repo>/rtl/npu_host.v:223$760_EN' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4385' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$memwr$\bias$<repo>/rtl/npu_host.v:223$761_EN' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4386' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$memwr$\bias$<repo>/rtl/npu_host.v:223$762_EN' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4387' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$memwr$\bias$<repo>/rtl/npu_host.v:223$763_EN' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4388' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$memwr$\bias$<repo>/rtl/npu_host.v:223$764_EN' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4389' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$memwr$\bias$<repo>/rtl/npu_host.v:223$765_EN' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4390' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$memwr$\bias$<repo>/rtl/npu_host.v:265$766_ADDR' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4391' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$memwr$\bias$<repo>/rtl/npu_host.v:265$766_DATA' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4392' with positive edge clock.
+Creating register for signal `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$memwr$\bias$<repo>/rtl/npu_host.v:265$766_EN' using process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+  created $dff cell `$procdff$4393' with positive edge clock.
+Creating register for signal `\npu_top.\rd_vld_q' using process `\npu_top.$proc$<repo>/rtl/npu_top.v:145$704'.
+  created $dff cell `$procdff$4394' with positive edge clock.
+Creating register for signal `\npu_top.\a_vec' using process `\npu_top.$proc$<repo>/rtl/npu_top.v:145$704'.
+  created $dff cell `$procdff$4395' with positive edge clock.
+Creating register for signal `\npu_top.\b_vec' using process `\npu_top.$proc$<repo>/rtl/npu_top.v:145$704'.
+  created $dff cell `$procdff$4396' with positive edge clock.
+
+12.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+12.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1749'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1748'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1747'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1746'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1745'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1744'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1743'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1742'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1741'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1740'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1739'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1738'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1737'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1736'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1735'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1734'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:68$1733'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1732'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1731'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1730'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1729'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1728'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1727'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1726'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1725'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1724'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1723'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1722'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1721'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1720'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1719'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1718'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1717'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:68$1716'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1715'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1714'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1713'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1712'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1711'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1710'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1709'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1708'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1707'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1706'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1705'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1704'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1703'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1702'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1701'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1700'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:68$1699'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1698'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1697'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1696'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1695'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1694'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1693'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1692'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1691'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1690'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1689'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1688'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1687'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1686'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1685'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1684'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1683'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:68$1682'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1681'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1680'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1679'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1678'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1677'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1676'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1675'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1674'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1673'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1672'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1671'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1670'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1669'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1668'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1667'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1666'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:68$1665'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1664'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1663'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1662'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1661'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1660'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1659'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1658'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1657'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1656'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1655'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1654'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1653'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1652'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1651'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1650'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1649'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:68$1648'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1647'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1646'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1645'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1644'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1643'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1642'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1641'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1640'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1639'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1638'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1637'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1636'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1635'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1634'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1633'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1632'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:68$1631'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1630'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1629'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:71$1628'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1627'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1626'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:71$1625'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1624'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1623'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:71$1622'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1621'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1620'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:71$1619'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1618'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1617'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:71$1616'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1615'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1614'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:71$1613'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1612'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1611'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:71$1610'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:78$1609'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:77$1608'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:71$1607'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:68$1606'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:57$1605'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:57$1604'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:57$1603'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:57$1602'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:57$1601'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:57$1600'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:57$1599'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:45$1598'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:40$1597'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:40$1596'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:40$1595'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:40$1594'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:40$1593'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:40$1592'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:40$1591'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:28$1590'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1589'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1588'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1587'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1586'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1585'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1584'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:50$1583'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1582'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1581'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1580'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1579'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1578'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:50$1577'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1576'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1575'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1574'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1573'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:50$1572'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1571'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1570'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1569'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:50$1568'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1567'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1566'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:50$1565'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:53$1564'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:50$1563'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:50$1562'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1561'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1560'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1559'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1558'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1557'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1556'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:33$1555'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1554'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1553'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1552'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1551'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1550'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:33$1549'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1548'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1547'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1546'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1545'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:33$1544'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1543'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1542'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1541'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:33$1540'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1539'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1538'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:33$1537'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:36$1536'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:33$1535'.
+Removing empty process `$paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.$proc$<repo>/rtl/npu_array.v:33$1534'.
+Found and cleaned up 13 empty switches in `\npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+Removing empty process `npu_requant.$proc$<repo>/rtl/npu_requant.v:55$609'.
+Found and cleaned up 1 empty switch in `\npu_pe.$proc$<repo>/rtl/npu_pe.v:17$601'.
+Removing empty process `npu_pe.$proc$<repo>/rtl/npu_pe.v:17$601'.
+Removing empty process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:94$2557'.
+Removing empty process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:91$2556'.
+Removing empty process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:94$2555'.
+Removing empty process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:91$2554'.
+Removing empty process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:94$2553'.
+Removing empty process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:91$2552'.
+Removing empty process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:94$2551'.
+Removing empty process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:91$2550'.
+Found and cleaned up 1 empty switch in `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:109$2547'.
+Removing empty process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:109$2547'.
+Found and cleaned up 1 empty switch in `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:108$2544'.
+Removing empty process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:108$2544'.
+Found and cleaned up 1 empty switch in `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:107$2541'.
+Removing empty process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:107$2541'.
+Found and cleaned up 1 empty switch in `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:106$2538'.
+Removing empty process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:106$2538'.
+Found and cleaned up 1 empty switch in `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:60$2535'.
+Removing empty process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:60$2535'.
+Found and cleaned up 1 empty switch in `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:56$2442'.
+Removing empty process `$paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.$proc$<repo>/rtl/npu_banks.v:56$2442'.
+Removing empty process `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank.$proc$<repo>/rtl/pdk/sky130/npu_sram_bank.v:47$1759'.
+Removing empty process `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank.$proc$<repo>/rtl/pdk/sky130/npu_sram_bank.v:47$1758'.
+Found and cleaned up 2 empty switches in `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank.$proc$<repo>/rtl/pdk/sky130/npu_sram_bank.v:50$1750'.
+Removing empty process `$paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank.$proc$<repo>/rtl/pdk/sky130/npu_sram_bank.v:50$1750'.
+Found and cleaned up 10 empty switches in `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.$proc$<repo>/rtl/npu_ctrl.v:151$1069'.
+Removing empty process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.$proc$<repo>/rtl/npu_ctrl.v:151$1069'.
+Found and cleaned up 3 empty switches in `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.$proc$<repo>/rtl/npu_ctrl.v:130$1064'.
+Removing empty process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.$proc$<repo>/rtl/npu_ctrl.v:130$1064'.
+Found and cleaned up 21 empty switches in `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+Removing empty process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:203$819'.
+Found and cleaned up 4 empty switches in `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:172$813'.
+Removing empty process `$paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.$proc$<repo>/rtl/npu_host.v:172$813'.
+Removing empty process `npu_top.$proc$<repo>/rtl/npu_top.v:145$704'.
+Removing empty process `npu_top.$proc$<repo>/rtl/npu_top.v:161$707'.
+Cleaned up 60 empty switches.
+
+12.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.
+Optimizing module npu_requant.
+<suppressed ~4 debug messages>
+Optimizing module npu_pe.
+Optimizing module $paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.
+<suppressed ~14 debug messages>
+Optimizing module $paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank.
+<suppressed ~2 debug messages>
+Optimizing module $paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.
+<suppressed ~28 debug messages>
+Optimizing module $paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.
+<suppressed ~3 debug messages>
+Optimizing module npu_top.
+
+13. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000.
+Optimizing module npu_requant.
+Optimizing module npu_pe.
+Optimizing module $paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks.
+Optimizing module $paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank.
+Optimizing module $paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl.
+<suppressed ~14 debug messages>
+Optimizing module $paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host.
+<suppressed ~4 debug messages>
+Optimizing module npu_top.
+<suppressed ~50 debug messages>
+
+14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\npu_array\ARRAY_N=s32'00000000000000000000000000001000..
+Finding unused cells or wires in module \npu_requant..
+Finding unused cells or wires in module \npu_pe..
+Finding unused cells or wires in module $paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks..
+Finding unused cells or wires in module $paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank..
+Finding unused cells or wires in module $paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl..
+Finding unused cells or wires in module $paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host..
+Finding unused cells or wires in module \npu_top..
+Removed 344 unused cells and 1788 unused wires.
+<suppressed ~408 debug messages>
+
+15. Executing JSON backend.
+
+Warnings: 16 unique messages, 44 total
+End of script. Logfile hash: 26aee12c33, time: 0.45s, user: 0.37s, system: 0.03s, MEM: 137.91 MB peak
+Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)
+Time spent: 30% 1x hierarchy (0 sec), 19% 18x read_verilog (0 sec), ...
+
+[stderr]
