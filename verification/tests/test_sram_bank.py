@@ -1,88 +1,117 @@
-"""Read-hold contract of ``npu_sram_bank`` (the PDK seam), on its own ports.
+"""``npu_sram_bank`` read-data hold: each port keeps its last read until it
+reads again (the timing contract at the top of the module).
 
-The wrapper's header promises that read data holds until the next enabled read
-on that port. A Wishbone master samples only in the ACK cycle, so ``npu_top``
-tests cannot see this; these drive the bank directly. Run with
-``--toplevel npu_sram_bank``, once on the behavioral body and once with
-``--define NPU_SRAM_MACRO`` plus the macro's Verilog model (check-all.sh).
+The bit-exact suite only sees the read data the NPU consumes, so it cannot
+catch a bank that corrupts an output between reads. This module drives the bank
+directly and compares each port's whole output on every cycle. Comparisons are
+on the bit string, so an unknown (``x``/``z``) bit is a mismatch. No same-word
+read/write is ever issued in one cycle (the contract leaves it undefined).
+
+  python verification/runner.py --toplevel npu_sram_bank \\
+      --sources rtl/pdk/sky130/npu_sram_bank.v \\
+      --param DEPTH_WORDS=1024 --test-module test_sram_bank
 """
 
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import FallingEdge, RisingEdge
+from cocotb.triggers import FallingEdge, RisingEdge, Timer
 
-ADDR_A, ADDR_B, ADDR_C = 0x005, 0x2AA, 0x3F0
-WORD_A, WORD_B, WORD_C = 0x1234ABCD, 0xEDCB5432, 0x0F0F9696
-HOLD_CYCLES = 4
-
-
-async def setup(dut):
-    cocotb.start_soon(Clock(dut.clk, 10, unit="ns").start())
-    for sig in (dut.rw_en, dut.rw_we, dut.rw_addr, dut.rw_wdata, dut.r_en,
-                dut.r_addr):
-        sig.value = 0
-    await FallingEdge(dut.clk)
-    for addr, word in ((ADDR_A, WORD_A), (ADDR_B, WORD_B)):
-        await cycle(dut, rw_en=1, rw_we=0xF, rw_addr=addr, rw_wdata=word)
+# Distinct words at distinct addresses; bit 0 differs between old and new data.
+ADDR_A, ADDR_B, ADDR_C = 3, 0x155, 0x2AA
+WORD_A, WORD_B, WORD_C = 0xA5C30F96, 0x3C5AF069, 0x0FF055AA
+NEW_A = 0x5A3CF069
 
 
-async def cycle(dut, **inputs):
-    """Drive the named inputs (others 0) for one clock cycle.
+class Bank:
+    """Inputs change on the falling edge, so each call is one rising edge.
 
-    Returns ``(rw_rdata, r_rdata)`` as sampled by the rising edge that ends the
-    cycle, i.e. the data belonging to the reads of the cycle before.
+    ``held`` is what each port must show: its last enabled read, or nothing
+    (unchecked) before the first one.
     """
-    for name in ("rw_en", "rw_we", "rw_addr", "rw_wdata", "r_en", "r_addr"):
-        getattr(dut, name).value = inputs.get(name, 0)
-    await RisingEdge(dut.clk)
-    data = (dut.rw_rdata.value, dut.r_rdata.value)
+
+    def __init__(self, dut):
+        self.dut = dut
+        self.width = len(dut.rw_rdata)
+        self.mem = {}
+        self.held = {}
+
+    def check(self, port, what):
+        if port not in self.held:
+            return
+        got = str(getattr(self.dut, f"{port}_rdata").value)
+        want = format(self.held[port], f"0{self.width}b")
+        assert got == want, f"{port} {what} mismatch: got {got}, want {want}"
+
+    async def cycle(self, rw_en=0, rw_we=0, rw_addr=0, rw_wdata=0,
+                    r_en=0, r_addr=0):
+        dut = self.dut
+        dut.rw_en.value = rw_en
+        dut.rw_we.value = rw_we
+        dut.rw_addr.value = rw_addr
+        dut.rw_wdata.value = rw_wdata
+        dut.r_en.value = r_en
+        dut.r_addr.value = r_addr
+
+        # Allow the macro model its 3 ns delay after the falling edge.
+        await Timer(4, "ns")
+        self.check("rw", "hold (before the clock edge)")
+        self.check("r", "hold (before the clock edge)")
+
+        # Sample as the consumer does, at the next rising edge before
+        # sequential updates. The behavioral bank updates just after the
+        # request edge. The macro updates after the falling edge.
+        await RisingEdge(dut.clk)
+        for port in ("rw", "r"):
+            self.check(port, "at the clock edge")
+
+        if rw_en and rw_we == 0:
+            self.held["rw"] = self.mem[rw_addr]
+        if r_en:
+            self.held["r"] = self.mem[r_addr]
+        if rw_en and rw_we:
+            assert rw_we == 0xF, "the model here tracks full-word writes only"
+            self.mem[rw_addr] = rw_wdata
+
+        await FallingEdge(dut.clk)
+
+
+@cocotb.test()
+async def test_read_data_held_until_next_read(dut):
+    cocotb.start_soon(Clock(dut.clk, 10, "ns").start())
     await FallingEdge(dut.clk)
-    return data
+    bank = Bank(dut)
 
+    for addr, word in ((ADDR_A, WORD_A), (ADDR_B, WORD_B), (ADDR_C, WORD_C)):
+        await bank.cycle(rw_en=1, rw_we=0xF, rw_addr=addr, rw_wdata=word)
 
-def expect(value, want, what):
-    assert value.is_resolvable and int(value) == want, \
-        f"{what}: read {value}, want {want:#010x}"
+    # Both ports read the same word.
+    await bank.cycle(rw_en=1, rw_addr=ADDR_A, r_en=1, r_addr=ADDR_A)
 
+    async def idle():
+        # Disabled ports with moving addresses; a write strobe and data
+        # without rw_en must do nothing.
+        for addr in (ADDR_B, ADDR_C, ADDR_A, ADDR_B):
+            await bank.cycle(rw_addr=addr, r_addr=addr)
+            await bank.cycle(rw_we=0xF, rw_addr=addr, rw_wdata=~addr & 0xFFFF,
+                             r_addr=addr)
 
-@cocotb.test()
-async def test_rw_port_read_data_holds(dut):
-    """RW port: held with en low, address moving, and across writes."""
-    await setup(dut)
-    await cycle(dut, rw_en=1, rw_addr=ADDR_A)
-    for i in range(HOLD_CYCLES):
-        rw, _ = await cycle(dut, rw_addr=ADDR_B)
-        expect(rw, WORD_A, f"rw_rdata {i + 1} cycles after the read")
-    # A write is not a read: neither one elsewhere nor one over the word just
-    # read may disturb the held data.
-    for addr in (ADDR_C, ADDR_A):
-        rw, _ = await cycle(dut, rw_en=1, rw_we=0xF, rw_addr=addr, rw_wdata=WORD_C)
-        expect(rw, WORD_A, f"rw_rdata during a write to {addr:#x}")
-        rw, _ = await cycle(dut, rw_addr=ADDR_B)
-        expect(rw, WORD_A, f"rw_rdata after a write to {addr:#x}")
-    # A write in the cycle right after a read, when the data is first due.
-    await cycle(dut, rw_en=1, rw_addr=ADDR_B)
-    rw, _ = await cycle(dut, rw_en=1, rw_we=0xF, rw_addr=ADDR_C, rw_wdata=WORD_A)
-    expect(rw, WORD_B, "rw_rdata with a write right behind the read")
-    for i in range(HOLD_CYCLES):
-        rw, _ = await cycle(dut, rw_addr=ADDR_A)
-        expect(rw, WORD_B, f"rw_rdata {i + 1} cycles after that write")
+    # Write immediately after a read, then keep checking both held words.
+    await bank.cycle(rw_en=1, rw_we=0xF, rw_addr=ADDR_C, rw_wdata=WORD_B)
+    await idle()
+    # Overwrite the word both ports are holding, then other words back to back.
+    await bank.cycle(rw_en=1, rw_we=0xF, rw_addr=ADDR_A, rw_wdata=NEW_A,
+                     r_addr=ADDR_A)
+    await idle()
+    for addr, word in ((ADDR_B, WORD_B), (ADDR_C, WORD_C)):
+        await bank.cycle(rw_en=1, rw_we=0xF, rw_addr=addr, rw_wdata=word,
+                         r_addr=ADDR_A)
+    await idle()
 
-
-@cocotb.test()
-async def test_r_port_read_data_holds(dut):
-    """R port: held with en low, address moving, and across RW port traffic."""
-    await setup(dut)
-    await cycle(dut, r_en=1, r_addr=ADDR_A)
-    for i in range(HOLD_CYCLES):
-        _, r = await cycle(dut, r_addr=ADDR_B)
-        expect(r, WORD_A, f"r_rdata {i + 1} cycles after the read")
-    # Overwrite the word that was read, then read something on the RW port.
-    for what, inputs in (
-            ("a write over the word", dict(rw_en=1, rw_we=0xF, rw_addr=ADDR_A,
-                                           rw_wdata=WORD_C)),
-            ("an RW-port read", dict(rw_en=1, rw_addr=ADDR_B))):
-        _, r = await cycle(dut, r_addr=ADDR_B, **inputs)
-        expect(r, WORD_A, f"r_rdata during {what}")
-        _, r = await cycle(dut, r_addr=ADDR_B)
-        expect(r, WORD_A, f"r_rdata after {what}")
+    # Each port updates on its own next read while the other one holds.
+    await bank.cycle(rw_en=1, rw_addr=ADDR_A)
+    await idle()
+    await bank.cycle(r_en=1, r_addr=ADDR_A)
+    await idle()
+    await bank.cycle(rw_en=1, rw_addr=ADDR_B)
+    await bank.cycle(r_en=1, r_addr=ADDR_C)
+    await idle()

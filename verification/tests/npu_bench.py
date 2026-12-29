@@ -19,7 +19,7 @@ from verification.golden import pack_a, pack_b  # noqa: E402
 WORKLOADS = Path(__file__).resolve().parents[1] / "workloads"
 
 # Register byte offsets (spec section 6).
-ID, CAP, CTRL, STATUS, K = 0x00, 0x08, 0x0C, 0x10, 0x14
+ID, SPEC, CAP, CTRL, STATUS, K = 0x00, 0x04, 0x08, 0x0C, 0x10, 0x14
 BANKS, A_OFF, B_OFF, OUT_OFF = 0x18, 0x1C, 0x20, 0x24
 REQ_MULT, REQ_CTRL, PERF_CYCLES = 0x28, 0x2C, 0x30
 BIAS_BASE = 0x100

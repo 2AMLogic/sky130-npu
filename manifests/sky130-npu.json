@@ -19,8 +19,8 @@
       }
     },
     "9": {
-      "file": "manifests/attestations/item-9-klt01014-20261228T214047Z.json",
-      "content_hash": "sha256:c2d3eb6c33b6381b4a2cb40d0d12ad9823547fa28c47831d5b6fe1adb0f64e14"
+      "file": "manifests/attestations/item-9-klt01014-20261229.json",
+      "content_hash": "sha256:2e141ad7958d83293763a9ca859742979f71fb3b49392f1bf85d96079e545910"
     },
     "10": {
       "file": "manifests/attestations/item-10-klt091-20261118.json",

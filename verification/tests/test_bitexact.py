@@ -31,7 +31,7 @@ RANDOM_RUNS = int(os.environ.get("NPU_RANDOM_RUNS", "8"))
 # instance to read a localparam from. The runner flags those runs with
 # ``NPU_NETLIST=1``, and the seam check below -- which needs exactly that
 # read -- skips itself there (cocotb records the skip in the results XML and
-# the ledger excludes skipped cases, so a gate-level run counts 15, not 16).
+# the ledger counts only the cases that executed).
 GATE_LEVEL = os.environ.get("NPU_NETLIST") == "1"
 print(f"NPU_SEED={SEED}")
 nb.record_result("seed", SEED)
@@ -366,9 +366,105 @@ async def test_bank_window_does_not_alias_bias(dut):
 
 
 # --------------------------------------------------------- host-visible behaviours
-# The three tests below cover spec section 5.3 (bus error on a denied or
-# unmapped access), CTRL.SOFT_RESET and the irq / IRQ_EN gate of section 6.
-# They use nb.write_err / nb.read_err, which expect ERR rather than raising on it.
+
+
+@cocotb.test()
+async def test_register_readback_and_reset(dut):
+    """Exercise the implemented RW bits, then observe every section 6 reset value."""
+    bench = await setup(dut)
+    n = bench.n
+    # Complete a tile so STATUS and PERF_CYCLES also have state to reset.
+    bias = [0] * n
+    await bench.set_bias(bias)
+    for bank in (0, 1):
+        await bench.store_bytes(bank, 0, bytes(n))
+    await bench.configure(1, mult=1, shift=0, relu=0, **bench.layout(1))
+    await bench.start()
+    assert await bench.wait_done() == nb.ST_DONE
+    await bench.write(nb.STATUS, nb.ST_ERR)  # RW1C, leaves DONE set
+
+    rw_masks = {
+        nb.CTRL: nb.CTRL_IRQ_EN, nb.K: 0x1FF, nb.BANKS: 0xFFFFFF,
+        nb.A_OFF: 0xFFFFFFFF, nb.B_OFF: 0xFFFFFFFF, nb.OUT_OFF: 0xFFFFFFFF,
+        nb.REQ_MULT: 0xFFFF, nb.REQ_CTRL: 0x13F,
+    }
+    for addr, mask in rw_masks.items():
+        for pattern in (0xAAAAAAAA, 0x55555555, 0xFFFFFFFF):
+            value = pattern & mask  # CTRL.START and SOFT_RESET stay low
+            await bench.write(addr, value)
+            got = await bench.read(addr)
+            assert got == value, f"register {addr:#04x}: wrote {value:#010x}, read {got:#010x}"
+
+    bias_addrs = [nb.BIAS_BASE + 4 * j for j in range(n)]
+    for j in reversed(range(n)):
+        pattern = 0xAAAAAAAA ^ j
+        for value in (pattern, pattern ^ 0xFFFFFFFF, 0xFFFFFFFF):
+            await bench.write(bias_addrs[j], value)
+            bias[j] = value
+            got = [await bench.read(addr) for addr in bias_addrs]
+            assert got == bias, f"after BIAS[{j}] = {value:#010x}: read {got}, want {bias}"
+
+    assert await bench.read(nb.STATUS) == nb.ST_DONE
+    assert await bench.read(nb.PERF_CYCLES) > 0
+    await bench.reset()
+    # CAP bytes, MSB first: log2(K_MAX), log2(bank bytes), bank count, ARRAY_N.
+    cap = 0x080B0204 if n == 4 else 0x080C0408
+    reset_values = dict.fromkeys([*rw_masks, *bias_addrs, nb.STATUS, nb.PERF_CYCLES], 0)
+    reset_values.update({nb.ID: 0x4E505530, nb.SPEC: 1, nb.CAP: cap})
+    for addr, expected in reset_values.items():
+        got = await bench.read(addr)
+        assert got == expected, f"reset at {addr:#04x}: read {got:#010x}, want {expected:#010x}"
+
+
+@cocotb.test()
+async def test_far_offsets_write_nothing(dut):
+    """Reject each out-of-bank address bit with ERR_CODE 2 before it can alias."""
+    bench = await setup(dut)
+    nbanks, size = (2, 2048) if bench.n == 4 else (4, 4096)
+    # A stray tile has mult=0 and writes zeros. No later tile can restore
+    # these sentinels, so one final comparison covers every word of every bank.
+    sentinel = bytes([0xA5]) * size
+    for bank in range(nbanks):
+        await bench.store_bytes(bank, 0, sentinel)
+    base = bench.layout(1)
+    await bench.configure(1, mult=0, shift=0, relu=0, **base)
+    for reg, offset in ((nb.A_OFF, base["a_off"]), (nb.B_OFF, base["b_off"]),
+                        (nb.OUT_OFF, base["out_off"])):
+        for bit in range(size.bit_length() - 1, 32):
+            value = offset | (1 << bit)  # preserve a legal, aligned low address
+            await bench.write(reg, value)
+            await bench.start()
+            status = await bench.wait_done()
+            assert status == ((2 << 8) | nb.ST_ERR), (
+                f"register {reg:#04x} = {value:#x}: STATUS {status:#x}, want ERR_CODE 2")
+            await bench.write(nb.STATUS, nb.ST_ERR)
+            assert await bench.read(nb.STATUS) == 0
+        await bench.write(reg, offset)
+    for bank in range(nbanks):
+        got = await bench.load_bytes(bank, 0, size)
+        assert got == sentinel, f"rejected offset changed bank {bank}"
+
+
+@cocotb.test()
+async def test_stb_without_cyc(dut):
+    """A full-word write strobe outside a Wishbone cycle has no effect."""
+    bench = await setup(dut)
+    original = 0xA55A1234
+    for addr in (nb.A_OFF, bench.bank_addr(0, 0x40)):
+        await bench.write(addr, original)
+        await FallingEdge(dut.clk)
+        dut.wb_cyc_i.value = 0
+        dut.wb_stb_i.value = 1
+        dut.wb_we_i.value = 1
+        dut.wb_adr_i.value = addr
+        dut.wb_dat_i.value = original ^ 0xFFFFFFFF
+        dut.wb_sel_i.value = 0xF
+        for _ in range(3):
+            await FallingEdge(dut.clk)
+            ack, err = int(dut.wb_ack_o.value), int(dut.wb_err_o.value)
+            assert (ack, err) == (0, 0), f"STB without CYC at {addr:#x}: ACK={ack} ERR={err}"
+        dut.wb_stb_i.value = 0
+        assert await bench.read(addr) == original, f"write without CYC at {addr:#x}"
 
 
 async def load_tile(bench, rng, k, mult, shift, relu=0):
