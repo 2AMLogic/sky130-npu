@@ -34,19 +34,17 @@ for tool in iverilog yosys; do
   command -v "${tool}" >/dev/null || { say "error: ${tool} not on PATH" >&2; exit 2; }
 done
 
-# The positional model files use the library frontend. Pass the design files to
-# read_verilog as Tcl arguments so each path stays a single filename.
+# Yosys takes the libraries as positional filenames. Give Tcl the same
+# one-path-per-line RTL list as mapfile so read_verilog gets individual paths.
 check_yosys() {
   local n="$1"; shift
-  local -a defines=()
+  local define=""
   if (( $# )); then
-    defines=(-DNPU_SRAM_MACRO)
+    define=-DNPU_SRAM_MACRO
   fi
-  yosys -q -f 'verilog -sv -lib' "$@" -c /dev/stdin -- "${TOP}" "${n}" "${defines[@]}" "${SRC[@]}" <<'TCL'
-lassign $argv top n
-yosys read_verilog -sv -defer {*}[lrange $argv 2 end]
-yosys chparam -set ARRAY_N $n $top
-yosys hierarchy -check -top $top
+  YOSYS_RTL="$(printf '%s\n' "${SRC[@]}")" yosys -q -f 'verilog -sv -lib' "$@" \
+    -p "tcl /dev/stdin ${define}" -p "chparam -set ARRAY_N ${n} ${TOP}; hierarchy -check -top ${TOP}" <<'TCL'
+yosys read_verilog -sv -defer {*}$argv {*}[split $::env(YOSYS_RTL) "\n"]
 TCL
 }
 
