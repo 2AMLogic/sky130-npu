@@ -68,6 +68,11 @@ each high offset bit raises `ERR_CODE` 2 with all banks intact, and that a
 register or bank write with `STB` high and `CYC` low gets no response and
 preserves the addressed word.
 
+At `ARRAY_N = 4`, `test_shared_bank_boundary` shares bank 1 between the
+result and each operand in turn. At both ends of that operand, a one-word
+overlap must return `ERR_CODE` 3 and leave both operands and the proposed
+result intact. Exact adjacency must complete with a bit-exact result.
+
 `test_immediate_restart` aborts a busy all-ones `K = 64` tile with either
 `SOFT_RESET` or a one-clock `rst`. It writes only the registers needed for
 `K = 4`, starts the next tile immediately, and checks for `DONE` alone and
@@ -134,9 +139,10 @@ via `environment.env.NPU_SEED`. The repeat run on that release reproduced all 14
 `test_constrained_random` at `56500.0` (`records/20261114-functional-verification-n8/`
 is the prior envelope it was compared against; wall-clock and log hashes differ
 as expected). That envelope predates #158's requantizer latency check. The
-current RTL suite runs all 27 cases, including that check, `test_overlapped_fill`,
+current RTL suite runs 27 cases at N=8, including that check, `test_overlapped_fill`,
 the host register tests, the three `STATUS` precedence tests from #265,
 both immediate-restart cases from #281 and the three partial-`SEL` tests.
+N=4 also runs the four shared-bank boundary cases.
 The command below reads its klt version from
 `flow/toolchain.json` (the one place the pin lives) with `jq`, so a pin bump
 changes it with no edit here. Run it from the repository root.
@@ -249,12 +255,13 @@ What this is, and is not:
   because the seam check `test_requant_latency_matches_req_lat` reads
   `u_ctrl`'s `REQ_LAT` localparam, and the three status-precedence tests
   (issue #265) read `done_set` and `u_ctrl`'s state, none of which the netlist
-  carries. In an unfiltered gate-level run, 23 of the 27 cases are eligible
-  to execute. The four RTL-only cases are marked `<skipped>` in the results
-  XML and excluded from the ledger count. All 27 run on RTL.
+  carries. In an unfiltered N=8 gate-level run, 23 of the 31 cases are
+  eligible to execute. The four RTL-only cases and the four N=4-only bank
+  boundary cases are marked `<skipped>` in the results XML and excluded
+  from the ledger count. On RTL, 27 cases run at N=8 and all 31 at N=4.
   A `--testcase` filter puts cocotb in a mode that
   runs the selected test even when it is marked to skip, so
-  `TESTCASE=<one of these four>` with `--netlist` executes it.
+  `TESTCASE=<one of the four RTL-only tests>` with `--netlist` executes it.
 - Do not add the macro's Verilog (`rtl/pdk/sky130/macro/*/*.v`) to this source list; it declares
   the same macro module as the netlist's black box. The netlist already contains the bank
   wrapper.
