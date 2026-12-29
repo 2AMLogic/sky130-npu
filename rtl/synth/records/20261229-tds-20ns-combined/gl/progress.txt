@@ -1,0 +1,17 @@
+2026-12-29T13:06:38Z workload_mm_smoke exit=0
+2026-12-29T13:09:28Z requant_edges exit=0
+2026-12-29T13:10:14Z bank_window_does_not_alias_bias exit=0
+2026-12-29T13:11:30Z back_to_back exit=0
+2026-12-29T13:14:06Z irq_level_and_gate exit=0
+2026-12-29T13:16:12Z soft_reset_mid_run exit=0
+2026-12-29T13:17:44Z reset_mid_run exit=0
+2026-12-29T13:21:28Z bus_error_denied_and_unmapped exit=0
+2026-12-29T13:41:25Z constrained_random exit=0
+2026-12-29T13:43:35Z workload_mm_fc stopped by hand (no result) to give its slot to a shorter case
+2026-12-29T13:52:21Z k_extremes exit=0
+2026-12-29T13:54:02Z errors_write_nothing exit=0
+2026-12-29T14:14:03Z overlapped_fill exit=0
+2026-12-29T14:14:09Z workload_conv_3x3_edge exit=143 (killed by hand with a duplicate start; no result, rerun below)
+2026-12-29T14:24:19Z workload_conv_3x3_a stopped by hand (no result): cannot finish in the time budget
+2026-12-29T14:57:15Z workload_conv_3x3_edge exit=0
+2026-12-29T15:20:05Z workload_mm_fc exit=0

@@ -121,4 +121,36 @@ The STA record is `layout/sta/records/20261229-tds-20ns-combined/`; its
 
 ## Gate-level suite
 
-@GL@
+**Incomplete: no suite pass is claimed.** On the evaluated netlist 14 of the 15
+eligible cases passed, 0 failed, 1 is skipped by design
+(`test_requant_latency_matches_req_lat`, RTL-only), and
+**`test_workload_conv_3x3_a` has no result**: it was started and stopped by hand
+because it could not finish inside the work session's time limit.
+
+The suite is that of `0cfdfbb` (16 cases), so it matches the RTL; `main` has
+added cases since. It was **not** one unfiltered run: each case is its own
+`verification/runner.py` invocation (`TESTCASE`), two at a time on a loaded
+shared host, so there are 14 `record.json` files under `gl/<case>/`, each with
+`source_sha256` `a95a320d...`, `failures: 0`, `NPU_SEED` 2370247714. Icarus
+13.0, cocotb 2.0.1, zero-delay `sky130_fd_sc_hd` models, the pinned macro model
+with `VERBOSE` 0. `sources_dirty` is true because the netlist was copied,
+untracked, into the detached worktree.
+
+| Passed | `workload_mm_smoke`, `workload_mm_fc`, `workload_conv_3x3_edge`, `requant_edges`, `k_extremes`, `back_to_back`, `reset_mid_run`, `errors_write_nothing`, `constrained_random`, `bank_window_does_not_alias_bias`, `bus_error_denied_and_unmapped`, `soft_reset_mid_run`, `irq_level_and_gate`, `overlapped_fill` |
+|---|---|
+| Failed | none |
+| Skipped | `requant_latency_matches_req_lat` |
+| No result | `workload_conv_3x3_a` |
+
+`gl/progress.txt` is the run history, including the hand stops. One of them
+needs stating: a queueing error of mine started `workload_conv_3x3_edge` a
+second time on the same log and build directory, and both were killed at 14:14.
+That run printed a FAIL summary at the moment of the kill, with no assertion
+and no `record.json`
+(`gl/interrupted/workload_conv_3x3_edge-killed-1414.log.gz`, padding removed).
+The case passed when rerun alone. An earlier `workload_mm_fc` was also stopped
+before a result and later rerun to a pass.
+
+**Negative control: caught.** `check_mutation_gl.sh` on the evaluated netlist
+inverted the driver of `rq_word[0]`; `mm-smoke` failed with row 0 col 0 got 18
+want 19 (`gl/mutation.log`).

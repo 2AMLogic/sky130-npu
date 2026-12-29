@@ -1,0 +1,52 @@
+{
+  "baked_parameters": [
+    "ARRAY_N"
+  ],
+  "cocotb": "2.0.1",
+  "defines": [
+    "FUNCTIONAL",
+    "UNIT_DELAY=#0"
+  ],
+  "failures": 0,
+  "id": "15dbc4ea",
+  "netlist_sources": true,
+  "parameters": {
+    "ARRAY_N": "8"
+  },
+  "passed": true,
+  "results": {
+    "seed": 2370247714,
+    "workload:mm-smoke": {
+      "K": 64,
+      "M": 8,
+      "N": 8,
+      "array_n": 8,
+      "basis": "simulated",
+      "mismatches": 0,
+      "perf_cycles": 99,
+      "u_array": 0.6464646464646465
+    }
+  },
+  "rtl_commit": "0cfdfbb9cfe28d1eccb15a7925574edb6b66a75f",
+  "seed": 2370247714,
+  "simulator": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "source_sha256": {
+    "../../../../../../.ciel/sky130A/libs.ref/sky130_fd_sc_hd/verilog/primitives.v": "7d4b1441d06b0f2b9662befa675a0484d77149e04eb42a5f1fa2d4cfded7b2ce",
+    "../../../../../../.ciel/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v": "4a183a476baef9abb68d82808d24d8f2907ed7b6cdebff8d03002f45b12e7833",
+    "../macro_quiet.v": "675f524958e16a8b8d5bfb9e1e6d3ac69aaf869b171054e3d3d1bdb37bd8af12",
+    "rtl/synth/records/20261229-tds-20ns-combined/combined/npu_top_preplacement.aliasfix.v": "a95a320da72122340d08294aeb526b8454cd161870f8dd6f512fc14d0ed3130d"
+  },
+  "sources": [
+    "rtl/synth/records/20261229-tds-20ns-combined/combined/npu_top_preplacement.aliasfix.v",
+    "../../../../../../.ciel/sky130A/libs.ref/sky130_fd_sc_hd/verilog/primitives.v",
+    "../../../../../../.ciel/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v",
+    "../macro_quiet.v"
+  ],
+  "sources_dirty": true,
+  "sources_last_commit": "",
+  "test_module": "test_bitexact",
+  "testcase": "test_workload_mm_smoke$",
+  "tests": 1,
+  "toplevel": "npu_top",
+  "utc": "2026-12-29T13:06:38.118042+00:00"
+}
