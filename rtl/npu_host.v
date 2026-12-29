@@ -226,14 +226,22 @@ module npu_host #(
             rsp_bank   <= 1'b0;
             rsp_dat    <= 32'd0;
         end else begin
-            // ---- status events from the controller (set wins over clear) ----
+            // ---- status ----
+            // Later assignments to a bit win, so this is the precedence among
+            // events that land on the same edge. DONE arriving now (done_set)
+            // loses to SOFT_RESET and to the clear that comes with an accepted
+            // START, and beats a STATUS RW1C write (below, gated on
+            // !done_set): the host cannot have seen a completion that arrives
+            // with its own clear, but a reset or a new operation supersedes
+            // the old one. err_set stays last, so the error a START reports
+            // stands over the clear that comes with it.
+            if (done_set)
+                st_done <= 1'b1;
             if (status_clear || soft_reset) begin
                 st_done <= 1'b0;
                 st_err  <= 1'b0;
                 st_code <= 4'd0;
             end
-            if (done_set)
-                st_done <= 1'b1;
             if (err_set) begin
                 st_err  <= 1'b1;
                 st_code <= err_code;
@@ -275,7 +283,7 @@ module npu_host #(
                     end
                     6'h04: begin   // STATUS, RW1C
                         if (wb_sel_i[0]) begin
-                            if (wb_dat_i[1]) st_done <= 1'b0;
+                            if (wb_dat_i[1] && !done_set) st_done <= 1'b0;
                             if (wb_dat_i[2]) begin
                                 st_err  <= 1'b0;
                                 st_code <= 4'd0;

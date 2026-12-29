@@ -96,10 +96,17 @@ class Bench:
         self.dut.rst.value = 0
         await ClockCycles(self.dut.clk, 1)
 
-    async def _xfer(self, adr, we, dat=0, sel=0xF, allow_err=False):
-        """One classic cycle: hold STB until ACK or ERR is seen at a clock edge."""
+    async def _xfer(self, adr, we, dat=0, sel=0xF, allow_err=False, now=False):
+        """One classic cycle: hold STB until ACK or ERR is seen at a clock edge.
+
+        The request is driven at a falling edge, so the DUT samples settled
+        inputs at the next rising edge. ``now`` drives it at the falling edge
+        the caller is already parked on instead of waiting for the next one,
+        which lands the request one cycle earlier (see ``write_now``).
+        """
         d = self.dut
-        await FallingEdge(d.clk)
+        if not now:
+            await FallingEdge(d.clk)
         d.wb_cyc_i.value = 1
         d.wb_stb_i.value = 1
         d.wb_we_i.value = 1 if we else 0
@@ -128,6 +135,15 @@ class Bench:
 
     async def write(self, adr, dat, sel=0xF):
         await self._xfer(adr, True, dat, sel)
+
+    async def write_now(self, adr, dat, sel=0xF):
+        """``write`` for a caller parked at a falling edge (issue #265).
+
+        The request goes out at that edge, so the DUT accepts it at the rising
+        edge that ends the cycle now running. ``write`` would first wait for
+        the next falling edge and land one cycle later.
+        """
+        await self._xfer(adr, True, dat, sel, now=True)
 
     async def read(self, adr):
         return (await self._xfer(adr, False))[0]

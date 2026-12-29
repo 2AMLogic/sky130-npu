@@ -3,26 +3,30 @@
 
     python3 compare.py > compare.md
 
-Each column is one timed netlist's STA record under layout/sta/records/. The
-rows are the figures the record's verdict rests on, per corner: the
-controller-to-array set (acc_clr among it), each requantizer destination
-register from single-cycle launches only (LIVEDEST), the same register from
-any launch (DEST; act_shift's static launch among them), and the worst
-flop-to-flop slack. Every figure is a pre-route, ideal-clock, netlist estimate
-with pin capacitance only; macro rows at ss and ff are not graded (not shown).
+Each column uses an STA record whose input hash matches the archived netlist.
+The table reports slack per corner for the controller-to-array set (including
+acc_clr), each requantizer destination from single-cycle launches (LIVEDEST),
+and out_word from any launch (DEST). The pre-route netlist estimates assume
+an ideal clock and pin capacitance alone. The table covers flop-to-flop paths.
 """
+import gzip
+import hashlib
+import json
 import re
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[4]
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[3]
 STA = REPO / "layout" / "sta" / "records"
 CORNERS = (("tt_025C_1v80", "tt"), ("ss_100C_1v60", "ss"), ("ff_n40C_1v95", "ff"))
 VARIANTS = (
-    ("20261228-tds-20ns-baseline", "baseline<br>no target, klt 0.9.1"),
-    ("20261228-tds-20ns-target", "target<br>20 ns"),
-    ("20261228-tds-20ns-repair", "repair<br>20 ns + preplacement_repair"),
-    ("20261228-tds-20ns-adders", "adders<br>20 ns + kogge-stone"),
+    ("20261228-tds-20ns-baseline", "baseline<br>no target, klt 0.9.1",
+     HERE.parent / "20261115-sky130-hd/npu_top_synth.v"),
+    ("20261228-tds-20ns-target", "target<br>20 ns", HERE / "target/npu_top_synth.v"),
+    ("20261228-tds-20ns-repair", "repair<br>20 ns + preplacement_repair",
+     HERE / "repair/npu_top_preplacement.aliasfix.v.gz"),
+    ("20261228-tds-20ns-adders", "adders<br>20 ns + kogge-stone", HERE / "adders/npu_top_synth.v"),
 )
 REGS = (("rq_word", "out_word"), ("t_q", "t_q"), ("p_q", "p_q"))
 
@@ -39,20 +43,31 @@ def cell(record, corner, kind, key):
 
 
 def main():
-    for record, _ in VARIANTS:
-        if not (STA / record).is_dir():
-            print(f"compare.py: missing STA record {STA / record}", file=sys.stderr)
+    for record, _, netlist in VARIANTS:
+        try:
+            report = json.loads((STA / record / "sta.json").read_text())
+            recorded_hash = report["provenance"]["input"]["content_hash"]
+            netlist_text = netlist.read_bytes()
+            if netlist.suffix == ".gz":
+                netlist_text = gzip.decompress(netlist_text)
+            archived_hash = "sha256:" + hashlib.sha256(netlist_text).hexdigest()
+        except (OSError, ValueError, EOFError, KeyError, TypeError) as exc:
+            print(f"compare.py: could not verify {record}: {exc}", file=sys.stderr)
+            return 1
+        if recorded_hash != archived_hash:
+            print(f"compare.py: {record} timed {recorded_hash}, "
+                  f"expected {archived_hash} for {netlist.relative_to(REPO)}", file=sys.stderr)
             return 1
     print("| Corner | Path | " + " | ".join(v[1] for v in VARIANTS) + " |")
     print("|---|---|" + "---|" * len(VARIANTS))
     for corner, short in CORNERS:
         print(f"| {short} | controller -> array (`acc_clr` among it), setup | "
-              + " | ".join(cell(r, corner, "BLOCK", "ctrl_array") for r, _ in VARIANTS) + " |")
+              + " | ".join(cell(r, corner, "BLOCK", "ctrl_array") for r, _, _ in VARIANTS) + " |")
         for key, name in REGS:
             print(f"| {short} | into requantizer `{name}`, single-cycle launch, setup | "
-                  + " | ".join(cell(r, corner, "LIVEDEST", key) for r, _ in VARIANTS) + " |")
+                  + " | ".join(cell(r, corner, "LIVEDEST", key) for r, _, _ in VARIANTS) + " |")
         print(f"| {short} | into requantizer `out_word`, any launch (`act_shift`, static), setup | "
-              + " | ".join(cell(r, corner, "DEST", "rq_word") for r, _ in VARIANTS) + " |")
+              + " | ".join(cell(r, corner, "DEST", "rq_word") for r, _, _ in VARIANTS) + " |")
     print()
     print("Slack in ns, setup, violating endpoints in brackets. `BLOCK ctrl_array` is the whole")
     print("controller-to-array set; `LIVEDEST` rows exclude the controller's per-tile registers")

@@ -42,8 +42,8 @@ exported to the test as environment variables.
 | `runner.py` | cocotb runner, Icarus, parameter-driven; writes the ledger record |
 | `check-all.sh` | the one gate: the single copy of verification.yml's step commands, one group per CI job — `./verification/check-all.sh [bitexact\|golden\|rtl-elaborate]`, no argument for every group |
 | `requirements.txt` | pinned cocotb |
-| `tests/npu_bench.py` | Wishbone master, bank load/store, tiling, utilization accounting (touches only `npu_top` ports) |
-| `tests/test_bitexact.py` | the four reference workloads, requantization edge vectors, K extremes, back-to-back, reset mid-run, `ERR_CODE` 1..5, constrained random, overlapped fill across ping-pong swaps, bus error on a denied or unmapped access, `CTRL.SOFT_RESET`, the `irq` / `IRQ_EN` gate, the `npu_ctrl`/requantizer latency seam (RTL-only, skips at gate level) |
+| `tests/npu_bench.py` | Wishbone master, bank load/store, tiling, utilization accounting (touches only `npu_top` ports); `write_now` puts a request on the bus at the falling edge the caller is parked on, for a write that must be accepted by a particular rising edge |
+| `tests/test_bitexact.py` | the four reference workloads, requantization edge vectors, K extremes, back-to-back, reset mid-run, `ERR_CODE` 1..5, constrained random, overlapped fill across ping-pong swaps, bus error on a denied or unmapped access, `CTRL.SOFT_RESET`, the `irq` / `IRQ_EN` gate, the `npu_ctrl`/requantizer latency seam (RTL-only, skips at gate level), the `STATUS` event precedence of issue #265 (RTL-only, skips at gate level) |
 | `tests/test_sram_bank.py` | drives `npu_sram_bank` alone: each port holds its read data until its next enabled read (command below) |
 | `check_mutation.sh` | corrupts one RTL output bit in a temp copy and passes only if the suite fails |
 | `check_mutation_gl.sh` | the same negative control on a copy of the synthesized netlist (gate-level run; the Sky130 models by default, `GL_MODELS` / `GL_DEFINES` for another netlist) |
@@ -79,6 +79,17 @@ no next-tile write is ACKed while busy (judged from `irq`, so it also works on
 the netlist). Two further back-to-back passes, overlapped and serialized, record
 `U_e2e` for each (spec section 8; cycles from the first operand write to the
 last `DONE`, result read-back excluded), labelled `simulated`.
+
+`test_done_set_beats_status_w1c`, `test_soft_reset_beats_done_set` and
+`test_start_beats_done_set` pin the precedence of `STATUS` events that land on
+one clock edge (spec section 6, decision 0007; issue #265). `done_set` is a
+one-cycle pulse, and each test parks on the falling edge of the cycle it needs
+-- the one `done_set` is high in, or the last TAIL cycle before it -- and
+issues its write through `Bench.write_now`. The `STATUS` write is accepted on
+the rising edge that samples `done_set`; a `CTRL` write is accepted one edge
+earlier, so that its registered pulse is what coincides. Each test asserts the two events coincided before reading `STATUS` and
+`irq` back over the bus. A `K = 1` tile at both sizes keeps each case short.
+They read `done_set` and `u_ctrl`'s state, so they skip on a netlist.
 
 The random run takes its seed from `NPU_SEED` (drawn fresh if unset), prints it, and the
 runner stores it in the record. Per-workload `U_array` (spec section 8), the
@@ -119,7 +130,9 @@ via `environment.env.NPU_SEED`. The repeat run on that release reproduced all 14
 is the prior envelope it was compared against; wall-clock and log hashes differ
 as expected). Taken before #158's seam check joined the suite; that check runs
 here too (RTL sources, no `NPU_NETLIST` in the request's `env`), as does
-`test_overlapped_fill` and the host register tests. The command below reads its klt version from
+`test_overlapped_fill` and the host register tests. The three `STATUS`
+precedence tests of issue #265 run there too (RTL sources, so they do not
+skip). The command below reads its klt version from
 `flow/toolchain.json` (the one place the pin lives) with `jq`, so a pin bump
 changes it with no edit here. Run it from the repository root.
 
@@ -229,9 +242,14 @@ What this is, and is not:
   `-P` to Icarus: the netlist has no parameters left.
 - `--netlist` exports `NPU_NETLIST=1` to the tests and records `netlist_sources`,
   because the seam check `test_requant_latency_matches_req_lat` reads
-  `u_ctrl`'s `REQ_LAT` localparam, which the netlist does not carry: it skips
-  itself on this run (a `<skipped>` case in the results XML, which the ledger
-  does not count). The RTL run executes the seam check.
+  `u_ctrl`'s `REQ_LAT` localparam, and the three status-precedence tests
+  (issue #265) read `done_set` and `u_ctrl`'s state, none of which the netlist
+  carries. In an unfiltered gate-level run, 18 of the 22 cases are eligible
+  to execute. The four RTL-only cases are marked `<skipped>` in the results
+  XML and excluded from the ledger count. All 22 run on RTL.
+  A `--testcase` filter puts cocotb in a mode that
+  runs the selected test even when it is marked to skip, so
+  `TESTCASE=<one of these four>` with `--netlist` executes it.
 - Do not add the macro's Verilog (`rtl/pdk/sky130/macro/*/*.v`) to this source list; it declares
   the same macro module as the netlist's black box. The netlist already contains the bank
   wrapper.
@@ -242,20 +260,19 @@ What this is, and is not:
   regression; compare hashes by value, not by key.
 - Wall time on one core is about 75 minutes for the whole suite (about 630 simulated ns per second), plus a few minutes of simulator teardown before the record is written.
 
-Latest run: `records/20261113T155441Z-2441991e/` — 14/14 pass on
-`rtl/synth/records/20261111-sky130-hd/npu_top_synth.v` (sha256 `0eef5aff…`, in
-the record's `source_sha256`). `synth-request.json` and
-`manifests/inventories/item-1.json` have since moved to
-`records/20261114-sky130-hd/` (#149), whose `npu_top_synth.v` is byte-identical
-(same `0eef5aff…`), so this run is still gate-level evidence for the current
-netlist — it was taken against the old path, and was not re-run.
-Unfiltered (`testcase: null`, `sources_dirty: false`), so the 14 was the whole
-suite as it stood when the run was taken: this is the first gate-level evidence
-on this netlist for `test_bus_error_denied_and_unmapped`,
-`test_soft_reset_mid_run` and `test_irq_level_and_gate`. #149's seam check
-post-dates it and skips at gate level (a post-#149 gate-level run is 14 pass
-+ 1 skip, not 15/15), so the evidence here is not stale — but the seam check
-itself has never had a gate-level run, by design. Wall time about 43
+**The current netlist has no full gate-level run.**
+`rtl/synth/records/20261228-sky130-hd/` (#265) contains the STATUS logic
+change. Its netlist has SHA-256 prefix `63d5d224`. The full suite and
+`check_mutation_gl.sh` are outstanding on this netlist.
+
+The [2026-11-13 run](records/20261113T155441Z-2441991e/record.json) passed
+all 14 tests then in the suite at `ARRAY_N = 8` (`testcase: null`,
+`sources_dirty: false`). Its `source_sha256` identifies
+`rtl/synth/records/20261111-sky130-hd/npu_top_synth.v` (`0eef5aff…`).
+The 20261114 and 20261115 synthesis records contain byte-identical copies.
+This run first covered `test_bus_error_denied_and_unmapped`,
+`test_soft_reset_mid_run` and `test_irq_level_and_gate` on that netlist.
+Wall time was about 43
 minutes on one core for this run (2602 s of simulator time, about 1140 simulated
 ns per second), so the ~75 min / ~630 ns per second above is an earlier
 measurement and the figure is host-dependent.
@@ -267,11 +284,10 @@ gate-level records (`20261106T200613Z-ea80e04d`, `20261111T075128Z-4613a4c7`)
 hash the superseded 20261027 netlist and are evidence for that one, not for
 this one.
 
-Runs on netlists that are not the current record stay with the record that made
-them, not in this ledger: #264's three side netlists (a 20 ns target, the same
-with `preplacement_repair`, with `arithmetic.adders`) under
-`rtl/synth/records/20261228-tds-20ns/gl/`, each with its `check_mutation_gl.sh`
-result beside it.
+The historical #264 gate-level evidence lives in
+[`rtl/synth/records/20261228-tds-20ns/gl/`](../rtl/synth/records/20261228-tds-20ns/gl/).
+It covers the side netlists synthesized from the RTL at `0cfdfbb` and includes
+each variant's `check_mutation_gl.sh` result.
 
 ## Gate-level negative control on another netlist
 

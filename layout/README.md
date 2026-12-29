@@ -69,10 +69,10 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
     the cycle misses by up to 22.07 ns: the control-to-array paths from load
     (one net with fanout 320), the requantizer paths from logic depth. See that
     directory's `NOTES.md`.
-  - `sta/records/20261228-tds-20ns-{target,repair,adders}/`: the same read on
-    the three side netlists of #264 (`rtl/synth/records/20261228-tds-20ns/`,
-    whose `NOTES.md` holds the comparison and verdict): 20 ns target alone,
-    with `preplacement_repair`, and with `arithmetic.adders`.
+  - `sta/records/20261228-tds-20ns-{target,repair,adders}/` covers the #264
+    side netlists synthesized from the pre-#265 RTL. The three runs used
+    a 20 ns target alone, with `preplacement_repair`, and with
+    `arithmetic.adders`. [Comparison and verdict](../rtl/synth/records/20261228-tds-20ns/NOTES.md).
   - `sta/records/20261114-pre-route-tt-20ns/`: first read, tt, 20 ns.
     Headline: 20 ns does **not** close (worst slack -0.984 ns, 1984 setup
     violations, hold clean) but the binding path is control-to-array — zero
