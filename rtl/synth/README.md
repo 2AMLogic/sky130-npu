@@ -9,11 +9,30 @@ Synthesis of the NPU at the target size (`ARRAY_N = 8`, the default).
 | `current-netlist.sh` | prints the path of `npu_top_synth.v` in the record `synth-request.json` writes to (`.outputs.dir`). The single owner of "which recorded netlist is current": `layout/run.sh`, `verification/check_mutation_gl.sh` and the gate-level command in `verification/README.md` all ask it instead of naming a record id, so a new record moves every consumer at once. `--relative` prints the repo-relative path |
 | `records/20261020-yosys-generic/` | `stat` output of three runs, append-only |
 | `records/20261027-sky130-hd/` | first `klt synthesize` run (klt 0.8.1.dev55), from the former hand-written blackbox file `npu_sram_bank_bb.v` (since removed). Append-only, superseded by the next row. No runner or request reads it any more (#121); it is cited only by records and by `manifests/attestations/item-1.json`, the superseded item-1 attestation, itself kept as append-only evidence (the manifest cites `manifests/attestations/item-1-klt091.json`, which attests the next row) |
-| `records/20261111-sky130-hd/` | the `klt synthesize` run of the RTL as it stood before #149. Append-only, superseded by the next row. Its `npu_top_synth.v` is byte-identical to that row's, so the gate-level runs taken against this path (`verification/README.md`) are still evidence for the current netlist; the two envelopes differ only in `run_id`, the record paths and `provenance.input.content_hash`. Now cited only by records and by `manifests/attestations/item-1-klt091.json`, the superseded item-1 attestation |
+| `records/20261111-sky130-hd/` | Synthesized before #149. The [14/14 gate-level run](../../verification/records/20261113T155441Z-2441991e/record.json) identifies this netlist by SHA-256 prefix `0eef5aff`. The 20261114 and 20261115 records contain the same netlist bytes. The 20261111 and 20261114 synthesis envelopes differ only in `run_id`, record paths and `provenance.input.content_hash`. The superseded attestation `manifests/attestations/item-1-klt091.json` cites the 20261111 record. |
 | `records/20261114-sky130-hd/` | the `klt synthesize` run taken for #149, which deleted an unreferenced `localparam` from `npu_requant` and demoted `npu_ctrl`'s `REQ_LAT` to a `localparam`. Append-only, superseded by the next row. Its `npu_top_synth.v` is byte-identical to that row's (sha256 `0eef5aff…`); the two envelopes differ only in `run_id`, the record paths and `provenance.input.content_hash`. Now cited only by records and by `manifests/attestations/item-1-klt091-20261114.json`, the superseded item-1 attestation |
-| `records/20261115-sky130-hd/` | the `klt synthesize` run of the current `synth-request.json`: gate-level netlist `npu_top_synth.v`, envelope `synth-report.json`, generated macro blackbox, scripts, `tool-versions.txt`. Append-only |
+| `records/20261115-sky130-hd/` | the `klt synthesize` run of the RTL as it stood before #265. Append-only, superseded by the next row. Now cited only by records and by `manifests/attestations/item-1-klt091-20261115.json`, the superseded item-1 attestation |
+| `records/20261228-sky130-hd/` | the `klt synthesize` run of the current `synth-request.json`: gate-level netlist `npu_top_synth.v`, envelope `synth-report.json`, generated macro blackbox, scripts, logs, `tool-versions.txt`. Append-only |
 
-## Recorded sky130 netlist (`records/20261115-sky130-hd/`)
+## Recorded sky130 netlist (`records/20261228-sky130-hd/`)
+
+The current record, taken for #265, which changed `STATUS` event precedence in
+`npu_host`:
+`klt synthesize --pdk sky130A --yosys-timeout-s 900 --format json rtl/synth/synth-request.json`
+(klt 0.10.14, Yosys 0.67+post, open_pdks `f6eeac7`,
+`sky130_fd_sc_hd__tt_025C_1v80`), one local run of about four minutes. The
+default 300 s Yosys budget was too short on the loaded host. 70 676 instances,
+`area_um2` 567 284 (macros excluded). The limits listed below apply to it too.
+The full gate-level suite and its mutation control are pending on this
+netlist (SHA-256 prefix `63d5d224`). The earlier run is documented in
+[verification/README.md](../../verification/README.md#gate-level-run-pre-layout-functional-macro-verilog-model).
+
+**Freshness**: `klt synthesize --pdk sky130A --check
+records/20261228-sky130-hd/synth-report.json synth-request.json`. It is the
+`check` of the item-1 inventory (`manifests/inventories/item-1.json`). After an
+RTL change, make a new dated record and re-attest; do not edit this one.
+
+## Earlier record (`records/20261115-sky130-hd/`)
 
 `klt synthesize --pdk sky130A --format json rtl/synth/synth-request.json`
 (klt 0.9.1, Yosys 0.67+post, open_pdks `f6eeac7` from `~/.ciel`,
@@ -28,13 +47,6 @@ Read it with these limits:
   `timing.critical_path_ps` is ABC's internal estimate, not STA, and there is
   no macro Liberty view behind it.
 - Not a P&R, area or signoff result.
-
-**Freshness**: `klt synthesize --pdk sky130A --check
-records/20261115-sky130-hd/synth-report.json synth-request.json` re-hashes the
-request's RTL and the Liberty and exits 3 when the RTL changed without a new
-netlist (no Yosys run). It is the `check` of the item-1 inventory
-(`manifests/inventories/item-1.json`). After an RTL change, make a new dated
-record and re-attest; do not edit this one.
 
 The 20261115 run was taken for #157, which deleted the two remaining
 unreferenced `localparam`s (`AW` in `npu_ctrl`, `OW` in `npu_host`). Its

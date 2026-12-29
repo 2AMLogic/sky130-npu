@@ -70,6 +70,17 @@ Choices the spec leaves to the RTL (none relaxes a spec row):
 - `CTRL` writes set `IRQ_EN` from bit 2 every time byte 0 is written.
   `SOFT_RESET` returns the FSM to idle, clears `STATUS` and `PERF_CYCLES`, and
   leaves the configuration registers and `BIAS` alone. Banks already written stay written.
+- `STATUS` events that land on one clock edge resolve highest first (spec
+  section 6, decision 0007): `SOFT_RESET` and the clear that comes with an
+  accepted `START` clear `DONE` and `ERR`, a completion arriving on that same
+  edge included; a completion arriving on the edge a `STATUS` write clears
+  `DONE` survives the write, because `RW1C` clears only what was already set;
+  the error a `START` reports stands over the clear that comes with it. In
+  `npu_host` this is the assignment order of one `always` block: the last
+  assignment to a bit wins, and the `RW1C` clear of `DONE` is gated on
+  `!done_set`. `start` and `soft_reset` are registered there, so a `CTRL`
+  write accepted in the last TAIL cycle acts in the cycle `done_set` is
+  sampled, where the controller is idle and a `START` is valid.
 - When several `START` checks fail, the lowest `ERR_CODE` is reported.
   `A_BANK == B_BANK` is `ERR_CODE` 2 (one bank cannot feed both operands).
   `START` while BUSY sets `ERR_CODE` 5 and `STATUS.ERR` and leaves the running
