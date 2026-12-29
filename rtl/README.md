@@ -70,6 +70,7 @@ Choices the spec leaves to the RTL (none relaxes a spec row):
 - `CTRL` writes set `IRQ_EN` from bit 2 every time byte 0 is written.
   `SOFT_RESET` returns the FSM to idle, clears `STATUS` and `PERF_CYCLES`, and
   leaves the configuration registers and `BIAS` alone. Banks already written stay written.
+  After either reset the host can configure and start the next tile immediately.
 - `STATUS` events that land on one clock edge resolve highest first (spec
   section 6, decision 0007): `SOFT_RESET` and the clear that comes with an
   accepted `START` clear `DONE` and `ERR`, a completion arriving on that same
@@ -102,8 +103,10 @@ Stall-then-drain, no shadow accumulator (spec sections 2 and 9):
    result word per cycle is written to `OUT_BANK` through its RW port.
 4. TAIL, 3 cycles: the requantizer pipeline empties, then DONE.
 
-Idle cycles feed zeros, which add nothing, so PEs need no valid bit; only a
-clear at the start of a tile.
+Idle cycles feed zeros. On each tile's first bank read, the array shifts a
+clear pulse along its diagonals. Each PE clears its accumulator one clock
+before its first new product, even when operands from an aborted tile are
+still crossing the array.
 
 ## The PDK seam
 

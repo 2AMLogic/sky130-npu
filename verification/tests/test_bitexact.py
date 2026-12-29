@@ -246,6 +246,42 @@ async def test_reset_mid_run(dut):
 
 
 @cocotb.test()
+@cocotb.parametrize(reset=["soft", "pin"])
+async def test_immediate_restart(dut, reset):
+    """Abort a stream of ones and check the first tile after reset (issue #281)."""
+    bench = await setup(dut)
+    n, k = bench.n, 64
+    lay = bench.layout(k)
+    for bank in (lay["a_bank"], lay["b_bank"]):
+        await bench.store_bytes(bank, 0, bytes([1]) * (k * n))
+    await bench.configure(k, mult=1, shift=0, relu=0, **lay)
+    await bench.start()
+    await ClockCycles(dut.clk, 30)
+    assert await bench.read(nb.STATUS) == nb.ST_BUSY
+
+    if reset == "pin":
+        await FallingEdge(dut.clk)
+        dut.rst.value = 1
+        await FallingEdge(dut.clk)
+        dut.rst.value = 0
+        # Start restoring configuration on the very first edge out of reset.
+        banks = lay["a_bank"] | (lay["b_bank"] << 8) | (lay["out_bank"] << 16)
+        await bench.write_now(nb.BANKS, banks)
+        await bench.write(nb.K, 4)
+        if lay["out_off"]:
+            await bench.write(nb.OUT_OFF, lay["out_off"])
+        await bench.write(nb.REQ_MULT, 1)
+    else:
+        await bench.write(nb.CTRL, nb.CTRL_SOFT_RESET)
+        await bench.write(nb.K, 4)
+    await bench.start()
+
+    assert await bench.wait_done() == nb.ST_DONE
+    out = await bench.load_bytes(lay["out_bank"], lay["out_off"], n * n)
+    assert out == bytes([4]) * (n * n), f"{reset} reset, K=4: {out.hex(' ')}"
+
+
+@cocotb.test()
 async def test_errors_write_nothing(dut):
     """ERR_CODE 1..5; a rejected START leaves every bank unchanged (spec 6)."""
     bench = await setup(dut)
