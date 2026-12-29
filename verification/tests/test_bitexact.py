@@ -254,6 +254,8 @@ async def test_immediate_restart(dut, reset):
     lay = bench.layout(k)
     for bank in (lay["a_bank"], lay["b_bank"]):
         await bench.store_bytes(bank, 0, bytes([1]) * (k * n))
+    # Every result byte must be written by the restarted tile.
+    await bench.store_bytes(lay["out_bank"], lay["out_off"], bytes(n * n))
     await bench.configure(k, mult=1, shift=0, relu=0, **lay)
     await bench.start()
     await ClockCycles(dut.clk, 30)
