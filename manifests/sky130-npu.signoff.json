@@ -319,7 +319,7 @@
       "reason": null,
       "graded_by_build": true,
       "citation": {
-        "file": "manifests/attestations/item-9-klt01014-20261229T074449Z.json",
+        "file": "manifests/attestations/item-9-klt01014-20261229T082756Z.json",
         "command": null,
         "kind": "generic",
         "check_status": "pass",
