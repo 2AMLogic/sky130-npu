@@ -17,6 +17,15 @@ module npu_array #(
     output wire [32*ARRAY_N*ARRAY_N-1:0] acc_flat
 );
 
+    // clr accompanies the first bank read. One clock later npu_top captures
+    // that vector and PE (0,0) can clear just before its first MAC. Delay
+    // the clear by m+n more clocks for PE (m,n), so products still in flight
+    // from an aborted tile reach each accumulator before its new tile starts.
+    localparam DIAGONALS = 2 * ARRAY_N - 1;
+    reg [DIAGONALS-1:0] clr_diag;
+    always @(posedge clk)
+        clr_diag <= {clr_diag[DIAGONALS-2:0], clr};
+
     // a_edge[m] / b_edge[n]: skewed operand entering row m / column n.
     wire [7:0] a_edge [0:ARRAY_N-1];
     wire [7:0] b_edge [0:ARRAY_N-1];
@@ -72,7 +81,7 @@ module npu_array #(
                 end
                 npu_pe u_pe (
                     .clk  (clk),
-                    .clr  (clr),
+                    .clr  (clr_diag[m+n]),
                     .a_in (a_w[m][n]),
                     .b_in (b_w[m][n]),
                     .a_out(a_w[m][n+1]),

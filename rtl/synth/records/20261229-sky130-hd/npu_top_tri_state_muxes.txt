@@ -1,0 +1,5629 @@
+
+autoidx 4542
+
+attribute \hdlname "npu_top"
+attribute \dynports 1
+attribute \top 1
+attribute \src "rtl/npu_top.v:12.1-175.10"
+module \npu_top
+
+  parameter \ARRAY_N 8
+
+  attribute \src "rtl/npu_top.v:148.21-148.61"
+  cell $mux $ternary$rtl/npu_top.v:148$709
+    parameter \WIDTH 64
+    connect \A 64'0000000000000000000000000000000000000000000000000000000000000000
+    connect \B \b_vec_raw
+    connect \S \rd_vld_q
+    connect \Y $ternary$rtl/npu_top.v:148$709_Y
+  end
+
+  attribute \src "rtl/npu_top.v:147.21-147.61"
+  cell $mux $ternary$rtl/npu_top.v:147$708
+    parameter \WIDTH 64
+    connect \A 64'0000000000000000000000000000000000000000000000000000000000000000
+    connect \B \a_vec_raw
+    connect \S \rd_vld_q
+    connect \Y $ternary$rtl/npu_top.v:147$708_Y
+  end
+end
+
+attribute \src "rtl/npu_host.v:14.1-318.10"
+attribute \hdlname "npu_host"
+attribute \dynports 1
+module $paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_host
+
+  parameter \ARRAY_N 8
+  parameter \NBANKS 4
+  parameter \BANK_BYTES 4096
+  parameter \K_MAX 256
+
+  attribute \src "rtl/npu_host.v:165.22-165.47"
+  cell $mux $ternary$rtl/npu_host.v:165$815
+    parameter \WIDTH 4
+    connect \A 4'0000
+    connect \B \wb_sel_i
+    connect \S \wb_we_i
+    connect \Y $ternary$rtl/npu_host.v:165$815_Y
+  end
+
+  attribute \src "rtl/npu_host.v:123.22-123.53"
+  cell $mux $ternary$rtl/npu_host.v:123$961
+    parameter \WIDTH 8
+    connect \A $memrd$\bias$rtl/npu_host.v:274$960_DATA [7:0]
+    connect \B \wb_dat_i [7:0]
+    connect \S \wb_sel_i [0]
+    connect \Y $ternary$rtl/npu_host.v:123$961_Y
+  end
+
+  attribute \src "rtl/npu_host.v:122.22-122.54"
+  cell $mux $ternary$rtl/npu_host.v:122$962
+    parameter \WIDTH 8
+    connect \A $memrd$\bias$rtl/npu_host.v:274$960_DATA [15:8]
+    connect \B \wb_dat_i [15:8]
+    connect \S \wb_sel_i [1]
+    connect \Y $ternary$rtl/npu_host.v:122$962_Y
+  end
+
+  attribute \src "rtl/npu_host.v:121.22-121.55"
+  cell $mux $ternary$rtl/npu_host.v:121$963
+    parameter \WIDTH 8
+    connect \A $memrd$\bias$rtl/npu_host.v:274$960_DATA [23:16]
+    connect \B \wb_dat_i [23:16]
+    connect \S \wb_sel_i [2]
+    connect \Y $ternary$rtl/npu_host.v:121$963_Y
+  end
+
+  attribute \src "rtl/npu_host.v:120.22-120.55"
+  cell $mux $ternary$rtl/npu_host.v:120$964
+    parameter \WIDTH 8
+    connect \A $memrd$\bias$rtl/npu_host.v:274$960_DATA [31:24]
+    connect \B \wb_dat_i [31:24]
+    connect \S \wb_sel_i [3]
+    connect \Y $ternary$rtl/npu_host.v:120$964_Y
+  end
+
+  attribute \src "rtl/npu_host.v:123.22-123.53"
+  cell $mux $ternary$rtl/npu_host.v:123$987
+    parameter \WIDTH 8
+    connect \A \r_k [7:0]
+    connect \B \wb_dat_i [7:0]
+    connect \S \wb_sel_i [0]
+    connect \Y $ternary$rtl/npu_host.v:123$987_Y
+  end
+
+  attribute \src "rtl/npu_host.v:122.22-122.54"
+  cell $mux $ternary$rtl/npu_host.v:122$988
+    parameter \WIDTH 8
+    connect \A { 7'0000000 \r_k [8] }
+    connect \B \wb_dat_i [15:8]
+    connect \S \wb_sel_i [1]
+    connect \Y $ternary$rtl/npu_host.v:122$988_Y
+  end
+
+  attribute \src "rtl/npu_host.v:121.22-121.55"
+  cell $mux $ternary$rtl/npu_host.v:121$989
+    parameter \WIDTH 8
+    connect \A 8'00000000
+    connect \B \wb_dat_i [23:16]
+    connect \S \wb_sel_i [2]
+    connect \Y $ternary$rtl/npu_host.v:121$989_Y
+  end
+
+  attribute \src "rtl/npu_host.v:120.22-120.55"
+  cell $mux $ternary$rtl/npu_host.v:120$990
+    parameter \WIDTH 8
+    connect \A 8'00000000
+    connect \B \wb_dat_i [31:24]
+    connect \S \wb_sel_i [3]
+    connect \Y $ternary$rtl/npu_host.v:120$990_Y
+  end
+
+  attribute \src "rtl/npu_host.v:123.22-123.53"
+  cell $mux $ternary$rtl/npu_host.v:123$991
+    parameter \WIDTH 8
+    connect \A \r_a_off [7:0]
+    connect \B \wb_dat_i [7:0]
+    connect \S \wb_sel_i [0]
+    connect \Y $ternary$rtl/npu_host.v:123$991_Y
+  end
+
+  attribute \src "rtl/npu_host.v:122.22-122.54"
+  cell $mux $ternary$rtl/npu_host.v:122$992
+    parameter \WIDTH 8
+    connect \A \r_a_off [15:8]
+    connect \B \wb_dat_i [15:8]
+    connect \S \wb_sel_i [1]
+    connect \Y $ternary$rtl/npu_host.v:122$992_Y
+  end
+
+  attribute \src "rtl/npu_host.v:121.22-121.55"
+  cell $mux $ternary$rtl/npu_host.v:121$993
+    parameter \WIDTH 8
+    connect \A \r_a_off [23:16]
+    connect \B \wb_dat_i [23:16]
+    connect \S \wb_sel_i [2]
+    connect \Y $ternary$rtl/npu_host.v:121$993_Y
+  end
+
+  attribute \src "rtl/npu_host.v:120.22-120.55"
+  cell $mux $ternary$rtl/npu_host.v:120$994
+    parameter \WIDTH 8
+    connect \A \r_a_off [31:24]
+    connect \B \wb_dat_i [31:24]
+    connect \S \wb_sel_i [3]
+    connect \Y $ternary$rtl/npu_host.v:120$994_Y
+  end
+
+  attribute \src "rtl/npu_host.v:123.22-123.53"
+  cell $mux $ternary$rtl/npu_host.v:123$995
+    parameter \WIDTH 8
+    connect \A \r_b_off [7:0]
+    connect \B \wb_dat_i [7:0]
+    connect \S \wb_sel_i [0]
+    connect \Y $ternary$rtl/npu_host.v:123$995_Y
+  end
+
+  attribute \src "rtl/npu_host.v:122.22-122.54"
+  cell $mux $ternary$rtl/npu_host.v:122$996
+    parameter \WIDTH 8
+    connect \A \r_b_off [15:8]
+    connect \B \wb_dat_i [15:8]
+    connect \S \wb_sel_i [1]
+    connect \Y $ternary$rtl/npu_host.v:122$996_Y
+  end
+
+  attribute \src "rtl/npu_host.v:121.22-121.55"
+  cell $mux $ternary$rtl/npu_host.v:121$997
+    parameter \WIDTH 8
+    connect \A \r_b_off [23:16]
+    connect \B \wb_dat_i [23:16]
+    connect \S \wb_sel_i [2]
+    connect \Y $ternary$rtl/npu_host.v:121$997_Y
+  end
+
+  attribute \src "rtl/npu_host.v:120.22-120.55"
+  cell $mux $ternary$rtl/npu_host.v:120$998
+    parameter \WIDTH 8
+    connect \A \r_b_off [31:24]
+    connect \B \wb_dat_i [31:24]
+    connect \S \wb_sel_i [3]
+    connect \Y $ternary$rtl/npu_host.v:120$998_Y
+  end
+
+  attribute \src "rtl/npu_host.v:123.22-123.53"
+  cell $mux $ternary$rtl/npu_host.v:123$999
+    parameter \WIDTH 8
+    connect \A \r_out_off [7:0]
+    connect \B \wb_dat_i [7:0]
+    connect \S \wb_sel_i [0]
+    connect \Y $ternary$rtl/npu_host.v:123$999_Y
+  end
+
+  attribute \src "rtl/npu_host.v:122.22-122.54"
+  cell $mux $ternary$rtl/npu_host.v:122$1000
+    parameter \WIDTH 8
+    connect \A \r_out_off [15:8]
+    connect \B \wb_dat_i [15:8]
+    connect \S \wb_sel_i [1]
+    connect \Y $ternary$rtl/npu_host.v:122$1000_Y
+  end
+
+  attribute \src "rtl/npu_host.v:121.22-121.55"
+  cell $mux $ternary$rtl/npu_host.v:121$1001
+    parameter \WIDTH 8
+    connect \A \r_out_off [23:16]
+    connect \B \wb_dat_i [23:16]
+    connect \S \wb_sel_i [2]
+    connect \Y $ternary$rtl/npu_host.v:121$1001_Y
+  end
+
+  attribute \src "rtl/npu_host.v:120.22-120.55"
+  cell $mux $ternary$rtl/npu_host.v:120$1002
+    parameter \WIDTH 8
+    connect \A \r_out_off [31:24]
+    connect \B \wb_dat_i [31:24]
+    connect \S \wb_sel_i [3]
+    connect \Y $ternary$rtl/npu_host.v:120$1002_Y
+  end
+
+  attribute \src "rtl/npu_host.v:123.22-123.53"
+  cell $mux $ternary$rtl/npu_host.v:123$1003
+    parameter \WIDTH 8
+    connect \A \r_mult [7:0]
+    connect \B \wb_dat_i [7:0]
+    connect \S \wb_sel_i [0]
+    connect \Y $ternary$rtl/npu_host.v:123$1003_Y
+  end
+
+  attribute \src "rtl/npu_host.v:122.22-122.54"
+  cell $mux $ternary$rtl/npu_host.v:122$1004
+    parameter \WIDTH 8
+    connect \A \r_mult [15:8]
+    connect \B \wb_dat_i [15:8]
+    connect \S \wb_sel_i [1]
+    connect \Y $ternary$rtl/npu_host.v:122$1004_Y
+  end
+
+  attribute \src "rtl/npu_host.v:121.22-121.55"
+  cell $mux $ternary$rtl/npu_host.v:121$1005
+    parameter \WIDTH 8
+    connect \A 8'00000000
+    connect \B \wb_dat_i [23:16]
+    connect \S \wb_sel_i [2]
+    connect \Y $ternary$rtl/npu_host.v:121$1005_Y
+  end
+
+  attribute \src "rtl/npu_host.v:120.22-120.55"
+  cell $mux $ternary$rtl/npu_host.v:120$1006
+    parameter \WIDTH 8
+    connect \A 8'00000000
+    connect \B \wb_dat_i [31:24]
+    connect \S \wb_sel_i [3]
+    connect \Y $ternary$rtl/npu_host.v:120$1006_Y
+  end
+
+  attribute \src "rtl/npu_host.v:316.23-316.51"
+  cell $mux $ternary$rtl/npu_host.v:316$1007
+    parameter \WIDTH 32
+    connect \A \rsp_dat
+    connect \B \h_rdata
+    connect \S \rsp_bank
+    connect \Y $ternary$rtl/npu_host.v:316$1007_Y
+  end
+
+  attribute \src "rtl/npu_host.v:301.79-301.79|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$3070
+    parameter \WIDTH 4
+    connect \A \merge$func$rtl/npu_host.v:302$760.sel
+    connect \B \wb_sel_i
+    connect \S $procmux$3071_CMP
+    connect \Y $procmux$3070_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3073
+    parameter \WIDTH 4
+    connect \A $procmux$3070_Y
+    connect \B 4'x
+    connect \S $procmux$3074_CMP
+    connect \Y $procmux$3073_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3075
+    parameter \WIDTH 4
+    connect \A 4'x
+    connect \B $procmux$3073_Y
+    connect \S $procmux$3076_CMP
+    connect \Y $procmux$3075_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3078
+    parameter \WIDTH 4
+    connect \A $procmux$3075_Y
+    connect \B 4'x
+    connect \S $procmux$3079_CMP
+    connect \Y $procmux$3078_Y
+  end
+
+  attribute \src "rtl/npu_host.v:301.79-301.79|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$3083
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:302$760.new_
+    connect \B \wb_dat_i
+    connect \S $procmux$3084_CMP
+    connect \Y $procmux$3083_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3086
+    parameter \WIDTH 32
+    connect \A $procmux$3083_Y
+    connect \B 32'x
+    connect \S $procmux$3087_CMP
+    connect \Y $procmux$3086_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3088
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3086_Y
+    connect \S $procmux$3089_CMP
+    connect \Y $procmux$3088_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3091
+    parameter \WIDTH 32
+    connect \A $procmux$3088_Y
+    connect \B 32'x
+    connect \S $procmux$3092_CMP
+    connect \Y $procmux$3091_Y
+  end
+
+  attribute \src "rtl/npu_host.v:301.79-301.79|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$3096
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:302$760.old
+    connect \B { 16'0000000000000000 \r_mult }
+    connect \S $procmux$3097_CMP
+    connect \Y $procmux$3096_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3099
+    parameter \WIDTH 32
+    connect \A $procmux$3096_Y
+    connect \B 32'x
+    connect \S $procmux$3100_CMP
+    connect \Y $procmux$3099_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3101
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3099_Y
+    connect \S $procmux$3102_CMP
+    connect \Y $procmux$3101_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3104
+    parameter \WIDTH 32
+    connect \A $procmux$3101_Y
+    connect \B 32'x
+    connect \S $procmux$3105_CMP
+    connect \Y $procmux$3104_Y
+  end
+
+  attribute \src "rtl/npu_host.v:301.79-301.79|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$3109
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:302$760.$result
+    connect \B { $ternary$rtl/npu_host.v:120$1006_Y $ternary$rtl/npu_host.v:121$1005_Y $ternary$rtl/npu_host.v:122$1004_Y $ternary$rtl/npu_host.v:123$1003_Y }
+    connect \S $procmux$3110_CMP
+    connect \Y $procmux$3109_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3112
+    parameter \WIDTH 32
+    connect \A $procmux$3109_Y
+    connect \B 32'x
+    connect \S $procmux$3113_CMP
+    connect \Y $procmux$3112_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3114
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3112_Y
+    connect \S $procmux$3115_CMP
+    connect \Y $procmux$3114_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3117
+    parameter \WIDTH 32
+    connect \A $procmux$3114_Y
+    connect \B 32'x
+    connect \S $procmux$3118_CMP
+    connect \Y $procmux$3117_Y
+  end
+
+  attribute \src "rtl/npu_host.v:300.79-300.79|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$3123
+    parameter \WIDTH 4
+    connect \A \merge$func$rtl/npu_host.v:301$759.sel
+    connect \B \wb_sel_i
+    connect \S $procmux$3124_CMP
+    connect \Y $procmux$3123_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3126
+    parameter \WIDTH 4
+    connect \A $procmux$3123_Y
+    connect \B 4'x
+    connect \S $procmux$3127_CMP
+    connect \Y $procmux$3126_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3128
+    parameter \WIDTH 4
+    connect \A 4'x
+    connect \B $procmux$3126_Y
+    connect \S $procmux$3129_CMP
+    connect \Y $procmux$3128_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3131
+    parameter \WIDTH 4
+    connect \A $procmux$3128_Y
+    connect \B 4'x
+    connect \S $procmux$3132_CMP
+    connect \Y $procmux$3131_Y
+  end
+
+  attribute \src "rtl/npu_host.v:300.79-300.79|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$3137
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:301$759.new_
+    connect \B \wb_dat_i
+    connect \S $procmux$3138_CMP
+    connect \Y $procmux$3137_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3140
+    parameter \WIDTH 32
+    connect \A $procmux$3137_Y
+    connect \B 32'x
+    connect \S $procmux$3141_CMP
+    connect \Y $procmux$3140_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3142
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3140_Y
+    connect \S $procmux$3143_CMP
+    connect \Y $procmux$3142_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3145
+    parameter \WIDTH 32
+    connect \A $procmux$3142_Y
+    connect \B 32'x
+    connect \S $procmux$3146_CMP
+    connect \Y $procmux$3145_Y
+  end
+
+  attribute \src "rtl/npu_host.v:300.79-300.79|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$3151
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:301$759.old
+    connect \B \r_out_off
+    connect \S $procmux$3152_CMP
+    connect \Y $procmux$3151_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3154
+    parameter \WIDTH 32
+    connect \A $procmux$3151_Y
+    connect \B 32'x
+    connect \S $procmux$3155_CMP
+    connect \Y $procmux$3154_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3156
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3154_Y
+    connect \S $procmux$3157_CMP
+    connect \Y $procmux$3156_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3159
+    parameter \WIDTH 32
+    connect \A $procmux$3156_Y
+    connect \B 32'x
+    connect \S $procmux$3160_CMP
+    connect \Y $procmux$3159_Y
+  end
+
+  attribute \src "rtl/npu_host.v:300.79-300.79|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$3165
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:301$759.$result
+    connect \B { $ternary$rtl/npu_host.v:120$1002_Y $ternary$rtl/npu_host.v:121$1001_Y $ternary$rtl/npu_host.v:122$1000_Y $ternary$rtl/npu_host.v:123$999_Y }
+    connect \S $procmux$3166_CMP
+    connect \Y $procmux$3165_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3168
+    parameter \WIDTH 32
+    connect \A $procmux$3165_Y
+    connect \B 32'x
+    connect \S $procmux$3169_CMP
+    connect \Y $procmux$3168_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3170
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3168_Y
+    connect \S $procmux$3171_CMP
+    connect \Y $procmux$3170_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3173
+    parameter \WIDTH 32
+    connect \A $procmux$3170_Y
+    connect \B 32'x
+    connect \S $procmux$3174_CMP
+    connect \Y $procmux$3173_Y
+  end
+
+  attribute \src "rtl/npu_host.v:299.79-299.79|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$3180
+    parameter \WIDTH 4
+    connect \A \merge$func$rtl/npu_host.v:300$758.sel
+    connect \B \wb_sel_i
+    connect \S $procmux$3181_CMP
+    connect \Y $procmux$3180_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3183
+    parameter \WIDTH 4
+    connect \A $procmux$3180_Y
+    connect \B 4'x
+    connect \S $procmux$3184_CMP
+    connect \Y $procmux$3183_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3185
+    parameter \WIDTH 4
+    connect \A 4'x
+    connect \B $procmux$3183_Y
+    connect \S $procmux$3186_CMP
+    connect \Y $procmux$3185_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3188
+    parameter \WIDTH 4
+    connect \A $procmux$3185_Y
+    connect \B 4'x
+    connect \S $procmux$3189_CMP
+    connect \Y $procmux$3188_Y
+  end
+
+  attribute \src "rtl/npu_host.v:299.79-299.79|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$3195
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:300$758.new_
+    connect \B \wb_dat_i
+    connect \S $procmux$3196_CMP
+    connect \Y $procmux$3195_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3198
+    parameter \WIDTH 32
+    connect \A $procmux$3195_Y
+    connect \B 32'x
+    connect \S $procmux$3199_CMP
+    connect \Y $procmux$3198_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3200
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3198_Y
+    connect \S $procmux$3201_CMP
+    connect \Y $procmux$3200_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3203
+    parameter \WIDTH 32
+    connect \A $procmux$3200_Y
+    connect \B 32'x
+    connect \S $procmux$3204_CMP
+    connect \Y $procmux$3203_Y
+  end
+
+  attribute \src "rtl/npu_host.v:299.79-299.79|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$3210
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:300$758.old
+    connect \B \r_b_off
+    connect \S $procmux$3211_CMP
+    connect \Y $procmux$3210_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3213
+    parameter \WIDTH 32
+    connect \A $procmux$3210_Y
+    connect \B 32'x
+    connect \S $procmux$3214_CMP
+    connect \Y $procmux$3213_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3215
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3213_Y
+    connect \S $procmux$3216_CMP
+    connect \Y $procmux$3215_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3218
+    parameter \WIDTH 32
+    connect \A $procmux$3215_Y
+    connect \B 32'x
+    connect \S $procmux$3219_CMP
+    connect \Y $procmux$3218_Y
+  end
+
+  attribute \src "rtl/npu_host.v:299.79-299.79|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$3225
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:300$758.$result
+    connect \B { $ternary$rtl/npu_host.v:120$998_Y $ternary$rtl/npu_host.v:121$997_Y $ternary$rtl/npu_host.v:122$996_Y $ternary$rtl/npu_host.v:123$995_Y }
+    connect \S $procmux$3226_CMP
+    connect \Y $procmux$3225_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3228
+    parameter \WIDTH 32
+    connect \A $procmux$3225_Y
+    connect \B 32'x
+    connect \S $procmux$3229_CMP
+    connect \Y $procmux$3228_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3230
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3228_Y
+    connect \S $procmux$3231_CMP
+    connect \Y $procmux$3230_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3233
+    parameter \WIDTH 32
+    connect \A $procmux$3230_Y
+    connect \B 32'x
+    connect \S $procmux$3234_CMP
+    connect \Y $procmux$3233_Y
+  end
+
+  attribute \src "rtl/npu_host.v:298.24-298.24|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$3241
+    parameter \WIDTH 4
+    connect \A \merge$func$rtl/npu_host.v:299$757.sel
+    connect \B \wb_sel_i
+    connect \S $procmux$3242_CMP
+    connect \Y $procmux$3241_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3244
+    parameter \WIDTH 4
+    connect \A $procmux$3241_Y
+    connect \B 4'x
+    connect \S $procmux$3245_CMP
+    connect \Y $procmux$3244_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3246
+    parameter \WIDTH 4
+    connect \A 4'x
+    connect \B $procmux$3244_Y
+    connect \S $procmux$3247_CMP
+    connect \Y $procmux$3246_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3249
+    parameter \WIDTH 4
+    connect \A $procmux$3246_Y
+    connect \B 4'x
+    connect \S $procmux$3250_CMP
+    connect \Y $procmux$3249_Y
+  end
+
+  attribute \src "rtl/npu_host.v:298.24-298.24|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$3257
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:299$757.new_
+    connect \B \wb_dat_i
+    connect \S $procmux$3258_CMP
+    connect \Y $procmux$3257_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3260
+    parameter \WIDTH 32
+    connect \A $procmux$3257_Y
+    connect \B 32'x
+    connect \S $procmux$3261_CMP
+    connect \Y $procmux$3260_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3262
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3260_Y
+    connect \S $procmux$3263_CMP
+    connect \Y $procmux$3262_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3265
+    parameter \WIDTH 32
+    connect \A $procmux$3262_Y
+    connect \B 32'x
+    connect \S $procmux$3266_CMP
+    connect \Y $procmux$3265_Y
+  end
+
+  attribute \src "rtl/npu_host.v:298.24-298.24|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$3273
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:299$757.old
+    connect \B \r_a_off
+    connect \S $procmux$3274_CMP
+    connect \Y $procmux$3273_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3276
+    parameter \WIDTH 32
+    connect \A $procmux$3273_Y
+    connect \B 32'x
+    connect \S $procmux$3277_CMP
+    connect \Y $procmux$3276_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3278
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3276_Y
+    connect \S $procmux$3279_CMP
+    connect \Y $procmux$3278_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3281
+    parameter \WIDTH 32
+    connect \A $procmux$3278_Y
+    connect \B 32'x
+    connect \S $procmux$3282_CMP
+    connect \Y $procmux$3281_Y
+  end
+
+  attribute \src "rtl/npu_host.v:298.24-298.24|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$3289
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:299$757.$result
+    connect \B { $ternary$rtl/npu_host.v:120$994_Y $ternary$rtl/npu_host.v:121$993_Y $ternary$rtl/npu_host.v:122$992_Y $ternary$rtl/npu_host.v:123$991_Y }
+    connect \S $procmux$3290_CMP
+    connect \Y $procmux$3289_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3292
+    parameter \WIDTH 32
+    connect \A $procmux$3289_Y
+    connect \B 32'x
+    connect \S $procmux$3293_CMP
+    connect \Y $procmux$3292_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3294
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3292_Y
+    connect \S $procmux$3295_CMP
+    connect \Y $procmux$3294_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3297
+    parameter \WIDTH 32
+    connect \A $procmux$3294_Y
+    connect \B 32'x
+    connect \S $procmux$3298_CMP
+    connect \Y $procmux$3297_Y
+  end
+
+  attribute \src "rtl/npu_host.v:292.24-292.24|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$3307
+    parameter \WIDTH 4
+    connect \A \merge$func$rtl/npu_host.v:293$756.sel
+    connect \B \wb_sel_i
+    connect \S $procmux$3308_CMP
+    connect \Y $procmux$3307_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3310
+    parameter \WIDTH 4
+    connect \A $procmux$3307_Y
+    connect \B 4'x
+    connect \S $procmux$3311_CMP
+    connect \Y $procmux$3310_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3312
+    parameter \WIDTH 4
+    connect \A 4'x
+    connect \B $procmux$3310_Y
+    connect \S $procmux$3313_CMP
+    connect \Y $procmux$3312_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3315
+    parameter \WIDTH 4
+    connect \A $procmux$3312_Y
+    connect \B 4'x
+    connect \S $procmux$3316_CMP
+    connect \Y $procmux$3315_Y
+  end
+
+  attribute \src "rtl/npu_host.v:292.24-292.24|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$3325
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:293$756.new_
+    connect \B \wb_dat_i
+    connect \S $procmux$3326_CMP
+    connect \Y $procmux$3325_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3328
+    parameter \WIDTH 32
+    connect \A $procmux$3325_Y
+    connect \B 32'x
+    connect \S $procmux$3329_CMP
+    connect \Y $procmux$3328_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3330
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3328_Y
+    connect \S $procmux$3331_CMP
+    connect \Y $procmux$3330_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3333
+    parameter \WIDTH 32
+    connect \A $procmux$3330_Y
+    connect \B 32'x
+    connect \S $procmux$3334_CMP
+    connect \Y $procmux$3333_Y
+  end
+
+  attribute \src "rtl/npu_host.v:292.24-292.24|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$3343
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:293$756.old
+    connect \B { 23'00000000000000000000000 \r_k }
+    connect \S $procmux$3344_CMP
+    connect \Y $procmux$3343_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3346
+    parameter \WIDTH 32
+    connect \A $procmux$3343_Y
+    connect \B 32'x
+    connect \S $procmux$3347_CMP
+    connect \Y $procmux$3346_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3348
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3346_Y
+    connect \S $procmux$3349_CMP
+    connect \Y $procmux$3348_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3351
+    parameter \WIDTH 32
+    connect \A $procmux$3348_Y
+    connect \B 32'x
+    connect \S $procmux$3352_CMP
+    connect \Y $procmux$3351_Y
+  end
+
+  attribute \src "rtl/npu_host.v:292.24-292.24|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$3361
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:293$756.$result
+    connect \B { $ternary$rtl/npu_host.v:120$990_Y $ternary$rtl/npu_host.v:121$989_Y $ternary$rtl/npu_host.v:122$988_Y $ternary$rtl/npu_host.v:123$987_Y }
+    connect \S $procmux$3362_CMP
+    connect \Y $procmux$3361_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3364
+    parameter \WIDTH 32
+    connect \A $procmux$3361_Y
+    connect \B 32'x
+    connect \S $procmux$3365_CMP
+    connect \Y $procmux$3364_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3366
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3364_Y
+    connect \S $procmux$3367_CMP
+    connect \Y $procmux$3366_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3369
+    parameter \WIDTH 32
+    connect \A $procmux$3366_Y
+    connect \B 32'x
+    connect \S $procmux$3370_CMP
+    connect \Y $procmux$3369_Y
+  end
+
+  attribute \src "rtl/npu_host.v:272.25-272.52|rtl/npu_host.v:272.21-274.92"
+  attribute \full_case 1
+  cell $mux $procmux$3374
+    parameter \WIDTH 32
+    connect \A 0
+    connect \B 32'11111111111111111111111111111111
+    connect \S $procmux$3375_CMP
+    connect \Y $procmux$3374_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3376
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3374_Y
+    connect \S $procmux$3377_CMP
+    connect \Y $procmux$3376_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3378
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3376_Y
+    connect \S $procmux$3379_CMP
+    connect \Y $procmux$3378_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3381
+    parameter \WIDTH 32
+    connect \A $procmux$3378_Y
+    connect \B 32'x
+    connect \S $procmux$3382_CMP
+    connect \Y $procmux$3381_Y
+  end
+
+  attribute \src "rtl/npu_host.v:272.25-272.52|rtl/npu_host.v:272.21-274.92"
+  attribute \full_case 1
+  cell $mux $procmux$3386
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B { $ternary$rtl/npu_host.v:120$964_Y $ternary$rtl/npu_host.v:121$963_Y $ternary$rtl/npu_host.v:122$962_Y $ternary$rtl/npu_host.v:123$961_Y }
+    connect \S $procmux$3387_CMP
+    connect \Y $procmux$3386_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3388
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3386_Y
+    connect \S $procmux$3389_CMP
+    connect \Y $procmux$3388_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3390
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3388_Y
+    connect \S $procmux$3391_CMP
+    connect \Y $procmux$3390_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3393
+    parameter \WIDTH 32
+    connect \A $procmux$3390_Y
+    connect \B 32'x
+    connect \S $procmux$3394_CMP
+    connect \Y $procmux$3393_Y
+  end
+
+  attribute \src "rtl/npu_host.v:272.25-272.52|rtl/npu_host.v:272.21-274.92"
+  attribute \full_case 1
+  cell $mux $procmux$3398
+    parameter \WIDTH 3
+    connect \A 3'x
+    connect \B \wb_adr_i [4:2]
+    connect \S $procmux$3399_CMP
+    connect \Y $procmux$3398_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3400
+    parameter \WIDTH 3
+    connect \A 3'x
+    connect \B $procmux$3398_Y
+    connect \S $procmux$3401_CMP
+    connect \Y $procmux$3400_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3402
+    parameter \WIDTH 3
+    connect \A 3'x
+    connect \B $procmux$3400_Y
+    connect \S $procmux$3403_CMP
+    connect \Y $procmux$3402_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3405
+    parameter \WIDTH 3
+    connect \A $procmux$3402_Y
+    connect \B 3'x
+    connect \S $procmux$3406_CMP
+    connect \Y $procmux$3405_Y
+  end
+
+  attribute \src "rtl/npu_host.v:272.25-272.52|rtl/npu_host.v:272.21-274.92"
+  attribute \full_case 1
+  cell $mux $procmux$3410
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:274$755.$result
+    connect \B { $ternary$rtl/npu_host.v:120$964_Y $ternary$rtl/npu_host.v:121$963_Y $ternary$rtl/npu_host.v:122$962_Y $ternary$rtl/npu_host.v:123$961_Y }
+    connect \S $procmux$3411_CMP
+    connect \Y $procmux$3410_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3412
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3410_Y
+    connect \S $procmux$3413_CMP
+    connect \Y $procmux$3412_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3414
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3412_Y
+    connect \S $procmux$3415_CMP
+    connect \Y $procmux$3414_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3417
+    parameter \WIDTH 32
+    connect \A $procmux$3414_Y
+    connect \B 32'x
+    connect \S $procmux$3418_CMP
+    connect \Y $procmux$3417_Y
+  end
+
+  attribute \src "rtl/npu_host.v:272.25-272.52|rtl/npu_host.v:272.21-274.92"
+  attribute \full_case 1
+  cell $mux $procmux$3422
+    parameter \WIDTH 4
+    connect \A \merge$func$rtl/npu_host.v:274$755.sel
+    connect \B \wb_sel_i
+    connect \S $procmux$3423_CMP
+    connect \Y $procmux$3422_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3424
+    parameter \WIDTH 4
+    connect \A 4'x
+    connect \B $procmux$3422_Y
+    connect \S $procmux$3425_CMP
+    connect \Y $procmux$3424_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3426
+    parameter \WIDTH 4
+    connect \A 4'x
+    connect \B $procmux$3424_Y
+    connect \S $procmux$3427_CMP
+    connect \Y $procmux$3426_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3429
+    parameter \WIDTH 4
+    connect \A $procmux$3426_Y
+    connect \B 4'x
+    connect \S $procmux$3430_CMP
+    connect \Y $procmux$3429_Y
+  end
+
+  attribute \src "rtl/npu_host.v:272.25-272.52|rtl/npu_host.v:272.21-274.92"
+  attribute \full_case 1
+  cell $mux $procmux$3434
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:274$755.new_
+    connect \B \wb_dat_i
+    connect \S $procmux$3435_CMP
+    connect \Y $procmux$3434_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3436
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3434_Y
+    connect \S $procmux$3437_CMP
+    connect \Y $procmux$3436_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3438
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3436_Y
+    connect \S $procmux$3439_CMP
+    connect \Y $procmux$3438_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3441
+    parameter \WIDTH 32
+    connect \A $procmux$3438_Y
+    connect \B 32'x
+    connect \S $procmux$3442_CMP
+    connect \Y $procmux$3441_Y
+  end
+
+  attribute \src "rtl/npu_host.v:272.25-272.52|rtl/npu_host.v:272.21-274.92"
+  attribute \full_case 1
+  cell $mux $procmux$3446
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:274$755.old
+    connect \B $memrd$\bias$rtl/npu_host.v:274$960_DATA
+    connect \S $procmux$3447_CMP
+    connect \Y $procmux$3446_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3448
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3446_Y
+    connect \S $procmux$3449_CMP
+    connect \Y $procmux$3448_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3450
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3448_Y
+    connect \S $procmux$3451_CMP
+    connect \Y $procmux$3450_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3453
+    parameter \WIDTH 32
+    connect \A $procmux$3450_Y
+    connect \B 32'x
+    connect \S $procmux$3454_CMP
+    connect \Y $procmux$3453_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3457
+    parameter \WIDTH 32
+    connect \A 0
+    connect \B $4$memwr$\bias$rtl/npu_host.v:273$769_EN[31:0]$959
+    connect \S $procmux$3458_CMP
+    connect \Y $procmux$3457_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3459
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3457_Y
+    connect \S $procmux$3460_CMP
+    connect \Y $procmux$3459_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3462
+    parameter \WIDTH 32
+    connect \A $procmux$3459_Y
+    connect \B 32'x
+    connect \S $procmux$3463_CMP
+    connect \Y $procmux$3462_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3466
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $4$memwr$\bias$rtl/npu_host.v:273$769_DATA[31:0]$958
+    connect \S $procmux$3467_CMP
+    connect \Y $procmux$3466_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3468
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3466_Y
+    connect \S $procmux$3469_CMP
+    connect \Y $procmux$3468_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3471
+    parameter \WIDTH 32
+    connect \A $procmux$3468_Y
+    connect \B 32'x
+    connect \S $procmux$3472_CMP
+    connect \Y $procmux$3471_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3475
+    parameter \WIDTH 3
+    connect \A 3'x
+    connect \B $4$memwr$\bias$rtl/npu_host.v:273$769_ADDR[2:0]$957
+    connect \S $procmux$3476_CMP
+    connect \Y $procmux$3475_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3477
+    parameter \WIDTH 3
+    connect \A 3'x
+    connect \B $procmux$3475_Y
+    connect \S $procmux$3478_CMP
+    connect \Y $procmux$3477_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3480
+    parameter \WIDTH 3
+    connect \A $procmux$3477_Y
+    connect \B 3'x
+    connect \S $procmux$3481_CMP
+    connect \Y $procmux$3480_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3484
+    parameter \WIDTH 4
+    connect \A \merge$func$rtl/npu_host.v:274$755.sel
+    connect \B $4\merge$func$rtl/npu_host.v:274$755.sel[3:0]$956
+    connect \S $procmux$3485_CMP
+    connect \Y $procmux$3484_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3486
+    parameter \WIDTH 4
+    connect \A 4'x
+    connect \B $procmux$3484_Y
+    connect \S $procmux$3487_CMP
+    connect \Y $procmux$3486_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3489
+    parameter \WIDTH 4
+    connect \A $procmux$3486_Y
+    connect \B 4'x
+    connect \S $procmux$3490_CMP
+    connect \Y $procmux$3489_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3493
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:274$755.new_
+    connect \B $4\merge$func$rtl/npu_host.v:274$755.new_[31:0]$955
+    connect \S $procmux$3494_CMP
+    connect \Y $procmux$3493_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3495
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3493_Y
+    connect \S $procmux$3496_CMP
+    connect \Y $procmux$3495_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3498
+    parameter \WIDTH 32
+    connect \A $procmux$3495_Y
+    connect \B 32'x
+    connect \S $procmux$3499_CMP
+    connect \Y $procmux$3498_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3502
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:274$755.old
+    connect \B $4\merge$func$rtl/npu_host.v:274$755.old[31:0]$954
+    connect \S $procmux$3503_CMP
+    connect \Y $procmux$3502_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3504
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3502_Y
+    connect \S $procmux$3505_CMP
+    connect \Y $procmux$3504_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3507
+    parameter \WIDTH 32
+    connect \A $procmux$3504_Y
+    connect \B 32'x
+    connect \S $procmux$3508_CMP
+    connect \Y $procmux$3507_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3511
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:274$755.$result
+    connect \B $4\merge$func$rtl/npu_host.v:274$755.$result[31:0]$953
+    connect \S $procmux$3512_CMP
+    connect \Y $procmux$3511_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3513
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3511_Y
+    connect \S $procmux$3514_CMP
+    connect \Y $procmux$3513_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3516
+    parameter \WIDTH 32
+    connect \A $procmux$3513_Y
+    connect \B 32'x
+    connect \S $procmux$3517_CMP
+    connect \Y $procmux$3516_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3520
+    parameter \WIDTH 4
+    connect \A $4\merge$func$rtl/npu_host.v:302$760.sel[3:0]$984
+    connect \B \merge$func$rtl/npu_host.v:302$760.sel
+    connect \S $procmux$3521_CMP
+    connect \Y $procmux$3520_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3522
+    parameter \WIDTH 4
+    connect \A 4'x
+    connect \B $procmux$3520_Y
+    connect \S $procmux$3523_CMP
+    connect \Y $procmux$3522_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3525
+    parameter \WIDTH 4
+    connect \A $procmux$3522_Y
+    connect \B 4'x
+    connect \S $procmux$3526_CMP
+    connect \Y $procmux$3525_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3529
+    parameter \WIDTH 32
+    connect \A $4\merge$func$rtl/npu_host.v:302$760.new_[31:0]$983
+    connect \B \merge$func$rtl/npu_host.v:302$760.new_
+    connect \S $procmux$3530_CMP
+    connect \Y $procmux$3529_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3531
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3529_Y
+    connect \S $procmux$3532_CMP
+    connect \Y $procmux$3531_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3534
+    parameter \WIDTH 32
+    connect \A $procmux$3531_Y
+    connect \B 32'x
+    connect \S $procmux$3535_CMP
+    connect \Y $procmux$3534_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3538
+    parameter \WIDTH 32
+    connect \A $4\merge$func$rtl/npu_host.v:302$760.old[31:0]$982
+    connect \B \merge$func$rtl/npu_host.v:302$760.old
+    connect \S $procmux$3539_CMP
+    connect \Y $procmux$3538_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3540
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3538_Y
+    connect \S $procmux$3541_CMP
+    connect \Y $procmux$3540_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3543
+    parameter \WIDTH 32
+    connect \A $procmux$3540_Y
+    connect \B 32'x
+    connect \S $procmux$3544_CMP
+    connect \Y $procmux$3543_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3547
+    parameter \WIDTH 32
+    connect \A $4\merge$func$rtl/npu_host.v:302$760.$result[31:0]$981
+    connect \B \merge$func$rtl/npu_host.v:302$760.$result
+    connect \S $procmux$3548_CMP
+    connect \Y $procmux$3547_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3549
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3547_Y
+    connect \S $procmux$3550_CMP
+    connect \Y $procmux$3549_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3552
+    parameter \WIDTH 32
+    connect \A $procmux$3549_Y
+    connect \B 32'x
+    connect \S $procmux$3553_CMP
+    connect \Y $procmux$3552_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3556
+    parameter \WIDTH 4
+    connect \A $4\merge$func$rtl/npu_host.v:301$759.sel[3:0]$980
+    connect \B \merge$func$rtl/npu_host.v:301$759.sel
+    connect \S $procmux$3557_CMP
+    connect \Y $procmux$3556_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3558
+    parameter \WIDTH 4
+    connect \A 4'x
+    connect \B $procmux$3556_Y
+    connect \S $procmux$3559_CMP
+    connect \Y $procmux$3558_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3561
+    parameter \WIDTH 4
+    connect \A $procmux$3558_Y
+    connect \B 4'x
+    connect \S $procmux$3562_CMP
+    connect \Y $procmux$3561_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3565
+    parameter \WIDTH 32
+    connect \A $4\merge$func$rtl/npu_host.v:301$759.new_[31:0]$979
+    connect \B \merge$func$rtl/npu_host.v:301$759.new_
+    connect \S $procmux$3566_CMP
+    connect \Y $procmux$3565_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3567
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3565_Y
+    connect \S $procmux$3568_CMP
+    connect \Y $procmux$3567_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3570
+    parameter \WIDTH 32
+    connect \A $procmux$3567_Y
+    connect \B 32'x
+    connect \S $procmux$3571_CMP
+    connect \Y $procmux$3570_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3574
+    parameter \WIDTH 32
+    connect \A $4\merge$func$rtl/npu_host.v:301$759.old[31:0]$978
+    connect \B \merge$func$rtl/npu_host.v:301$759.old
+    connect \S $procmux$3575_CMP
+    connect \Y $procmux$3574_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3576
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3574_Y
+    connect \S $procmux$3577_CMP
+    connect \Y $procmux$3576_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3579
+    parameter \WIDTH 32
+    connect \A $procmux$3576_Y
+    connect \B 32'x
+    connect \S $procmux$3580_CMP
+    connect \Y $procmux$3579_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3583
+    parameter \WIDTH 32
+    connect \A $4\merge$func$rtl/npu_host.v:301$759.$result[31:0]$977
+    connect \B \merge$func$rtl/npu_host.v:301$759.$result
+    connect \S $procmux$3584_CMP
+    connect \Y $procmux$3583_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3585
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3583_Y
+    connect \S $procmux$3586_CMP
+    connect \Y $procmux$3585_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3588
+    parameter \WIDTH 32
+    connect \A $procmux$3585_Y
+    connect \B 32'x
+    connect \S $procmux$3589_CMP
+    connect \Y $procmux$3588_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3592
+    parameter \WIDTH 4
+    connect \A $4\merge$func$rtl/npu_host.v:300$758.sel[3:0]$976
+    connect \B \merge$func$rtl/npu_host.v:300$758.sel
+    connect \S $procmux$3593_CMP
+    connect \Y $procmux$3592_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3594
+    parameter \WIDTH 4
+    connect \A 4'x
+    connect \B $procmux$3592_Y
+    connect \S $procmux$3595_CMP
+    connect \Y $procmux$3594_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3597
+    parameter \WIDTH 4
+    connect \A $procmux$3594_Y
+    connect \B 4'x
+    connect \S $procmux$3598_CMP
+    connect \Y $procmux$3597_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3601
+    parameter \WIDTH 32
+    connect \A $4\merge$func$rtl/npu_host.v:300$758.new_[31:0]$975
+    connect \B \merge$func$rtl/npu_host.v:300$758.new_
+    connect \S $procmux$3602_CMP
+    connect \Y $procmux$3601_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3603
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3601_Y
+    connect \S $procmux$3604_CMP
+    connect \Y $procmux$3603_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3606
+    parameter \WIDTH 32
+    connect \A $procmux$3603_Y
+    connect \B 32'x
+    connect \S $procmux$3607_CMP
+    connect \Y $procmux$3606_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3610
+    parameter \WIDTH 32
+    connect \A $4\merge$func$rtl/npu_host.v:300$758.old[31:0]$974
+    connect \B \merge$func$rtl/npu_host.v:300$758.old
+    connect \S $procmux$3611_CMP
+    connect \Y $procmux$3610_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3612
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3610_Y
+    connect \S $procmux$3613_CMP
+    connect \Y $procmux$3612_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3615
+    parameter \WIDTH 32
+    connect \A $procmux$3612_Y
+    connect \B 32'x
+    connect \S $procmux$3616_CMP
+    connect \Y $procmux$3615_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3619
+    parameter \WIDTH 32
+    connect \A $4\merge$func$rtl/npu_host.v:300$758.$result[31:0]$973
+    connect \B \merge$func$rtl/npu_host.v:300$758.$result
+    connect \S $procmux$3620_CMP
+    connect \Y $procmux$3619_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3621
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3619_Y
+    connect \S $procmux$3622_CMP
+    connect \Y $procmux$3621_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3624
+    parameter \WIDTH 32
+    connect \A $procmux$3621_Y
+    connect \B 32'x
+    connect \S $procmux$3625_CMP
+    connect \Y $procmux$3624_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3628
+    parameter \WIDTH 4
+    connect \A $4\merge$func$rtl/npu_host.v:299$757.sel[3:0]$972
+    connect \B \merge$func$rtl/npu_host.v:299$757.sel
+    connect \S $procmux$3629_CMP
+    connect \Y $procmux$3628_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3630
+    parameter \WIDTH 4
+    connect \A 4'x
+    connect \B $procmux$3628_Y
+    connect \S $procmux$3631_CMP
+    connect \Y $procmux$3630_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3633
+    parameter \WIDTH 4
+    connect \A $procmux$3630_Y
+    connect \B 4'x
+    connect \S $procmux$3634_CMP
+    connect \Y $procmux$3633_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3637
+    parameter \WIDTH 32
+    connect \A $4\merge$func$rtl/npu_host.v:299$757.new_[31:0]$971
+    connect \B \merge$func$rtl/npu_host.v:299$757.new_
+    connect \S $procmux$3638_CMP
+    connect \Y $procmux$3637_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3639
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3637_Y
+    connect \S $procmux$3640_CMP
+    connect \Y $procmux$3639_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3642
+    parameter \WIDTH 32
+    connect \A $procmux$3639_Y
+    connect \B 32'x
+    connect \S $procmux$3643_CMP
+    connect \Y $procmux$3642_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3646
+    parameter \WIDTH 32
+    connect \A $4\merge$func$rtl/npu_host.v:299$757.old[31:0]$970
+    connect \B \merge$func$rtl/npu_host.v:299$757.old
+    connect \S $procmux$3647_CMP
+    connect \Y $procmux$3646_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3648
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3646_Y
+    connect \S $procmux$3649_CMP
+    connect \Y $procmux$3648_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3651
+    parameter \WIDTH 32
+    connect \A $procmux$3648_Y
+    connect \B 32'x
+    connect \S $procmux$3652_CMP
+    connect \Y $procmux$3651_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3655
+    parameter \WIDTH 32
+    connect \A $4\merge$func$rtl/npu_host.v:299$757.$result[31:0]$969
+    connect \B \merge$func$rtl/npu_host.v:299$757.$result
+    connect \S $procmux$3656_CMP
+    connect \Y $procmux$3655_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3657
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3655_Y
+    connect \S $procmux$3658_CMP
+    connect \Y $procmux$3657_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3660
+    parameter \WIDTH 32
+    connect \A $procmux$3657_Y
+    connect \B 32'x
+    connect \S $procmux$3661_CMP
+    connect \Y $procmux$3660_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3664
+    parameter \WIDTH 4
+    connect \A $4\merge$func$rtl/npu_host.v:293$756.sel[3:0]$968
+    connect \B \merge$func$rtl/npu_host.v:293$756.sel
+    connect \S $procmux$3665_CMP
+    connect \Y $procmux$3664_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3666
+    parameter \WIDTH 4
+    connect \A 4'x
+    connect \B $procmux$3664_Y
+    connect \S $procmux$3667_CMP
+    connect \Y $procmux$3666_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3669
+    parameter \WIDTH 4
+    connect \A $procmux$3666_Y
+    connect \B 4'x
+    connect \S $procmux$3670_CMP
+    connect \Y $procmux$3669_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3673
+    parameter \WIDTH 32
+    connect \A $4\merge$func$rtl/npu_host.v:293$756.new_[31:0]$967
+    connect \B \merge$func$rtl/npu_host.v:293$756.new_
+    connect \S $procmux$3674_CMP
+    connect \Y $procmux$3673_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3675
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3673_Y
+    connect \S $procmux$3676_CMP
+    connect \Y $procmux$3675_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3678
+    parameter \WIDTH 32
+    connect \A $procmux$3675_Y
+    connect \B 32'x
+    connect \S $procmux$3679_CMP
+    connect \Y $procmux$3678_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3682
+    parameter \WIDTH 32
+    connect \A $4\merge$func$rtl/npu_host.v:293$756.old[31:0]$966
+    connect \B \merge$func$rtl/npu_host.v:293$756.old
+    connect \S $procmux$3683_CMP
+    connect \Y $procmux$3682_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3684
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3682_Y
+    connect \S $procmux$3685_CMP
+    connect \Y $procmux$3684_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3687
+    parameter \WIDTH 32
+    connect \A $procmux$3684_Y
+    connect \B 32'x
+    connect \S $procmux$3688_CMP
+    connect \Y $procmux$3687_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$3691
+    parameter \WIDTH 32
+    connect \A $4\merge$func$rtl/npu_host.v:293$756.$result[31:0]$965
+    connect \B \merge$func$rtl/npu_host.v:293$756.$result
+    connect \S $procmux$3692_CMP
+    connect \Y $procmux$3691_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3693
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$3691_Y
+    connect \S $procmux$3694_CMP
+    connect \Y $procmux$3693_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3696
+    parameter \WIDTH 32
+    connect \A $procmux$3693_Y
+    connect \B 32'x
+    connect \S $procmux$3697_CMP
+    connect \Y $procmux$3696_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3699
+    parameter \WIDTH 32
+    connect \A 0
+    connect \B $3$memwr$\bias$rtl/npu_host.v:273$769_EN[31:0]$949
+    connect \S $procmux$3700_CMP
+    connect \Y $procmux$3699_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3702
+    parameter \WIDTH 32
+    connect \A $procmux$3699_Y
+    connect \B 32'x
+    connect \S $procmux$3703_CMP
+    connect \Y $procmux$3702_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3705
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $3$memwr$\bias$rtl/npu_host.v:273$769_DATA[31:0]$948
+    connect \S $procmux$3706_CMP
+    connect \Y $procmux$3705_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3708
+    parameter \WIDTH 32
+    connect \A $procmux$3705_Y
+    connect \B 32'x
+    connect \S $procmux$3709_CMP
+    connect \Y $procmux$3708_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3711
+    parameter \WIDTH 3
+    connect \A 3'x
+    connect \B $3$memwr$\bias$rtl/npu_host.v:273$769_ADDR[2:0]$947
+    connect \S $procmux$3712_CMP
+    connect \Y $procmux$3711_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3714
+    parameter \WIDTH 3
+    connect \A $procmux$3711_Y
+    connect \B 3'x
+    connect \S $procmux$3715_CMP
+    connect \Y $procmux$3714_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3717
+    parameter \WIDTH 4
+    connect \A \merge$func$rtl/npu_host.v:302$760.sel
+    connect \B $3\merge$func$rtl/npu_host.v:302$760.sel[3:0]$946
+    connect \S $procmux$3718_CMP
+    connect \Y $procmux$3717_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3720
+    parameter \WIDTH 4
+    connect \A $procmux$3717_Y
+    connect \B 4'x
+    connect \S $procmux$3721_CMP
+    connect \Y $procmux$3720_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3723
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:302$760.new_
+    connect \B $3\merge$func$rtl/npu_host.v:302$760.new_[31:0]$945
+    connect \S $procmux$3724_CMP
+    connect \Y $procmux$3723_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3726
+    parameter \WIDTH 32
+    connect \A $procmux$3723_Y
+    connect \B 32'x
+    connect \S $procmux$3727_CMP
+    connect \Y $procmux$3726_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3729
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:302$760.old
+    connect \B $3\merge$func$rtl/npu_host.v:302$760.old[31:0]$944
+    connect \S $procmux$3730_CMP
+    connect \Y $procmux$3729_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3732
+    parameter \WIDTH 32
+    connect \A $procmux$3729_Y
+    connect \B 32'x
+    connect \S $procmux$3733_CMP
+    connect \Y $procmux$3732_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3735
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:302$760.$result
+    connect \B $3\merge$func$rtl/npu_host.v:302$760.$result[31:0]$943
+    connect \S $procmux$3736_CMP
+    connect \Y $procmux$3735_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3738
+    parameter \WIDTH 32
+    connect \A $procmux$3735_Y
+    connect \B 32'x
+    connect \S $procmux$3739_CMP
+    connect \Y $procmux$3738_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3741
+    parameter \WIDTH 4
+    connect \A \merge$func$rtl/npu_host.v:301$759.sel
+    connect \B $3\merge$func$rtl/npu_host.v:301$759.sel[3:0]$942
+    connect \S $procmux$3742_CMP
+    connect \Y $procmux$3741_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3744
+    parameter \WIDTH 4
+    connect \A $procmux$3741_Y
+    connect \B 4'x
+    connect \S $procmux$3745_CMP
+    connect \Y $procmux$3744_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3747
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:301$759.new_
+    connect \B $3\merge$func$rtl/npu_host.v:301$759.new_[31:0]$941
+    connect \S $procmux$3748_CMP
+    connect \Y $procmux$3747_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3750
+    parameter \WIDTH 32
+    connect \A $procmux$3747_Y
+    connect \B 32'x
+    connect \S $procmux$3751_CMP
+    connect \Y $procmux$3750_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3753
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:301$759.old
+    connect \B $3\merge$func$rtl/npu_host.v:301$759.old[31:0]$940
+    connect \S $procmux$3754_CMP
+    connect \Y $procmux$3753_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3756
+    parameter \WIDTH 32
+    connect \A $procmux$3753_Y
+    connect \B 32'x
+    connect \S $procmux$3757_CMP
+    connect \Y $procmux$3756_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3759
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:301$759.$result
+    connect \B $3\merge$func$rtl/npu_host.v:301$759.$result[31:0]$939
+    connect \S $procmux$3760_CMP
+    connect \Y $procmux$3759_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3762
+    parameter \WIDTH 32
+    connect \A $procmux$3759_Y
+    connect \B 32'x
+    connect \S $procmux$3763_CMP
+    connect \Y $procmux$3762_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3765
+    parameter \WIDTH 4
+    connect \A \merge$func$rtl/npu_host.v:300$758.sel
+    connect \B $3\merge$func$rtl/npu_host.v:300$758.sel[3:0]$938
+    connect \S $procmux$3766_CMP
+    connect \Y $procmux$3765_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3768
+    parameter \WIDTH 4
+    connect \A $procmux$3765_Y
+    connect \B 4'x
+    connect \S $procmux$3769_CMP
+    connect \Y $procmux$3768_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3771
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:300$758.new_
+    connect \B $3\merge$func$rtl/npu_host.v:300$758.new_[31:0]$937
+    connect \S $procmux$3772_CMP
+    connect \Y $procmux$3771_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3774
+    parameter \WIDTH 32
+    connect \A $procmux$3771_Y
+    connect \B 32'x
+    connect \S $procmux$3775_CMP
+    connect \Y $procmux$3774_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3777
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:300$758.old
+    connect \B $3\merge$func$rtl/npu_host.v:300$758.old[31:0]$936
+    connect \S $procmux$3778_CMP
+    connect \Y $procmux$3777_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3780
+    parameter \WIDTH 32
+    connect \A $procmux$3777_Y
+    connect \B 32'x
+    connect \S $procmux$3781_CMP
+    connect \Y $procmux$3780_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3783
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:300$758.$result
+    connect \B $3\merge$func$rtl/npu_host.v:300$758.$result[31:0]$935
+    connect \S $procmux$3784_CMP
+    connect \Y $procmux$3783_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3786
+    parameter \WIDTH 32
+    connect \A $procmux$3783_Y
+    connect \B 32'x
+    connect \S $procmux$3787_CMP
+    connect \Y $procmux$3786_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3789
+    parameter \WIDTH 4
+    connect \A \merge$func$rtl/npu_host.v:299$757.sel
+    connect \B $3\merge$func$rtl/npu_host.v:299$757.sel[3:0]$934
+    connect \S $procmux$3790_CMP
+    connect \Y $procmux$3789_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3792
+    parameter \WIDTH 4
+    connect \A $procmux$3789_Y
+    connect \B 4'x
+    connect \S $procmux$3793_CMP
+    connect \Y $procmux$3792_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3795
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:299$757.new_
+    connect \B $3\merge$func$rtl/npu_host.v:299$757.new_[31:0]$933
+    connect \S $procmux$3796_CMP
+    connect \Y $procmux$3795_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3798
+    parameter \WIDTH 32
+    connect \A $procmux$3795_Y
+    connect \B 32'x
+    connect \S $procmux$3799_CMP
+    connect \Y $procmux$3798_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3801
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:299$757.old
+    connect \B $3\merge$func$rtl/npu_host.v:299$757.old[31:0]$932
+    connect \S $procmux$3802_CMP
+    connect \Y $procmux$3801_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3804
+    parameter \WIDTH 32
+    connect \A $procmux$3801_Y
+    connect \B 32'x
+    connect \S $procmux$3805_CMP
+    connect \Y $procmux$3804_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3807
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:299$757.$result
+    connect \B $3\merge$func$rtl/npu_host.v:299$757.$result[31:0]$931
+    connect \S $procmux$3808_CMP
+    connect \Y $procmux$3807_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3810
+    parameter \WIDTH 32
+    connect \A $procmux$3807_Y
+    connect \B 32'x
+    connect \S $procmux$3811_CMP
+    connect \Y $procmux$3810_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3813
+    parameter \WIDTH 4
+    connect \A \merge$func$rtl/npu_host.v:293$756.sel
+    connect \B $3\merge$func$rtl/npu_host.v:293$756.sel[3:0]$930
+    connect \S $procmux$3814_CMP
+    connect \Y $procmux$3813_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3816
+    parameter \WIDTH 4
+    connect \A $procmux$3813_Y
+    connect \B 4'x
+    connect \S $procmux$3817_CMP
+    connect \Y $procmux$3816_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3819
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:293$756.new_
+    connect \B $3\merge$func$rtl/npu_host.v:293$756.new_[31:0]$929
+    connect \S $procmux$3820_CMP
+    connect \Y $procmux$3819_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3822
+    parameter \WIDTH 32
+    connect \A $procmux$3819_Y
+    connect \B 32'x
+    connect \S $procmux$3823_CMP
+    connect \Y $procmux$3822_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3825
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:293$756.old
+    connect \B $3\merge$func$rtl/npu_host.v:293$756.old[31:0]$928
+    connect \S $procmux$3826_CMP
+    connect \Y $procmux$3825_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3828
+    parameter \WIDTH 32
+    connect \A $procmux$3825_Y
+    connect \B 32'x
+    connect \S $procmux$3829_CMP
+    connect \Y $procmux$3828_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3831
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:293$756.$result
+    connect \B $3\merge$func$rtl/npu_host.v:293$756.$result[31:0]$927
+    connect \S $procmux$3832_CMP
+    connect \Y $procmux$3831_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3834
+    parameter \WIDTH 32
+    connect \A $procmux$3831_Y
+    connect \B 32'x
+    connect \S $procmux$3835_CMP
+    connect \Y $procmux$3834_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3837
+    parameter \WIDTH 4
+    connect \A \merge$func$rtl/npu_host.v:274$755.sel
+    connect \B $3\merge$func$rtl/npu_host.v:274$755.sel[3:0]$926
+    connect \S $procmux$3838_CMP
+    connect \Y $procmux$3837_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3840
+    parameter \WIDTH 4
+    connect \A $procmux$3837_Y
+    connect \B 4'x
+    connect \S $procmux$3841_CMP
+    connect \Y $procmux$3840_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3843
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:274$755.new_
+    connect \B $3\merge$func$rtl/npu_host.v:274$755.new_[31:0]$925
+    connect \S $procmux$3844_CMP
+    connect \Y $procmux$3843_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3846
+    parameter \WIDTH 32
+    connect \A $procmux$3843_Y
+    connect \B 32'x
+    connect \S $procmux$3847_CMP
+    connect \Y $procmux$3846_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3849
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:274$755.old
+    connect \B $3\merge$func$rtl/npu_host.v:274$755.old[31:0]$924
+    connect \S $procmux$3850_CMP
+    connect \Y $procmux$3849_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3852
+    parameter \WIDTH 32
+    connect \A $procmux$3849_Y
+    connect \B 32'x
+    connect \S $procmux$3853_CMP
+    connect \Y $procmux$3852_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$3855
+    parameter \WIDTH 32
+    connect \A \merge$func$rtl/npu_host.v:274$755.$result
+    connect \B $3\merge$func$rtl/npu_host.v:274$755.$result[31:0]$923
+    connect \S $procmux$3856_CMP
+    connect \Y $procmux$3855_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3858
+    parameter \WIDTH 32
+    connect \A $procmux$3855_Y
+    connect \B 32'x
+    connect \S $procmux$3859_CMP
+    connect \Y $procmux$3858_Y
+  end
+
+  attribute \src "rtl/npu_host.v:262.30-262.37|rtl/npu_host.v:262.26-265.20"
+  cell $mux $procmux$3860
+    parameter \WIDTH 1
+    connect \A 1'0
+    connect \B 1'1
+    connect \S $procmux$3861_CMP
+    connect \Y $procmux$3860_Y
+  end
+
+  attribute \src "rtl/npu_host.v:260.30-260.53|rtl/npu_host.v:260.26-265.20"
+  attribute \full_case 1
+  cell $mux $procmux$3863
+    parameter \WIDTH 1
+    connect \A $procmux$3860_Y
+    connect \B 1'0
+    connect \S $procmux$3864_CMP
+    connect \Y $procmux$3863_Y
+  end
+
+  attribute \src "rtl/npu_host.v:256.21-256.28|rtl/npu_host.v:256.17-265.20"
+  attribute \full_case 1
+  cell $mux $procmux$3866
+    parameter \WIDTH 1
+    connect \A $procmux$3863_Y
+    connect \B 1'0
+    connect \S $procmux$3867_CMP
+    connect \Y $procmux$3866_Y
+  end
+
+  attribute \src "rtl/npu_host.v:255.17-255.20|rtl/npu_host.v:255.13-266.16"
+  cell $mux $procmux$3868
+    parameter \WIDTH 1
+    connect \A 1'0
+    connect \B $procmux$3866_Y
+    connect \S $procmux$3869_CMP
+    connect \Y $procmux$3868_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3871
+    parameter \WIDTH 1
+    connect \A $procmux$3868_Y
+    connect \B 1'0
+    connect \S $procmux$3872_CMP
+    connect \Y $procmux$3871_Y
+  end
+
+  attribute \src "rtl/npu_host.v:260.30-260.53|rtl/npu_host.v:260.26-265.20"
+  attribute \full_case 1
+  cell $mux $procmux$3874
+    parameter \WIDTH 1
+    connect \A 1'0
+    connect \B 1'1
+    connect \S $procmux$3875_CMP
+    connect \Y $procmux$3874_Y
+  end
+
+  attribute \src "rtl/npu_host.v:256.21-256.28|rtl/npu_host.v:256.17-265.20"
+  attribute \full_case 1
+  cell $mux $procmux$3877
+    parameter \WIDTH 1
+    connect \A $procmux$3874_Y
+    connect \B 1'0
+    connect \S $procmux$3878_CMP
+    connect \Y $procmux$3877_Y
+  end
+
+  attribute \src "rtl/npu_host.v:255.17-255.20|rtl/npu_host.v:255.13-266.16"
+  cell $mux $procmux$3879
+    parameter \WIDTH 1
+    connect \A 1'0
+    connect \B $procmux$3877_Y
+    connect \S $procmux$3880_CMP
+    connect \Y $procmux$3879_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3882
+    parameter \WIDTH 1
+    connect \A $procmux$3879_Y
+    connect \B 1'0
+    connect \S $procmux$3883_CMP
+    connect \Y $procmux$3882_Y
+  end
+
+  attribute \src "rtl/npu_host.v:262.30-262.37|rtl/npu_host.v:262.26-265.20"
+  cell $mux $procmux$3884
+    parameter \WIDTH 1
+    connect \A 1'0
+    connect \B 1'1
+    connect \S $procmux$3885_CMP
+    connect \Y $procmux$3884_Y
+  end
+
+  attribute \src "rtl/npu_host.v:260.30-260.53|rtl/npu_host.v:260.26-265.20"
+  attribute \full_case 1
+  cell $mux $procmux$3887
+    parameter \WIDTH 1
+    connect \A $procmux$3884_Y
+    connect \B 1'0
+    connect \S $procmux$3888_CMP
+    connect \Y $procmux$3887_Y
+  end
+
+  attribute \src "rtl/npu_host.v:256.21-256.28|rtl/npu_host.v:256.17-265.20"
+  attribute \full_case 1
+  cell $mux $procmux$3890
+    parameter \WIDTH 1
+    connect \A $procmux$3887_Y
+    connect \B 1'1
+    connect \S $procmux$3891_CMP
+    connect \Y $procmux$3890_Y
+  end
+
+  attribute \src "rtl/npu_host.v:255.17-255.20|rtl/npu_host.v:255.13-266.16"
+  cell $mux $procmux$3892
+    parameter \WIDTH 1
+    connect \A 1'0
+    connect \B $procmux$3890_Y
+    connect \S $procmux$3893_CMP
+    connect \Y $procmux$3892_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3895
+    parameter \WIDTH 1
+    connect \A $procmux$3892_Y
+    connect \B 1'0
+    connect \S $procmux$3896_CMP
+    connect \Y $procmux$3895_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3898
+    parameter \WIDTH 32
+    connect \A \i
+    connect \B 8
+    connect \S $procmux$3899_CMP
+    connect \Y $procmux$3898_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3901
+    parameter \WIDTH 32
+    connect \A 0
+    connect \B 32'11111111111111111111111111111111
+    connect \S $procmux$3902_CMP
+    connect \Y $procmux$3901_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3904
+    parameter \WIDTH 32
+    connect \A 0
+    connect \B 32'11111111111111111111111111111111
+    connect \S $procmux$3905_CMP
+    connect \Y $procmux$3904_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3907
+    parameter \WIDTH 32
+    connect \A 0
+    connect \B 32'11111111111111111111111111111111
+    connect \S $procmux$3908_CMP
+    connect \Y $procmux$3907_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3910
+    parameter \WIDTH 32
+    connect \A 0
+    connect \B 32'11111111111111111111111111111111
+    connect \S $procmux$3911_CMP
+    connect \Y $procmux$3910_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3913
+    parameter \WIDTH 32
+    connect \A 0
+    connect \B 32'11111111111111111111111111111111
+    connect \S $procmux$3914_CMP
+    connect \Y $procmux$3913_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3916
+    parameter \WIDTH 32
+    connect \A 0
+    connect \B 32'11111111111111111111111111111111
+    connect \S $procmux$3917_CMP
+    connect \Y $procmux$3916_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3919
+    parameter \WIDTH 32
+    connect \A 0
+    connect \B 32'11111111111111111111111111111111
+    connect \S $procmux$3920_CMP
+    connect \Y $procmux$3919_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3922
+    parameter \WIDTH 32
+    connect \A 0
+    connect \B 32'11111111111111111111111111111111
+    connect \S $procmux$3923_CMP
+    connect \Y $procmux$3922_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3925
+    parameter \WIDTH 32
+    connect \A $2$memwr$\bias$rtl/npu_host.v:273$769_EN[31:0]$922
+    connect \B 0
+    connect \S $procmux$3926_CMP
+    connect \Y $procmux$3925_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3928
+    parameter \WIDTH 32
+    connect \A $2$memwr$\bias$rtl/npu_host.v:273$769_DATA[31:0]$921
+    connect \B 32'x
+    connect \S $procmux$3929_CMP
+    connect \Y $procmux$3928_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3931
+    parameter \WIDTH 3
+    connect \A $2$memwr$\bias$rtl/npu_host.v:273$769_ADDR[2:0]$920
+    connect \B 3'x
+    connect \S $procmux$3932_CMP
+    connect \Y $procmux$3931_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3934
+    parameter \WIDTH 4
+    connect \A $2\merge$func$rtl/npu_host.v:302$760.sel[3:0]$919
+    connect \B \merge$func$rtl/npu_host.v:302$760.sel
+    connect \S $procmux$3935_CMP
+    connect \Y $procmux$3934_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3937
+    parameter \WIDTH 32
+    connect \A $2\merge$func$rtl/npu_host.v:302$760.new_[31:0]$918
+    connect \B \merge$func$rtl/npu_host.v:302$760.new_
+    connect \S $procmux$3938_CMP
+    connect \Y $procmux$3937_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3940
+    parameter \WIDTH 32
+    connect \A $2\merge$func$rtl/npu_host.v:302$760.old[31:0]$917
+    connect \B \merge$func$rtl/npu_host.v:302$760.old
+    connect \S $procmux$3941_CMP
+    connect \Y $procmux$3940_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3943
+    parameter \WIDTH 32
+    connect \A $2\merge$func$rtl/npu_host.v:302$760.$result[31:0]$916
+    connect \B \merge$func$rtl/npu_host.v:302$760.$result
+    connect \S $procmux$3944_CMP
+    connect \Y $procmux$3943_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3946
+    parameter \WIDTH 4
+    connect \A $2\merge$func$rtl/npu_host.v:301$759.sel[3:0]$915
+    connect \B \merge$func$rtl/npu_host.v:301$759.sel
+    connect \S $procmux$3947_CMP
+    connect \Y $procmux$3946_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3949
+    parameter \WIDTH 32
+    connect \A $2\merge$func$rtl/npu_host.v:301$759.new_[31:0]$914
+    connect \B \merge$func$rtl/npu_host.v:301$759.new_
+    connect \S $procmux$3950_CMP
+    connect \Y $procmux$3949_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3952
+    parameter \WIDTH 32
+    connect \A $2\merge$func$rtl/npu_host.v:301$759.old[31:0]$913
+    connect \B \merge$func$rtl/npu_host.v:301$759.old
+    connect \S $procmux$3953_CMP
+    connect \Y $procmux$3952_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3955
+    parameter \WIDTH 32
+    connect \A $2\merge$func$rtl/npu_host.v:301$759.$result[31:0]$912
+    connect \B \merge$func$rtl/npu_host.v:301$759.$result
+    connect \S $procmux$3956_CMP
+    connect \Y $procmux$3955_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3958
+    parameter \WIDTH 4
+    connect \A $2\merge$func$rtl/npu_host.v:300$758.sel[3:0]$911
+    connect \B \merge$func$rtl/npu_host.v:300$758.sel
+    connect \S $procmux$3959_CMP
+    connect \Y $procmux$3958_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3961
+    parameter \WIDTH 32
+    connect \A $2\merge$func$rtl/npu_host.v:300$758.new_[31:0]$910
+    connect \B \merge$func$rtl/npu_host.v:300$758.new_
+    connect \S $procmux$3962_CMP
+    connect \Y $procmux$3961_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3964
+    parameter \WIDTH 32
+    connect \A $2\merge$func$rtl/npu_host.v:300$758.old[31:0]$909
+    connect \B \merge$func$rtl/npu_host.v:300$758.old
+    connect \S $procmux$3965_CMP
+    connect \Y $procmux$3964_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3967
+    parameter \WIDTH 32
+    connect \A $2\merge$func$rtl/npu_host.v:300$758.$result[31:0]$908
+    connect \B \merge$func$rtl/npu_host.v:300$758.$result
+    connect \S $procmux$3968_CMP
+    connect \Y $procmux$3967_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3970
+    parameter \WIDTH 4
+    connect \A $2\merge$func$rtl/npu_host.v:299$757.sel[3:0]$907
+    connect \B \merge$func$rtl/npu_host.v:299$757.sel
+    connect \S $procmux$3971_CMP
+    connect \Y $procmux$3970_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3973
+    parameter \WIDTH 32
+    connect \A $2\merge$func$rtl/npu_host.v:299$757.new_[31:0]$906
+    connect \B \merge$func$rtl/npu_host.v:299$757.new_
+    connect \S $procmux$3974_CMP
+    connect \Y $procmux$3973_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3976
+    parameter \WIDTH 32
+    connect \A $2\merge$func$rtl/npu_host.v:299$757.old[31:0]$905
+    connect \B \merge$func$rtl/npu_host.v:299$757.old
+    connect \S $procmux$3977_CMP
+    connect \Y $procmux$3976_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3979
+    parameter \WIDTH 32
+    connect \A $2\merge$func$rtl/npu_host.v:299$757.$result[31:0]$904
+    connect \B \merge$func$rtl/npu_host.v:299$757.$result
+    connect \S $procmux$3980_CMP
+    connect \Y $procmux$3979_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3982
+    parameter \WIDTH 4
+    connect \A $2\merge$func$rtl/npu_host.v:293$756.sel[3:0]$903
+    connect \B \merge$func$rtl/npu_host.v:293$756.sel
+    connect \S $procmux$3983_CMP
+    connect \Y $procmux$3982_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3985
+    parameter \WIDTH 32
+    connect \A $2\merge$func$rtl/npu_host.v:293$756.new_[31:0]$902
+    connect \B \merge$func$rtl/npu_host.v:293$756.new_
+    connect \S $procmux$3986_CMP
+    connect \Y $procmux$3985_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3988
+    parameter \WIDTH 32
+    connect \A $2\merge$func$rtl/npu_host.v:293$756.old[31:0]$901
+    connect \B \merge$func$rtl/npu_host.v:293$756.old
+    connect \S $procmux$3989_CMP
+    connect \Y $procmux$3988_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3991
+    parameter \WIDTH 32
+    connect \A $2\merge$func$rtl/npu_host.v:293$756.$result[31:0]$900
+    connect \B \merge$func$rtl/npu_host.v:293$756.$result
+    connect \S $procmux$3992_CMP
+    connect \Y $procmux$3991_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3994
+    parameter \WIDTH 4
+    connect \A $2\merge$func$rtl/npu_host.v:274$755.sel[3:0]$899
+    connect \B \merge$func$rtl/npu_host.v:274$755.sel
+    connect \S $procmux$3995_CMP
+    connect \Y $procmux$3994_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$3997
+    parameter \WIDTH 32
+    connect \A $2\merge$func$rtl/npu_host.v:274$755.new_[31:0]$898
+    connect \B \merge$func$rtl/npu_host.v:274$755.new_
+    connect \S $procmux$3998_CMP
+    connect \Y $procmux$3997_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$4000
+    parameter \WIDTH 32
+    connect \A $2\merge$func$rtl/npu_host.v:274$755.old[31:0]$897
+    connect \B \merge$func$rtl/npu_host.v:274$755.old
+    connect \S $procmux$4001_CMP
+    connect \Y $procmux$4000_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$4003
+    parameter \WIDTH 32
+    connect \A $2\merge$func$rtl/npu_host.v:274$755.$result[31:0]$896
+    connect \B \merge$func$rtl/npu_host.v:274$755.$result
+    connect \S $procmux$4004_CMP
+    connect \Y $procmux$4003_Y
+  end
+
+  attribute \src "rtl/npu_host.v:278.29-278.40|rtl/npu_host.v:278.25-282.28"
+  cell $mux $procmux$4015
+    parameter \WIDTH 1
+    connect \A 1'0
+    connect \B \wb_dat_i [1]
+    connect \S $procmux$4016_CMP
+    connect \Y $procmux$4015_Y
+  end
+
+  attribute \src "rtl/npu_host.v:276.35-276.35|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$4017
+    parameter \WIDTH 1
+    connect \A 1'0
+    connect \B $procmux$4015_Y
+    connect \S $procmux$4018_CMP
+    connect \Y $procmux$4017_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$4020
+    parameter \WIDTH 1
+    connect \A $procmux$4017_Y
+    connect \B 1'0
+    connect \S $procmux$4021_CMP
+    connect \Y $procmux$4020_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$4022
+    parameter \WIDTH 1
+    connect \A 1'0
+    connect \B $procmux$4020_Y
+    connect \S $procmux$4023_CMP
+    connect \Y $procmux$4022_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$4025
+    parameter \WIDTH 1
+    connect \A $procmux$4022_Y
+    connect \B 1'0
+    connect \S $procmux$4026_CMP
+    connect \Y $procmux$4025_Y
+  end
+
+  attribute \src "rtl/npu_host.v:278.29-278.40|rtl/npu_host.v:278.25-282.28"
+  cell $mux $procmux$4037
+    parameter \WIDTH 1
+    connect \A 1'0
+    connect \B \wb_dat_i [0]
+    connect \S $procmux$4038_CMP
+    connect \Y $procmux$4037_Y
+  end
+
+  attribute \src "rtl/npu_host.v:276.35-276.35|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$4039
+    parameter \WIDTH 1
+    connect \A 1'0
+    connect \B $procmux$4037_Y
+    connect \S $procmux$4040_CMP
+    connect \Y $procmux$4039_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$4042
+    parameter \WIDTH 1
+    connect \A $procmux$4039_Y
+    connect \B 1'0
+    connect \S $procmux$4043_CMP
+    connect \Y $procmux$4042_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$4044
+    parameter \WIDTH 1
+    connect \A 1'0
+    connect \B $procmux$4042_Y
+    connect \S $procmux$4045_CMP
+    connect \Y $procmux$4044_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$4047
+    parameter \WIDTH 1
+    connect \A $procmux$4044_Y
+    connect \B 1'0
+    connect \S $procmux$4048_CMP
+    connect \Y $procmux$4047_Y
+  end
+
+  attribute \src "rtl/npu_host.v:256.21-256.28|rtl/npu_host.v:256.17-265.20"
+  attribute \full_case 1
+  cell $mux $procmux$4050
+    parameter \WIDTH 32
+    connect \A \rsp_dat
+    connect \B \rd
+    connect \S $procmux$4051_CMP
+    connect \Y $procmux$4050_Y
+  end
+
+  attribute \src "rtl/npu_host.v:255.17-255.20|rtl/npu_host.v:255.13-266.16"
+  cell $mux $procmux$4052
+    parameter \WIDTH 32
+    connect \A \rsp_dat
+    connect \B $procmux$4050_Y
+    connect \S $procmux$4053_CMP
+    connect \Y $procmux$4052_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$4055
+    parameter \WIDTH 32
+    connect \A $procmux$4052_Y
+    connect \B 0
+    connect \S $procmux$4056_CMP
+    connect \Y $procmux$4055_Y
+  end
+
+  attribute \src "rtl/npu_host.v:305.29-305.40|rtl/npu_host.v:305.25-305.65"
+  cell $mux $procmux$4059
+    parameter \WIDTH 1
+    connect \A \r_relu
+    connect \B \wb_dat_i [8]
+    connect \S $procmux$4060_CMP
+    connect \Y $procmux$4059_Y
+  end
+
+  attribute \src "rtl/npu_host.v:302.85-302.85|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$4061
+    parameter \WIDTH 1
+    connect \A \r_relu
+    connect \B $procmux$4059_Y
+    connect \S $procmux$4062_CMP
+    connect \Y $procmux$4061_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$4064
+    parameter \WIDTH 1
+    connect \A $procmux$4061_Y
+    connect \B \r_relu
+    connect \S $procmux$4065_CMP
+    connect \Y $procmux$4064_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$4066
+    parameter \WIDTH 1
+    connect \A \r_relu
+    connect \B $procmux$4064_Y
+    connect \S $procmux$4067_CMP
+    connect \Y $procmux$4066_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$4069
+    parameter \WIDTH 1
+    connect \A $procmux$4066_Y
+    connect \B 1'0
+    connect \S $procmux$4070_CMP
+    connect \Y $procmux$4069_Y
+  end
+
+  attribute \src "rtl/npu_host.v:304.29-304.40|rtl/npu_host.v:304.25-304.67"
+  cell $mux $procmux$4073
+    parameter \WIDTH 6
+    connect \A \r_shift
+    connect \B \wb_dat_i [5:0]
+    connect \S $procmux$4074_CMP
+    connect \Y $procmux$4073_Y
+  end
+
+  attribute \src "rtl/npu_host.v:302.85-302.85|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$4075
+    parameter \WIDTH 6
+    connect \A \r_shift
+    connect \B $procmux$4073_Y
+    connect \S $procmux$4076_CMP
+    connect \Y $procmux$4075_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$4078
+    parameter \WIDTH 6
+    connect \A $procmux$4075_Y
+    connect \B \r_shift
+    connect \S $procmux$4079_CMP
+    connect \Y $procmux$4078_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$4080
+    parameter \WIDTH 6
+    connect \A \r_shift
+    connect \B $procmux$4078_Y
+    connect \S $procmux$4081_CMP
+    connect \Y $procmux$4080_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$4083
+    parameter \WIDTH 6
+    connect \A $procmux$4080_Y
+    connect \B 6'000000
+    connect \S $procmux$4084_CMP
+    connect \Y $procmux$4083_Y
+  end
+
+  attribute \src "rtl/npu_host.v:301.79-301.79|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$4088
+    parameter \WIDTH 16
+    connect \A \r_mult
+    connect \B { $ternary$rtl/npu_host.v:122$1004_Y $ternary$rtl/npu_host.v:123$1003_Y }
+    connect \S $procmux$4089_CMP
+    connect \Y $procmux$4088_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$4091
+    parameter \WIDTH 16
+    connect \A $procmux$4088_Y
+    connect \B \r_mult
+    connect \S $procmux$4092_CMP
+    connect \Y $procmux$4091_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$4093
+    parameter \WIDTH 16
+    connect \A \r_mult
+    connect \B $procmux$4091_Y
+    connect \S $procmux$4094_CMP
+    connect \Y $procmux$4093_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$4096
+    parameter \WIDTH 16
+    connect \A $procmux$4093_Y
+    connect \B 16'0000000000000000
+    connect \S $procmux$4097_CMP
+    connect \Y $procmux$4096_Y
+  end
+
+  attribute \src "rtl/npu_host.v:300.79-300.79|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$4102
+    parameter \WIDTH 32
+    connect \A \r_out_off
+    connect \B { $ternary$rtl/npu_host.v:120$1002_Y $ternary$rtl/npu_host.v:121$1001_Y $ternary$rtl/npu_host.v:122$1000_Y $ternary$rtl/npu_host.v:123$999_Y }
+    connect \S $procmux$4103_CMP
+    connect \Y $procmux$4102_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$4105
+    parameter \WIDTH 32
+    connect \A $procmux$4102_Y
+    connect \B \r_out_off
+    connect \S $procmux$4106_CMP
+    connect \Y $procmux$4105_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$4107
+    parameter \WIDTH 32
+    connect \A \r_out_off
+    connect \B $procmux$4105_Y
+    connect \S $procmux$4108_CMP
+    connect \Y $procmux$4107_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$4110
+    parameter \WIDTH 32
+    connect \A $procmux$4107_Y
+    connect \B 0
+    connect \S $procmux$4111_CMP
+    connect \Y $procmux$4110_Y
+  end
+
+  attribute \src "rtl/npu_host.v:299.79-299.79|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$4117
+    parameter \WIDTH 32
+    connect \A \r_b_off
+    connect \B { $ternary$rtl/npu_host.v:120$998_Y $ternary$rtl/npu_host.v:121$997_Y $ternary$rtl/npu_host.v:122$996_Y $ternary$rtl/npu_host.v:123$995_Y }
+    connect \S $procmux$4118_CMP
+    connect \Y $procmux$4117_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$4120
+    parameter \WIDTH 32
+    connect \A $procmux$4117_Y
+    connect \B \r_b_off
+    connect \S $procmux$4121_CMP
+    connect \Y $procmux$4120_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$4122
+    parameter \WIDTH 32
+    connect \A \r_b_off
+    connect \B $procmux$4120_Y
+    connect \S $procmux$4123_CMP
+    connect \Y $procmux$4122_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$4125
+    parameter \WIDTH 32
+    connect \A $procmux$4122_Y
+    connect \B 0
+    connect \S $procmux$4126_CMP
+    connect \Y $procmux$4125_Y
+  end
+
+  attribute \src "rtl/npu_host.v:298.24-298.24|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$4133
+    parameter \WIDTH 32
+    connect \A \r_a_off
+    connect \B { $ternary$rtl/npu_host.v:120$994_Y $ternary$rtl/npu_host.v:121$993_Y $ternary$rtl/npu_host.v:122$992_Y $ternary$rtl/npu_host.v:123$991_Y }
+    connect \S $procmux$4134_CMP
+    connect \Y $procmux$4133_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$4136
+    parameter \WIDTH 32
+    connect \A $procmux$4133_Y
+    connect \B \r_a_off
+    connect \S $procmux$4137_CMP
+    connect \Y $procmux$4136_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$4138
+    parameter \WIDTH 32
+    connect \A \r_a_off
+    connect \B $procmux$4136_Y
+    connect \S $procmux$4139_CMP
+    connect \Y $procmux$4138_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$4141
+    parameter \WIDTH 32
+    connect \A $procmux$4138_Y
+    connect \B 0
+    connect \S $procmux$4142_CMP
+    connect \Y $procmux$4141_Y
+  end
+
+  attribute \src "rtl/npu_host.v:297.29-297.40|rtl/npu_host.v:297.25-297.72"
+  cell $mux $procmux$4150
+    parameter \WIDTH 8
+    connect \A \r_out_bank
+    connect \B \wb_dat_i [23:16]
+    connect \S $procmux$4151_CMP
+    connect \Y $procmux$4150_Y
+  end
+
+  attribute \src "rtl/npu_host.v:293.82-293.82|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$4152
+    parameter \WIDTH 8
+    connect \A \r_out_bank
+    connect \B $procmux$4150_Y
+    connect \S $procmux$4153_CMP
+    connect \Y $procmux$4152_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$4155
+    parameter \WIDTH 8
+    connect \A $procmux$4152_Y
+    connect \B \r_out_bank
+    connect \S $procmux$4156_CMP
+    connect \Y $procmux$4155_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$4157
+    parameter \WIDTH 8
+    connect \A \r_out_bank
+    connect \B $procmux$4155_Y
+    connect \S $procmux$4158_CMP
+    connect \Y $procmux$4157_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$4160
+    parameter \WIDTH 8
+    connect \A $procmux$4157_Y
+    connect \B 8'00000000
+    connect \S $procmux$4161_CMP
+    connect \Y $procmux$4160_Y
+  end
+
+  attribute \src "rtl/npu_host.v:296.29-296.40|rtl/npu_host.v:296.25-296.71"
+  cell $mux $procmux$4169
+    parameter \WIDTH 8
+    connect \A \r_b_bank
+    connect \B \wb_dat_i [15:8]
+    connect \S $procmux$4170_CMP
+    connect \Y $procmux$4169_Y
+  end
+
+  attribute \src "rtl/npu_host.v:293.82-293.82|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$4171
+    parameter \WIDTH 8
+    connect \A \r_b_bank
+    connect \B $procmux$4169_Y
+    connect \S $procmux$4172_CMP
+    connect \Y $procmux$4171_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$4174
+    parameter \WIDTH 8
+    connect \A $procmux$4171_Y
+    connect \B \r_b_bank
+    connect \S $procmux$4175_CMP
+    connect \Y $procmux$4174_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$4176
+    parameter \WIDTH 8
+    connect \A \r_b_bank
+    connect \B $procmux$4174_Y
+    connect \S $procmux$4177_CMP
+    connect \Y $procmux$4176_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$4179
+    parameter \WIDTH 8
+    connect \A $procmux$4176_Y
+    connect \B 8'00000000
+    connect \S $procmux$4180_CMP
+    connect \Y $procmux$4179_Y
+  end
+
+  attribute \src "rtl/npu_host.v:295.29-295.40|rtl/npu_host.v:295.25-295.70"
+  cell $mux $procmux$4188
+    parameter \WIDTH 8
+    connect \A \r_a_bank
+    connect \B \wb_dat_i [7:0]
+    connect \S $procmux$4189_CMP
+    connect \Y $procmux$4188_Y
+  end
+
+  attribute \src "rtl/npu_host.v:293.82-293.82|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$4190
+    parameter \WIDTH 8
+    connect \A \r_a_bank
+    connect \B $procmux$4188_Y
+    connect \S $procmux$4191_CMP
+    connect \Y $procmux$4190_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$4193
+    parameter \WIDTH 8
+    connect \A $procmux$4190_Y
+    connect \B \r_a_bank
+    connect \S $procmux$4194_CMP
+    connect \Y $procmux$4193_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$4195
+    parameter \WIDTH 8
+    connect \A \r_a_bank
+    connect \B $procmux$4193_Y
+    connect \S $procmux$4196_CMP
+    connect \Y $procmux$4195_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$4198
+    parameter \WIDTH 8
+    connect \A $procmux$4195_Y
+    connect \B 8'00000000
+    connect \S $procmux$4199_CMP
+    connect \Y $procmux$4198_Y
+  end
+
+  attribute \src "rtl/npu_host.v:292.24-292.24|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$4208
+    parameter \WIDTH 9
+    connect \A \r_k
+    connect \B { $ternary$rtl/npu_host.v:122$988_Y [0] $ternary$rtl/npu_host.v:123$987_Y }
+    connect \S $procmux$4209_CMP
+    connect \Y $procmux$4208_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$4211
+    parameter \WIDTH 9
+    connect \A $procmux$4208_Y
+    connect \B \r_k
+    connect \S $procmux$4212_CMP
+    connect \Y $procmux$4211_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$4213
+    parameter \WIDTH 9
+    connect \A \r_k
+    connect \B $procmux$4211_Y
+    connect \S $procmux$4214_CMP
+    connect \Y $procmux$4213_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$4216
+    parameter \WIDTH 9
+    connect \A $procmux$4213_Y
+    connect \B 9'000000000
+    connect \S $procmux$4217_CMP
+    connect \Y $procmux$4216_Y
+  end
+
+  attribute \src "rtl/npu_host.v:240.17-240.43|rtl/npu_host.v:240.13-244.16"
+  cell $mux $procmux$4218
+    parameter \WIDTH 4
+    connect \A \st_code
+    connect \B 4'0000
+    connect \S $procmux$4219_CMP
+    connect \Y $procmux$4218_Y
+  end
+
+  attribute \src "rtl/npu_host.v:245.17-245.24|rtl/npu_host.v:245.13-248.16"
+  cell $mux $procmux$4220
+    parameter \WIDTH 4
+    connect \A $procmux$4218_Y
+    connect \B \err_code
+    connect \S $procmux$4221_CMP
+    connect \Y $procmux$4220_Y
+  end
+
+  attribute \src "rtl/npu_host.v:287.33-287.44|rtl/npu_host.v:287.29-290.32"
+  cell $mux $procmux$4231
+    parameter \WIDTH 4
+    connect \A $procmux$4220_Y
+    connect \B 4'0000
+    connect \S $procmux$4232_CMP
+    connect \Y $procmux$4231_Y
+  end
+
+  attribute \src "rtl/npu_host.v:285.29-285.40|rtl/npu_host.v:285.25-291.28"
+  cell $mux $procmux$4233
+    parameter \WIDTH 4
+    connect \A $procmux$4220_Y
+    connect \B $procmux$4231_Y
+    connect \S $procmux$4234_CMP
+    connect \Y $procmux$4233_Y
+  end
+
+  attribute \src "rtl/npu_host.v:283.24-283.24|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$4235
+    parameter \WIDTH 4
+    connect \A $procmux$4220_Y
+    connect \B $procmux$4233_Y
+    connect \S $procmux$4236_CMP
+    connect \Y $procmux$4235_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$4238
+    parameter \WIDTH 4
+    connect \A $procmux$4235_Y
+    connect \B $procmux$4220_Y
+    connect \S $procmux$4239_CMP
+    connect \Y $procmux$4238_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$4240
+    parameter \WIDTH 4
+    connect \A $procmux$4220_Y
+    connect \B $procmux$4238_Y
+    connect \S $procmux$4241_CMP
+    connect \Y $procmux$4240_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$4243
+    parameter \WIDTH 4
+    connect \A $procmux$4240_Y
+    connect \B 4'0000
+    connect \S $procmux$4244_CMP
+    connect \Y $procmux$4243_Y
+  end
+
+  attribute \src "rtl/npu_host.v:240.17-240.43|rtl/npu_host.v:240.13-244.16"
+  cell $mux $procmux$4245
+    parameter \WIDTH 1
+    connect \A \st_err
+    connect \B 1'0
+    connect \S $procmux$4246_CMP
+    connect \Y $procmux$4245_Y
+  end
+
+  attribute \src "rtl/npu_host.v:245.17-245.24|rtl/npu_host.v:245.13-248.16"
+  cell $mux $procmux$4247
+    parameter \WIDTH 1
+    connect \A $procmux$4245_Y
+    connect \B 1'1
+    connect \S $procmux$4248_CMP
+    connect \Y $procmux$4247_Y
+  end
+
+  attribute \src "rtl/npu_host.v:287.33-287.44|rtl/npu_host.v:287.29-290.32"
+  cell $mux $procmux$4258
+    parameter \WIDTH 1
+    connect \A $procmux$4247_Y
+    connect \B 1'0
+    connect \S $procmux$4259_CMP
+    connect \Y $procmux$4258_Y
+  end
+
+  attribute \src "rtl/npu_host.v:285.29-285.40|rtl/npu_host.v:285.25-291.28"
+  cell $mux $procmux$4260
+    parameter \WIDTH 1
+    connect \A $procmux$4247_Y
+    connect \B $procmux$4258_Y
+    connect \S $procmux$4261_CMP
+    connect \Y $procmux$4260_Y
+  end
+
+  attribute \src "rtl/npu_host.v:283.24-283.24|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$4262
+    parameter \WIDTH 1
+    connect \A $procmux$4247_Y
+    connect \B $procmux$4260_Y
+    connect \S $procmux$4263_CMP
+    connect \Y $procmux$4262_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$4265
+    parameter \WIDTH 1
+    connect \A $procmux$4262_Y
+    connect \B $procmux$4247_Y
+    connect \S $procmux$4266_CMP
+    connect \Y $procmux$4265_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$4267
+    parameter \WIDTH 1
+    connect \A $procmux$4247_Y
+    connect \B $procmux$4265_Y
+    connect \S $procmux$4268_CMP
+    connect \Y $procmux$4267_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$4270
+    parameter \WIDTH 1
+    connect \A $procmux$4267_Y
+    connect \B 1'0
+    connect \S $procmux$4271_CMP
+    connect \Y $procmux$4270_Y
+  end
+
+  attribute \src "rtl/npu_host.v:238.17-238.25|rtl/npu_host.v:238.13-239.33"
+  cell $mux $procmux$4272
+    parameter \WIDTH 1
+    connect \A \st_done
+    connect \B 1'1
+    connect \S $procmux$4273_CMP
+    connect \Y $procmux$4272_Y
+  end
+
+  attribute \src "rtl/npu_host.v:240.17-240.43|rtl/npu_host.v:240.13-244.16"
+  cell $mux $procmux$4274
+    parameter \WIDTH 1
+    connect \A $procmux$4272_Y
+    connect \B 1'0
+    connect \S $procmux$4275_CMP
+    connect \Y $procmux$4274_Y
+  end
+
+  attribute \src "rtl/npu_host.v:286.33-286.57|rtl/npu_host.v:286.29-286.75"
+  cell $mux $procmux$4285
+    parameter \WIDTH 1
+    connect \A $procmux$4274_Y
+    connect \B 1'0
+    connect \S $procmux$4286_CMP
+    connect \Y $procmux$4285_Y
+  end
+
+  attribute \src "rtl/npu_host.v:285.29-285.40|rtl/npu_host.v:285.25-291.28"
+  cell $mux $procmux$4287
+    parameter \WIDTH 1
+    connect \A $procmux$4274_Y
+    connect \B $procmux$4285_Y
+    connect \S $procmux$4288_CMP
+    connect \Y $procmux$4287_Y
+  end
+
+  attribute \src "rtl/npu_host.v:283.24-283.24|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$4289
+    parameter \WIDTH 1
+    connect \A $procmux$4274_Y
+    connect \B $procmux$4287_Y
+    connect \S $procmux$4290_CMP
+    connect \Y $procmux$4289_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$4292
+    parameter \WIDTH 1
+    connect \A $procmux$4289_Y
+    connect \B $procmux$4274_Y
+    connect \S $procmux$4293_CMP
+    connect \Y $procmux$4292_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$4294
+    parameter \WIDTH 1
+    connect \A $procmux$4274_Y
+    connect \B $procmux$4292_Y
+    connect \S $procmux$4295_CMP
+    connect \Y $procmux$4294_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$4297
+    parameter \WIDTH 1
+    connect \A $procmux$4294_Y
+    connect \B 1'0
+    connect \S $procmux$4298_CMP
+    connect \Y $procmux$4297_Y
+  end
+
+  attribute \src "rtl/npu_host.v:278.29-278.40|rtl/npu_host.v:278.25-282.28"
+  cell $mux $procmux$4309
+    parameter \WIDTH 1
+    connect \A \irq_en
+    connect \B \wb_dat_i [2]
+    connect \S $procmux$4310_CMP
+    connect \Y $procmux$4309_Y
+  end
+
+  attribute \src "rtl/npu_host.v:276.35-276.35|rtl/npu_host.v:276.21-308.28"
+  attribute \full_case 1
+  cell $mux $procmux$4311
+    parameter \WIDTH 1
+    connect \A \irq_en
+    connect \B $procmux$4309_Y
+    connect \S $procmux$4312_CMP
+    connect \Y $procmux$4311_Y
+  end
+
+  attribute \src "rtl/npu_host.v:270.21-270.28|rtl/npu_host.v:270.17-309.20"
+  attribute \full_case 1
+  cell $mux $procmux$4314
+    parameter \WIDTH 1
+    connect \A $procmux$4311_Y
+    connect \B \irq_en
+    connect \S $procmux$4315_CMP
+    connect \Y $procmux$4314_Y
+  end
+
+  attribute \src "rtl/npu_host.v:269.17-269.23|rtl/npu_host.v:269.13-310.16"
+  attribute \full_case 1
+  cell $mux $procmux$4316
+    parameter \WIDTH 1
+    connect \A \irq_en
+    connect \B $procmux$4314_Y
+    connect \S $procmux$4317_CMP
+    connect \Y $procmux$4316_Y
+  end
+
+  attribute \src "rtl/npu_host.v:207.13-207.16|rtl/npu_host.v:207.9-311.12"
+  attribute \full_case 1
+  cell $mux $procmux$4319
+    parameter \WIDTH 1
+    connect \A $procmux$4316_Y
+    connect \B 1'0
+    connect \S $procmux$4320_CMP
+    connect \Y $procmux$4319_Y
+  end
+
+  attribute \src "rtl/npu_host.v:190.57-190.57|rtl/npu_host.v:178.13-193.20"
+  attribute \full_case 1
+  cell $pmux $procmux$4323
+    parameter \WIDTH 32
+    parameter \S_WIDTH 13
+    connect \A 0
+    connect \B { 125'01001110010100000101010100110000000000000000000000000000000000010000100000001100000001000000100000000000000000000000000000000 \irq_en 22'0000000000000000000000 \st_code 5'00000 \st_err \st_done \busy 23'00000000000000000000000 \r_k 8'00000000 \r_out_bank \r_b_bank \r_a_bank \r_a_off \r_b_off \r_out_off 16'0000000000000000 \r_mult 23'00000000000000000000000 \r_relu 2'00 \r_shift \perf_cycles }
+    connect \S { $procmux$4336_CMP $procmux$4335_CMP $procmux$4334_CMP $procmux$4333_CMP $procmux$4332_CMP $procmux$4331_CMP $procmux$4330_CMP $procmux$4329_CMP $procmux$4328_CMP $procmux$4327_CMP $procmux$4326_CMP $procmux$4325_CMP $procmux$4324_CMP }
+    connect \Y $procmux$4323_Y
+  end
+
+  attribute \src "rtl/npu_host.v:177.22-177.28|rtl/npu_host.v:177.18-194.12"
+  attribute \full_case 1
+  cell $mux $procmux$4337
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$4323_Y
+    connect \S $procmux$4338_CMP
+    connect \Y $procmux$4337_Y
+  end
+
+  attribute \src "rtl/npu_host.v:174.13-174.20|rtl/npu_host.v:174.9-194.12"
+  attribute \full_case 1
+  cell $mux $procmux$4340
+    parameter \WIDTH 32
+    connect \A $procmux$4337_Y
+    connect \B 32'x
+    connect \S $procmux$4341_CMP
+    connect \Y $procmux$4340_Y
+  end
+
+  attribute \src "rtl/npu_host.v:177.22-177.28|rtl/npu_host.v:177.18-194.12"
+  attribute \full_case 1
+  cell $mux $procmux$4343
+    parameter \WIDTH 32
+    connect \A 0
+    connect \B $4\rd[31:0]
+    connect \S $procmux$4344_CMP
+    connect \Y $procmux$4343_Y
+  end
+
+  attribute \src "rtl/npu_host.v:174.13-174.20|rtl/npu_host.v:174.9-194.12"
+  attribute \full_case 1
+  cell $mux $procmux$4346
+    parameter \WIDTH 32
+    connect \A $procmux$4343_Y
+    connect \B 32'x
+    connect \S $procmux$4347_CMP
+    connect \Y $procmux$4346_Y
+  end
+
+  attribute \src "rtl/npu_host.v:175.17-175.35|rtl/npu_host.v:175.13-176.58"
+  attribute \full_case 1
+  cell $mux $procmux$4350
+    parameter \WIDTH 32
+    connect \A 0
+    connect \B $memrd$\bias$rtl/npu_host.v:176$818_DATA
+    connect \S $procmux$4351_CMP
+    connect \Y $procmux$4350_Y
+  end
+
+  attribute \src "rtl/npu_host.v:174.13-174.20|rtl/npu_host.v:174.9-194.12"
+  attribute \full_case 1
+  cell $mux $procmux$4352
+    parameter \WIDTH 32
+    connect \A 32'x
+    connect \B $procmux$4350_Y
+    connect \S $procmux$4353_CMP
+    connect \Y $procmux$4352_Y
+  end
+
+  attribute \src "rtl/npu_host.v:174.13-174.20|rtl/npu_host.v:174.9-194.12"
+  attribute \full_case 1
+  cell $mux $procmux$4355
+    parameter \WIDTH 32
+    connect \A $3\rd[31:0]
+    connect \B $2\rd[31:0]
+    connect \S $procmux$4356_CMP
+    connect \Y $procmux$4355_Y
+  end
+end
+
+attribute \src "rtl/npu_ctrl.v:11.1-243.10"
+attribute \hdlname "npu_ctrl"
+attribute \dynports 1
+module $paramod$e7fd8e0eca7ce7b6416f60123ae2344f347f40c4\npu_ctrl
+
+  parameter \ARRAY_N 8
+  parameter \NBANKS 4
+  parameter \BANK_BYTES 4096
+  parameter \K_MAX 256
+
+  attribute \src "rtl/npu_ctrl.v:123.27-123.48"
+  cell $mux $ternary$rtl/npu_ctrl.v:123$1059
+    parameter \WIDTH 4
+    connect \A 4'0000
+    connect \B 4'0100
+    connect \S \e_shift
+    connect \Y $ternary$rtl/npu_ctrl.v:123$1059_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:122.27-123.48"
+  cell $mux $ternary$rtl/npu_ctrl.v:122$1060
+    parameter \WIDTH 4
+    connect \A $ternary$rtl/npu_ctrl.v:123$1059_Y
+    connect \B 4'0011
+    connect \S \e_ovl
+    connect \Y $ternary$rtl/npu_ctrl.v:122$1060_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:121.27-123.48"
+  cell $mux $ternary$rtl/npu_ctrl.v:121$1061
+    parameter \WIDTH 4
+    connect \A $ternary$rtl/npu_ctrl.v:122$1060_Y
+    connect \B 4'0010
+    connect \S \e_off
+    connect \Y $ternary$rtl/npu_ctrl.v:121$1061_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:120.27-123.48"
+  cell $mux $ternary$rtl/npu_ctrl.v:120$1062
+    parameter \WIDTH 4
+    connect \A $ternary$rtl/npu_ctrl.v:121$1061_Y
+    connect \B 4'0001
+    connect \S \e_k
+    connect \Y $ternary$rtl/npu_ctrl.v:120$1062_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:216.21-216.39|rtl/npu_ctrl.v:216.17-219.20"
+  cell $mux $procmux$2809
+    parameter \WIDTH 1
+    connect \A 1'0
+    connect \B 1'1
+    connect \S $procmux$2810_CMP
+    connect \Y $procmux$2809_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:213.16-213.16|rtl/npu_ctrl.v:174.13-222.20"
+  attribute \full_case 1
+  cell $mux $procmux$2811
+    parameter \WIDTH 1
+    connect \A 1'0
+    connect \B $procmux$2809_Y
+    connect \S $procmux$2812_CMP
+    connect \Y $procmux$2811_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:153.13-153.30|rtl/npu_ctrl.v:153.9-226.12"
+  attribute \full_case 1
+  cell $mux $procmux$2814
+    parameter \WIDTH 1
+    connect \A $procmux$2811_Y
+    connect \B 1'0
+    connect \S $procmux$2815_CMP
+    connect \Y $procmux$2814_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:176.21-176.23|rtl/npu_ctrl.v:176.17-191.20"
+  cell $mux $procmux$2821
+    parameter \WIDTH 5
+    connect \A \wr_cnt
+    connect \B 5'00000
+    connect \S $procmux$2822_CMP
+    connect \Y $procmux$2821_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:174.25-174.25|rtl/npu_ctrl.v:174.13-222.20"
+  attribute \full_case 1
+  cell $mux $procmux$2823
+    parameter \WIDTH 5
+    connect \A \wr_cnt
+    connect \B $procmux$2821_Y
+    connect \S $procmux$2824_CMP
+    connect \Y $procmux$2823_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:224.17-224.23|rtl/npu_ctrl.v:224.13-225.41"
+  cell $mux $procmux$2825
+    parameter \WIDTH 5
+    connect \A $procmux$2823_Y
+    connect \B $add$rtl/npu_ctrl.v:225$1089_Y
+    connect \S $procmux$2826_CMP
+    connect \Y $procmux$2825_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:153.13-153.30|rtl/npu_ctrl.v:153.9-226.12"
+  attribute \full_case 1
+  cell $mux $procmux$2828
+    parameter \WIDTH 5
+    connect \A $procmux$2825_Y
+    connect \B 5'00000
+    connect \S $procmux$2829_CMP
+    connect \Y $procmux$2828_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:213.16-213.16|rtl/npu_ctrl.v:174.13-222.20"
+  attribute \full_case 1
+  cell $pmux $procmux$2831
+    parameter \WIDTH 9
+    parameter \S_WIDTH 5
+    connect \A \cnt
+    connect \B { $procmux$2842_Y $procmux$2839_Y $procmux$2836_Y $procmux$2833_Y $add$rtl/npu_ctrl.v:215$1087_Y }
+    connect \S { $procmux$2844_CMP $procmux$2841_CMP $procmux$2838_CMP $procmux$2835_CMP $procmux$2832_CMP }
+    connect \Y $procmux$2831_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:209.21-209.38|rtl/npu_ctrl.v:209.17-212.20"
+  cell $mux $procmux$2833
+    parameter \WIDTH 9
+    connect \A $add$rtl/npu_ctrl.v:208$1085_Y
+    connect \B 9'000000000
+    connect \S $procmux$2834_CMP
+    connect \Y $procmux$2833_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:202.21-202.41|rtl/npu_ctrl.v:202.17-205.20"
+  cell $mux $procmux$2836
+    parameter \WIDTH 9
+    connect \A $add$rtl/npu_ctrl.v:201$1083_Y
+    connect \B 9'000000000
+    connect \S $procmux$2837_CMP
+    connect \Y $procmux$2836_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:195.21-195.40|rtl/npu_ctrl.v:195.17-198.20"
+  cell $mux $procmux$2839
+    parameter \WIDTH 9
+    connect \A $add$rtl/npu_ctrl.v:194$1080_Y
+    connect \B 9'000000000
+    connect \S $procmux$2840_CMP
+    connect \Y $procmux$2839_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:176.21-176.23|rtl/npu_ctrl.v:176.17-191.20"
+  cell $mux $procmux$2842
+    parameter \WIDTH 9
+    connect \A \cnt
+    connect \B 9'000000000
+    connect \S $procmux$2843_CMP
+    connect \Y $procmux$2842_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:153.13-153.30|rtl/npu_ctrl.v:153.9-226.12"
+  attribute \full_case 1
+  cell $mux $procmux$2846
+    parameter \WIDTH 9
+    connect \A $procmux$2831_Y
+    connect \B 9'000000000
+    connect \S $procmux$2847_CMP
+    connect \Y $procmux$2846_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:216.21-216.39|rtl/npu_ctrl.v:216.17-219.20"
+  cell $mux $procmux$2849
+    parameter \WIDTH 3
+    connect \A \state
+    connect \B 3'000
+    connect \S $procmux$2850_CMP
+    connect \Y $procmux$2849_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:213.16-213.16|rtl/npu_ctrl.v:174.13-222.20"
+  attribute \full_case 1
+  cell $pmux $procmux$2851
+    parameter \WIDTH 3
+    parameter \S_WIDTH 5
+    connect \A 3'000
+    connect \B { $procmux$2862_Y $procmux$2859_Y $procmux$2856_Y $procmux$2853_Y $procmux$2849_Y }
+    connect \S { $procmux$2864_CMP $procmux$2861_CMP $procmux$2858_CMP $procmux$2855_CMP $procmux$2852_CMP }
+    connect \Y $procmux$2851_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:209.21-209.38|rtl/npu_ctrl.v:209.17-212.20"
+  cell $mux $procmux$2853
+    parameter \WIDTH 3
+    connect \A \state
+    connect \B 3'100
+    connect \S $procmux$2854_CMP
+    connect \Y $procmux$2853_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:202.21-202.41|rtl/npu_ctrl.v:202.17-205.20"
+  cell $mux $procmux$2856
+    parameter \WIDTH 3
+    connect \A \state
+    connect \B 3'011
+    connect \S $procmux$2857_CMP
+    connect \Y $procmux$2856_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:195.21-195.40|rtl/npu_ctrl.v:195.17-198.20"
+  cell $mux $procmux$2859
+    parameter \WIDTH 3
+    connect \A \state
+    connect \B 3'010
+    connect \S $procmux$2860_CMP
+    connect \Y $procmux$2859_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:176.21-176.23|rtl/npu_ctrl.v:176.17-191.20"
+  cell $mux $procmux$2862
+    parameter \WIDTH 3
+    connect \A \state
+    connect \B 3'001
+    connect \S $procmux$2863_CMP
+    connect \Y $procmux$2862_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:153.13-153.30|rtl/npu_ctrl.v:153.9-226.12"
+  attribute \full_case 1
+  cell $mux $procmux$2866
+    parameter \WIDTH 3
+    connect \A $procmux$2851_Y
+    connect \B 3'000
+    connect \S $procmux$2867_CMP
+    connect \Y $procmux$2866_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:176.21-176.23|rtl/npu_ctrl.v:176.17-191.20"
+  cell $mux $procmux$2873
+    parameter \WIDTH 1
+    connect \A \act_relu
+    connect \B \cfg_relu
+    connect \S $procmux$2874_CMP
+    connect \Y $procmux$2873_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:174.25-174.25|rtl/npu_ctrl.v:174.13-222.20"
+  attribute \full_case 1
+  cell $mux $procmux$2875
+    parameter \WIDTH 1
+    connect \A \act_relu
+    connect \B $procmux$2873_Y
+    connect \S $procmux$2876_CMP
+    connect \Y $procmux$2875_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:158.17-158.20|rtl/npu_ctrl.v:158.13-169.16"
+  cell $mux $procmux$2878
+    parameter \WIDTH 1
+    connect \A \act_relu
+    connect \B 1'0
+    connect \S $procmux$2879_CMP
+    connect \Y $procmux$2878_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:153.13-153.30|rtl/npu_ctrl.v:153.9-226.12"
+  attribute \full_case 1
+  cell $mux $procmux$2880
+    parameter \WIDTH 1
+    connect \A $procmux$2875_Y
+    connect \B $procmux$2878_Y
+    connect \S $procmux$2881_CMP
+    connect \Y $procmux$2880_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:176.21-176.23|rtl/npu_ctrl.v:176.17-191.20"
+  cell $mux $procmux$2887
+    parameter \WIDTH 6
+    connect \A \act_shift
+    connect \B \cfg_shift
+    connect \S $procmux$2888_CMP
+    connect \Y $procmux$2887_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:174.25-174.25|rtl/npu_ctrl.v:174.13-222.20"
+  attribute \full_case 1
+  cell $mux $procmux$2889
+    parameter \WIDTH 6
+    connect \A \act_shift
+    connect \B $procmux$2887_Y
+    connect \S $procmux$2890_CMP
+    connect \Y $procmux$2889_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:158.17-158.20|rtl/npu_ctrl.v:158.13-169.16"
+  cell $mux $procmux$2892
+    parameter \WIDTH 6
+    connect \A \act_shift
+    connect \B 6'000000
+    connect \S $procmux$2893_CMP
+    connect \Y $procmux$2892_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:153.13-153.30|rtl/npu_ctrl.v:153.9-226.12"
+  attribute \full_case 1
+  cell $mux $procmux$2894
+    parameter \WIDTH 6
+    connect \A $procmux$2889_Y
+    connect \B $procmux$2892_Y
+    connect \S $procmux$2895_CMP
+    connect \Y $procmux$2894_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:176.21-176.23|rtl/npu_ctrl.v:176.17-191.20"
+  cell $mux $procmux$2901
+    parameter \WIDTH 16
+    connect \A \act_mult
+    connect \B \cfg_mult
+    connect \S $procmux$2902_CMP
+    connect \Y $procmux$2901_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:174.25-174.25|rtl/npu_ctrl.v:174.13-222.20"
+  attribute \full_case 1
+  cell $mux $procmux$2903
+    parameter \WIDTH 16
+    connect \A \act_mult
+    connect \B $procmux$2901_Y
+    connect \S $procmux$2904_CMP
+    connect \Y $procmux$2903_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:158.17-158.20|rtl/npu_ctrl.v:158.13-169.16"
+  cell $mux $procmux$2906
+    parameter \WIDTH 16
+    connect \A \act_mult
+    connect \B 16'0000000000000000
+    connect \S $procmux$2907_CMP
+    connect \Y $procmux$2906_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:153.13-153.30|rtl/npu_ctrl.v:153.9-226.12"
+  attribute \full_case 1
+  cell $mux $procmux$2908
+    parameter \WIDTH 16
+    connect \A $procmux$2903_Y
+    connect \B $procmux$2906_Y
+    connect \S $procmux$2909_CMP
+    connect \Y $procmux$2908_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:176.21-176.23|rtl/npu_ctrl.v:176.17-191.20"
+  cell $mux $procmux$2915
+    parameter \WIDTH 13
+    connect \A \act_out_off
+    connect \B \cfg_out_off [12:0]
+    connect \S $procmux$2916_CMP
+    connect \Y $procmux$2915_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:174.25-174.25|rtl/npu_ctrl.v:174.13-222.20"
+  attribute \full_case 1
+  cell $mux $procmux$2917
+    parameter \WIDTH 13
+    connect \A \act_out_off
+    connect \B $procmux$2915_Y
+    connect \S $procmux$2918_CMP
+    connect \Y $procmux$2917_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:158.17-158.20|rtl/npu_ctrl.v:158.13-169.16"
+  cell $mux $procmux$2920
+    parameter \WIDTH 13
+    connect \A \act_out_off
+    connect \B 13'0000000000000
+    connect \S $procmux$2921_CMP
+    connect \Y $procmux$2920_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:153.13-153.30|rtl/npu_ctrl.v:153.9-226.12"
+  attribute \full_case 1
+  cell $mux $procmux$2922
+    parameter \WIDTH 13
+    connect \A $procmux$2917_Y
+    connect \B $procmux$2920_Y
+    connect \S $procmux$2923_CMP
+    connect \Y $procmux$2922_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:176.21-176.23|rtl/npu_ctrl.v:176.17-191.20"
+  cell $mux $procmux$2929
+    parameter \WIDTH 13
+    connect \A \act_b_off
+    connect \B \cfg_b_off [12:0]
+    connect \S $procmux$2930_CMP
+    connect \Y $procmux$2929_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:174.25-174.25|rtl/npu_ctrl.v:174.13-222.20"
+  attribute \full_case 1
+  cell $mux $procmux$2931
+    parameter \WIDTH 13
+    connect \A \act_b_off
+    connect \B $procmux$2929_Y
+    connect \S $procmux$2932_CMP
+    connect \Y $procmux$2931_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:158.17-158.20|rtl/npu_ctrl.v:158.13-169.16"
+  cell $mux $procmux$2934
+    parameter \WIDTH 13
+    connect \A \act_b_off
+    connect \B 13'0000000000000
+    connect \S $procmux$2935_CMP
+    connect \Y $procmux$2934_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:153.13-153.30|rtl/npu_ctrl.v:153.9-226.12"
+  attribute \full_case 1
+  cell $mux $procmux$2936
+    parameter \WIDTH 13
+    connect \A $procmux$2931_Y
+    connect \B $procmux$2934_Y
+    connect \S $procmux$2937_CMP
+    connect \Y $procmux$2936_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:176.21-176.23|rtl/npu_ctrl.v:176.17-191.20"
+  cell $mux $procmux$2943
+    parameter \WIDTH 13
+    connect \A \act_a_off
+    connect \B \cfg_a_off [12:0]
+    connect \S $procmux$2944_CMP
+    connect \Y $procmux$2943_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:174.25-174.25|rtl/npu_ctrl.v:174.13-222.20"
+  attribute \full_case 1
+  cell $mux $procmux$2945
+    parameter \WIDTH 13
+    connect \A \act_a_off
+    connect \B $procmux$2943_Y
+    connect \S $procmux$2946_CMP
+    connect \Y $procmux$2945_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:158.17-158.20|rtl/npu_ctrl.v:158.13-169.16"
+  cell $mux $procmux$2948
+    parameter \WIDTH 13
+    connect \A \act_a_off
+    connect \B 13'0000000000000
+    connect \S $procmux$2949_CMP
+    connect \Y $procmux$2948_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:153.13-153.30|rtl/npu_ctrl.v:153.9-226.12"
+  attribute \full_case 1
+  cell $mux $procmux$2950
+    parameter \WIDTH 13
+    connect \A $procmux$2945_Y
+    connect \B $procmux$2948_Y
+    connect \S $procmux$2951_CMP
+    connect \Y $procmux$2950_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:176.21-176.23|rtl/npu_ctrl.v:176.17-191.20"
+  cell $mux $procmux$2957
+    parameter \WIDTH 2
+    connect \A \act_out_bank
+    connect \B \cfg_out_bank [1:0]
+    connect \S $procmux$2958_CMP
+    connect \Y $procmux$2957_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:174.25-174.25|rtl/npu_ctrl.v:174.13-222.20"
+  attribute \full_case 1
+  cell $mux $procmux$2959
+    parameter \WIDTH 2
+    connect \A \act_out_bank
+    connect \B $procmux$2957_Y
+    connect \S $procmux$2960_CMP
+    connect \Y $procmux$2959_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:158.17-158.20|rtl/npu_ctrl.v:158.13-169.16"
+  cell $mux $procmux$2962
+    parameter \WIDTH 2
+    connect \A \act_out_bank
+    connect \B 2'00
+    connect \S $procmux$2963_CMP
+    connect \Y $procmux$2962_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:153.13-153.30|rtl/npu_ctrl.v:153.9-226.12"
+  attribute \full_case 1
+  cell $mux $procmux$2964
+    parameter \WIDTH 2
+    connect \A $procmux$2959_Y
+    connect \B $procmux$2962_Y
+    connect \S $procmux$2965_CMP
+    connect \Y $procmux$2964_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:176.21-176.23|rtl/npu_ctrl.v:176.17-191.20"
+  cell $mux $procmux$2971
+    parameter \WIDTH 2
+    connect \A \act_b_bank
+    connect \B \cfg_b_bank [1:0]
+    connect \S $procmux$2972_CMP
+    connect \Y $procmux$2971_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:174.25-174.25|rtl/npu_ctrl.v:174.13-222.20"
+  attribute \full_case 1
+  cell $mux $procmux$2973
+    parameter \WIDTH 2
+    connect \A \act_b_bank
+    connect \B $procmux$2971_Y
+    connect \S $procmux$2974_CMP
+    connect \Y $procmux$2973_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:158.17-158.20|rtl/npu_ctrl.v:158.13-169.16"
+  cell $mux $procmux$2976
+    parameter \WIDTH 2
+    connect \A \act_b_bank
+    connect \B 2'00
+    connect \S $procmux$2977_CMP
+    connect \Y $procmux$2976_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:153.13-153.30|rtl/npu_ctrl.v:153.9-226.12"
+  attribute \full_case 1
+  cell $mux $procmux$2978
+    parameter \WIDTH 2
+    connect \A $procmux$2973_Y
+    connect \B $procmux$2976_Y
+    connect \S $procmux$2979_CMP
+    connect \Y $procmux$2978_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:176.21-176.23|rtl/npu_ctrl.v:176.17-191.20"
+  cell $mux $procmux$2985
+    parameter \WIDTH 2
+    connect \A \act_a_bank
+    connect \B \cfg_a_bank [1:0]
+    connect \S $procmux$2986_CMP
+    connect \Y $procmux$2985_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:174.25-174.25|rtl/npu_ctrl.v:174.13-222.20"
+  attribute \full_case 1
+  cell $mux $procmux$2987
+    parameter \WIDTH 2
+    connect \A \act_a_bank
+    connect \B $procmux$2985_Y
+    connect \S $procmux$2988_CMP
+    connect \Y $procmux$2987_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:158.17-158.20|rtl/npu_ctrl.v:158.13-169.16"
+  cell $mux $procmux$2990
+    parameter \WIDTH 2
+    connect \A \act_a_bank
+    connect \B 2'00
+    connect \S $procmux$2991_CMP
+    connect \Y $procmux$2990_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:153.13-153.30|rtl/npu_ctrl.v:153.9-226.12"
+  attribute \full_case 1
+  cell $mux $procmux$2992
+    parameter \WIDTH 2
+    connect \A $procmux$2987_Y
+    connect \B $procmux$2990_Y
+    connect \S $procmux$2993_CMP
+    connect \Y $procmux$2992_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:176.21-176.23|rtl/npu_ctrl.v:176.17-191.20"
+  cell $mux $procmux$2999
+    parameter \WIDTH 9
+    connect \A \act_k
+    connect \B \cfg_k
+    connect \S $procmux$3000_CMP
+    connect \Y $procmux$2999_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:174.25-174.25|rtl/npu_ctrl.v:174.13-222.20"
+  attribute \full_case 1
+  cell $mux $procmux$3001
+    parameter \WIDTH 9
+    connect \A \act_k
+    connect \B $procmux$2999_Y
+    connect \S $procmux$3002_CMP
+    connect \Y $procmux$3001_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:158.17-158.20|rtl/npu_ctrl.v:158.13-169.16"
+  cell $mux $procmux$3004
+    parameter \WIDTH 9
+    connect \A \act_k
+    connect \B 9'000000000
+    connect \S $procmux$3005_CMP
+    connect \Y $procmux$3004_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:153.13-153.30|rtl/npu_ctrl.v:153.9-226.12"
+  attribute \full_case 1
+  cell $mux $procmux$3006
+    parameter \WIDTH 9
+    connect \A $procmux$3001_Y
+    connect \B $procmux$3004_Y
+    connect \S $procmux$3007_CMP
+    connect \Y $procmux$3006_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:171.17-171.64|rtl/npu_ctrl.v:171.13-172.52"
+  cell $mux $procmux$3008
+    parameter \WIDTH 32
+    connect \A \perf_cycles
+    connect \B $add$rtl/npu_ctrl.v:172$1079_Y
+    connect \S $procmux$3009_CMP
+    connect \Y $procmux$3008_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:176.21-176.23|rtl/npu_ctrl.v:176.17-191.20"
+  cell $mux $procmux$3015
+    parameter \WIDTH 32
+    connect \A $procmux$3008_Y
+    connect \B 0
+    connect \S $procmux$3016_CMP
+    connect \Y $procmux$3015_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:174.25-174.25|rtl/npu_ctrl.v:174.13-222.20"
+  attribute \full_case 1
+  cell $mux $procmux$3017
+    parameter \WIDTH 32
+    connect \A $procmux$3008_Y
+    connect \B $procmux$3015_Y
+    connect \S $procmux$3018_CMP
+    connect \Y $procmux$3017_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:153.13-153.30|rtl/npu_ctrl.v:153.9-226.12"
+  attribute \full_case 1
+  cell $mux $procmux$3020
+    parameter \WIDTH 32
+    connect \A $procmux$3017_Y
+    connect \B 0
+    connect \S $procmux$3021_CMP
+    connect \Y $procmux$3020_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:140.21-140.37|rtl/npu_ctrl.v:140.17-143.20"
+  attribute \full_case 1
+  cell $mux $procmux$3024
+    parameter \WIDTH 4
+    connect \A 4'0000
+    connect \B $ternary$rtl/npu_ctrl.v:120$1062_Y
+    connect \S $procmux$3025_CMP
+    connect \Y $procmux$3024_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:135.17-135.32|rtl/npu_ctrl.v:135.13-144.16"
+  attribute \full_case 1
+  cell $mux $procmux$3027
+    parameter \WIDTH 4
+    connect \A $procmux$3024_Y
+    connect \B 4'x
+    connect \S $procmux$3028_CMP
+    connect \Y $procmux$3027_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:134.13-134.33|rtl/npu_ctrl.v:134.9-145.12"
+  attribute \full_case 1
+  cell $mux $procmux$3029
+    parameter \WIDTH 4
+    connect \A 4'x
+    connect \B $procmux$3027_Y
+    connect \S $procmux$3030_CMP
+    connect \Y $procmux$3029_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:140.21-140.37|rtl/npu_ctrl.v:140.17-143.20"
+  attribute \full_case 1
+  cell $mux $procmux$3033
+    parameter \WIDTH 1
+    connect \A 1'0
+    connect \B 1'1
+    connect \S $procmux$3034_CMP
+    connect \Y $procmux$3033_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:135.17-135.32|rtl/npu_ctrl.v:135.13-144.16"
+  attribute \full_case 1
+  cell $mux $procmux$3036
+    parameter \WIDTH 1
+    connect \A $procmux$3033_Y
+    connect \B 1'x
+    connect \S $procmux$3037_CMP
+    connect \Y $procmux$3036_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:134.13-134.33|rtl/npu_ctrl.v:134.9-145.12"
+  attribute \full_case 1
+  cell $mux $procmux$3038
+    parameter \WIDTH 1
+    connect \A 1'x
+    connect \B $procmux$3036_Y
+    connect \S $procmux$3039_CMP
+    connect \Y $procmux$3038_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:135.17-135.32|rtl/npu_ctrl.v:135.13-144.16"
+  attribute \full_case 1
+  cell $mux $procmux$3042
+    parameter \WIDTH 4
+    connect \A $3\err_code[3:0]
+    connect \B 4'0101
+    connect \S $procmux$3043_CMP
+    connect \Y $procmux$3042_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:134.13-134.33|rtl/npu_ctrl.v:134.9-145.12"
+  attribute \full_case 1
+  cell $mux $procmux$3044
+    parameter \WIDTH 4
+    connect \A 4'x
+    connect \B $procmux$3042_Y
+    connect \S $procmux$3045_CMP
+    connect \Y $procmux$3044_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:135.17-135.32|rtl/npu_ctrl.v:135.13-144.16"
+  attribute \full_case 1
+  cell $mux $procmux$3048
+    parameter \WIDTH 1
+    connect \A $3\err_set[0:0]
+    connect \B 1'1
+    connect \S $procmux$3049_CMP
+    connect \Y $procmux$3048_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:134.13-134.33|rtl/npu_ctrl.v:134.9-145.12"
+  attribute \full_case 1
+  cell $mux $procmux$3050
+    parameter \WIDTH 1
+    connect \A 1'x
+    connect \B $procmux$3048_Y
+    connect \S $procmux$3051_CMP
+    connect \Y $procmux$3050_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:135.17-135.32|rtl/npu_ctrl.v:135.13-144.16"
+  attribute \full_case 1
+  cell $mux $procmux$3054
+    parameter \WIDTH 1
+    connect \A 1'1
+    connect \B 1'0
+    connect \S $procmux$3055_CMP
+    connect \Y $procmux$3054_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:134.13-134.33|rtl/npu_ctrl.v:134.9-145.12"
+  attribute \full_case 1
+  cell $mux $procmux$3056
+    parameter \WIDTH 1
+    connect \A 1'x
+    connect \B $procmux$3054_Y
+    connect \S $procmux$3057_CMP
+    connect \Y $procmux$3056_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:134.13-134.33|rtl/npu_ctrl.v:134.9-145.12"
+  attribute \full_case 1
+  cell $mux $procmux$3059
+    parameter \WIDTH 4
+    connect \A 4'0000
+    connect \B $2\err_code[3:0]
+    connect \S $procmux$3060_CMP
+    connect \Y $procmux$3059_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:134.13-134.33|rtl/npu_ctrl.v:134.9-145.12"
+  attribute \full_case 1
+  cell $mux $procmux$3062
+    parameter \WIDTH 1
+    connect \A 1'0
+    connect \B $2\err_set[0:0]
+    connect \S $procmux$3063_CMP
+    connect \Y $procmux$3062_Y
+  end
+
+  attribute \src "rtl/npu_ctrl.v:134.13-134.33|rtl/npu_ctrl.v:134.9-145.12"
+  attribute \full_case 1
+  cell $mux $procmux$3065
+    parameter \WIDTH 1
+    connect \A 1'0
+    connect \B $2\status_clear[0:0]
+    connect \S $procmux$3066_CMP
+    connect \Y $procmux$3065_Y
+  end
+end
+
+attribute \src "rtl/pdk/sky130/npu_sram_bank.v:30.1-78.10"
+attribute \hdlname "npu_sram_bank"
+attribute \dynports 1
+module $paramod$2874a37af7ccc10965383039c32784b7487c19b4\npu_sram_bank
+
+  parameter \DEPTH_WORDS 1024
+  parameter \WORD_BITS 32
+
+  attribute \src "rtl/pdk/sky130/npu_sram_bank.v:57.23-57.49"
+  cell $mux $ternary$rtl/pdk/sky130/npu_sram_bank.v:57$1823
+    parameter \WIDTH 32
+    connect \A \rw_hold
+    connect \B \dout0
+    connect \S \rw_fresh
+    connect \Y $ternary$rtl/pdk/sky130/npu_sram_bank.v:57$1823_Y
+  end
+
+  attribute \src "rtl/pdk/sky130/npu_sram_bank.v:58.23-58.48"
+  cell $mux $ternary$rtl/pdk/sky130/npu_sram_bank.v:58$1824
+    parameter \WIDTH 32
+    connect \A \r_hold
+    connect \B \dout1
+    connect \S \r_fresh
+    connect \Y $ternary$rtl/pdk/sky130/npu_sram_bank.v:58$1824_Y
+  end
+
+  attribute \src "rtl/pdk/sky130/npu_sram_bank.v:54.13-54.20|rtl/pdk/sky130/npu_sram_bank.v:54.9-54.40"
+  cell $mux $procmux$2804
+    parameter \WIDTH 32
+    connect \A \r_hold
+    connect \B \dout1
+    connect \S $procmux$2805_CMP
+    connect \Y $procmux$2804_Y
+  end
+
+  attribute \src "rtl/pdk/sky130/npu_sram_bank.v:53.13-53.21|rtl/pdk/sky130/npu_sram_bank.v:53.9-53.40"
+  cell $mux $procmux$2806
+    parameter \WIDTH 32
+    connect \A \rw_hold
+    connect \B \dout0
+    connect \S $procmux$2807_CMP
+    connect \Y $procmux$2806_Y
+  end
+end
+
+attribute \src "rtl/npu_banks.v:13.1-121.10"
+attribute \hdlname "npu_banks"
+attribute \dynports 1
+module $paramod$76262d0a1abd3945437394a17bde00351a0ac489\npu_banks
+
+  parameter \ARRAY_N 8
+  parameter \NBANKS 4
+  parameter \BANK_BYTES 4096
+
+  attribute \src "rtl/npu_banks.v:57.13-57.20|rtl/npu_banks.v:57.9-58.32"
+  cell $mux $procmux$2802
+    parameter \WIDTH 2
+    connect \A \h_bank_q
+    connect \B \h_bank
+    connect \S $procmux$2803_CMP
+    connect \Y $procmux$2802_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:74.53-74.72"
+  cell $mux $ternary$rtl/npu_banks.v:74$2598
+    parameter \WIDTH 4
+    connect \A \h_we
+    connect \B 4'0000
+    connect \S \g_bank[0].op_rw
+    connect \Y $ternary$rtl/npu_banks.v:74$2598_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:74.36-74.72"
+  cell $mux $ternary$rtl/npu_banks.v:74$2599
+    parameter \WIDTH 4
+    connect \A $ternary$rtl/npu_banks.v:74$2598_Y
+    connect \B 4'1111
+    connect \S \g_bank[0].res_hit
+    connect \Y $ternary$rtl/npu_banks.v:74$2599_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:76.49-76.72"
+  cell $mux $ternary$rtl/npu_banks.v:76$2600
+    parameter \WIDTH 10
+    connect \A \b_word
+    connect \B \a_word
+    connect \S \g_bank[0].a_hit
+    connect \Y $ternary$rtl/npu_banks.v:76$2600_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:76.37-77.53"
+  cell $mux $ternary$rtl/npu_banks.v:76$2602
+    parameter \WIDTH 10
+    connect \A \h_word
+    connect \B $add$rtl/npu_banks.v:76$2601_Y
+    connect \S \g_bank[0].op_rw
+    connect \Y $ternary$rtl/npu_banks.v:76$2602_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:75.37-77.53"
+  cell $mux $ternary$rtl/npu_banks.v:75$2603
+    parameter \WIDTH 10
+    connect \A $ternary$rtl/npu_banks.v:76$2602_Y
+    connect \B \wr_word
+    connect \S \g_bank[0].res_hit
+    connect \Y $ternary$rtl/npu_banks.v:75$2603_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:78.36-78.63"
+  cell $mux $ternary$rtl/npu_banks.v:78$2604
+    parameter \WIDTH 32
+    connect \A \h_wdata
+    connect \B \wr_data
+    connect \S \g_bank[0].res_hit
+    connect \Y $ternary$rtl/npu_banks.v:78$2604_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:81.36-81.59"
+  cell $mux $ternary$rtl/npu_banks.v:81$2606
+    parameter \WIDTH 10
+    connect \A \b_word
+    connect \B \a_word
+    connect \S \g_bank[0].a_hit
+    connect \Y $ternary$rtl/npu_banks.v:81$2606_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:74.53-74.72"
+  cell $mux $ternary$rtl/npu_banks.v:74$2619
+    parameter \WIDTH 4
+    connect \A \h_we
+    connect \B 4'0000
+    connect \S \g_bank[1].op_rw
+    connect \Y $ternary$rtl/npu_banks.v:74$2619_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:74.36-74.72"
+  cell $mux $ternary$rtl/npu_banks.v:74$2620
+    parameter \WIDTH 4
+    connect \A $ternary$rtl/npu_banks.v:74$2619_Y
+    connect \B 4'1111
+    connect \S \g_bank[1].res_hit
+    connect \Y $ternary$rtl/npu_banks.v:74$2620_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:76.49-76.72"
+  cell $mux $ternary$rtl/npu_banks.v:76$2621
+    parameter \WIDTH 10
+    connect \A \b_word
+    connect \B \a_word
+    connect \S \g_bank[1].a_hit
+    connect \Y $ternary$rtl/npu_banks.v:76$2621_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:76.37-77.53"
+  cell $mux $ternary$rtl/npu_banks.v:76$2623
+    parameter \WIDTH 10
+    connect \A \h_word
+    connect \B $add$rtl/npu_banks.v:76$2622_Y
+    connect \S \g_bank[1].op_rw
+    connect \Y $ternary$rtl/npu_banks.v:76$2623_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:75.37-77.53"
+  cell $mux $ternary$rtl/npu_banks.v:75$2624
+    parameter \WIDTH 10
+    connect \A $ternary$rtl/npu_banks.v:76$2623_Y
+    connect \B \wr_word
+    connect \S \g_bank[1].res_hit
+    connect \Y $ternary$rtl/npu_banks.v:75$2624_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:78.36-78.63"
+  cell $mux $ternary$rtl/npu_banks.v:78$2625
+    parameter \WIDTH 32
+    connect \A \h_wdata
+    connect \B \wr_data
+    connect \S \g_bank[1].res_hit
+    connect \Y $ternary$rtl/npu_banks.v:78$2625_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:81.36-81.59"
+  cell $mux $ternary$rtl/npu_banks.v:81$2627
+    parameter \WIDTH 10
+    connect \A \b_word
+    connect \B \a_word
+    connect \S \g_bank[1].a_hit
+    connect \Y $ternary$rtl/npu_banks.v:81$2627_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:74.53-74.72"
+  cell $mux $ternary$rtl/npu_banks.v:74$2640
+    parameter \WIDTH 4
+    connect \A \h_we
+    connect \B 4'0000
+    connect \S \g_bank[2].op_rw
+    connect \Y $ternary$rtl/npu_banks.v:74$2640_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:74.36-74.72"
+  cell $mux $ternary$rtl/npu_banks.v:74$2641
+    parameter \WIDTH 4
+    connect \A $ternary$rtl/npu_banks.v:74$2640_Y
+    connect \B 4'1111
+    connect \S \g_bank[2].res_hit
+    connect \Y $ternary$rtl/npu_banks.v:74$2641_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:76.49-76.72"
+  cell $mux $ternary$rtl/npu_banks.v:76$2642
+    parameter \WIDTH 10
+    connect \A \b_word
+    connect \B \a_word
+    connect \S \g_bank[2].a_hit
+    connect \Y $ternary$rtl/npu_banks.v:76$2642_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:76.37-77.53"
+  cell $mux $ternary$rtl/npu_banks.v:76$2644
+    parameter \WIDTH 10
+    connect \A \h_word
+    connect \B $add$rtl/npu_banks.v:76$2643_Y
+    connect \S \g_bank[2].op_rw
+    connect \Y $ternary$rtl/npu_banks.v:76$2644_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:75.37-77.53"
+  cell $mux $ternary$rtl/npu_banks.v:75$2645
+    parameter \WIDTH 10
+    connect \A $ternary$rtl/npu_banks.v:76$2644_Y
+    connect \B \wr_word
+    connect \S \g_bank[2].res_hit
+    connect \Y $ternary$rtl/npu_banks.v:75$2645_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:78.36-78.63"
+  cell $mux $ternary$rtl/npu_banks.v:78$2646
+    parameter \WIDTH 32
+    connect \A \h_wdata
+    connect \B \wr_data
+    connect \S \g_bank[2].res_hit
+    connect \Y $ternary$rtl/npu_banks.v:78$2646_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:81.36-81.59"
+  cell $mux $ternary$rtl/npu_banks.v:81$2648
+    parameter \WIDTH 10
+    connect \A \b_word
+    connect \B \a_word
+    connect \S \g_bank[2].a_hit
+    connect \Y $ternary$rtl/npu_banks.v:81$2648_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:74.53-74.72"
+  cell $mux $ternary$rtl/npu_banks.v:74$2661
+    parameter \WIDTH 4
+    connect \A \h_we
+    connect \B 4'0000
+    connect \S \g_bank[3].op_rw
+    connect \Y $ternary$rtl/npu_banks.v:74$2661_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:74.36-74.72"
+  cell $mux $ternary$rtl/npu_banks.v:74$2662
+    parameter \WIDTH 4
+    connect \A $ternary$rtl/npu_banks.v:74$2661_Y
+    connect \B 4'1111
+    connect \S \g_bank[3].res_hit
+    connect \Y $ternary$rtl/npu_banks.v:74$2662_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:76.49-76.72"
+  cell $mux $ternary$rtl/npu_banks.v:76$2663
+    parameter \WIDTH 10
+    connect \A \b_word
+    connect \B \a_word
+    connect \S \g_bank[3].a_hit
+    connect \Y $ternary$rtl/npu_banks.v:76$2663_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:76.37-77.53"
+  cell $mux $ternary$rtl/npu_banks.v:76$2665
+    parameter \WIDTH 10
+    connect \A \h_word
+    connect \B $add$rtl/npu_banks.v:76$2664_Y
+    connect \S \g_bank[3].op_rw
+    connect \Y $ternary$rtl/npu_banks.v:76$2665_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:75.37-77.53"
+  cell $mux $ternary$rtl/npu_banks.v:75$2666
+    parameter \WIDTH 10
+    connect \A $ternary$rtl/npu_banks.v:76$2665_Y
+    connect \B \wr_word
+    connect \S \g_bank[3].res_hit
+    connect \Y $ternary$rtl/npu_banks.v:75$2666_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:78.36-78.63"
+  cell $mux $ternary$rtl/npu_banks.v:78$2667
+    parameter \WIDTH 32
+    connect \A \h_wdata
+    connect \B \wr_data
+    connect \S \g_bank[3].res_hit
+    connect \Y $ternary$rtl/npu_banks.v:78$2667_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:81.36-81.59"
+  cell $mux $ternary$rtl/npu_banks.v:81$2669
+    parameter \WIDTH 10
+    connect \A \b_word
+    connect \B \a_word
+    connect \S \g_bank[3].a_hit
+    connect \Y $ternary$rtl/npu_banks.v:81$2669_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:109.24-109.32"
+  attribute \full_case 1
+  cell $pmux $procmux$2777
+    parameter \WIDTH 32
+    parameter \S_WIDTH 4
+    connect \A 32'x
+    connect \B { \rw_rdata[0] \rw_rdata[1] \rw_rdata[2] \rw_rdata[3] }
+    connect \S { $procmux$2781_CMP $procmux$2780_CMP $procmux$2779_CMP $procmux$2778_CMP }
+    connect \Y $procmux$2777_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:108.24-108.32"
+  attribute \full_case 1
+  cell $pmux $procmux$2782
+    parameter \WIDTH 32
+    parameter \S_WIDTH 4
+    connect \A 32'x
+    connect \B { \rw_rdata[0] \rw_rdata[1] \rw_rdata[2] \rw_rdata[3] }
+    connect \S { $procmux$2786_CMP $procmux$2785_CMP $procmux$2784_CMP $procmux$2783_CMP }
+    connect \Y $procmux$2782_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:107.24-107.31"
+  attribute \full_case 1
+  cell $pmux $procmux$2787
+    parameter \WIDTH 32
+    parameter \S_WIDTH 4
+    connect \A 32'x
+    connect \B { \r_rdata[0] \r_rdata[1] \r_rdata[2] \r_rdata[3] }
+    connect \S { $procmux$2791_CMP $procmux$2790_CMP $procmux$2789_CMP $procmux$2788_CMP }
+    connect \Y $procmux$2787_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:106.24-106.31"
+  attribute \full_case 1
+  cell $pmux $procmux$2792
+    parameter \WIDTH 32
+    parameter \S_WIDTH 4
+    connect \A 32'x
+    connect \B { \r_rdata[0] \r_rdata[1] \r_rdata[2] \r_rdata[3] }
+    connect \S { $procmux$2796_CMP $procmux$2795_CMP $procmux$2794_CMP $procmux$2793_CMP }
+    connect \Y $procmux$2792_Y
+  end
+
+  attribute \src "rtl/npu_banks.v:60.22-60.30"
+  attribute \full_case 1
+  cell $pmux $procmux$2797
+    parameter \WIDTH 32
+    parameter \S_WIDTH 4
+    connect \A 32'x
+    connect \B { \rw_rdata[0] \rw_rdata[1] \rw_rdata[2] \rw_rdata[3] }
+    connect \S { $procmux$2801_CMP $procmux$2800_CMP $procmux$2799_CMP $procmux$2798_CMP }
+    connect \Y $procmux$2797_Y
+  end
+end
+
+attribute \src "rtl/npu_pe.v:7.1-26.10"
+module \npu_pe
+
+  attribute \src "rtl/npu_pe.v:20.13-20.16|rtl/npu_pe.v:20.9-23.38"
+  attribute \full_case 1
+  cell $mux $procmux$2775
+    parameter \WIDTH 32
+    connect \A $add$rtl/npu_pe.v:23$606_Y
+    connect \B 0
+    connect \S $procmux$2776_CMP
+    connect \Y $procmux$2775_Y
+  end
+end
+
+attribute \src "rtl/npu_requant.v:16.1-72.10"
+module \npu_requant
+
+  attribute \src "rtl/npu_requant.v:41.20-41.68"
+  cell $mux $ternary$rtl/npu_requant.v:41$642
+    parameter \WIDTH 50
+    connect \A $sshl$rtl/npu_requant.v:41$641_Y
+    connect \B 50'00000000000000000000000000000000000000000000000000
+    connect \S $eq$rtl/npu_requant.v:41$639_Y
+    connect \Y $ternary$rtl/npu_requant.v:41$642_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:41.20-41.68"
+  cell $mux $ternary$rtl/npu_requant.v:41$657
+    parameter \WIDTH 50
+    connect \A $sshl$rtl/npu_requant.v:41$656_Y
+    connect \B 50'00000000000000000000000000000000000000000000000000
+    connect \S $eq$rtl/npu_requant.v:41$654_Y
+    connect \Y $ternary$rtl/npu_requant.v:41$657_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:41.20-41.68"
+  cell $mux $ternary$rtl/npu_requant.v:41$672
+    parameter \WIDTH 50
+    connect \A $sshl$rtl/npu_requant.v:41$671_Y
+    connect \B 50'00000000000000000000000000000000000000000000000000
+    connect \S $eq$rtl/npu_requant.v:41$669_Y
+    connect \Y $ternary$rtl/npu_requant.v:41$672_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:41.20-41.68"
+  cell $mux $ternary$rtl/npu_requant.v:41$687
+    parameter \WIDTH 50
+    connect \A $sshl$rtl/npu_requant.v:41$686_Y
+    connect \B 50'00000000000000000000000000000000000000000000000000
+    connect \S $eq$rtl/npu_requant.v:41$684_Y
+    connect \Y $ternary$rtl/npu_requant.v:41$687_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:61.13-61.18|rtl/npu_requant.v:61.9-69.12"
+  attribute \full_case 1
+  cell $mux $procmux$2694
+    parameter \WIDTH 1
+    connect \A \v2
+    connect \B 1'0
+    connect \S $procmux$2695_CMP
+    connect \Y $procmux$2694_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:61.13-61.18|rtl/npu_requant.v:61.9-69.12"
+  attribute \full_case 1
+  cell $mux $procmux$2697
+    parameter \WIDTH 1
+    connect \A \v1
+    connect \B 1'0
+    connect \S $procmux$2698_CMP
+    connect \Y $procmux$2697_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:61.13-61.18|rtl/npu_requant.v:61.9-69.12"
+  attribute \full_case 1
+  cell $mux $procmux$2700
+    parameter \WIDTH 1
+    connect \A \in_vld
+    connect \B 1'0
+    connect \S $procmux$2701_CMP
+    connect \Y $procmux$2700_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:47.22-47.35|rtl/npu_requant.v:47.18-50.35"
+  attribute \full_case 1
+  cell $mux $procmux$2703
+    parameter \WIDTH 8
+    connect \A $sshr$rtl/npu_requant.v:42$689_Y [7:0]
+    connect \B 8'10000000
+    connect \S $procmux$2704_CMP
+    connect \Y $procmux$2703_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:45.22-45.34|rtl/npu_requant.v:45.18-50.35"
+  attribute \full_case 1
+  cell $mux $procmux$2706
+    parameter \WIDTH 8
+    connect \A $procmux$2703_Y
+    connect \B 8'x
+    connect \S $procmux$2707_CMP
+    connect \Y $procmux$2706_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:43.17-43.28|rtl/npu_requant.v:43.13-50.35"
+  attribute \full_case 1
+  cell $mux $procmux$2709
+    parameter \WIDTH 8
+    connect \A $procmux$2706_Y
+    connect \B 8'x
+    connect \S $procmux$2710_CMP
+    connect \Y $procmux$2709_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:45.22-45.34|rtl/npu_requant.v:45.18-50.35"
+  attribute \full_case 1
+  cell $mux $procmux$2712
+    parameter \WIDTH 8
+    connect \A $3\lane_out$func$rtl/npu_requant.v:59$611.$result[7:0]$696
+    connect \B 8'01111111
+    connect \S $procmux$2713_CMP
+    connect \Y $procmux$2712_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:43.17-43.28|rtl/npu_requant.v:43.13-50.35"
+  attribute \full_case 1
+  cell $mux $procmux$2715
+    parameter \WIDTH 8
+    connect \A $procmux$2712_Y
+    connect \B 8'x
+    connect \S $procmux$2716_CMP
+    connect \Y $procmux$2715_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:43.17-43.28|rtl/npu_requant.v:43.13-50.35"
+  attribute \full_case 1
+  cell $mux $procmux$2718
+    parameter \WIDTH 8
+    connect \A $2\lane_out$func$rtl/npu_requant.v:59$611.$result[7:0]$694
+    connect \B 8'00000000
+    connect \S $procmux$2719_CMP
+    connect \Y $procmux$2718_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:47.22-47.35|rtl/npu_requant.v:47.18-50.35"
+  attribute \full_case 1
+  cell $mux $procmux$2721
+    parameter \WIDTH 8
+    connect \A $sshr$rtl/npu_requant.v:42$674_Y [7:0]
+    connect \B 8'10000000
+    connect \S $procmux$2722_CMP
+    connect \Y $procmux$2721_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:45.22-45.34|rtl/npu_requant.v:45.18-50.35"
+  attribute \full_case 1
+  cell $mux $procmux$2724
+    parameter \WIDTH 8
+    connect \A $procmux$2721_Y
+    connect \B 8'x
+    connect \S $procmux$2725_CMP
+    connect \Y $procmux$2724_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:43.17-43.28|rtl/npu_requant.v:43.13-50.35"
+  attribute \full_case 1
+  cell $mux $procmux$2727
+    parameter \WIDTH 8
+    connect \A $procmux$2724_Y
+    connect \B 8'x
+    connect \S $procmux$2728_CMP
+    connect \Y $procmux$2727_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:45.22-45.34|rtl/npu_requant.v:45.18-50.35"
+  attribute \full_case 1
+  cell $mux $procmux$2730
+    parameter \WIDTH 8
+    connect \A $3\lane_out$func$rtl/npu_requant.v:59$610.$result[7:0]$681
+    connect \B 8'01111111
+    connect \S $procmux$2731_CMP
+    connect \Y $procmux$2730_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:43.17-43.28|rtl/npu_requant.v:43.13-50.35"
+  attribute \full_case 1
+  cell $mux $procmux$2733
+    parameter \WIDTH 8
+    connect \A $procmux$2730_Y
+    connect \B 8'x
+    connect \S $procmux$2734_CMP
+    connect \Y $procmux$2733_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:43.17-43.28|rtl/npu_requant.v:43.13-50.35"
+  attribute \full_case 1
+  cell $mux $procmux$2736
+    parameter \WIDTH 8
+    connect \A $2\lane_out$func$rtl/npu_requant.v:59$610.$result[7:0]$679
+    connect \B 8'00000000
+    connect \S $procmux$2737_CMP
+    connect \Y $procmux$2736_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:47.22-47.35|rtl/npu_requant.v:47.18-50.35"
+  attribute \full_case 1
+  cell $mux $procmux$2739
+    parameter \WIDTH 8
+    connect \A $sshr$rtl/npu_requant.v:42$659_Y [7:0]
+    connect \B 8'10000000
+    connect \S $procmux$2740_CMP
+    connect \Y $procmux$2739_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:45.22-45.34|rtl/npu_requant.v:45.18-50.35"
+  attribute \full_case 1
+  cell $mux $procmux$2742
+    parameter \WIDTH 8
+    connect \A $procmux$2739_Y
+    connect \B 8'x
+    connect \S $procmux$2743_CMP
+    connect \Y $procmux$2742_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:43.17-43.28|rtl/npu_requant.v:43.13-50.35"
+  attribute \full_case 1
+  cell $mux $procmux$2745
+    parameter \WIDTH 8
+    connect \A $procmux$2742_Y
+    connect \B 8'x
+    connect \S $procmux$2746_CMP
+    connect \Y $procmux$2745_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:45.22-45.34|rtl/npu_requant.v:45.18-50.35"
+  attribute \full_case 1
+  cell $mux $procmux$2748
+    parameter \WIDTH 8
+    connect \A $3\lane_out$func$rtl/npu_requant.v:59$609.$result[7:0]$666
+    connect \B 8'01111111
+    connect \S $procmux$2749_CMP
+    connect \Y $procmux$2748_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:43.17-43.28|rtl/npu_requant.v:43.13-50.35"
+  attribute \full_case 1
+  cell $mux $procmux$2751
+    parameter \WIDTH 8
+    connect \A $procmux$2748_Y
+    connect \B 8'x
+    connect \S $procmux$2752_CMP
+    connect \Y $procmux$2751_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:43.17-43.28|rtl/npu_requant.v:43.13-50.35"
+  attribute \full_case 1
+  cell $mux $procmux$2754
+    parameter \WIDTH 8
+    connect \A $2\lane_out$func$rtl/npu_requant.v:59$609.$result[7:0]$664
+    connect \B 8'00000000
+    connect \S $procmux$2755_CMP
+    connect \Y $procmux$2754_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:47.22-47.35|rtl/npu_requant.v:47.18-50.35"
+  attribute \full_case 1
+  cell $mux $procmux$2757
+    parameter \WIDTH 8
+    connect \A $sshr$rtl/npu_requant.v:42$644_Y [7:0]
+    connect \B 8'10000000
+    connect \S $procmux$2758_CMP
+    connect \Y $procmux$2757_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:45.22-45.34|rtl/npu_requant.v:45.18-50.35"
+  attribute \full_case 1
+  cell $mux $procmux$2760
+    parameter \WIDTH 8
+    connect \A $procmux$2757_Y
+    connect \B 8'x
+    connect \S $procmux$2761_CMP
+    connect \Y $procmux$2760_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:43.17-43.28|rtl/npu_requant.v:43.13-50.35"
+  attribute \full_case 1
+  cell $mux $procmux$2763
+    parameter \WIDTH 8
+    connect \A $procmux$2760_Y
+    connect \B 8'x
+    connect \S $procmux$2764_CMP
+    connect \Y $procmux$2763_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:45.22-45.34|rtl/npu_requant.v:45.18-50.35"
+  attribute \full_case 1
+  cell $mux $procmux$2766
+    parameter \WIDTH 8
+    connect \A $3\lane_out$func$rtl/npu_requant.v:59$608.$result[7:0]$651
+    connect \B 8'01111111
+    connect \S $procmux$2767_CMP
+    connect \Y $procmux$2766_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:43.17-43.28|rtl/npu_requant.v:43.13-50.35"
+  attribute \full_case 1
+  cell $mux $procmux$2769
+    parameter \WIDTH 8
+    connect \A $procmux$2766_Y
+    connect \B 8'x
+    connect \S $procmux$2770_CMP
+    connect \Y $procmux$2769_Y
+  end
+
+  attribute \src "rtl/npu_requant.v:43.17-43.28|rtl/npu_requant.v:43.13-50.35"
+  attribute \full_case 1
+  cell $mux $procmux$2772
+    parameter \WIDTH 8
+    connect \A $2\lane_out$func$rtl/npu_requant.v:59$608.$result[7:0]$649
+    connect \B 8'00000000
+    connect \S $procmux$2773_CMP
+    connect \Y $procmux$2772_Y
+  end
+end

@@ -68,6 +68,11 @@ each high offset bit raises `ERR_CODE` 2 with all banks intact, and that a
 register or bank write with `STB` high and `CYC` low gets no response and
 preserves the addressed word.
 
+`test_immediate_restart` aborts a busy all-ones `K = 64` tile with either
+`SOFT_RESET` or a one-clock `rst`. It writes only the registers needed for
+`K = 4`, starts the next tile immediately, and checks for `DONE` alone and
+`0x04` in every output byte at both array sizes.
+
 `test_overlapped_fill` covers host/compute overlap (spec section 2): four tiles
 with different data, where tile t+1 is written while tile t computes and the
 fill finishes after `DONE`. At `ARRAY_N = 8` A alternates between banks 0/1, B
@@ -244,9 +249,9 @@ What this is, and is not:
   because the seam check `test_requant_latency_matches_req_lat` reads
   `u_ctrl`'s `REQ_LAT` localparam, and the three status-precedence tests
   (issue #265) read `done_set` and `u_ctrl`'s state, none of which the netlist
-  carries. In an unfiltered gate-level run, 18 of the 22 cases are eligible
+  carries. In an unfiltered gate-level run, 20 of the 24 cases are eligible
   to execute. The four RTL-only cases are marked `<skipped>` in the results
-  XML and excluded from the ledger count. All 22 run on RTL.
+  XML and excluded from the ledger count. All 24 run on RTL.
   A `--testcase` filter puts cocotb in a mode that
   runs the selected test even when it is marked to skip, so
   `TESTCASE=<one of these four>` with `--netlist` executes it.
@@ -260,10 +265,10 @@ What this is, and is not:
   regression; compare hashes by value, not by key.
 - Wall time on one core is about 75 minutes for the whole suite (about 630 simulated ns per second), plus a few minutes of simulator teardown before the record is written.
 
-**The current netlist has no full gate-level run.**
-`rtl/synth/records/20261228-sky130-hd/` (#265) contains the STATUS logic
-change. Its netlist has SHA-256 prefix `63d5d224`. The full suite and
-`check_mutation_gl.sh` are outstanding on this netlist.
+**Current gate-level coverage.** Both immediate-restart cases passed at
+`ARRAY_N = 8` on the 20261229 netlist (SHA-256 prefix `51c59380`) with the
+pinned OpenRAM model. The full gate-level suite and its mutation control are
+outstanding on this netlist. [Restart run record](records/20261229T074624Z-b08581f6/record.json).
 
 The [2026-11-13 run](records/20261113T155441Z-2441991e/record.json) passed
 all 14 tests then in the suite at `ARRAY_N = 8` (`testcase: null`,
