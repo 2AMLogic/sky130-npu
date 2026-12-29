@@ -1,0 +1,43 @@
+{
+  "schema": "sky130-npu.layout.batch-submit/1",
+  "record": "20261229-spot-no-antenna-current-netlist",
+  "group": "rs-20261229T131119Z-a383649e",
+  "jobs": [
+    "rs-20261229T131119Z-a383649e-s00"
+  ],
+  "commit": "a383649ec9b2c0224decb409510d776530f6e2ca",
+  "image_profile": "heavylong",
+  "job_timeout_s": 14400,
+  "klt": "klayout-tools==0.10.14",
+  "openroad": "26Q4-1310-g98c6045c72",
+  "request_sha256": "97091d379ea5efda077f7295d032a70a9d083876aad70804182b0754c688d4eb",
+  "submitted_at": "2026-12-29T13:27:33Z",
+  "submit_exit_code": 1,
+  "command": "/home/ubuntu/GitHub/2am/infra/aws/repo-script-submit.py --source-dir /home/ubuntu/GitHub/sky130-npu/.loom/worktrees/issue-43 --commit a383649ec9b2c0224decb409510d776530f6e2ca --script layout/run-batch.sh --shard --record 20261229-spot-no-antenna-current-netlist --image-profile heavylong --timeout 14400 --pip klayout-tools==0.10.14 --needs tool:openroad --needs pdk:sky130A --wait-for-capacity 600 --no-wait --out /home/ubuntu/GitHub/sky130-npu/.loom/worktrees/issue-43/layout/build/batch/20261229-spot-no-antenna-current-netlist --output layout/records/20261229-spot-no-antenna-current-netlist --output layout/build/.klt/place-and-route/openroad-logs --issue 43",
+  "launches": [
+    {
+      "at": "2026-12-29T13:30:04Z",
+      "exit_code": 75
+    },
+    {
+      "at": "2026-12-29T13:42:48Z",
+      "exit_code": 75
+    },
+    {
+      "at": "2026-12-29T13:47:02Z",
+      "exit_code": 75
+    },
+    {
+      "at": "2026-12-29T14:01:03Z",
+      "exit_code": 75
+    },
+    {
+      "at": "2026-12-29T14:12:31Z",
+      "exit_code": 75
+    },
+    {
+      "at": "2026-12-29T14:19:43Z",
+      "exit_code": 0
+    }
+  ]
+}
