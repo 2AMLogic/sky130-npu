@@ -3,8 +3,8 @@
   "kind": "digital",
   "evidence": {
     "1": {
-      "file": "manifests/attestations/item-1-klt091-20261115.json",
-      "content_hash": "sha256:b15eb91dce0b37f48ba7a8358b45c612fe68699fe0d1aa816c39e2840c073c79"
+      "file": "manifests/attestations/item-1-klt01014-20261228.json",
+      "content_hash": "sha256:36f33ea0e6ca7978c7ebfe075978761f67e55315f3df09bda1431730ad269b33"
     },
     "6": {
       "not_applicable": {
@@ -19,11 +19,11 @@
       }
     },
     "9": {
-      "file": "manifests/attestations/item-9-klt01014-20261229T025349Z.json",
+      "file": "manifests/attestations/item-9-klt01014-20261229T080703Z.json",
       "content_hash": "sha256:2e141ad7958d83293763a9ca859742979f71fb3b49392f1bf85d96079e545910"
     },
     "10": {
-      "file": "manifests/attestations/item-10-klt091-20261118.json",
+      "file": "manifests/attestations/item-10-klt01014-20261229.json",
       "content_hash": "sha256:e64fded544885d17d500e2a88f1212a0ebfb81e3549d804f4c998df77efadad9"
     }
   }

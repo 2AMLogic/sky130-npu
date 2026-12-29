@@ -33,7 +33,7 @@ module npu_ctrl #(
 
     // to npu_host
     output wire        busy,
-    output reg         status_clear,   // new operation: clear DONE / ERR
+    output reg         status_clear,   // new operation: clear DONE / ERR, a DONE arriving on the same edge included
     output reg         done_set,
     output reg         err_set,
     output reg  [3:0]  err_code,
