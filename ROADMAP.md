@@ -8,7 +8,7 @@ driving toward `klt signoff` grading all eleven T1 evidence items for the
 whose architecture, golden model and testbenches are stamped into the
 `asap7-npu` port ([README](README.md), [CLAUDE.md](CLAUDE.md)).
 
-Status as of 2026-12-28, `main` @ `5d21945`. This file orders the work.
+Status as of 2026-12-29. This file orders the work.
 [WORK_PLAN.md](WORK_PLAN.md) is the label-generated queue, not direction; the
 graded verdict of record is `manifests/sky130-npu.signoff.json`, tracked in #4,
 and the routing evidence is indexed in [layout/README.md](layout/README.md).
@@ -65,9 +65,9 @@ T1 checklist, as graded in `manifests/sky130-npu.signoff.json` (3 `met`,
 | 10. Repo hygiene | `met` | #31 (closed) |
 | 11. Power delivery | `unmet` | #50, needs #43 and #45 |
 
-**The whole remaining gap sits behind item 2.** `layout/records/` holds
-nineteen records (eighteen runs and one analysis) and none routes; no routed
-GDS exists. Tried so far, one lever at a time and each recorded append-only:
+**The whole remaining gap sits behind item 2.** No run in `layout/records/`
+produced a routed GDS. Earlier runs tried one lever at a time and recorded
+each in an append-only record:
 macro orientation, channel width, halo, placement density, the sandwich
 floorplan (`20261111-sandwich/`, 33,110 total overflow), a 5 um macro
 keep-out (`20261219-klt092-keepout-5/`, which worsened overflow from 3,229 to
@@ -79,9 +79,8 @@ detailed routing, and a west SRAM channel widened to eight GCell rows
 still stopped at `GRT-0116`, with the 133 that remained at bank 0's south
 edge, 12 um above the die boundary.
 
-**Global routing now closes; detailed routing has not finished.** The two
-runs of 2026-12-24 each ended global routing with zero overflow on every
-layer, and each stopped inside detailed routing:
+**Global routing now closes.** These runs ended global routing with zero
+overflow on every layer:
 
 - `layout/records/20261224-west-banks-north/` (PR #247, ruling `r49-q61`):
   banks 0 and 1 moved north together. Detailed routing ran for the first time
@@ -93,24 +92,21 @@ layer, and each stopped inside detailed routing:
   threads. No terminal off-grid. Detailed routing completed two optimization
   iterations, with 108,986 violations left after the first and 80,336 after
   the second, and was stopped 13 minutes into the third.
+- `layout/records/20261228-spot-macro-supply/` is the latest collected run.
+  The first detailed-route call reached 0 violations after iteration 16.
+  The job hit its eight-hour cap during the re-route after antenna repair.
+  The longer log ends at 40% of iteration 11 with 52,816 violations.
 
-Neither produced a routed GDS, DEF or post-route netlist. What remains
-between the block and item 2:
+None produced a routed GDS, DEF or post-route netlist.
 
-- **Detailed routing has not finished on this block.** The latest run was
-  stopped 103 minutes after launch, in its third iteration. Whether it
-  converges, and in how many iterations, is not established.
 - **The macro supply pins were unconnected in every record up to
   2026-12-24** (`PDN-0189`): the `sky130hd` power preset has no rule for a
   hard macro's supply pins and klt 0.10.8 had no field for one. klt 0.10.14
   does (klayout-tools#10923, #11122), and a host probe on 2026-12-28 tied
   `vccd1`/`vssd1` to `VDD`/`VSS` and reached every ring from a macro PDN grid
-  (`layout/records/20261228-spot-macro-supply/host-probe/`). The Spot run of
-  that request, the first full route with the macros powered, was collected on
-  2026-12-29. It did not finish, so "connected" is still a floorplan and
-  placement fact, not a routed one. Its first detailed-route call ended at
-  0 violations; the re-route after antenna repair was still at 52,816 when the
-  eight-hour cap ended the job.
+  (`layout/records/20261228-spot-macro-supply/host-probe/`). The Spot run's
+  floorplan logs contain no `PDN-0189` warnings for unconnected macro pins.
+  Connectivity still needs verification on a routed result.
 
 The recorded cause of the global-route overflow that kept the block out of
 detailed routing (`layout/records/20261111-macro-pin-geometry/`) is
@@ -118,8 +114,7 @@ structural: the macro puts port 0 data pins on its south edge and port 1's
 data output on its north edge, both ports carry array traffic, so no
 orientation faces both at the logic. The keep-out record adds that about 97 %
 of that overflow sat in zero-capacity GCells inside the two west bank
-footprints. That analysis is of the global-route overflow, which the two runs
-above closed; it does not say whether detailed routing closes.
+footprints. The runs above closed the global-route overflow.
 
 ## Now
 
@@ -135,10 +130,10 @@ The operator is consulted only after two attempts in a row with no
 improvement in open nets or design-rule errors, or when a step needs a spec
 change. The first run under that ruling,
 `layout/records/20261228-spot-macro-supply/`, is the one above. The second,
-`layout/records/20261229-spot-no-antenna-reroute/`, turns the antenna
-repair and its re-route off; it was submitted on 2026-12-29 and has not
-launched (no Spot capacity). Behind
-#43, the T1 owner issues (#44 to #48, #50) and #52 carry `loom:blocked`, each
+`layout/records/20261229-spot-no-antenna-reroute/`, turns off antenna
+repair and its re-route. It is staged on the December 28 netlist
+(`63d5d224…`) pending Spot capacity. Behind #43, the T1 owner issues
+(#44 to #48, #50) and #52 carry `loom:blocked`, each
 parked on #43. Work that needs no routed block is not held: #251
 (three-corner pre-route timing) closed on 2026-12-25. See
 [Blocked and waiting](#blocked-and-waiting).
@@ -149,8 +144,9 @@ In this order, each when its blocker clears:
 
 - **Item 2, routed GDS (#43)**: launch and collect the second run
   (`./layout/batch.sh launch`, then `collect`,
-  `--record 20261229-spot-no-antenna-reroute`), commit its evidence, and change what it shows to be wrong before the next
-  one. Antenna repair is the known open problem.
+  `--record 20261229-spot-no-antenna-reroute`), commit its evidence, and
+  change what it shows to be wrong before the next one. Antenna repair is
+  the known open problem.
   What may run is stated once, under
   [Blocked and waiting](#blocked-and-waiting). Done when `klt signoff` grades
   item 2 `met` from a committed flow, with the routed stream, DEF and

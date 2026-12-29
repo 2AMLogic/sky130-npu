@@ -27,10 +27,11 @@ result of this run is expected to carry them.
 Nothing else in the request changed. `threads` 32, klt 0.10.14, OpenROAD
 `26Q4-1310-g98c6045c72`, the same image and `heavylong` profile.
 
-**Confound:** the netlist changed. #272 landed between the two runs, and this
-run routes `rtl/synth/records/20261228-sky130-hd/` (sha256
-`63d5d2248fcebfbfc7cc71d913e9e11b2bab064a9133de29d761c7f528fd5a73`), not
-`0eef5aff…`. The job cap was set to 14,400 s (`--timeout`).
+**Netlist change between attempts.** #272 landed between the two runs.
+Attempt 1 used netlist `0eef5aff…`. The staged attempt 2 uses
+`rtl/synth/records/20261228-sky130-hd/npu_top_synth.v` (SHA-256
+`63d5d2248fcebfbfc7cc71d913e9e11b2bab064a9133de29d761c7f528fd5a73`).
+The job cap was set to 14,400 s (`--timeout`).
 
 ## Where it runs
 
@@ -46,8 +47,12 @@ launched nothing and left no receipt.
 ./layout/batch.sh collect --record 20261229-spot-no-antenna-reroute --wait 600
 ```
 
-`batch.sh launch` runs the source archived at `2bc858a6`, so later commits do
-not change what the job does.
+`batch.sh launch` runs the source archived at `2bc858a6`. Attribute any
+returned GDS to the December 28 netlist above. The target branch at
+`32330708` selects the December 29 synthesis record (netlist SHA-256
+`51c59380425fe0f6614139636433fcaaf87c7f9974b03ce7eebad72c8e9fd856`), which
+includes the diagonal accumulator-clear change from #281. Routing that
+design requires a separate run.
 
 ## Result
 

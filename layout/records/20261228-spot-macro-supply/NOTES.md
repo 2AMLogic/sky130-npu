@@ -1,4 +1,4 @@
-# Macro supply pins connected, sky130hd routing settings, on Spot: the run in flight
+# Macro supply pins connected with sky130hd routing settings on Spot
 
 **Status: collected 2026-12-29. Not routed: the job hit its eight-hour cap
 and no GDS, DEF or netlist came back. The first detailed-route pass ended at
@@ -102,8 +102,10 @@ Collected with `./layout/batch.sh collect` on 2026-12-29:
 [batch-group.json](batch-group.json), [batch-harness.log](batch-harness.log)
 and ten OpenROAD stage logs (`openroad-<id>-stdout.log.gz`, two of each
 stage). [route-iterations.txt](route-iterations.txt) tabulates the two route
-logs (`route-iterations.py`, extended here to keep the two `detailed_route`
-calls apart).
+logs. `route-iterations.py` records each numbered iteration within its
+`detailed_route` call. From the repository root,
+`python3 layout/test_route_iterations.py` checks the transcript against
+both logs.
 
 **Job.** `state: timeout` after 28,808 s, `retry_count: 1`, script exit 143,
 partial outputs only. `layout/run.sh` never reached its own recording, so
@@ -111,29 +113,49 @@ there is no `par.json`, `par.err`, `inputs.sha256` or `tool-versions.txt`; the
 netlist and view hashes above are those of the archived commit, not read back
 from the job. There are two logs per stage because the job ran twice; the
 collected files do not say why it was retried. Both route logs report the
-same violation count at every iteration both reached.
+same final violation count for every iteration completed in both logs.
 
 **Stages.** Floorplan, place and CTS completed; route was cut off.
 
 **Global routing:** total overflow 0 (demand 25.57 % of resource).
 **Macro terminals off the routing grid:** 0 (`DRT-0418`).
 
-**First `detailed_route` call** (about 35 minutes, `DRT-0501` 2,028 s and
-2,120 s):
+**First `detailed_route` call.** Both logs reached 0 violations after
+iteration 16 (the 17th iteration), in about 35 minutes (`DRT-0501` reports
+2,028 s and 2,120 s). Iterations 0–11 were optimization, 12–15 were
+`guides tiles`, and 16 was `stubborn tiles`.
 
-| Iteration | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Violations | 81,730 | 62,750 | 59,491 | 12,510 | 2,875 | 1,385 | 999 | 778 | 616 | 465 | 191 | 0 |
+**Antenna repair.** OpenROAD found 654 violating nets (1,088 pins), inserted
+3,397 diodes, and globally re-routed 654 nets.
 
-**Antenna repair:** 654 violating nets (1,088 pins), 3,397 diodes inserted,
-654 nets globally re-routed.
+**Second `detailed_route` call.** The shorter log ends at 90% of iteration 9
+(the 10th iteration) with 57,866 violations. The longer log reports 52,816
+after iteration 10 and at its last progress point, 40% of iteration 11
+(the 12th iteration).
 
-**Second `detailed_route` call** (the longer of the two logs; cut off inside
-its eleventh iteration):
+The counts below come from each completed iteration's `DRT-0199` line or the
+last progress line at the cutoff. A dash means the log ends before that
+iteration starts.
 
-| Iteration | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Violations | 93,700 | 74,887 | 72,124 | 62,583 | 59,993 | 59,509 | 59,243 | 59,057 | 58,749 | 56,323 | 52,816 |
+| Iteration (zero-based) | First call, both logs | Second call, `a36c9c24…` | Second call, `d0d9f0e4…` |
+|---|---:|---:|---:|
+| 0 | 81,730 | 93,700 | 93,700 |
+| 1 | 62,750 | 74,887 | 74,887 |
+| 2 | 59,491 | 72,124 | 72,124 |
+| 3 | 12,510 | 62,583 | 62,583 |
+| 4 | 2,875 | 59,993 | 59,993 |
+| 5 | 1,385 | 59,509 | 59,509 |
+| 6 | 999 | 59,243 | 59,243 |
+| 7 | 778 | 59,057 | 59,057 |
+| 8 | 616 | 58,749 | 58,749 |
+| 9 | 465 | 57,866 at 90% | 56,323 |
+| 10 | 191 | — | 52,816 |
+| 11 | 91 | — | 52,816 at 40% |
+| 12 | 72 | — | — |
+| 13 | 21 | — | — |
+| 14 | 11 | — | — |
+| 15 | 11 | — | — |
+| 16 | 0 | — | — |
 
 **Open nets:** not reported. The routing-completeness and antenna checks come
 after the second call.
