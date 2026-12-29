@@ -221,7 +221,8 @@ NOT EQUIVALENT, and the repair export as written is refused for undriven wires.
 inconclusive on all three: stage 1 (`equiv_make` / `equiv_induct`) killed at
 600 s, and the register-transition check `unsupported` (`check -assert`: 512
 macro-output wires with no driver, the declared blackbox). `opaque_cut` takes
-one instance and refuses `inout` pins.
+one instance and refuses `inout` pins at the pin (klayout-tools#11639, closed
+since, lifts the one-instance limit; no later klt was tried here).
 
 The gate-level suite ran unfiltered on `target` and `repair` with the committed
 `verification/runner.py` (Icarus 13.0, cocotb 2.0.1, zero-delay
