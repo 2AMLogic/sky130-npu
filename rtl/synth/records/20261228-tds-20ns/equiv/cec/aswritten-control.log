@@ -1,0 +1,8 @@
+== control: target vs the repair export as written (flat)
+cec: yosys failed, see WORKDIR/m0/gate.blif.log
+exit 2
+Warning: Wire npu_top.\u_banks/_1124_.A is used but has no driver.
+Warning: Wire npu_top.\u_banks/_1109_.B2 is used but has no driver.
+Warning: Wire npu_top.\u_banks/_0965_.A is used but has no driver.
+Warning: Wire npu_top.\u_banks/_0962_.A is used but has no driver.
+Warning: Wire npu_top.\u_banks/_0959_.A is used but has no driver.

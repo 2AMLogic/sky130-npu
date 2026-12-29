@@ -196,35 +196,47 @@ the repair pair is 2 454 220.0 -> 2 454 790.0, **macros included**.)
 
 ## Equivalence and the gate-level suite
 
-Each timed netlist against the committed one (`0eef5aff...`) with
-`klt equiv`, engine `yosys-sequential`, both sides read with the mapping
-Liberty and the macro's blackbox declaration, `timeout_s: 600`
-(`equiv/<variant>-request.json`, reports and scripts under `equiv/`):
+**All three timed netlists are proven equivalent to the committed one**
+(`0eef5aff...`), by `cec.py` (committed here) on plain Yosys and `yosys-abc
+cec`; logs and commands in `equiv/cec/`.
 
-| Netlist | `klt equiv` | Gate-level suite (`gl/`) | Negative control |
-|---|---|---|---|
-| target | **inconclusive**: stage 1 (`equiv_make` / `equiv_induct`) killed at 600 s; register-transition check `unsupported` (`check -assert`: 512 macro-output wires with no driver, the declared blackbox) | **pass**: 15 passed, 0 failed, 1 skipped (the seam check, by design), 3 246 095 ns in 5 709 s | caught (`gl/target/mutation.log`) |
-| repair (aliasfix) | **inconclusive**: same two diagnostics as target (`flatten_separator: "/"` on both sides, the gate read flat) | **pass**: 15 passed, 0 failed, 1 skipped (the seam check, by design), 3 246 095 ns in 7 109 s | caught (`gl/repair/mutation.log`) |
-| adders | **inconclusive**: same two diagnostics as target | **run in flight** at this commit; its record is added when it ends | caught (`gl/adders/mutation.log`) |
+| Netlist | `cec.py` proof | `klt equiv` | Gate-level suite (`gl/`) | Mutation control |
+|---|---|---|---|---|
+| target | **equivalent** to committed, 8 of 8 modules | inconclusive | 15 passed, 0 failed, 1 skipped (the seam check, by design), 5 709 s | caught |
+| repair (aliasfix) | **equivalent** to target (flat, 4 712 flip-flops), so to committed | inconclusive | 15 passed, 0 failed, 1 skipped, 7 109 s | caught |
+| adders | **equivalent** to committed, 8 of 8 modules | inconclusive | **not completed** (see below) | caught |
 
-No netlist is **proven** equivalent: the proof stops at the hard macro (no
-SAT model, and `opaque_cut` takes one instance and refuses `inout` pins) or
-at the 600 s budget, on a 70 k-instance pair, as the curation expected. The
-acceptance therefore rests on the bit-exact suite, run unfiltered on each
-netlist with the committed `verification/runner.py` (Icarus 13.0, cocotb
-2.0.1, zero-delay `sky130_fd_sc_hd` models, the pinned macro model with
-`VERBOSE` 0, `NPU_SEED` 2370247714 -- the seed of the committed gate-level
-record), records copied under `gl/<variant>/record.json` with the runner's
-`source_sha256` naming the netlist hashed above. `check_mutation_gl.sh` on
-each netlist inverted the one driver of `npu_requant.out_word[0]` and the
-suite caught it every time (`row 0 col 0 got 18 want 19`); it needed the flat
-form for the repair netlist, which it now takes (`rq_word[0]` in `npu_top`).
+What the proof covers: every flip-flop and every SRAM macro pin is a cut point
+(`edfxtp` next state `DE ? D : Q`), flip-flops are paired one to one by public
+net name, all on one clock net, and the remaining combinational circuits are
+compared output by output. With `--modules` each module is checked alone, its
+child instances cut like the macros (the adders klt generated are flattened
+into their parents). That proves cycle-for-cycle equivalence from any pair of
+matching states, at the level of the Liberty functions; it says nothing about
+timing or the macro's contents. Controls: one inverted next state is reported
+NOT EQUIVALENT, and the repair export as written is refused for undriven wires.
 
-The two finished runs took 95 and 118 minutes on this shared host (568 and
-455 simulated ns per second; the committed record's 43 minutes was taken at
-1 140). The repair record's `sources` names
-`repair/npu_top_preplacement.aliasfix.v`: the text of the committed `.gz`,
-the same `source_sha256`.
+`klt equiv` (engine `yosys-sequential`, `timeout_s: 600`,
+`equiv-<variant>-request.json`, reports under `equiv/<variant>/`) was
+inconclusive on all three: stage 1 (`equiv_make` / `equiv_induct`) killed at
+600 s, and the register-transition check `unsupported` (`check -assert`: 512
+macro-output wires with no driver, the declared blackbox). `opaque_cut` takes
+one instance and refuses `inout` pins.
+
+The gate-level suite ran unfiltered on `target` and `repair` with the committed
+`verification/runner.py` (Icarus 13.0, cocotb 2.0.1, zero-delay
+`sky130_fd_sc_hd` models, the pinned macro model with `VERBOSE` 0, `NPU_SEED`
+2370247714), records under `gl/<variant>/record.json` with `source_sha256`
+naming the netlist hashed above. The same run on `adders` was started twice and
+not finished: the second, on a heavily loaded shared host, was stopped after
+about 110 minutes with only `mm-smoke` (the first of 16 cases) passed and
+`mm-fc` still running. No suite pass is claimed for `adders`; it rests on the
+proof. `check_mutation_gl.sh` on each netlist inverted the one driver of
+`npu_requant.out_word[0]` and the suite caught it (`row 0 col 0 got 18 want
+19`); for the repair netlist it needed the flat form, which it now takes
+(`rq_word[0]` in `npu_top`). The repair record's `sources` names
+`repair/npu_top_preplacement.aliasfix.v`: the text of the committed `.gz`, the
+same `source_sha256`.
 
 ## What was and was not tried
 
@@ -238,9 +250,7 @@ other four architectures; **`arithmetic` together with `preplacement_repair`**
 `synthesis.abc_script` (a delay-oriented `map`); `--restructure-timing`
 (needs the native `sta` extension, not in the published package);
 `constraints.dont_use`, `constraints.abc_constr`, `synthesis.memory_nordff`;
-a klt 0.10.14 control with a null target (above); a formal
-proof per module (the macro-free `npu_requant`, `npu_ctrl`, `npu_host`,
-`npu_array` would pair by name, and would still leave the top unproven).
+a klt 0.10.14 control with a null target (above).
 
 ## Control
 
@@ -270,6 +280,7 @@ proof per module (the macro-free `npu_requant`, `npu_ctrl`, `npu_host`,
 | `area.sh` -> `area.txt` | area by one method |
 | `undriven.py`, `repair-alias.sh` | the export defect, and the copy this record times |
 | `equiv*-request.json`, `equiv/` | `klt equiv` requests, reports, scripts and logs |
+| `cec.py`, `equiv/cec/` | the equivalence proof, its logs and controls |
 | `gl/<variant>/` | gate-level `record.json` per netlist, the negative controls' logs, and the export-as-written failure |
 | `../20261115-sky130-hd/` | the committed netlist every column is against |
 | `layout/sta/records/20261228-tds-20ns-{baseline,target,repair,adders}/` | the four STA records (klt sta, probe, summary) |
