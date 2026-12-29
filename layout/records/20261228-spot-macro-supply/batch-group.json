@@ -1,0 +1,30 @@
+{
+ "group": "rs-20261228T061848Z-f4c2861f",
+ "shards": [
+  {
+   "job": "rs-20261228T061848Z-f4c2861f-s00",
+   "state": "timeout",
+   "ok": false,
+   "partial": true,
+   "retry_count": 1,
+   "failure_reason": null,
+   "found_outputs": [
+    "layout/build/.klt/place-and-route/openroad-logs"
+   ],
+   "output_provenance": {
+    "layout/build/.klt/place-and-route/openroad-logs": {
+     "status": "new",
+     "input_sha256": null,
+     "sha256": "1036df8fbdd65e980f70850af8f33b9b42d3e5f4284a7285ff46b20be64db907"
+    }
+   },
+   "exit_code": 143,
+   "wall_seconds": 28784,
+   "instance_type": "m6i.8xlarge",
+   "image_id": "ami-0acb2e711dd62cf72",
+   "missing_outputs": [
+    "layout/records/20261228-spot-macro-supply"
+   ]
+  }
+ ]
+}

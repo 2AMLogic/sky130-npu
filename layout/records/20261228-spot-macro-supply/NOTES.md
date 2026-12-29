@@ -1,11 +1,9 @@
-# Macro supply pins connected, sky130hd routing settings, on Spot: the run in flight
+# Macro supply pins connected with sky130hd routing settings on Spot
 
-**Status: submitted and running when this was written.** The job
-`rs-20261228T061848Z-f4c2861f-s00` was launched on the Spot batch fleet at
-2026-12-28 06:36:07 UTC on an `m6i.8xlarge` (32 vCPU) with an eight-hour cap.
-Nothing in this record yet says whether the block routes. The result section
-at the end is filled in by whoever collects the job; until then every
-"does not establish" below stands.
+**Status: collected 2026-12-29. Not routed: the job hit its eight-hour cap
+and no GDS, DEF or netlist came back. The first detailed-route pass ended at
+0 violations; the re-route that follows antenna repair did not converge.** See
+[Result](#result).
 
 This is the first run under the operator ruling of 2026-12-28 on #43: keep
 running layout attempts on Spot until the wiring completes, starting from the
@@ -99,7 +97,91 @@ the harness uploads outputs when the job ends, not during it.
 
 ## Result
 
-To be written from the collected job. Until then this record establishes
-only what the host probes establish: that at floorplan and placement, on
-OpenROAD `26Q3-1510` on the dispatch host, the macro supply pins are on nets
-and touched by their net's wiring, with every macro pin on the routing grid.
+Collected with `./layout/batch.sh collect` on 2026-12-29:
+[batch-status.json](batch-status.json), [batch-run.json](batch-run.json),
+[batch-group.json](batch-group.json), [batch-harness.log](batch-harness.log)
+and ten OpenROAD stage logs (`openroad-<id>-stdout.log.gz`, two of each
+stage). [route-iterations.txt](route-iterations.txt) tabulates the two route
+logs. `route-iterations.py` records each numbered iteration within its
+`detailed_route` call. From the repository root,
+`python3 layout/test_route_iterations.py` checks the transcript against
+both logs.
+
+**Job.** `state: timeout` after 28,808 s, `retry_count: 1`, script exit 143,
+partial outputs only. `layout/run.sh` never reached its own recording, so
+there is no `par.json`, `par.err`, `inputs.sha256` or `tool-versions.txt`; the
+netlist and view hashes above are those of the archived commit, not read back
+from the job. There are two logs per stage because the job ran twice; the
+collected files do not say why it was retried. Both route logs report the
+same final violation count for every iteration completed in both logs.
+
+**Stages.** Floorplan, place and CTS completed; route was cut off.
+
+**Global routing:** total overflow 0 (demand 25.57 % of resource).
+**Macro terminals off the routing grid:** 0 (`DRT-0418`).
+
+**First `detailed_route` call.** Both logs reached 0 violations after
+iteration 16 (the 17th iteration), in about 35 minutes (`DRT-0501` reports
+2,028 s and 2,120 s). Iterations 0–11 were optimization, 12–15 were
+`guides tiles`, and 16 was `stubborn tiles`.
+
+**Antenna repair.** OpenROAD found 654 violating nets (1,088 pins), inserted
+3,397 diodes, and globally re-routed 654 nets.
+
+**Second `detailed_route` call.** The shorter log ends at 90% of iteration 9
+(the 10th iteration) with 57,866 violations. The longer log reports 52,816
+after iteration 10 and at its last progress point, 40% of iteration 11
+(the 12th iteration).
+
+The counts below come from each completed iteration's `DRT-0199` line or the
+last progress line at the cutoff. A dash means the log ends before that
+iteration starts.
+
+| Iteration (zero-based) | First call, both logs | Second call, `a36c9c24…` | Second call, `d0d9f0e4…` |
+|---|---:|---:|---:|
+| 0 | 81,730 | 93,700 | 93,700 |
+| 1 | 62,750 | 74,887 | 74,887 |
+| 2 | 59,491 | 72,124 | 72,124 |
+| 3 | 12,510 | 62,583 | 62,583 |
+| 4 | 2,875 | 59,993 | 59,993 |
+| 5 | 1,385 | 59,509 | 59,509 |
+| 6 | 999 | 59,243 | 59,243 |
+| 7 | 778 | 59,057 | 59,057 |
+| 8 | 616 | 58,749 | 58,749 |
+| 9 | 465 | 57,866 at 90% | 56,323 |
+| 10 | 191 | — | 52,816 |
+| 11 | 91 | — | 52,816 at 40% |
+| 12 | 72 | — | — |
+| 13 | 21 | — | — |
+| 14 | 11 | — | — |
+| 15 | 11 | — | — |
+| 16 | 0 | — | — |
+
+**Open nets:** not reported. The routing-completeness and antenna checks come
+after the second call.
+
+**Supplies:** no `PDN-0189` in any stage log (the earlier records' unconnected
+macro supply pins). Each floorplan log carries 41 `PDN-0110` warnings, "No via
+inserted between met4 and met5", all on `VSS`. Whether every supply pin is
+connected in a routed result is not established, because there is none.
+
+## Compared with `20261224-track-aligned-origins`
+
+That run was stopped with 108,986 violations after its first iteration and
+80,336 after its second. The same two points here are 81,730 and 62,750, and
+the first call went on to 0. **Design-rule errors improved; open nets were
+reported by neither run.** The comparison is confounded: OpenROAD changed
+(`26Q3-1510-g6cb3f2b704` to `26Q4-1310-g98c6045c72`), threads went from 2 to
+32, and the levers above are bundled. The netlist is the same.
+
+## What this does not establish
+
+- No routed database was written, so the 0 violations is the router's own
+  count at the end of its first call, on a layout that no file holds. It is
+  not a `klt drc` result.
+- The second call's failure was not diagnosed. The logs show that it ends far
+  from converged, not why.
+- No timing, antenna-clean, LVS or open-net result.
+
+The next run is
+[`20261229-spot-no-antenna-reroute`](../20261229-spot-no-antenna-reroute/NOTES.md).

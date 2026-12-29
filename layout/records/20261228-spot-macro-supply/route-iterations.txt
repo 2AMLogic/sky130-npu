@@ -1,0 +1,1587 @@
+== openroad-a36c9c24868949e9bc7d8c5345ef8800-stdout.log.gz
+OpenROAD 26Q4-1310-g98c6045c72
+global routing, final congestion report:
+  li1    resource         0 demand        0 usage 0.00%
+  met1   resource    594516 demand   202562 usage 34.07%
+  met2   resource    470750 demand   129352 usage 27.48%
+  met3   resource    357366 demand    73216 usage 20.49%
+  met4   resource    217301 demand    21514 usage 9.90%
+  met5   resource     47669 demand     4863 usage 10.20%
+  Total  resource   1687602 demand   431507 usage 25.57%
+pin access: stdCellGenAp=7356, stdCellValidPlanarAp=49, stdCellValidViaAp=5855, stdCellPinNoAp=0, macroGenAp=1024, macroValidPlanarAp=854, macroValidViaAp=0, macroNoAp=0
+DRT-0418 (macro terminal off the routing grid): 0 lines
+detailed_route call 1:
+iteration 0:
+   10%        0 violations  00:00:00
+   20%        0 violations  00:00:18
+   30%    19589 violations  00:00:35
+   40%    19589 violations  00:00:38
+   50%    19589 violations  00:01:12
+   60%    39190 violations  00:01:13
+   70%    39190 violations  00:01:34
+   80%    57873 violations  00:01:54
+   90%    57873 violations  00:01:58
+  100%    76754 violations  00:02:35
+  violations 81730
+  Viol/Layer         li1   mcon   met1    via   met2   met3   met4   via4   met5
+  Cut Spacing          0    269      0      2      0      0      0      3      0
+  Metal Spacing        0      0  10829      0   2036   1026    105      0     93
+  Min Hole             0      0     40      0      0      0      0      0      0
+  NS Metal             0      0      3      0      0      0      0      0      0
+  Recheck             33      0   3217      0   1081    420     47      0    178
+  Short                0     20  57118     30   3743   1147     63      2    225
+  Total wire length = 3097309 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1436703 um.
+  Total wire length on LAYER met2 = 945571 um.
+  Total wire length on LAYER met3 = 539368 um.
+  Total wire length on LAYER met4 = 143203 um.
+  Total wire length on LAYER met5 = 32462 um.
+  Total number of vias = 498969.
+  Up-via summary (total 498969):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 1:
+   10%    81730 violations  00:00:00
+   20%    81730 violations  00:00:13
+   30%    76467 violations  00:00:51
+   40%    76467 violations  00:00:52
+   50%    76467 violations  00:01:20
+   60%    71578 violations  00:01:30
+   70%    71578 violations  00:01:47
+   80%    67353 violations  00:02:27
+   90%    67353 violations  00:02:33
+  100%    62750 violations  00:03:03
+  violations 62750
+  Viol/Layer        mcon   met1    via   met2   via2   met3   met4   met5
+  Cut Spacing        581      0      1      0      2      0      0      0
+  Metal Spacing        0  10367      0   1104      0    630     25      0
+  Min Hole             0      2      0      0      0      0      0      0
+  Short                0  47745      4   2034      0    213     41      1
+  Total wire length = 3076491 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1418520 um.
+  Total wire length on LAYER met2 = 936282 um.
+  Total wire length on LAYER met3 = 546993 um.
+  Total wire length on LAYER met4 = 142715 um.
+  Total wire length on LAYER met5 = 31979 um.
+  Total number of vias = 494497.
+  Up-via summary (total 494497):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 2:
+   10%    62750 violations  00:00:00
+   20%    62750 violations  00:00:12
+   30%    62164 violations  00:00:38
+   40%    62164 violations  00:00:41
+   50%    62164 violations  00:01:07
+   60%    61559 violations  00:01:14
+   70%    61559 violations  00:01:31
+   80%    60822 violations  00:01:56
+   90%    60822 violations  00:02:01
+  100%    59491 violations  00:02:30
+  violations 59491
+  Viol/Layer        mcon   met1    via   met2   via2   met3   met4
+  Cut Spacing        598      0      1      0      1      0      0
+  Metal Spacing        0   9643      0   1059      0    565     25
+  Min Hole             0      1      0      1      0      0      0
+  NS Metal             0      1      0      0      0      0      0
+  Short                0  45608      4   1863      0    117      4
+  Total wire length = 3070779 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1415978 um.
+  Total wire length on LAYER met2 = 934285 um.
+  Total wire length on LAYER met3 = 546437 um.
+  Total wire length on LAYER met4 = 142159 um.
+  Total wire length on LAYER met5 = 31918 um.
+  Total number of vias = 492246.
+  Up-via summary (total 492246):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 3:
+   10%    59491 violations  00:00:00
+   20%    59491 violations  00:00:14
+   30%    47262 violations  00:00:45
+   40%    47262 violations  00:00:48
+   50%    47262 violations  00:01:30
+   60%    35721 violations  00:01:32
+   70%    35721 violations  00:01:48
+   80%    23871 violations  00:02:34
+   90%    23871 violations  00:02:36
+  100%    12510 violations  00:03:40
+  violations 12510
+  Viol/Layer        mcon   met1    via   met2   via2   met3   met4
+  Cut Spacing         58      0     11      0      1      0      0
+  Metal Spacing        0   3541      0    633      0    149      3
+  Min Hole             0      3      0      1      0      0      0
+  NS Metal             0      0      0      2      0      0      0
+  Short                0   7364      3    672      0     69      0
+  Total wire length = 3068769 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1305211 um.
+  Total wire length on LAYER met2 = 934119 um.
+  Total wire length on LAYER met3 = 646303 um.
+  Total wire length on LAYER met4 = 151016 um.
+  Total wire length on LAYER met5 = 32117 um.
+  Total number of vias = 515521.
+  Up-via summary (total 515521):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 4:
+   10%    12510 violations  00:00:00
+   20%    12510 violations  00:00:02
+   30%     9404 violations  00:00:59
+   40%     9404 violations  00:00:59
+   50%     9404 violations  00:01:24
+   60%     7724 violations  00:01:25
+   70%     7724 violations  00:01:27
+   80%     4716 violations  00:02:17
+   90%     4716 violations  00:02:17
+  100%     2870 violations  00:02:34
+  violations 2875
+  Viol/Layer        mcon   met1    via   met2   met3   met4
+  Cut Spacing         20      0      1      0      0      0
+  Metal Spacing        0    909      0    136     10      1
+  Min Hole             0      1      0      0      0      0
+  Recheck              0      4      0      1      0      0
+  Short                0   1583      2    197     10      0
+  Total wire length = 3069108 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1299294 um.
+  Total wire length on LAYER met2 = 933338 um.
+  Total wire length on LAYER met3 = 651628 um.
+  Total wire length on LAYER met4 = 152646 um.
+  Total wire length on LAYER met5 = 32200 um.
+  Total number of vias = 516635.
+  Up-via summary (total 516635):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 5:
+   10%     2875 violations  00:00:00
+   20%     2875 violations  00:00:00
+   30%     2278 violations  00:00:57
+   40%     2278 violations  00:00:57
+   50%     2278 violations  00:00:58
+   60%     2043 violations  00:01:14
+   70%     2043 violations  00:01:14
+   80%     1622 violations  00:02:20
+   90%     1622 violations  00:02:20
+  100%     1385 violations  00:02:35
+  violations 1385
+  Viol/Layer        mcon   met1    via   met2   met3
+  Cut Spacing          7      0      1      0      0
+  Metal Spacing        0    500      0     92     10
+  Short                0    659      0    113      3
+  Total wire length = 3069002 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1298487 um.
+  Total wire length on LAYER met2 = 932789 um.
+  Total wire length on LAYER met3 = 652304 um.
+  Total wire length on LAYER met4 = 153202 um.
+  Total wire length on LAYER met5 = 32219 um.
+  Total number of vias = 516764.
+  Up-via summary (total 516764):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 6:
+   10%     1385 violations  00:00:00
+   20%     1385 violations  00:00:00
+   30%     1217 violations  00:00:33
+   40%     1217 violations  00:00:33
+   50%     1217 violations  00:00:33
+   60%     1110 violations  00:00:50
+   70%     1110 violations  00:00:50
+   80%     1064 violations  00:01:58
+   90%     1064 violations  00:01:58
+  100%      999 violations  00:02:16
+  violations 999
+  Viol/Layer        mcon   met1   met2   met3
+  Cut Spacing          5      0      0      0
+  Metal Spacing        0    352     60     10
+  Short                0    479     90      3
+  Total wire length = 3069002 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1298358 um.
+  Total wire length on LAYER met2 = 932689 um.
+  Total wire length on LAYER met3 = 652322 um.
+  Total wire length on LAYER met4 = 153384 um.
+  Total wire length on LAYER met5 = 32247 um.
+  Total number of vias = 516830.
+  Up-via summary (total 516830):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 7:
+   10%      999 violations  00:00:00
+   20%      999 violations  00:00:00
+   30%      947 violations  00:00:23
+   40%      947 violations  00:00:23
+   50%      947 violations  00:00:23
+   60%      896 violations  00:00:32
+   70%      896 violations  00:00:32
+   80%      829 violations  00:01:28
+   90%      829 violations  00:01:28
+  100%      778 violations  00:01:33
+  violations 778
+  Viol/Layer        mcon   met1   met2   met3
+  Cut Spacing          6      0      0      0
+  Metal Spacing        0    311     19     10
+  Short                0    396     33      3
+  Total wire length = 3068886 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1298368 um.
+  Total wire length on LAYER met2 = 932561 um.
+  Total wire length on LAYER met3 = 652317 um.
+  Total wire length on LAYER met4 = 153419 um.
+  Total wire length on LAYER met5 = 32219 um.
+  Total number of vias = 516866.
+  Up-via summary (total 516866):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 8:
+   10%      778 violations  00:00:00
+   20%      778 violations  00:00:00
+   30%      778 violations  00:00:53
+   40%      778 violations  00:00:53
+   50%      778 violations  00:02:05
+   60%      684 violations  00:02:06
+   70%      684 violations  00:02:06
+   80%      662 violations  00:02:26
+   90%      662 violations  00:02:26
+  100%      616 violations  00:03:10
+  violations 616
+  Viol/Layer        met1   met2   met3
+  Metal Spacing      252     25     10
+  Short              284     42      3
+  Total wire length = 3068750 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1298311 um.
+  Total wire length on LAYER met2 = 932470 um.
+  Total wire length on LAYER met3 = 652270 um.
+  Total wire length on LAYER met4 = 153479 um.
+  Total wire length on LAYER met5 = 32219 um.
+  Total number of vias = 516806.
+  Up-via summary (total 516806):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 9:
+   10%      616 violations  00:00:00
+   20%      616 violations  00:00:00
+   30%      616 violations  00:00:10
+   40%      616 violations  00:00:10
+   50%      616 violations  00:01:13
+   60%      582 violations  00:01:13
+   70%      582 violations  00:01:13
+   80%      582 violations  00:01:17
+   90%      582 violations  00:01:17
+  100%      465 violations  00:02:13
+  violations 465
+  Viol/Layer        mcon   met1   met2   met3
+  Cut Spacing          3      0      0      0
+  Metal Spacing        0    253     11      0
+  Short                0    174     17      7
+  Total wire length = 3068624 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1298254 um.
+  Total wire length on LAYER met2 = 932183 um.
+  Total wire length on LAYER met3 = 652279 um.
+  Total wire length on LAYER met4 = 153688 um.
+  Total wire length on LAYER met5 = 32219 um.
+  Total number of vias = 516765.
+  Up-via summary (total 516765):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 10:
+   10%      465 violations  00:00:00
+   20%      465 violations  00:00:00
+   30%      421 violations  00:00:58
+   40%      421 violations  00:00:58
+   50%      421 violations  00:00:58
+   60%      370 violations  00:01:13
+   70%      370 violations  00:01:13
+   80%      284 violations  00:01:29
+   90%      284 violations  00:01:29
+  100%      191 violations  00:01:46
+  violations 191
+  Viol/Layer        mcon   met1   met2
+  Cut Spacing          1      0      0
+  Metal Spacing        0    114     20
+  Short                0     52      4
+  Total wire length = 3068750 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1298167 um.
+  Total wire length on LAYER met2 = 931941 um.
+  Total wire length on LAYER met3 = 652324 um.
+  Total wire length on LAYER met4 = 154047 um.
+  Total wire length on LAYER met5 = 32269 um.
+  Total number of vias = 516819.
+  Up-via summary (total 516819):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 11:
+   10%      191 violations  00:00:00
+   20%      191 violations  00:00:00
+   30%      185 violations  00:00:02
+   40%      185 violations  00:00:02
+   50%      185 violations  00:00:51
+   60%      146 violations  00:00:51
+   70%      146 violations  00:00:51
+   80%      121 violations  00:01:02
+   90%      121 violations  00:01:02
+  100%       91 violations  00:02:03
+  violations 91
+  Viol/Layer        met1   met2
+  Metal Spacing       76      1
+  Short               14      0
+  Total wire length = 3068675 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1297956 um.
+  Total wire length on LAYER met2 = 931482 um.
+  Total wire length on LAYER met3 = 652388 um.
+  Total wire length on LAYER met4 = 154556 um.
+  Total wire length on LAYER met5 = 32290 um.
+  Total number of vias = 516792.
+  Up-via summary (total 516792):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 12:
+   10%       91 violations  00:00:58
+   20%       87 violations  00:00:58
+   30%       87 violations  00:00:58
+   40%       87 violations  00:00:58
+   50%       87 violations  00:00:59
+   60%       87 violations  00:02:09
+   70%       84 violations  00:02:09
+   80%       84 violations  00:02:09
+   90%       84 violations  00:02:10
+  100%       72 violations  00:02:11
+  violations 72
+  Viol/Layer        mcon   met1   met2
+  Cut Spacing          1      0      0
+  Metal Spacing        0     39      5
+  Short                0     22      5
+  Total wire length = 3068715 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1297966 um.
+  Total wire length on LAYER met2 = 931135 um.
+  Total wire length on LAYER met3 = 652395 um.
+  Total wire length on LAYER met4 = 154927 um.
+  Total wire length on LAYER met5 = 32290 um.
+  Total number of vias = 516805.
+  Up-via summary (total 516805):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 13:
+   10%       72 violations  00:00:00
+   20%       72 violations  00:00:03
+   30%       72 violations  00:00:11
+   40%       23 violations  00:00:11
+   50%       23 violations  00:00:11
+   60%       23 violations  00:00:11
+   70%       23 violations  00:00:13
+   80%       22 violations  00:00:13
+  100%       21 violations  00:00:13
+  violations 21
+  Viol/Layer        met1   met2
+  Metal Spacing       14      1
+  Short                6      0
+  Total wire length = 3068721 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1297923 um.
+  Total wire length on LAYER met2 = 931149 um.
+  Total wire length on LAYER met3 = 652438 um.
+  Total wire length on LAYER met4 = 154918 um.
+  Total wire length on LAYER met5 = 32290 um.
+  Total number of vias = 516808.
+  Up-via summary (total 516808):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 14:
+   10%       21 violations  00:00:00
+   20%       21 violations  00:00:00
+   30%       21 violations  00:00:00
+   40%       21 violations  00:00:12
+   50%       16 violations  00:00:12
+   60%       16 violations  00:00:12
+   70%       16 violations  00:00:12
+   80%       16 violations  00:00:12
+   90%       16 violations  00:00:13
+  100%       11 violations  00:00:15
+  violations 11
+  Viol/Layer        met1   met2
+  Metal Spacing        8      1
+  Short                2      0
+  Total wire length = 3068723 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1297924 um.
+  Total wire length on LAYER met2 = 931150 um.
+  Total wire length on LAYER met3 = 652438 um.
+  Total wire length on LAYER met4 = 154918 um.
+  Total wire length on LAYER met5 = 32290 um.
+  Total number of vias = 516808.
+  Up-via summary (total 516808):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 15:
+   20%       11 violations  00:00:00
+   40%       11 violations  00:00:04
+   60%       11 violations  00:00:05
+   80%       11 violations  00:00:06
+  100%       11 violations  00:00:07
+  violations 11
+  Viol/Layer        met1   met2
+  Metal Spacing        8      1
+  Short                2      0
+  Total wire length = 3068723 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1297924 um.
+  Total wire length on LAYER met2 = 931150 um.
+  Total wire length on LAYER met3 = 652438 um.
+  Total wire length on LAYER met4 = 154918 um.
+  Total wire length on LAYER met5 = 32290 um.
+  Total number of vias = 516808.
+  Up-via summary (total 516808):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 16:
+   10%       11 violations  00:00:08
+   20%       11 violations  00:00:14
+   30%       11 violations  00:00:27
+   40%       11 violations  00:00:31
+   50%       11 violations  00:00:49
+   60%       11 violations  00:00:59
+   70%        1 violations  00:01:23
+   80%        1 violations  00:01:23
+   90%        1 violations  00:01:24
+  100%        0 violations  00:01:25
+  violations 0
+  Total wire length = 3068744 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1297935 um.
+  Total wire length on LAYER met2 = 931172 um.
+  Total wire length on LAYER met3 = 652439 um.
+  Total wire length on LAYER met4 = 154905 um.
+  Total wire length on LAYER met5 = 32290 um.
+  Total number of vias = 516816.
+  Up-via summary (total 516816):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+detailed_route call 2:
+iteration 0:
+   10%        0 violations  00:00:00
+   20%        0 violations  00:00:09
+   30%    32834 violations  00:01:58
+   40%    32834 violations  00:02:01
+   50%    32834 violations  00:02:40
+   60%    46482 violations  00:02:42
+   70%    46482 violations  00:02:49
+   80%    78440 violations  00:05:01
+   90%    78440 violations  00:05:03
+  100%    89845 violations  00:05:45
+  violations 93700
+  Viol/Layer         li1   mcon   met1    via   met2   via2   met3   via3   met4   via4   met5
+  Cut Spacing          0     71      0      4      0     12      0      4      0     11      0
+  Metal Spacing        0      0   5228      0   4055      0   1369      0     91      0     52
+  Min Hole             0      0     25      0      1      0      0      0      0      0      0
+  NS Metal             0      0      4      0      0      0      0      0      0      0      0
+  Recheck              4      0   2042      0   1248      0    485      0     37      0     39
+  Short                0      1  52902    141  20294     12   4966      4    517      5     76
+  Total wire length = 2890383 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1351410 um.
+  Total wire length on LAYER met2 = 930776 um.
+  Total wire length on LAYER met3 = 513469 um.
+  Total wire length on LAYER met4 = 79941 um.
+  Total wire length on LAYER met5 = 14786 um.
+  Total number of vias = 528035.
+  Up-via summary (total 528035):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 1:
+   10%    93700 violations  00:00:00
+   20%    93700 violations  00:00:05
+   30%    91863 violations  00:04:31
+   40%    91863 violations  00:04:32
+   50%    91863 violations  00:04:44
+   60%    84387 violations  00:05:00
+   70%    84387 violations  00:05:06
+   80%    82496 violations  00:09:59
+   90%    82496 violations  00:10:01
+  100%    74883 violations  00:10:34
+  violations 74887
+  Viol/Layer        mcon   met1    via   met2   via2   met3   via3   met4   via4   met5
+  Cut Spacing         78      0      6      0     12      0      1      0      2      0
+  Metal Spacing        0   6082      0   4479      0   1469      0     93      0     30
+  Min Hole             0      5      0      0      0      0      0      0      0      0
+  NS Metal             0      3      0      0      0      0      0      0      0      0
+  Recheck              0      4      0      0      0      0      0      0      0      0
+  Short                0  43035     47  16644      2   2134      1    739      0     21
+  Total wire length = 2880669 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1336897 um.
+  Total wire length on LAYER met2 = 925807 um.
+  Total wire length on LAYER met3 = 519796 um.
+  Total wire length on LAYER met4 = 83492 um.
+  Total wire length on LAYER met5 = 14676 um.
+  Total number of vias = 523856.
+  Up-via summary (total 523856):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 2:
+   10%    74887 violations  00:00:00
+   20%    74887 violations  00:00:02
+   30%    73869 violations  00:01:53
+   40%    73869 violations  00:01:53
+   50%    73869 violations  00:02:07
+   60%    73894 violations  00:03:26
+   70%    73894 violations  00:03:29
+   80%    72077 violations  00:06:02
+   90%    72077 violations  00:06:03
+  100%    72124 violations  00:07:15
+  violations 72124
+  Viol/Layer        mcon   met1    via   met2   via2   met3   via3   met4   via4   met5
+  Cut Spacing         69      0      3      0      3      0      1      0      1      0
+  Metal Spacing        0   6544      0   4076      0   1133      0     70      0      5
+  Min Hole             0      2      0      0      0      0      0      0      0      0
+  NS Metal             0      2      0      0      0      0      0      0      0      0
+  Short                0  41926     46  16055      2   1568      0    610      0      8
+  Total wire length = 2877676 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1333787 um.
+  Total wire length on LAYER met2 = 923287 um.
+  Total wire length on LAYER met3 = 521479 um.
+  Total wire length on LAYER met4 = 84248 um.
+  Total wire length on LAYER met5 = 14873 um.
+  Total number of vias = 522138.
+  Up-via summary (total 522138):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 3:
+   10%    72124 violations  00:00:00
+   20%    72124 violations  00:00:03
+   30%    69849 violations  00:10:17
+   40%    69849 violations  00:10:18
+   50%    69849 violations  00:11:31
+   60%    67343 violations  00:11:32
+   70%    67343 violations  00:11:35
+   80%    64906 violations  00:22:47
+   90%    64906 violations  00:22:48
+  100%    62583 violations  00:24:40
+  violations 62583
+  Viol/Layer        mcon   met1    via   met2   via2   met3   via3   met4   via4   met5
+  Cut Spacing         69      0      3      0      3      0      1      0      1      0
+  Metal Spacing        0   5932      0   3674      0   1000      0     69      0      5
+  Min Hole             0      2      0      0      0      0      0      0      0      0
+  NS Metal             0      1      0      0      0      0      0      0      0      0
+  Short                0  35009     44  14623      3   1535      0    601      0      8
+  Total wire length = 2877395 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1296815 um.
+  Total wire length on LAYER met2 = 912178 um.
+  Total wire length on LAYER met3 = 556247 um.
+  Total wire length on LAYER met4 = 96432 um.
+  Total wire length on LAYER met5 = 15720 um.
+  Total number of vias = 526943.
+  Up-via summary (total 526943):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 4:
+   10%    62583 violations  00:00:00
+   20%    62583 violations  00:00:00
+   30%    62081 violations  00:13:28
+   40%    62081 violations  00:13:28
+   50%    62081 violations  00:13:48
+   60%    61460 violations  00:13:48
+   70%    61460 violations  00:13:48
+   80%    60687 violations  00:28:19
+   90%    60687 violations  00:28:19
+  100%    59993 violations  00:28:59
+  violations 59993
+  Viol/Layer        mcon   met1    via   met2   via2   met3   via3   met4   via4   met5
+  Cut Spacing         59      0      2      0      3      0      1      0      1      0
+  Metal Spacing        0   5457      0   3516      0    956      0     69      0      5
+  Min Hole             0      3      0      0      0      0      0      0      0      0
+  NS Metal             0      3      0      0      0      0      0      0      0      0
+  Short                0  33434     44  14322      3   1506      0    601      0      8
+  Total wire length = 2877459 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1293595 um.
+  Total wire length on LAYER met2 = 910861 um.
+  Total wire length on LAYER met3 = 559244 um.
+  Total wire length on LAYER met4 = 97965 um.
+  Total wire length on LAYER met5 = 15792 um.
+  Total number of vias = 527299.
+  Up-via summary (total 527299):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 5:
+   10%    59993 violations  00:00:00
+   20%    59993 violations  00:00:00
+   30%    59895 violations  00:16:20
+   40%    59895 violations  00:16:20
+   50%    59895 violations  00:16:21
+   60%    59845 violations  00:17:06
+   70%    59845 violations  00:17:06
+   80%    59731 violations  00:34:53
+   90%    59731 violations  00:34:53
+  100%    59509 violations  00:36:25
+  violations 59509
+  Viol/Layer        mcon   met1    via   met2   via2   met3   via3   met4   via4   met5
+  Cut Spacing         57      0      2      0      3      0      1      0      1      0
+  Metal Spacing        0   5331      0   3500      0    949      0     69      0      5
+  Min Hole             0      2      0      0      0      0      0      0      0      0
+  NS Metal             0      2      0      0      0      0      0      0      0      0
+  Short                0  33121     45  14303      3   1506      0    601      0      8
+  Total wire length = 2877492 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1292940 um.
+  Total wire length on LAYER met2 = 910706 um.
+  Total wire length on LAYER met3 = 559778 um.
+  Total wire length on LAYER met4 = 98189 um.
+  Total wire length on LAYER met5 = 15877 um.
+  Total number of vias = 527386.
+  Up-via summary (total 527386):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 6:
+   10%    59509 violations  00:00:00
+   20%    59509 violations  00:00:00
+   30%    59470 violations  00:11:41
+   40%    59470 violations  00:11:41
+   50%    59470 violations  00:11:41
+   60%    59405 violations  00:12:51
+   70%    59405 violations  00:12:51
+   80%    59259 violations  00:26:36
+   90%    59259 violations  00:26:36
+  100%    59243 violations  00:28:23
+  violations 59243
+  Viol/Layer        mcon   met1    via   met2   via2   met3   via3   met4   via4   met5
+  Cut Spacing         54      0      1      0      3      0      1      0      1      0
+  Metal Spacing        0   5343      0   3486      0    933      0     69      0      5
+  Min Hole             0      2      0      0      0      0      0      0      0      0
+  NS Metal             0      2      0      0      0      0      0      0      0      0
+  Short                0  32855     43  14330      3   1501      0    603      0      8
+  Total wire length = 2878000 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1292457 um.
+  Total wire length on LAYER met2 = 910666 um.
+  Total wire length on LAYER met3 = 560142 um.
+  Total wire length on LAYER met4 = 98695 um.
+  Total wire length on LAYER met5 = 16038 um.
+  Total number of vias = 527535.
+  Up-via summary (total 527535):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 7:
+   10%    59243 violations  00:00:00
+   20%    59243 violations  00:00:00
+   30%    59158 violations  00:07:40
+   40%    59158 violations  00:07:40
+   50%    59158 violations  00:07:40
+   60%    59107 violations  00:10:39
+   70%    59107 violations  00:10:39
+   80%    59057 violations  00:18:57
+   90%    59057 violations  00:18:57
+  100%    59057 violations  00:21:06
+  violations 59057
+  Viol/Layer        mcon   met1    via   met2   via2   met3   via3   met4   via4   met5
+  Cut Spacing         56      0      1      0      3      0      1      0      1      0
+  Metal Spacing        0   5329      0   3525      0    913      0     69      0      5
+  Min Hole             0      2      0      0      0      0      0      0      0      0
+  NS Metal             0      2      0      0      0      0      0      0      0      0
+  Short                0  32735     43  14287      3   1468      0    606      0      8
+  Total wire length = 2878473 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1292236 um.
+  Total wire length on LAYER met2 = 910574 um.
+  Total wire length on LAYER met3 = 560428 um.
+  Total wire length on LAYER met4 = 99152 um.
+  Total wire length on LAYER met5 = 16082 um.
+  Total number of vias = 527831.
+  Up-via summary (total 527831):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 8:
+   10%    59057 violations  00:00:00
+   20%    59057 violations  00:00:00
+   30%    59057 violations  00:03:04
+   40%    59057 violations  00:03:04
+   50%    59057 violations  00:35:29
+   60%    58749 violations  00:35:29
+   70%    58749 violations  00:35:29
+   80%    58749 violations  00:36:41
+   90%    58749 violations  00:36:41
+  100%    58749 violations  01:06:56
+  violations 58749
+  Viol/Layer        mcon   met1    via   met2   via2   met3   via3   met4   via4   met5
+  Cut Spacing         55      0      1      0      3      0      1      0      1      0
+  Metal Spacing        0   5487      0   3705      0    842      0     78      0      5
+  Min Hole             0      3      0      0      0      0      0      0      0      0
+  NS Metal             0      2      0      0      0      0      0      0      0      0
+  Short                0  31960     39  14483      3   1452      0    621      0      8
+  Total wire length = 2880092 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1291748 um.
+  Total wire length on LAYER met2 = 910588 um.
+  Total wire length on LAYER met3 = 560820 um.
+  Total wire length on LAYER met4 = 100598 um.
+  Total wire length on LAYER met5 = 16336 um.
+  Total number of vias = 528386.
+  Up-via summary (total 528386):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 9:
+   10%    58749 violations  00:00:00
+   20%    58749 violations  00:00:00
+   30%    58749 violations  00:00:58
+   40%    58749 violations  00:00:58
+   50%    58749 violations  00:51:12
+   60%    57866 violations  00:51:13
+   70%    57866 violations  00:51:13
+   80%    57866 violations  00:51:28
+   90%    57866 violations  00:51:28
+== openroad-d0d9f0e4c82741358b93807ccdbfb283-stdout.log.gz
+OpenROAD 26Q4-1310-g98c6045c72
+global routing, final congestion report:
+  li1    resource         0 demand        0 usage 0.00%
+  met1   resource    594516 demand   202562 usage 34.07%
+  met2   resource    470750 demand   129352 usage 27.48%
+  met3   resource    357366 demand    73216 usage 20.49%
+  met4   resource    217301 demand    21514 usage 9.90%
+  met5   resource     47669 demand     4863 usage 10.20%
+  Total  resource   1687602 demand   431507 usage 25.57%
+pin access: stdCellGenAp=7356, stdCellValidPlanarAp=49, stdCellValidViaAp=5855, stdCellPinNoAp=0, macroGenAp=1024, macroValidPlanarAp=854, macroValidViaAp=0, macroNoAp=0
+DRT-0418 (macro terminal off the routing grid): 0 lines
+detailed_route call 1:
+iteration 0:
+   10%        0 violations  00:00:00
+   20%        0 violations  00:00:15
+   30%    19589 violations  00:00:35
+   40%    19589 violations  00:00:37
+   50%    19589 violations  00:01:12
+   60%    39190 violations  00:01:14
+   70%    39190 violations  00:01:34
+   80%    57873 violations  00:01:55
+   90%    57873 violations  00:02:00
+  100%    76754 violations  00:02:37
+  violations 81730
+  Viol/Layer         li1   mcon   met1    via   met2   met3   met4   via4   met5
+  Cut Spacing          0    269      0      2      0      0      0      3      0
+  Metal Spacing        0      0  10829      0   2036   1026    105      0     93
+  Min Hole             0      0     40      0      0      0      0      0      0
+  NS Metal             0      0      3      0      0      0      0      0      0
+  Recheck             33      0   3217      0   1081    420     47      0    178
+  Short                0     20  57118     30   3743   1147     63      2    225
+  Total wire length = 3097309 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1436703 um.
+  Total wire length on LAYER met2 = 945571 um.
+  Total wire length on LAYER met3 = 539368 um.
+  Total wire length on LAYER met4 = 143203 um.
+  Total wire length on LAYER met5 = 32462 um.
+  Total number of vias = 498969.
+  Up-via summary (total 498969):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 1:
+   10%    81730 violations  00:00:00
+   20%    81730 violations  00:00:13
+   30%    76467 violations  00:00:50
+   40%    76467 violations  00:00:51
+   50%    76467 violations  00:01:19
+   60%    71578 violations  00:01:29
+   70%    71578 violations  00:01:46
+   80%    67353 violations  00:02:23
+   90%    67353 violations  00:02:29
+  100%    62750 violations  00:02:58
+  violations 62750
+  Viol/Layer        mcon   met1    via   met2   via2   met3   met4   met5
+  Cut Spacing        581      0      1      0      2      0      0      0
+  Metal Spacing        0  10367      0   1104      0    630     25      0
+  Min Hole             0      2      0      0      0      0      0      0
+  Short                0  47745      4   2034      0    213     41      1
+  Total wire length = 3076491 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1418520 um.
+  Total wire length on LAYER met2 = 936282 um.
+  Total wire length on LAYER met3 = 546993 um.
+  Total wire length on LAYER met4 = 142715 um.
+  Total wire length on LAYER met5 = 31979 um.
+  Total number of vias = 494497.
+  Up-via summary (total 494497):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 2:
+   10%    62750 violations  00:00:00
+   20%    62750 violations  00:00:12
+   30%    62164 violations  00:00:37
+   40%    62164 violations  00:00:41
+   50%    62164 violations  00:01:06
+   60%    61559 violations  00:01:12
+   70%    61559 violations  00:01:28
+   80%    60822 violations  00:01:51
+   90%    60822 violations  00:01:57
+  100%    59491 violations  00:02:25
+  violations 59491
+  Viol/Layer        mcon   met1    via   met2   via2   met3   met4
+  Cut Spacing        598      0      1      0      1      0      0
+  Metal Spacing        0   9643      0   1059      0    565     25
+  Min Hole             0      1      0      1      0      0      0
+  NS Metal             0      1      0      0      0      0      0
+  Short                0  45608      4   1863      0    117      4
+  Total wire length = 3070779 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1415978 um.
+  Total wire length on LAYER met2 = 934285 um.
+  Total wire length on LAYER met3 = 546437 um.
+  Total wire length on LAYER met4 = 142159 um.
+  Total wire length on LAYER met5 = 31918 um.
+  Total number of vias = 492246.
+  Up-via summary (total 492246):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 3:
+   10%    59491 violations  00:00:00
+   20%    59491 violations  00:00:14
+   30%    47262 violations  00:00:43
+   40%    47262 violations  00:00:47
+   50%    47262 violations  00:01:27
+   60%    35721 violations  00:01:28
+   70%    35721 violations  00:01:45
+   80%    23871 violations  00:02:28
+   90%    23871 violations  00:02:31
+  100%    12510 violations  00:03:31
+  violations 12510
+  Viol/Layer        mcon   met1    via   met2   via2   met3   met4
+  Cut Spacing         58      0     11      0      1      0      0
+  Metal Spacing        0   3541      0    633      0    149      3
+  Min Hole             0      3      0      1      0      0      0
+  NS Metal             0      0      0      2      0      0      0
+  Short                0   7364      3    672      0     69      0
+  Total wire length = 3068769 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1305211 um.
+  Total wire length on LAYER met2 = 934119 um.
+  Total wire length on LAYER met3 = 646303 um.
+  Total wire length on LAYER met4 = 151016 um.
+  Total wire length on LAYER met5 = 32117 um.
+  Total number of vias = 515521.
+  Up-via summary (total 515521):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 4:
+   10%    12510 violations  00:00:00
+   20%    12510 violations  00:00:02
+   30%     9404 violations  00:01:00
+   40%     9404 violations  00:01:00
+   50%     9404 violations  00:01:25
+   60%     7724 violations  00:01:25
+   70%     7724 violations  00:01:27
+   80%     4716 violations  00:02:18
+   90%     4716 violations  00:02:18
+  100%     2870 violations  00:02:34
+  violations 2875
+  Viol/Layer        mcon   met1    via   met2   met3   met4
+  Cut Spacing         20      0      1      0      0      0
+  Metal Spacing        0    909      0    136     10      1
+  Min Hole             0      1      0      0      0      0
+  Recheck              0      4      0      1      0      0
+  Short                0   1583      2    197     10      0
+  Total wire length = 3069108 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1299294 um.
+  Total wire length on LAYER met2 = 933338 um.
+  Total wire length on LAYER met3 = 651628 um.
+  Total wire length on LAYER met4 = 152646 um.
+  Total wire length on LAYER met5 = 32200 um.
+  Total number of vias = 516635.
+  Up-via summary (total 516635):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 5:
+   10%     2875 violations  00:00:00
+   20%     2875 violations  00:00:00
+   30%     2278 violations  00:00:54
+   40%     2278 violations  00:00:54
+   50%     2278 violations  00:00:55
+   60%     2043 violations  00:01:11
+   70%     2043 violations  00:01:11
+   80%     1622 violations  00:02:14
+   90%     1622 violations  00:02:14
+  100%     1385 violations  00:02:29
+  violations 1385
+  Viol/Layer        mcon   met1    via   met2   met3
+  Cut Spacing          7      0      1      0      0
+  Metal Spacing        0    500      0     92     10
+  Short                0    659      0    113      3
+  Total wire length = 3069002 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1298487 um.
+  Total wire length on LAYER met2 = 932789 um.
+  Total wire length on LAYER met3 = 652304 um.
+  Total wire length on LAYER met4 = 153202 um.
+  Total wire length on LAYER met5 = 32219 um.
+  Total number of vias = 516764.
+  Up-via summary (total 516764):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 6:
+   10%     1385 violations  00:00:00
+   20%     1385 violations  00:00:00
+   30%     1217 violations  00:00:32
+   40%     1217 violations  00:00:32
+   50%     1217 violations  00:00:32
+   60%     1110 violations  00:00:48
+   70%     1110 violations  00:00:48
+   80%     1064 violations  00:01:55
+   90%     1064 violations  00:01:55
+  100%      999 violations  00:02:12
+  violations 999
+  Viol/Layer        mcon   met1   met2   met3
+  Cut Spacing          5      0      0      0
+  Metal Spacing        0    352     60     10
+  Short                0    479     90      3
+  Total wire length = 3069002 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1298358 um.
+  Total wire length on LAYER met2 = 932689 um.
+  Total wire length on LAYER met3 = 652322 um.
+  Total wire length on LAYER met4 = 153384 um.
+  Total wire length on LAYER met5 = 32247 um.
+  Total number of vias = 516830.
+  Up-via summary (total 516830):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 7:
+   10%      999 violations  00:00:00
+   20%      999 violations  00:00:00
+   30%      947 violations  00:00:22
+   40%      947 violations  00:00:22
+   50%      947 violations  00:00:22
+   60%      896 violations  00:00:31
+   70%      896 violations  00:00:31
+   80%      829 violations  00:01:29
+   90%      829 violations  00:01:29
+  100%      778 violations  00:01:34
+  violations 778
+  Viol/Layer        mcon   met1   met2   met3
+  Cut Spacing          6      0      0      0
+  Metal Spacing        0    311     19     10
+  Short                0    396     33      3
+  Total wire length = 3068886 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1298368 um.
+  Total wire length on LAYER met2 = 932561 um.
+  Total wire length on LAYER met3 = 652317 um.
+  Total wire length on LAYER met4 = 153419 um.
+  Total wire length on LAYER met5 = 32219 um.
+  Total number of vias = 516866.
+  Up-via summary (total 516866):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 8:
+   10%      778 violations  00:00:00
+   20%      778 violations  00:00:00
+   30%      778 violations  00:00:47
+   40%      778 violations  00:00:47
+   50%      778 violations  00:01:54
+   60%      684 violations  00:01:54
+   70%      684 violations  00:01:54
+   80%      662 violations  00:02:13
+   90%      662 violations  00:02:13
+  100%      616 violations  00:02:55
+  violations 616
+  Viol/Layer        met1   met2   met3
+  Metal Spacing      252     25     10
+  Short              284     42      3
+  Total wire length = 3068750 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1298311 um.
+  Total wire length on LAYER met2 = 932470 um.
+  Total wire length on LAYER met3 = 652270 um.
+  Total wire length on LAYER met4 = 153479 um.
+  Total wire length on LAYER met5 = 32219 um.
+  Total number of vias = 516806.
+  Up-via summary (total 516806):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 9:
+   10%      616 violations  00:00:00
+   20%      616 violations  00:00:00
+   30%      616 violations  00:00:10
+   40%      616 violations  00:00:10
+   50%      616 violations  00:01:08
+   60%      582 violations  00:01:08
+   70%      582 violations  00:01:08
+   80%      582 violations  00:01:12
+   90%      582 violations  00:01:12
+  100%      465 violations  00:02:02
+  violations 465
+  Viol/Layer        mcon   met1   met2   met3
+  Cut Spacing          3      0      0      0
+  Metal Spacing        0    253     11      0
+  Short                0    174     17      7
+  Total wire length = 3068624 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1298254 um.
+  Total wire length on LAYER met2 = 932183 um.
+  Total wire length on LAYER met3 = 652279 um.
+  Total wire length on LAYER met4 = 153688 um.
+  Total wire length on LAYER met5 = 32219 um.
+  Total number of vias = 516765.
+  Up-via summary (total 516765):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 10:
+   10%      465 violations  00:00:00
+   20%      465 violations  00:00:00
+   30%      421 violations  00:00:54
+   40%      421 violations  00:00:54
+   50%      421 violations  00:00:54
+   60%      370 violations  00:01:08
+   70%      370 violations  00:01:08
+   80%      284 violations  00:01:24
+   90%      284 violations  00:01:24
+  100%      191 violations  00:01:39
+  violations 191
+  Viol/Layer        mcon   met1   met2
+  Cut Spacing          1      0      0
+  Metal Spacing        0    114     20
+  Short                0     52      4
+  Total wire length = 3068750 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1298167 um.
+  Total wire length on LAYER met2 = 931941 um.
+  Total wire length on LAYER met3 = 652324 um.
+  Total wire length on LAYER met4 = 154047 um.
+  Total wire length on LAYER met5 = 32269 um.
+  Total number of vias = 516819.
+  Up-via summary (total 516819):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 11:
+   10%      191 violations  00:00:00
+   20%      191 violations  00:00:00
+   30%      185 violations  00:00:02
+   40%      185 violations  00:00:02
+   50%      185 violations  00:00:50
+   60%      146 violations  00:00:50
+   70%      146 violations  00:00:50
+   80%      121 violations  00:01:00
+   90%      121 violations  00:01:00
+  100%       91 violations  00:01:55
+  violations 91
+  Viol/Layer        met1   met2
+  Metal Spacing       76      1
+  Short               14      0
+  Total wire length = 3068675 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1297956 um.
+  Total wire length on LAYER met2 = 931482 um.
+  Total wire length on LAYER met3 = 652388 um.
+  Total wire length on LAYER met4 = 154556 um.
+  Total wire length on LAYER met5 = 32290 um.
+  Total number of vias = 516792.
+  Up-via summary (total 516792):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 12:
+   10%       91 violations  00:00:51
+   20%       87 violations  00:00:51
+   30%       87 violations  00:00:51
+   40%       87 violations  00:00:51
+   50%       87 violations  00:00:52
+   60%       87 violations  00:01:55
+   70%       84 violations  00:01:55
+   80%       84 violations  00:01:55
+   90%       84 violations  00:01:56
+  100%       72 violations  00:01:57
+  violations 72
+  Viol/Layer        mcon   met1   met2
+  Cut Spacing          1      0      0
+  Metal Spacing        0     39      5
+  Short                0     22      5
+  Total wire length = 3068715 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1297966 um.
+  Total wire length on LAYER met2 = 931135 um.
+  Total wire length on LAYER met3 = 652395 um.
+  Total wire length on LAYER met4 = 154927 um.
+  Total wire length on LAYER met5 = 32290 um.
+  Total number of vias = 516805.
+  Up-via summary (total 516805):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 13:
+   10%       72 violations  00:00:00
+   20%       72 violations  00:00:03
+   30%       72 violations  00:00:10
+   40%       23 violations  00:00:10
+   50%       23 violations  00:00:10
+   60%       23 violations  00:00:10
+   70%       23 violations  00:00:12
+   80%       22 violations  00:00:12
+  100%       21 violations  00:00:12
+  violations 21
+  Viol/Layer        met1   met2
+  Metal Spacing       14      1
+  Short                6      0
+  Total wire length = 3068721 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1297923 um.
+  Total wire length on LAYER met2 = 931149 um.
+  Total wire length on LAYER met3 = 652438 um.
+  Total wire length on LAYER met4 = 154918 um.
+  Total wire length on LAYER met5 = 32290 um.
+  Total number of vias = 516808.
+  Up-via summary (total 516808):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 14:
+   10%       21 violations  00:00:00
+   20%       21 violations  00:00:00
+   30%       21 violations  00:00:00
+   40%       21 violations  00:00:11
+   50%       16 violations  00:00:11
+   60%       16 violations  00:00:11
+   70%       16 violations  00:00:11
+   80%       16 violations  00:00:11
+   90%       16 violations  00:00:12
+  100%       11 violations  00:00:13
+  violations 11
+  Viol/Layer        met1   met2
+  Metal Spacing        8      1
+  Short                2      0
+  Total wire length = 3068723 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1297924 um.
+  Total wire length on LAYER met2 = 931150 um.
+  Total wire length on LAYER met3 = 652438 um.
+  Total wire length on LAYER met4 = 154918 um.
+  Total wire length on LAYER met5 = 32290 um.
+  Total number of vias = 516808.
+  Up-via summary (total 516808):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 15:
+   20%       11 violations  00:00:00
+   40%       11 violations  00:00:04
+   60%       11 violations  00:00:04
+   80%       11 violations  00:00:05
+  100%       11 violations  00:00:06
+  violations 11
+  Viol/Layer        met1   met2
+  Metal Spacing        8      1
+  Short                2      0
+  Total wire length = 3068723 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1297924 um.
+  Total wire length on LAYER met2 = 931150 um.
+  Total wire length on LAYER met3 = 652438 um.
+  Total wire length on LAYER met4 = 154918 um.
+  Total wire length on LAYER met5 = 32290 um.
+  Total number of vias = 516808.
+  Up-via summary (total 516808):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 16:
+   10%       11 violations  00:00:08
+   20%       11 violations  00:00:13
+   30%       11 violations  00:00:25
+   40%       11 violations  00:00:29
+   50%       11 violations  00:00:44
+   60%       11 violations  00:00:54
+   70%        1 violations  00:01:17
+   80%        1 violations  00:01:18
+   90%        1 violations  00:01:19
+  100%        0 violations  00:01:20
+  violations 0
+  Total wire length = 3068744 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1297935 um.
+  Total wire length on LAYER met2 = 931172 um.
+  Total wire length on LAYER met3 = 652439 um.
+  Total wire length on LAYER met4 = 154905 um.
+  Total wire length on LAYER met5 = 32290 um.
+  Total number of vias = 516816.
+  Up-via summary (total 516816):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+detailed_route call 2:
+iteration 0:
+   10%        0 violations  00:00:00
+   20%        0 violations  00:00:08
+   30%    32834 violations  00:01:47
+   40%    32834 violations  00:01:49
+   50%    32834 violations  00:02:27
+   60%    46482 violations  00:02:28
+   70%    46482 violations  00:02:36
+   80%    78440 violations  00:04:41
+   90%    78440 violations  00:04:43
+  100%    89845 violations  00:05:25
+  violations 93700
+  Viol/Layer         li1   mcon   met1    via   met2   via2   met3   via3   met4   via4   met5
+  Cut Spacing          0     71      0      4      0     12      0      4      0     11      0
+  Metal Spacing        0      0   5228      0   4055      0   1369      0     91      0     52
+  Min Hole             0      0     25      0      1      0      0      0      0      0      0
+  NS Metal             0      0      4      0      0      0      0      0      0      0      0
+  Recheck              4      0   2042      0   1248      0    485      0     37      0     39
+  Short                0      1  52902    141  20294     12   4966      4    517      5     76
+  Total wire length = 2890383 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1351410 um.
+  Total wire length on LAYER met2 = 930776 um.
+  Total wire length on LAYER met3 = 513469 um.
+  Total wire length on LAYER met4 = 79941 um.
+  Total wire length on LAYER met5 = 14786 um.
+  Total number of vias = 528035.
+  Up-via summary (total 528035):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 1:
+   10%    93700 violations  00:00:00
+   20%    93700 violations  00:00:04
+   30%    91863 violations  00:04:11
+   40%    91863 violations  00:04:12
+   50%    91863 violations  00:04:24
+   60%    84387 violations  00:04:38
+   70%    84387 violations  00:04:44
+   80%    82496 violations  00:09:10
+   90%    82496 violations  00:09:12
+  100%    74883 violations  00:09:44
+  violations 74887
+  Viol/Layer        mcon   met1    via   met2   via2   met3   via3   met4   via4   met5
+  Cut Spacing         78      0      6      0     12      0      1      0      2      0
+  Metal Spacing        0   6082      0   4479      0   1469      0     93      0     30
+  Min Hole             0      5      0      0      0      0      0      0      0      0
+  NS Metal             0      3      0      0      0      0      0      0      0      0
+  Recheck              0      4      0      0      0      0      0      0      0      0
+  Short                0  43035     47  16644      2   2134      1    739      0     21
+  Total wire length = 2880669 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1336897 um.
+  Total wire length on LAYER met2 = 925807 um.
+  Total wire length on LAYER met3 = 519796 um.
+  Total wire length on LAYER met4 = 83492 um.
+  Total wire length on LAYER met5 = 14676 um.
+  Total number of vias = 523856.
+  Up-via summary (total 523856):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 2:
+   10%    74887 violations  00:00:00
+   20%    74887 violations  00:00:02
+   30%    73869 violations  00:01:46
+   40%    73869 violations  00:01:47
+   50%    73869 violations  00:02:01
+   60%    73894 violations  00:03:14
+   70%    73894 violations  00:03:18
+   80%    72077 violations  00:05:42
+   90%    72077 violations  00:05:44
+  100%    72124 violations  00:06:51
+  violations 72124
+  Viol/Layer        mcon   met1    via   met2   via2   met3   via3   met4   via4   met5
+  Cut Spacing         69      0      3      0      3      0      1      0      1      0
+  Metal Spacing        0   6544      0   4076      0   1133      0     70      0      5
+  Min Hole             0      2      0      0      0      0      0      0      0      0
+  NS Metal             0      2      0      0      0      0      0      0      0      0
+  Short                0  41926     46  16055      2   1568      0    610      0      8
+  Total wire length = 2877676 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1333787 um.
+  Total wire length on LAYER met2 = 923287 um.
+  Total wire length on LAYER met3 = 521479 um.
+  Total wire length on LAYER met4 = 84248 um.
+  Total wire length on LAYER met5 = 14873 um.
+  Total number of vias = 522138.
+  Up-via summary (total 522138):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 3:
+   10%    72124 violations  00:00:00
+   20%    72124 violations  00:00:03
+   30%    69849 violations  00:09:49
+   40%    69849 violations  00:09:49
+   50%    69849 violations  00:11:02
+   60%    67343 violations  00:11:03
+   70%    67343 violations  00:11:05
+   80%    64906 violations  00:22:11
+   90%    64906 violations  00:22:11
+  100%    62583 violations  00:24:07
+  violations 62583
+  Viol/Layer        mcon   met1    via   met2   via2   met3   via3   met4   via4   met5
+  Cut Spacing         69      0      3      0      3      0      1      0      1      0
+  Metal Spacing        0   5932      0   3674      0   1000      0     69      0      5
+  Min Hole             0      2      0      0      0      0      0      0      0      0
+  NS Metal             0      1      0      0      0      0      0      0      0      0
+  Short                0  35009     44  14623      3   1535      0    601      0      8
+  Total wire length = 2877395 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1296815 um.
+  Total wire length on LAYER met2 = 912178 um.
+  Total wire length on LAYER met3 = 556247 um.
+  Total wire length on LAYER met4 = 96432 um.
+  Total wire length on LAYER met5 = 15720 um.
+  Total number of vias = 526943.
+  Up-via summary (total 526943):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 4:
+   10%    62583 violations  00:00:00
+   20%    62583 violations  00:00:00
+   30%    62081 violations  00:13:08
+   40%    62081 violations  00:13:08
+   50%    62081 violations  00:13:28
+   60%    61460 violations  00:13:29
+   70%    61460 violations  00:13:29
+   80%    60687 violations  00:27:45
+   90%    60687 violations  00:27:45
+  100%    59993 violations  00:28:24
+  violations 59993
+  Viol/Layer        mcon   met1    via   met2   via2   met3   via3   met4   via4   met5
+  Cut Spacing         59      0      2      0      3      0      1      0      1      0
+  Metal Spacing        0   5457      0   3516      0    956      0     69      0      5
+  Min Hole             0      3      0      0      0      0      0      0      0      0
+  NS Metal             0      3      0      0      0      0      0      0      0      0
+  Short                0  33434     44  14322      3   1506      0    601      0      8
+  Total wire length = 2877459 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1293595 um.
+  Total wire length on LAYER met2 = 910861 um.
+  Total wire length on LAYER met3 = 559244 um.
+  Total wire length on LAYER met4 = 97965 um.
+  Total wire length on LAYER met5 = 15792 um.
+  Total number of vias = 527299.
+  Up-via summary (total 527299):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 5:
+   10%    59993 violations  00:00:00
+   20%    59993 violations  00:00:00
+   30%    59895 violations  00:15:24
+   40%    59895 violations  00:15:24
+   50%    59895 violations  00:15:25
+   60%    59845 violations  00:16:09
+   70%    59845 violations  00:16:09
+   80%    59731 violations  00:33:08
+   90%    59731 violations  00:33:08
+  100%    59509 violations  00:34:39
+  violations 59509
+  Viol/Layer        mcon   met1    via   met2   via2   met3   via3   met4   via4   met5
+  Cut Spacing         57      0      2      0      3      0      1      0      1      0
+  Metal Spacing        0   5331      0   3500      0    949      0     69      0      5
+  Min Hole             0      2      0      0      0      0      0      0      0      0
+  NS Metal             0      2      0      0      0      0      0      0      0      0
+  Short                0  33121     45  14303      3   1506      0    601      0      8
+  Total wire length = 2877492 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1292940 um.
+  Total wire length on LAYER met2 = 910706 um.
+  Total wire length on LAYER met3 = 559778 um.
+  Total wire length on LAYER met4 = 98189 um.
+  Total wire length on LAYER met5 = 15877 um.
+  Total number of vias = 527386.
+  Up-via summary (total 527386):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 6:
+   10%    59509 violations  00:00:00
+   20%    59509 violations  00:00:00
+   30%    59470 violations  00:11:21
+   40%    59470 violations  00:11:21
+   50%    59470 violations  00:11:21
+   60%    59405 violations  00:12:30
+   70%    59405 violations  00:12:30
+   80%    59259 violations  00:25:40
+   90%    59259 violations  00:25:40
+  100%    59243 violations  00:27:20
+  violations 59243
+  Viol/Layer        mcon   met1    via   met2   via2   met3   via3   met4   via4   met5
+  Cut Spacing         54      0      1      0      3      0      1      0      1      0
+  Metal Spacing        0   5343      0   3486      0    933      0     69      0      5
+  Min Hole             0      2      0      0      0      0      0      0      0      0
+  NS Metal             0      2      0      0      0      0      0      0      0      0
+  Short                0  32855     43  14330      3   1501      0    603      0      8
+  Total wire length = 2878000 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1292457 um.
+  Total wire length on LAYER met2 = 910666 um.
+  Total wire length on LAYER met3 = 560142 um.
+  Total wire length on LAYER met4 = 98695 um.
+  Total wire length on LAYER met5 = 16038 um.
+  Total number of vias = 527535.
+  Up-via summary (total 527535):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 7:
+   10%    59243 violations  00:00:00
+   20%    59243 violations  00:00:00
+   30%    59158 violations  00:07:05
+   40%    59158 violations  00:07:05
+   50%    59158 violations  00:07:05
+   60%    59107 violations  00:09:55
+   70%    59107 violations  00:09:55
+   80%    59057 violations  00:17:30
+   90%    59057 violations  00:17:30
+  100%    59057 violations  00:19:34
+  violations 59057
+  Viol/Layer        mcon   met1    via   met2   via2   met3   via3   met4   via4   met5
+  Cut Spacing         56      0      1      0      3      0      1      0      1      0
+  Metal Spacing        0   5329      0   3525      0    913      0     69      0      5
+  Min Hole             0      2      0      0      0      0      0      0      0      0
+  NS Metal             0      2      0      0      0      0      0      0      0      0
+  Short                0  32735     43  14287      3   1468      0    606      0      8
+  Total wire length = 2878473 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1292236 um.
+  Total wire length on LAYER met2 = 910574 um.
+  Total wire length on LAYER met3 = 560428 um.
+  Total wire length on LAYER met4 = 99152 um.
+  Total wire length on LAYER met5 = 16082 um.
+  Total number of vias = 527831.
+  Up-via summary (total 527831):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 8:
+   10%    59057 violations  00:00:00
+   20%    59057 violations  00:00:00
+   30%    59057 violations  00:02:47
+   40%    59057 violations  00:02:47
+   50%    59057 violations  00:33:11
+   60%    58749 violations  00:33:11
+   70%    58749 violations  00:33:11
+   80%    58749 violations  00:34:18
+   90%    58749 violations  00:34:18
+  100%    58749 violations  01:02:11
+  violations 58749
+  Viol/Layer        mcon   met1    via   met2   via2   met3   via3   met4   via4   met5
+  Cut Spacing         55      0      1      0      3      0      1      0      1      0
+  Metal Spacing        0   5487      0   3705      0    842      0     78      0      5
+  Min Hole             0      3      0      0      0      0      0      0      0      0
+  NS Metal             0      2      0      0      0      0      0      0      0      0
+  Short                0  31960     39  14483      3   1452      0    621      0      8
+  Total wire length = 2880092 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1291748 um.
+  Total wire length on LAYER met2 = 910588 um.
+  Total wire length on LAYER met3 = 560820 um.
+  Total wire length on LAYER met4 = 100598 um.
+  Total wire length on LAYER met5 = 16336 um.
+  Total number of vias = 528386.
+  Up-via summary (total 528386):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 9:
+   10%    58749 violations  00:00:00
+   20%    58749 violations  00:00:00
+   30%    58749 violations  00:00:55
+   40%    58749 violations  00:00:55
+   50%    58749 violations  00:46:33
+   60%    57866 violations  00:46:33
+   70%    57866 violations  00:46:33
+   80%    57866 violations  00:46:48
+   90%    57866 violations  00:46:48
+  100%    56323 violations  01:36:15
+  violations 56323
+  Viol/Layer        mcon   met1    via   met2   via2   met3   via3   met4   via4   met5
+  Cut Spacing         63      0      0      0      3      0      1      0      1      0
+  Metal Spacing        0   5404      0   3420      0    793      0     63      0      5
+  Min Hole             0      2      0      0      0      0      0      0      0      0
+  NS Metal             0      2      0      0      0      0      0      0      0      0
+  Short                0  31064     38  13488      3   1400      0    565      0      8
+  Total wire length = 2880904 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1291616 um.
+  Total wire length on LAYER met2 = 910288 um.
+  Total wire length on LAYER met3 = 561271 um.
+  Total wire length on LAYER met4 = 101062 um.
+  Total wire length on LAYER met5 = 16663 um.
+  Total number of vias = 528798.
+  Up-via summary (total 528798):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 10:
+   10%    56323 violations  00:00:00
+   20%    56323 violations  00:00:00
+   30%    55743 violations  00:10:24
+   40%    55743 violations  00:10:24
+   50%    55743 violations  00:10:24
+   60%    55180 violations  00:25:06
+   70%    55180 violations  00:25:06
+   80%    53547 violations  00:37:11
+   90%    53547 violations  00:37:11
+  100%    52816 violations  00:53:51
+  violations 52816
+  Viol/Layer        mcon   met1    via   met2   via2   met3   via3   met4   met5
+  Cut Spacing         47      0      1      0      0      0      1      0      0
+  Metal Spacing        0   5179      0   3566      0    803      0     61      5
+  Short                0  27834     33  13284      3   1424      0    568      7
+  Total wire length = 2883882 um.
+  Total wire length on LAYER li1 = 0 um.
+  Total wire length on LAYER met1 = 1289980 um.
+  Total wire length on LAYER met2 = 909879 um.
+  Total wire length on LAYER met3 = 562210 um.
+  Total wire length on LAYER met4 = 104462 um.
+  Total wire length on LAYER met5 = 17349 um.
+  Total number of vias = 530023.
+  Up-via summary (total 530023):
+  -------------------------
+   FR_MASTERSLICE         0
+  -------------------------
+iteration 11:
+   10%    52816 violations  00:00:00
+   20%    52816 violations  00:00:00
+   30%    52816 violations  00:04:42
+   40%    52816 violations  00:04:42

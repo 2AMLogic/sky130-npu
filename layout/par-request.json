@@ -28,6 +28,7 @@
   "constraints": { "clock_port": "clk", "clock_period_ns": 20.0 },
   "route_layer_adjustments": { "met1-met5": 0.2 },
   "route_clock_layers": "met3-met5",
+  "max_antenna_repair_iterations": 0,
   "seed": 1,
   "threads": 32,
   "target_stage": "route"

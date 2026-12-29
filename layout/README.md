@@ -184,6 +184,19 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   on met3 to met5 are the sky130hd platform's routing settings, absent from
   every earlier record; 32 threads. It ran as one `repo-script` job on the
   `heavylong` profile with OpenROAD `26Q4-1310-g98c6045c72`, the image's
-  build. `layout/par-request.json` now holds this request.
+  build. The job hit its eight-hour cap and returned stage logs. The first
+  detailed-route call reached 0 violations after iteration 16. The longer
+  log for the re-route after antenna repair ended at 40% of iteration 11 with
+  52,816 violations.
+
+- The [no-re-route run](records/20261229-spot-no-antenna-reroute/NOTES.md)
+  sets `max_antenna_repair_iterations: 0` and retains antenna reporting.
+  The staged job uses commit `2bc858a6` and the
+  [December 28 synthesis record](../rtl/synth/records/20261228-sky130-hd/)
+  (netlist SHA-256 `63d5d224…`). Any GDS from the staged job implements that
+  revision. The target branch at `32330708` selects the December 29 netlist
+  (`51c59380…`), which includes the diagonal accumulator-clear change.
+  The job was submitted on 2026-12-29 and remains staged pending Spot
+  capacity. `layout/par-request.json` holds the request.
 
 Liberty for the macros is TT-only analytical (`reuse.lock.json`).

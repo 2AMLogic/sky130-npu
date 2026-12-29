@@ -1,0 +1,87 @@
+{
+  "schema": "sky130-npu.layout.batch-submit/1",
+  "record": "20261229-spot-no-antenna-reroute",
+  "group": "rs-20261229T075427Z-2bc858a6",
+  "jobs": [
+    "rs-20261229T075427Z-2bc858a6-s00"
+  ],
+  "commit": "2bc858a68c7b019aae5fa458ef5c9452e0587fcc",
+  "image_profile": "heavylong",
+  "job_timeout_s": 14400,
+  "klt": "klayout-tools==0.10.14",
+  "openroad": "26Q4-1310-g98c6045c72",
+  "request_sha256": "97091d379ea5efda077f7295d032a70a9d083876aad70804182b0754c688d4eb",
+  "submitted_at": "2026-12-29T08:09:15Z",
+  "submit_exit_code": 1,
+  "command": "/home/ubuntu/GitHub/2am/infra/aws/repo-script-submit.py --source-dir /home/ubuntu/GitHub/sky130-npu/.loom/worktrees/issue-43 --commit 2bc858a68c7b019aae5fa458ef5c9452e0587fcc --script layout/run-batch.sh --shard --record 20261229-spot-no-antenna-reroute --image-profile heavylong --timeout 14400 --pip klayout-tools==0.10.14 --needs tool:openroad --needs pdk:sky130A --wait-for-capacity 600 --no-wait --out /home/ubuntu/GitHub/sky130-npu/.loom/worktrees/issue-43/layout/build/batch/20261229-spot-no-antenna-reroute --output layout/records/20261229-spot-no-antenna-reroute --output layout/build/.klt/place-and-route/openroad-logs --issue 43",
+  "launches": [
+    {
+      "at": "2026-12-29T08:20:31Z",
+      "exit_code": 75
+    },
+    {
+      "at": "2026-12-29T08:22:43Z",
+      "exit_code": 75
+    },
+    {
+      "at": "2026-12-29T08:29:09Z",
+      "exit_code": 75
+    },
+    {
+      "at": "2026-12-29T08:31:14Z",
+      "exit_code": 75
+    },
+    {
+      "at": "2026-12-29T08:46:12Z",
+      "exit_code": 75
+    },
+    {
+      "at": "2026-12-29T08:57:18Z",
+      "exit_code": 75
+    },
+    {
+      "at": "2026-12-29T09:07:48Z",
+      "exit_code": 75
+    },
+    {
+      "at": "2026-12-29T09:12:45Z",
+      "exit_code": 75
+    },
+    {
+      "at": "2026-12-29T09:21:53Z",
+      "exit_code": 75
+    },
+    {
+      "at": "2026-12-29T09:23:12Z",
+      "exit_code": 75
+    },
+    {
+      "at": "2026-12-29T09:24:43Z",
+      "exit_code": 75
+    },
+    {
+      "at": "2026-12-29T09:26:25Z",
+      "exit_code": 75
+    },
+    {
+      "at": "2026-12-29T09:28:04Z",
+      "exit_code": 75
+    },
+    {
+      "at": "2026-12-29T09:29:41Z",
+      "exit_code": 75
+    },
+    {
+      "at": "2026-12-29T09:31:10Z",
+      "exit_code": 75
+    },
+    {
+      "at": "2026-12-29T09:38:38Z",
+      "exit_code": 75
+    },
+    {
+      "at": "2026-12-29T09:49:48Z",
+      "exit_code": 75
+    }
+  ]
+}
