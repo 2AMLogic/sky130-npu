@@ -1,0 +1,14 @@
+{
+  "gold": {
+    "sources": [
+      "/home/ubuntu/.cache/loom/session-scratch/0110acf3-8129-408b-b701-270bae1c8f19/cargo-target/base278/rtl/synth/records/20261229-tds-20ns-combined/combined/arith/kogge-stone/rtl/klt_add_kogge_stone_32_ref.v"
+    ],
+    "top": "klt_add_kogge_stone_32_ref"
+  },
+  "gate": {
+    "sources": [
+      "/home/ubuntu/.cache/loom/session-scratch/0110acf3-8129-408b-b701-270bae1c8f19/cargo-target/base278/rtl/synth/records/20261229-tds-20ns-combined/combined/arith/kogge-stone/rtl/klt_add_kogge_stone_32.v"
+    ],
+    "top": "klt_add_kogge_stone_32"
+  }
+}

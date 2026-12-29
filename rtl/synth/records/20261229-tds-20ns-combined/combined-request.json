@@ -1,0 +1,47 @@
+{
+  "schema": "klt.synthesize.request/1",
+  "engine": "yosys",
+  "sources": [
+    "../../../npu_top.v",
+    "../../../npu_host.v",
+    "../../../npu_ctrl.v",
+    "../../../npu_banks.v",
+    "../../../npu_array.v",
+    "../../../npu_pe.v",
+    "../../../npu_requant.v",
+    "../../../pdk/sky130/npu_sram_bank.v",
+    "../20261115-sky130-hd/sky130_sram_4kbyte_1rw1r_32x1024_8_blackbox.v"
+  ],
+  "hdl_toplevel": "npu_top",
+  "pdk": {
+    "cell_library": "sky130_fd_sc_hd",
+    "corner": "tt_025C_1v80"
+  },
+  "constraints": {
+    "clock_period_ns": 20.0
+  },
+  "yosys_timeout_s": 1800,
+  "parameters": {
+    "ARRAY_N": 8
+  },
+  "outputs": {
+    "dir": "combined"
+  },
+  "defines": {
+    "NPU_SRAM_MACRO": "1"
+  },
+  "macros": [
+    {
+      "lef": "../../../pdk/sky130/macro/sky130_sram_4kbyte_1rw1r_32x1024_8/sky130_sram_4kbyte_1rw1r_32x1024_8.lef"
+    }
+  ],
+  "_comment": "target-request.json of record 20261228-tds-20ns plus both arithmetic.adders (its adders-request.json) and preplacement_repair (its repair-request.json) in one run. The SRAM blackbox is also listed in sources: klt 0.10.14's arithmetic probe reads only sources (2AMLogic/klayout-tools#11766).",
+  "arithmetic": {
+    "adders": "kogge-stone"
+  },
+  "preplacement_repair": {
+    "enabled": true,
+    "max_fanout": 16,
+    "structural_fallback": true
+  }
+}

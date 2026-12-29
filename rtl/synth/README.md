@@ -15,6 +15,7 @@ Synthesis of the NPU at the target size (`ARRAY_N = 8`, the default).
 | `records/20261228-sky130-hd/` | Synthesized after the STATUS event precedence fix (#265). Netlist SHA-256 prefix `63d5d224`, 70 676 instances, logic area 567 284 µm². |
 | `records/20261228-tds-20ns/` | #264 side measurement of the RTL at `0cfdfbb`, using `20261115-sky130-hd` as its baseline. klt 0.10.14 mapped the same sources with a 20 ns target alone, with `preplacement_repair`, and with `arithmetic.adders`. [Results and reproduction notes](records/20261228-tds-20ns/NOTES.md). Append-only |
 | `records/20261229-sky130-hd/` | The current synthesis record for immediate restart after reset (#281). Includes the gate-level netlist, synthesis report, generated macro blackbox, scripts, logs and tool versions. |
+| `records/20261229-tds-20ns-combined/` | #278 side measurement of the RTL at `0cfdfbb`: `arithmetic.adders` and `preplacement_repair` in one 20 ns run. Selects no netlist. [Results and reproduction notes](records/20261229-tds-20ns-combined/NOTES.md). Append-only |
 
 ## Recorded sky130 netlist (`records/20261229-sky130-hd/`)
 

@@ -1,0 +1,16 @@
+read_verilog -nowb -D NPU_SRAM_MACRO=1 /home/ubuntu/.cache/loom/session-scratch/0110acf3-8129-408b-b701-270bae1c8f19/cargo-target/base278/rtl/npu_top.v
+read_verilog -nowb -D NPU_SRAM_MACRO=1 /home/ubuntu/.cache/loom/session-scratch/0110acf3-8129-408b-b701-270bae1c8f19/cargo-target/base278/rtl/npu_host.v
+read_verilog -nowb -D NPU_SRAM_MACRO=1 /home/ubuntu/.cache/loom/session-scratch/0110acf3-8129-408b-b701-270bae1c8f19/cargo-target/base278/rtl/npu_ctrl.v
+read_verilog -nowb -D NPU_SRAM_MACRO=1 /home/ubuntu/.cache/loom/session-scratch/0110acf3-8129-408b-b701-270bae1c8f19/cargo-target/base278/rtl/npu_banks.v
+read_verilog -nowb -D NPU_SRAM_MACRO=1 /home/ubuntu/.cache/loom/session-scratch/0110acf3-8129-408b-b701-270bae1c8f19/cargo-target/base278/rtl/npu_array.v
+read_verilog -nowb -D NPU_SRAM_MACRO=1 /home/ubuntu/.cache/loom/session-scratch/0110acf3-8129-408b-b701-270bae1c8f19/cargo-target/base278/rtl/npu_pe.v
+read_verilog -nowb -D NPU_SRAM_MACRO=1 /home/ubuntu/.cache/loom/session-scratch/0110acf3-8129-408b-b701-270bae1c8f19/cargo-target/base278/rtl/npu_requant.v
+read_verilog -nowb -D NPU_SRAM_MACRO=1 /home/ubuntu/.cache/loom/session-scratch/0110acf3-8129-408b-b701-270bae1c8f19/cargo-target/base278/rtl/pdk/sky130/npu_sram_bank.v
+read_verilog -nowb -D NPU_SRAM_MACRO=1 /home/ubuntu/.cache/loom/session-scratch/0110acf3-8129-408b-b701-270bae1c8f19/cargo-target/base278/rtl/synth/records/20261115-sky130-hd/sky130_sram_4kbyte_1rw1r_32x1024_8_blackbox.v
+setattr -mod -unset whitebox =A:whitebox
+chparam -set ARRAY_N 8 npu_top
+hierarchy -check -top npu_top
+proc
+opt_expr
+opt_clean
+write_json /home/ubuntu/.cache/loom/session-scratch/0110acf3-8129-408b-b701-270bae1c8f19/cargo-target/base278/rtl/synth/records/20261229-tds-20ns-combined/combined/arith/probe_npu_top.json

@@ -1,0 +1,7 @@
+yosys Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)
+liberty sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib sha256:8e78e14442062dba34d414fca6490b2f6b96038d4510d1438ca44fee31487135
+method: stat -liberty -top npu_top (standard cells only; the SRAM macro is a blackbox outside the liberty and counts 0)
+netlist rtl/synth/records/20261229-tds-20ns-combined/combined/npu_top_preplacement.aliasfix.v sha256:a95a320da72122340d08294aeb526b8454cd161870f8dd6f512fc14d0ed3130d
+  area_um2 550472.947200
+netlist rtl/synth/records/20261228-tds-20ns/adders/npu_top_synth.v sha256:c2a07c6ceeabe7515f8e322969c2bc7e8142a463aa8ba1cbd9f18f5360f3f4ca
+  area_um2 546128.780800
