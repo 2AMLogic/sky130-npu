@@ -101,19 +101,34 @@ stopped without a verdict.
 
 ## Reproduce
 
+Run from the repository root of this record, in one shell. Every step reads the
+previous step's fresh output, not the archive, and stops on a difference.
+
 ```sh
-git worktree add --detach /path/base278 0cfdfbb9cfe28d1eccb15a7925574edb6b66a75f
-# copy combined-request.json into
-# /path/base278/rtl/synth/records/20261229-tds-20ns-combined/, and there:
-uvx --from klayout-tools==0.10.14 klt synthesize combined-request.json --pdk sky130A --format json
-# then, from the repository root of this record:
+set -eo pipefail
 R=rtl/synth/records/20261229-tds-20ns-combined
-$R/repair-alias.sh
-gzip -dc $R/combined/npu_top_preplacement.aliasfix.v.gz > $R/combined/npu_top_preplacement.aliasfix.v
-./layout/sta/run.sh --netlist $R/combined/npu_top_preplacement.aliasfix.v --record <new-id>
-./rtl/synth/records/20261228-tds-20ns/area.sh $R/combined/npu_top_preplacement.aliasfix.v
-(cd $R && python3 compare.py)
-rm $R/combined/npu_top_preplacement.aliasfix.v
+B=$(mktemp -d)/base278
+NEW=my-repro-id                   # a layout/sta record id that does not exist
+git worktree add --detach "$B" 0cfdfbb9cfe28d1eccb15a7925574edb6b66a75f
+mkdir -p "$B/$R"
+cp $R/combined-request.json "$B/$R/"
+(cd "$B/$R" && uvx --from klayout-tools==0.10.14 klt synthesize combined-request.json --pdk sky130A --format json)
+
+# Fails unless the fresh export and the corrected netlist have the recorded hashes.
+$R/repair-alias.sh "$B/$R/combined/npu_top_preplacement.v" $R/combined/repro.aliasfix.v.gz
+gzip -dc $R/combined/repro.aliasfix.v.gz > $R/combined/repro.aliasfix.v
+./layout/sta/run.sh --netlist $R/combined/repro.aliasfix.v --record $NEW
+
+# The fresh STA against the archived table, then against every archived probe row.
+python3 $R/compare.py $NEW $R/combined/repro.aliasfix.v | diff $R/compare.md -
+rows() { grep -P '^(PROBE|SPLIT|BLOCK|DEST|LIVE|LIVEDEST|GROUP)\b' "layout/sta/records/$1/probe-$2.txt"; }
+for C in tt_025C_1v80 ss_100C_1v60 ff_n40C_1v95; do
+  diff <(rows 20261229-tds-20ns-combined $C) <(rows $NEW $C)
+done
+
+./rtl/synth/records/20261228-tds-20ns/area.sh $R/combined/repro.aliasfix.v
+rm $R/combined/repro.aliasfix.v $R/combined/repro.aliasfix.v.gz
+git worktree remove --force "$B"
 ```
 
 The STA record is `layout/sta/records/20261229-tds-20ns-combined/`; its
