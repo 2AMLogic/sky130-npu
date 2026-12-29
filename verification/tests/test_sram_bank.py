@@ -94,7 +94,9 @@ class Bank:
 
 @cocotb.test()
 async def test_read_data_held_until_next_read(dut):
-    cocotb.start_soon(Clock(dut.clk, 10, "ns").start())
+    # The 1024-word bank serves the 8 x 8 array at its 50 MHz target
+    # (spec section 1). A falling-edge read has 10 ns to reach the consumer.
+    cocotb.start_soon(Clock(dut.clk, 20, "ns").start())
     await FallingEdge(dut.clk)
     bank = Bank(dut)
 

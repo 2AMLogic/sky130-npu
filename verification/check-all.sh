@@ -31,14 +31,15 @@
 #     4. runner.py --param ARRAY_N=4   (EXPECT_ICARUS=13.0)
 #     5. runner.py npu_sram_bank, behavioral body   (EXPECT_ICARUS=13.0)
 #     6. runner.py npu_sram_bank, macro wrapper     (EXPECT_ICARUS=13.0)
-#     7. check_mutation.sh 8
-#     8. check_mutation.sh 4
+#     7. runner.py SRAM bank timing fixture        (EXPECT_ICARUS=13.0)
+#     8. check_mutation.sh 8
+#     9. check_mutation.sh 4
 #   golden:
-#     9. check_workflows.py            (uv run --with pyyaml==6.0.3)
-#    10. unittest test_golden.py
+#    10. check_workflows.py            (uv run --with pyyaml==6.0.3)
+#    11. unittest test_golden.py
 #   rtl-elaborate:
-#    11. rtl/check.sh
-#    12. unittest test_relocated_layout.py  (python3 -I)
+#    12. rtl/check.sh
+#    13. unittest test_relocated_layout.py  (python3 -I)
 #
 # verification/check_mutation_gl.sh is deliberately absent: it is PDK-specific
 # and not part of the workflow. Every step runs even after an earlier failure
@@ -119,21 +120,25 @@ if [ "${WANT_BITEXACT}" = 1 ]; then
   npu_seam_dirs
   BANK="$(npu_seam_file "${PDK_DIR}")"
   BANK_RUN=(env EXPECT_ICARUS=13.0 "${PY}" verification/runner.py
-    --toplevel npu_sram_bank --test-module test_sram_bank
-    --param DEPTH_WORDS=1024)
+    --test-module test_sram_bank --param DEPTH_WORDS=1024)
 
   check_bank_macro() {
     local models
     local -a model
     models="$(npu_macro_models "${PDK_DIR}")" || return 1
     mapfile -t model <<<"${models}"
-    "${BANK_RUN[@]}" --sources "${BANK}" "${model[@]}" --define NPU_SRAM_MACRO
+    "${BANK_RUN[@]}" --toplevel npu_sram_bank \
+      --sources "${BANK}" "${model[@]}" --define NPU_SRAM_MACRO
   }
 
   step "runner.py npu_sram_bank (behavioral)" \
-    "${BANK_RUN[@]}" --sources "${BANK}"
+    "${BANK_RUN[@]}" --toplevel npu_sram_bank --sources "${BANK}"
 
   step "runner.py npu_sram_bank (macro wrapper)" check_bank_macro
+
+  step "runner.py SRAM bank (7 ns read-delay fixture)" \
+    "${BANK_RUN[@]}" --toplevel sram_bank_read_delay \
+    --sources "${HERE}/tests/fixtures/sram_bank_read_delay.v"
 
   step "check_mutation.sh 8" "${HERE}/check_mutation.sh" 8
   step "check_mutation.sh 4" "${HERE}/check_mutation.sh" 4

@@ -112,7 +112,10 @@ Both sizes run every workload; wall time on one core is about 30 s (N=8) and
 
 The suite sees only the read data the NPU consumes. That a bank port *holds* its
 read data between reads is checked by `check-all.sh bitexact` on both the
-behavioral bank and the macro wrapper. To run just the behavioral bank:
+behavioral bank and the macro wrapper at the 8 x 8 target of 50 MHz. The gate
+also runs the bench on a fixture that returns read data 7 ns after the falling
+edge, within the target's 10 ns window before the consuming edge.
+To run just the behavioral bank:
 
 ```sh
 .venv/bin/python verification/runner.py --toplevel npu_sram_bank \
