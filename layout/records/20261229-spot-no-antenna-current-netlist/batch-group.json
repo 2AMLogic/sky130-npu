@@ -1,0 +1,34 @@
+{
+ "group": "rs-20261229T131119Z-a383649e",
+ "shards": [
+  {
+   "job": "rs-20261229T131119Z-a383649e-s00",
+   "state": "failed",
+   "ok": false,
+   "partial": false,
+   "retry_count": 0,
+   "failure_reason": null,
+   "found_outputs": [
+    "layout/records/20261229-spot-no-antenna-current-netlist",
+    "layout/build/.klt/place-and-route/openroad-logs"
+   ],
+   "output_provenance": {
+    "layout/records/20261229-spot-no-antenna-current-netlist": {
+     "status": "new",
+     "input_sha256": null,
+     "sha256": "7137021e33c8246242c9532afe69a7e79f064a4e178655a4f29e2a90aeabfc4e"
+    },
+    "layout/build/.klt/place-and-route/openroad-logs": {
+     "status": "new",
+     "input_sha256": null,
+     "sha256": "8ec6709e5b48748e1ef3540bdd4b6842b5b3c2eac7447591598502a7359096da"
+    }
+   },
+   "exit_code": 1,
+   "wall_seconds": 555,
+   "instance_type": "m6i.8xlarge",
+   "image_id": "ami-0acb2e711dd62cf72",
+   "missing_outputs": []
+  }
+ ]
+}

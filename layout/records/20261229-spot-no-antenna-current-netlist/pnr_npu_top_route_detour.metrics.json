@@ -1,0 +1,14 @@
+{
+	"global_route__wirelength": 0,
+	"global_route__wirelength": 4347013,
+	"global_route__detour__ratio": 1.29004,
+	"global_route__detour__ratio__max": 59.8571,
+	"global_route__detour__ratio__worst_1pct_mean": 8.09528,
+	"flow__warnings__count": 20536,
+	"flow__errors__count": 0,
+	"flow__warnings__count:EST-0026": 1001,
+	"flow__warnings__count:GRT-0115": 1,
+	"flow__warnings__count:GRT-0118": 1,
+	"flow__warnings__count:GRT-0305": 1,
+	"flow__warnings__type_count": 4
+}

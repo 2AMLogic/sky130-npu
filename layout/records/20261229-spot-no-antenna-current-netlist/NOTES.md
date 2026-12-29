@@ -1,5 +1,8 @@
 # Route without the antenna repair re-route, current netlist, on Spot
 
+**Status: collected 2026-12-29. Not routed: global routing ended with total
+overflow 149 (`GRT-0116`), so detailed routing never ran.**
+
 This is attempt 2 under the operator ruling of 2026-12-28 on #43, and the first
 one to launch.
 
@@ -46,8 +49,44 @@ launched the job at 14:19 UTC on 2026-12-29.
 
 ## Result
 
-Not collected yet. Do not resubmit; collect with:
+Collected with `layout/batch.sh collect --allow-partial`. The job
+([batch-status.json](batch-status.json)) ran 580 s and `layout/run.sh` exited 1.
+[par.err](par.err) is the klt error envelope (`route_blocked_gcell_overflow`);
+`par.json` is empty. No GDS, DEF or netlist was written.
 
-```sh
-./layout/batch.sh collect --record 20261229-spot-no-antenna-current-netlist --wait 600
-```
+| FastRoute final overflow | met1 | met2 | met3 | met4 | met5 | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| Attempt 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| This run | 19 | 48 | 35 | 47 | 0 | **149** |
+
+Resource use is 26.24 % (25.57 % in attempt 1), so the die as a whole is not
+short of routing.
+
+**Where it is.** Every entry of the
+[congestion report](npu_top_route_congestion.rpt) lies by one corner, where
+bank 0's north-east corner (x 710.95, y 730.365) passes bank 2's south-west
+corner (x 759.90, y 712.18):
+
+- 14 entries on edges with capacity (summed overflow 25) lie within x 676.2 to
+  759.0, y 703.8 to 731.4: the throat of the 49 µm channel between those banks.
+- 65 entries on zero-capacity edges inside the footprints of banks 0 and 2
+  (summed overflow 70) lie within x 669.3 to 821.1, y 683.1 to 772.8: wires
+  cutting across the two corners. They belong to 13 nets.
+
+**Open nets:** not reported. **Design-rule errors:** not measured, since
+detailed routing did not run.
+
+## Compared with attempt 1
+
+**No improvement.** Global routing went from closed to not closed, and no
+design-rule count exists to compare. The netlist differs between the runs, so
+placement differs, and this is not evidence that the antenna setting matters:
+that setting acts after detailed routing, which was not reached.
+
+For the ruling's stop condition, this is **one** attempt without improvement
+(attempt 1 improved on the run before it).
+
+## Not established
+
+Whether this netlist routes at any origins, and whether skipping the re-route
+yields a routed database. The next run changes the channel this one choked in.

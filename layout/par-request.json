@@ -13,8 +13,8 @@
   "macros": [
     { "instance": "u_banks/g_bank\\[0\\].u_bank/genblk1.g_macro.u_macro", "lef": "inputs/macro.lef", "gds": "inputs/macro.gds", "x_um": 11.06,   "y_um": 52.80,  "orientation": "R0", "halo": 2.0, "require_pins_on_track": true },
     { "instance": "u_banks/g_bank\\[1\\].u_bank/genblk1.g_macro.u_macro", "lef": "inputs/macro.lef", "gds": "inputs/macro.gds", "x_um": 11.06,   "y_um": 786.68, "orientation": "R0", "halo": 2.0, "require_pins_on_track": true },
-    { "instance": "u_banks/g_bank\\[2\\].u_bank/genblk1.g_macro.u_macro", "lef": "inputs/macro.lef", "gds": "inputs/macro.gds", "x_um": 759.90,  "y_um": 712.18, "orientation": "R0", "halo": 2.0, "require_pins_on_track": true },
-    { "instance": "u_banks/g_bank\\[3\\].u_bank/genblk1.g_macro.u_macro", "lef": "inputs/macro.lef", "gds": "inputs/macro.gds", "x_um": 1560.10, "y_um": 712.18, "orientation": "R0", "halo": 2.0, "require_pins_on_track": true }
+    { "instance": "u_banks/g_bank\\[2\\].u_bank/genblk1.g_macro.u_macro", "lef": "inputs/macro.lef", "gds": "inputs/macro.gds", "x_um": 806.82,  "y_um": 712.18, "orientation": "R0", "halo": 2.0, "require_pins_on_track": true },
+    { "instance": "u_banks/g_bank\\[3\\].u_bank/genblk1.g_macro.u_macro", "lef": "inputs/macro.lef", "gds": "inputs/macro.gds", "x_um": 1607.02, "y_um": 712.18, "orientation": "R0", "halo": 2.0, "require_pins_on_track": true }
   ],
   "io": { "layer_h": "met3", "layer_v": "met2" },
   "power": {
