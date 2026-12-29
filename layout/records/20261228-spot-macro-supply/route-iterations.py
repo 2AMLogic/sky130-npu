@@ -45,11 +45,18 @@ def main(argv: list[str]) -> int:
         pins: dict[str, str] = {}
         off_grid = 0
         header = ""
+        passes = []  # one (rows, tables) per detailed_route call
         with open_log(path) as handle:
             lines = handle.read().splitlines()
         for line in lines:
             if line.startswith("OpenROAD "):
                 header = line.strip()
+            # A route stage with antenna repair calls detailed_route twice;
+            # keep each call's iteration numbers apart.
+            if "DRT-0194" in line:
+                rows, tables, iter_no = [], {}, None
+                passes.append((rows, tables))
+                continue
             m = ITER.search(line)
             if m:
                 iter_no = str(int(m.group(1)))
@@ -87,12 +94,14 @@ def main(argv: list[str]) -> int:
         if pins:
             print("pin access: " + ", ".join(f"{k}={pins[k]}" for k in pins))
         print(f"DRT-0418 (macro terminal off the routing grid): {off_grid} lines")
-        for number, points in rows:
-            print(f"iteration {number}:")
-            for pct, viol, elapsed in points:
-                print(f"  {pct:>3s}%  {viol:>7s} violations  {elapsed}")
-            for line in tables.get(number, []):
-                print("  " + line)
+        for index, (rows, tables) in enumerate(passes, 1):
+            print(f"detailed_route call {index}:")
+            for number, points in rows:
+                print(f"iteration {number}:")
+                for pct, viol, elapsed in points:
+                    print(f"  {pct:>3s}%  {viol:>7s} violations  {elapsed}")
+                for line in tables.get(number, []):
+                    print("  " + line)
     return 0
 
 

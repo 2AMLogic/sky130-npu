@@ -1,0 +1,16 @@
+[harness 2026-12-28T14:42:22Z] watchdog armed: unconditional poweroff in 90m
+[harness 2026-12-28T14:42:22Z] instance=i-0232f731b66ecdc72 type=m6i.8xlarge az=us-east-1c ami=ami-0acb2e711dd62cf72 lifecycle=spot
+[harness 2026-12-28T14:42:22Z] job=rs-20261228T061848Z-f4c2861f-s00 bucket=<batch-bucket> prefix=jobs
+[harness 2026-12-28T14:42:22Z] watchdog armed: unconditional poweroff in 486m
+[harness 2026-12-28T14:42:22Z] profile=heavylong
+[harness 2026-12-28T14:42:22Z] aws CLI already on the image
+[harness 2026-12-28T14:42:22Z] cpu: vcpus=32 physical_cores=16
+[harness 2026-12-28T14:42:26Z] concurrency: 16 (cores_per_job=1, physical_cores=16, vcpus=32)
+[harness 2026-12-28T14:42:26Z] status=running (fetching inputs)
+[harness 2026-12-28T14:42:27Z] inputs: 3 listed object(s) present (aws s3 cp exit 0)
+[harness 2026-12-28T14:42:28Z] status=running (executing)
+[harness 2026-12-28T14:42:28Z] running (timeout 28800s): RS_SRC_SHA256=cd85bed2a3d801fcc19a8d539ca600f0a9ec501e6fb206ba2479f96e211c4de3 bash "$EDA_INPUT_DIR/repo-script-run.sh"
+[repo-script-run 2026-12-28T14:42:45Z] running layout/run-batch.sh (2 args)
+== klt place-and-route ==
+[repo-script-run 2026-12-28T22:42:28Z] received SIGTERM; forwarding to child and syncing partial outputs
+/var/tmp/eda-job-rs-20261228T061848Z-f4c2861f-s00/inputs/repo-script-run.sh: line 433:  1627 Killed                  coproc SYNC_WORKER { set +m; sync_group=$BASHPID; ( trap '' TERM INT HUP; IFS= read -r; kill -KILL -- "-$sync_group" 2> /dev/null || true ) 0<&0 8>&- 9>&- & flock 9 && periodic_sync_loop < /dev/null; } 9>> "$WORK/.sync-lock" 1>&2

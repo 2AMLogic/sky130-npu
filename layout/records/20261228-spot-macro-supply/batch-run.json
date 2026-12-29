@@ -1,0 +1,44 @@
+{
+ "kind": "repo-script",
+ "repo": "2AMLogic/sky130-npu",
+ "commit": "f4c2861f6f99dd965cb4d048d9a8939e3bd41778",
+ "script": "layout/run-batch.sh",
+ "shard": "s00",
+ "exit_code": 143,
+ "requirements_exit_code": 0,
+ "started_at": "2026-12-28T14:42:45Z",
+ "wall_seconds": 28784,
+ "instance_type": "m6i.8xlarge",
+ "image_id": "ami-0acb2e711dd62cf72",
+ "retry_count": 1,
+ "input_sha256": {
+  "source_tarball": "cd85bed2a3d801fcc19a8d539ca600f0a9ec501e6fb206ba2479f96e211c4de3",
+  "runner": "7027b3e7a749a0696d93af678f4cc78adaf5d430e6a8f7e4fcd203b95367694b"
+ },
+ "yosys": {
+  "requested": null,
+  "version": "Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 13.3.0) [github.com/The-OpenROAD-Project/yosys at HEAD]",
+  "path": "/usr/local/bin/yosys",
+  "abc_path": "/usr/local/bin/yosys-abc",
+  "match": null
+ },
+ "outputs": {
+  "found": [
+   "layout/build/.klt/place-and-route/openroad-logs"
+  ],
+  "missing": [
+   "layout/records/20261228-spot-macro-supply"
+  ],
+  "provenance": {
+   "layout/build/.klt/place-and-route/openroad-logs": {
+    "status": "new",
+    "input_sha256": null,
+    "sha256": "1036df8fbdd65e980f70850af8f33b9b42d3e5f4284a7285ff46b20be64db907"
+   }
+  }
+ },
+ "partial": true,
+ "signal": "TERM",
+ "expected_pin_digest": "fa32589ec0d4c3cf8dfec61b0756309c19e3c9658f9806e479443abc1dba06dd",
+ "image_pin_digest": "47c3d107a417beff27327346a3d85ae7d7d046ddde2a7e4672d0ab9e36259b18"
+}

@@ -106,8 +106,11 @@ between the block and item 2:
   does (klayout-tools#10923, #11122), and a host probe on 2026-12-28 tied
   `vccd1`/`vssd1` to `VDD`/`VSS` and reached every ring from a macro PDN grid
   (`layout/records/20261228-spot-macro-supply/host-probe/`). The Spot run of
-  that request is the first full route with the macros powered; until it is
-  collected, "connected" is a floorplan and placement fact, not a routed one.
+  that request, the first full route with the macros powered, was collected on
+  2026-12-29. It did not finish, so "connected" is still a floorplan and
+  placement fact, not a routed one. Its first detailed-route call ended at
+  0 violations; the re-route after antenna repair was still at 52,816 when the
+  eight-hour cap ended the job.
 
 The recorded cause of the global-route overflow that kept the block out of
 detailed routing (`layout/records/20261111-macro-pin-geometry/`) is
@@ -130,8 +133,11 @@ attempts an agent changes what the last run showed to be wrong and commits
 each run's evidence, failures included, and never repeats an unchanged run.
 The operator is consulted only after two attempts in a row with no
 improvement in open nets or design-rule errors, or when a step needs a spec
-change. The first run under that ruling, `layout/records/20261228-spot-macro-supply/`
-(job `rs-20261228T061848Z-f4c2861f-s00`), was in flight at the stamp. Behind
+change. The first run under that ruling,
+`layout/records/20261228-spot-macro-supply/`, is the one above. The second,
+`layout/records/20261229-spot-no-antenna-reroute/`, turns the antenna
+repair and its re-route off; it was submitted on 2026-12-29 and has not
+launched (no Spot capacity). Behind
 #43, the T1 owner issues (#44 to #48, #50) and #52 carry `loom:blocked`, each
 parked on #43. Work that needs no routed block is not held: #251
 (three-corner pre-route timing) closed on 2026-12-25. See
@@ -141,9 +147,10 @@ parked on #43. Work that needs no routed block is not held: #251
 
 In this order, each when its blocker clears:
 
-- **Item 2, routed GDS (#43)**: collect the run in flight
-  (`./layout/batch.sh collect --record 20261228-spot-macro-supply`), commit
-  its evidence, and change what it shows to be wrong before the next one.
+- **Item 2, routed GDS (#43)**: launch and collect the second run
+  (`./layout/batch.sh launch`, then `collect`,
+  `--record 20261229-spot-no-antenna-reroute`), commit its evidence, and change what it shows to be wrong before the next
+  one. Antenna repair is the known open problem.
   What may run is stated once, under
   [Blocked and waiting](#blocked-and-waiting). Done when `klt signoff` grades
   item 2 `met` from a committed flow, with the routed stream, DEF and

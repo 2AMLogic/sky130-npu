@@ -172,6 +172,14 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   on met3 to met5 are the sky130hd platform's routing settings, absent from
   every earlier record; 32 threads. It ran as one `repo-script` job on the
   `heavylong` profile with OpenROAD `26Q4-1310-g98c6045c72`, the image's
-  build. `layout/par-request.json` now holds this request.
+  build. Collected on 2026-12-29:
+  **not routed**, the job hit its 8 h cap. The first detailed-route call ended
+  at 0 violations; the re-route after antenna repair was still at 52,816.
+
+- The [no-re-route run](records/20261229-spot-no-antenna-reroute/NOTES.md)
+  changes one field, `max_antenna_repair_iterations: 0`, on the current
+  netlist, so antenna violations are reported and not repaired. Submitted on
+  2026-12-29 and **not yet launched** (no Spot capacity).
+  `layout/par-request.json` now holds this request.
 
 Liberty for the macros is TT-only analytical (`reuse.lock.json`).
