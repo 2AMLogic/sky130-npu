@@ -33,17 +33,17 @@
       "reason": null,
       "graded_by_build": true,
       "citation": {
-        "file": "manifests/attestations/item-1-klt01014-20261228.json",
+        "file": "manifests/attestations/item-1-klt01014-20261229.json",
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:36f33ea0e6ca7978c7ebfe075978761f67e55315f3df09bda1431730ad269b33",
+        "content_hash": "sha256:640aa391fca926bbf7cbe04de7778423b95b4e6064d868dd54c6baaf28dadaf2",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
           "t1_item": 1,
           "path": null,
-          "content_hash": "sha256:36f33ea0e6ca7978c7ebfe075978761f67e55315f3df09bda1431730ad269b33",
+          "content_hash": "sha256:640aa391fca926bbf7cbe04de7778423b95b4e6064d868dd54c6baaf28dadaf2",
           "input_verified": true,
           "members": [
             {
@@ -51,7 +51,7 @@
                 "path": "manifests/inventories/item-1.json",
                 "scope": "repo"
               },
-              "content_hash": "sha256:a6e161c5e3654baf3f4f4f718c593a6cbb8722e6b8a5c07351ae4849d57c1e7c",
+              "content_hash": "sha256:0265e0e5dc36a824976a540dbec9243268afa0eb548fbd0d52ae8ed344a080ad",
               "status": "verified"
             },
             {
@@ -59,7 +59,7 @@
                 "path": "rtl/npu_array.v",
                 "scope": "repo"
               },
-              "content_hash": "sha256:15c92e6fe78c8b80a59089cd2f9273207e7ee30d85461af3751ccf641875ce20",
+              "content_hash": "sha256:8090e1fe48136d8977be3dbaf86716f2bfd7df4aab35a69512653c9feb87851f",
               "status": "verified"
             },
             {
@@ -120,10 +120,10 @@
             },
             {
               "path": {
-                "path": "rtl/synth/records/20261228-sky130-hd/npu_top_synth.v",
+                "path": "rtl/synth/records/20261229-sky130-hd/npu_top_synth.v",
                 "scope": "repo"
               },
-              "content_hash": "sha256:63d5d2248fcebfbfc7cc71d913e9e11b2bab064a9133de29d761c7f528fd5a73",
+              "content_hash": "sha256:51c59380425fe0f6614139636433fcaaf87c7f9974b03ce7eebad72c8e9fd856",
               "status": "verified"
             },
             {
@@ -131,7 +131,7 @@
                 "path": "rtl/synth/synth-request.json",
                 "scope": "repo"
               },
-              "content_hash": "sha256:62ebeb39ac155680e9264d899fbf03615ac42310934bc03d6cefd5a29ef5efd6",
+              "content_hash": "sha256:2f3bca9d807750d91e3a80c096092e542cc14f263948f012bbc616a9fe7219f1",
               "status": "verified"
             }
           ],
@@ -319,7 +319,7 @@
       "reason": null,
       "graded_by_build": true,
       "citation": {
-        "file": "manifests/attestations/item-9-klt01014-20261229T081156Z.json",
+        "file": "manifests/attestations/item-9-klt01014-20261229T082801Z.json",
         "command": null,
         "kind": "generic",
         "check_status": "pass",
@@ -357,7 +357,7 @@
       "reason": null,
       "graded_by_build": true,
       "citation": {
-        "file": "manifests/attestations/item-10-klt01014-20261229.json",
+        "file": "manifests/attestations/item-10-klt01014-20261229T074258Z.json",
         "command": null,
         "kind": "generic",
         "check_status": "pass",
