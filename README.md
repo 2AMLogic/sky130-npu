@@ -9,7 +9,7 @@ the open-source cocotb + Icarus, Yosys and OpenROAD flow.
 **The RTL passes bit-exact verification.** At `ARRAY_N = 8`, all 14 tests in the
 [2026-11-13 gate-level run](verification/records/20261113T155441Z-2441991e/record.json)
 passed on the 20261111 netlist (SHA-256 prefix `0eef5aff`). The current
-20261228 netlist (`63d5d224`) includes the STATUS fix and awaits a full
+20261229 netlist includes the STATUS and immediate-restart fixes and awaits a full
 gate-level run. Place-and-route has yet to produce a routed GDS
 ([layout/README.md](layout/README.md)). `klt
 signoff` grades 3 of the 11 T1 evidence items `met` and 1 `not_applicable`
