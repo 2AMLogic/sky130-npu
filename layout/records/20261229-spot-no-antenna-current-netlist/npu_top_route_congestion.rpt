@@ -1,0 +1,316 @@
+violation type: Horizontal congestion
+	srcs: net:net1351
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (807.3000, 752.1000) - (814.2000, 759.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_banks/g_bank\[1\].rw_wdata[27]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (765.9000, 724.5000) - (772.8000, 731.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:b_vec_raw[24]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (786.6000, 745.2000) - (793.5000, 752.1000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net1351
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (800.4000, 752.1000) - (807.3000, 759.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net1351
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (772.8000, 765.9000) - (779.7000, 772.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:b_vec_raw[24]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (772.8000, 745.2000) - (779.7000, 752.1000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_banks/g_bank\[0\].r_addr[1]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (696.9000, 710.7000) - (703.8000, 717.6000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:b_vec_raw[24]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (765.9000, 745.2000) - (772.8000, 752.1000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_banks/g_bank\[0\].r_addr[1]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (690.0000, 710.7000) - (696.9000, 717.6000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_banks/g_bank\[1\].rw_wdata[27]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (759.0000, 724.5000) - (765.9000, 731.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net1351
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (765.9000, 765.9000) - (772.8000, 772.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_banks/_0109_
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (696.9000, 690.0000) - (703.8000, 696.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net1351
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (793.5000, 752.1000) - (800.4000, 759.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:b_vec_raw[24]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (779.7000, 745.2000) - (786.6000, 752.1000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_6_20__leaf_clk_regs
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (696.9000, 683.1000) - (703.8000, 690.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_6_20__leaf_clk_regs
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (669.3000, 703.8000) - (676.2000, 710.7000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_6_20__leaf_clk_regs
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (676.2000, 683.1000) - (683.1000, 690.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_6_20__leaf_clk_regs
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (683.1000, 683.1000) - (690.0000, 690.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_banks/_0818_
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (696.9000, 703.8000) - (703.8000, 710.7000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:clknet_6_20__leaf_clk_regs
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (690.0000, 683.1000) - (696.9000, 690.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:b_vec_raw[24]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (759.0000, 745.2000) - (765.9000, 752.1000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net1351
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (759.0000, 765.9000) - (765.9000, 772.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net1351
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (786.6000, 752.1000) - (793.5000, 759.0000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_banks/g_bank\[1\].rw_wdata[27]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (772.8000, 724.5000) - (779.7000, 731.4000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_banks/_0109_
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (690.0000, 690.0000) - (696.9000, 696.9000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:b_vec_raw[24]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (793.5000, 745.2000) - (800.4000, 752.1000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:net1351
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (779.7000, 765.9000) - (786.6000, 772.8000) on Layer -
+violation type: Horizontal congestion
+	srcs: net:u_banks/g_bank\[1\].rw_wdata[29]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (759.0000, 717.6000) - (765.9000, 724.5000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_banks/net1073 net:u_banks/net1070 net:u_banks/net1069 net:u_banks/net1065 net:u_banks/_0502_ net:u_banks/g_bank\[1\].r_addr[5] net:u_banks/g_bank\[1\].r_addr[7] net:u_banks/g_bank\[1\].rw_addr[8] net:u_banks/g_bank\[1\].rw_wdata[7] net:u_banks/g_bank\[1\].rw_wdata[8] net:u_banks/g_bank\[2\].rw_addr[4] net:u_banks/r_rdata\[0\][18] net:u_banks/r_rdata\[0\][26] net:u_banks/rw_rdata\[1\][11] net:u_banks/g_bank\[3\].u_bank/_001_ net:u_banks/g_bank\[3\].u_bank/net792 net:u_banks/net1105 net:u_banks/net1101
+	comment: capacity:17 usage:18 congestion:1
+	bbox = (745.2000, 717.6000) - (752.1000, 724.5000) on Layer -
+violation type: Vertical congestion
+	srcs: net:net1351
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (814.2000, 724.5000) - (821.1000, 731.4000) on Layer -
+violation type: Vertical congestion
+	srcs: net:clknet_6_20__leaf_clk_regs
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (669.3000, 724.5000) - (676.2000, 731.4000) on Layer -
+violation type: Vertical congestion
+	srcs: net:clknet_6_20__leaf_clk_regs
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (676.2000, 683.1000) - (683.1000, 690.0000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_banks/g_bank\[1\].rw_wdata[27]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (779.7000, 717.6000) - (786.6000, 724.5000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_banks/_0111_
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (759.0000, 724.5000) - (765.9000, 731.4000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_banks/_0818_
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (696.9000, 710.7000) - (703.8000, 717.6000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_banks/g_bank\[1\].rw_wdata[27]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (779.7000, 710.7000) - (786.6000, 717.6000) on Layer -
+violation type: Vertical congestion
+	srcs: net:b_vec_raw[11] net:h_we[1] net:clknet_3_2_0_clk_regs net:u_banks/_0583_ net:u_banks/g_bank\[1\].rw_wdata[1] net:u_banks/g_bank\[1\].rw_wdata[29] net:u_banks/g_bank\[3\].rw_we[3] net:u_banks/r_rdata\[0\][28] net:u_banks/r_rdata\[0\][3] net:u_banks/r_rdata\[0\][7] net:u_banks/rw_rdata\[1\][15] net:u_banks/rw_rdata\[1\][23] net:u_banks/rw_rdata\[1\][25] net:u_banks/rw_rdata\[1\][4]
+	comment: capacity:12 usage:14 congestion:2
+	bbox = (724.5000, 717.6000) - (731.4000, 724.5000) on Layer -
+violation type: Vertical congestion
+	srcs: net:net1351
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (786.6000, 752.1000) - (793.5000, 759.0000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_banks/_0808_
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (703.8000, 703.8000) - (710.7000, 710.7000) on Layer -
+violation type: Vertical congestion
+	srcs: net:b_vec_raw[24]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (800.4000, 717.6000) - (807.3000, 724.5000) on Layer -
+violation type: Vertical congestion
+	srcs: net:b_vec_raw[24]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (800.4000, 738.3000) - (807.3000, 745.2000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_banks/_0337_
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (703.8000, 717.6000) - (710.7000, 724.5000) on Layer -
+violation type: Vertical congestion
+	srcs: net:clknet_6_20__leaf_clk_regs
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (676.2000, 696.9000) - (683.1000, 703.8000) on Layer -
+violation type: Vertical congestion
+	srcs: net:_0082_ net:h_we[0] net:u_banks/net1070 net:u_banks/_0495_ net:u_banks/net832 net:u_banks/g_bank\[1\].r_addr[4] net:u_banks/g_bank\[1\].rw_wdata[2] net:u_banks/g_bank\[1\].rw_wdata[3] net:u_banks/g_bank\[1\].rw_wdata[6] net:u_banks/g_bank\[2\].rw_addr[8] net:u_banks/r_rdata\[0\][18] net:u_banks/r_rdata\[0\][4] net:u_banks/rw_rdata\[1\][11] net:u_banks/rw_rdata\[1\][24] net:u_banks/rw_rdata\[1\][3] net:u_banks/g_bank\[2\].u_bank/_001_ net:u_banks/g_bank\[3\].u_bank/net792 net:u_banks/net1105
+	comment: capacity:17 usage:18 congestion:1
+	bbox = (745.2000, 703.8000) - (752.1000, 710.7000) on Layer -
+violation type: Vertical congestion
+	srcs: net:_0082_ net:a_vec_raw[24] net:h_we[0] net:u_banks/_0111_ net:u_banks/g_bank\[1\].rw_wdata[20] net:u_banks/g_bank\[1\].rw_wdata[22] net:u_banks/g_bank\[1\].rw_wdata[30] net:u_banks/g_bank\[2\].rw_en net:u_banks/r_rdata\[0\][12] net:u_banks/r_rdata\[0\][16] net:u_banks/r_rdata\[0\][8] net:u_banks/rw_rdata\[1\][7] net:u_banks/rw_rdata\[1\][8] net:u_banks/g_bank\[2\].u_bank/_001_ net:u_banks/net1100
+	comment: capacity:12 usage:15 congestion:3
+	bbox = (752.1000, 717.6000) - (759.0000, 724.5000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_banks/_0109_
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (690.0000, 703.8000) - (696.9000, 710.7000) on Layer -
+violation type: Vertical congestion
+	srcs: net:a_vec_raw[24] net:u_banks/g_bank\[1\].u_bank/net793 net:u_banks/_0496_ net:u_banks/_0579_ net:u_banks/g_bank\[0\].op_rw net:u_banks/g_bank\[1\].r_addr[9] net:u_banks/g_bank\[1\].rw_wdata[1] net:u_banks/g_bank\[1\].rw_wdata[2] net:u_banks/g_bank\[1\].rw_wdata[3] net:u_banks/g_bank\[1\].rw_wdata[6] net:u_banks/g_bank\[1\].rw_wdata[7] net:u_banks/g_bank\[2\].rw_addr[8] net:u_banks/g_bank\[3\].rw_we[0] net:u_banks/r_rdata\[0\][6] net:u_banks/rw_rdata\[1\][7]
+	comment: capacity:12 usage:15 congestion:3
+	bbox = (738.3000, 710.7000) - (745.2000, 717.6000) on Layer -
+violation type: Vertical congestion
+	srcs: net:b_vec_raw[24]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (800.4000, 710.7000) - (807.3000, 717.6000) on Layer -
+violation type: Vertical congestion
+	srcs: net:a_vec_raw[23] net:b_vec_raw[23] net:h_we[3] net:u_banks/g_bank\[1\].rw_addr[1] net:u_banks/g_bank\[1\].rw_addr[6] net:u_banks/g_bank\[1\].rw_wdata[1] net:u_banks/g_bank\[1\].rw_wdata[8] net:u_banks/r_rdata\[0\][29] net:u_banks/r_rdata\[0\][30] net:u_banks/r_rdata\[0\][31] net:u_banks/r_rdata\[0\][9] net:u_banks/rw_rdata\[1\][0] net:u_banks/rw_rdata\[1\][15] net:u_banks/rw_rdata\[1\][16] net:u_banks/rw_rdata\[1\][21] net:u_banks/rw_rdata\[1\][22] net:u_banks/rw_rdata\[1\][29] net:u_banks/rw_rdata\[1\][30]
+	comment: capacity:17 usage:18 congestion:1
+	bbox = (717.6000, 724.5000) - (724.5000, 731.4000) on Layer -
+violation type: Vertical congestion
+	srcs: net:net1351
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (814.2000, 717.6000) - (821.1000, 724.5000) on Layer -
+violation type: Vertical congestion
+	srcs: net:a_vec_raw[23] net:b_vec_raw[11] net:clknet_3_2_0_clk_regs net:u_banks/_0575_ net:u_banks/_0579_ net:u_banks/_0583_ net:u_banks/_0592_ net:u_banks/_0678_ net:u_banks/_0712_ net:u_banks/g_bank\[0\].r_addr[0] net:u_banks/g_bank\[1\].r_addr[0] net:u_banks/r_rdata\[0\][30] net:u_banks/r_rdata\[0\][9] net:u_banks/rw_rdata\[1\][0] net:u_banks/rw_rdata\[1\][16] net:u_banks/rw_rdata\[1\][21] net:u_banks/rw_rdata\[1\][22] net:u_banks/rw_rdata\[1\][29] net:u_banks/net826
+	comment: capacity:17 usage:19 congestion:2
+	bbox = (717.6000, 703.8000) - (724.5000, 710.7000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_banks/_0109_ net:u_banks/g_bank\[0\].r_addr[1]
+	comment: capacity:0 usage:2 congestion:2
+	bbox = (690.0000, 717.6000) - (696.9000, 724.5000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_banks/_0111_
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (759.0000, 710.7000) - (765.9000, 717.6000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_banks/g_bank\[1\].rw_wdata[29]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (765.9000, 710.7000) - (772.8000, 717.6000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_banks/_0818_
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (696.9000, 717.6000) - (703.8000, 724.5000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_banks/g_bank\[1\].u_bank/net793 net:u_banks/net1107 net:u_banks/g_bank\[1\].r_addr[1] net:u_banks/g_bank\[1\].r_addr[8] net:u_banks/g_bank\[1\].rw_addr[0] net:u_banks/g_bank\[1\].rw_addr[2] net:u_banks/g_bank\[1\].rw_wdata[30] net:u_banks/r_rdata\[0\][25] net:u_banks/r_rdata\[0\][4] net:u_banks/rw_rdata\[1\][13] net:u_banks/rw_rdata\[1\][17] net:u_banks/rw_rdata\[1\][18] net:u_banks/rw_rdata\[1\][19]
+	comment: capacity:12 usage:13 congestion:1
+	bbox = (710.7000, 724.5000) - (717.6000, 731.4000) on Layer -
+violation type: Vertical congestion
+	srcs: net:clknet_6_20__leaf_clk_regs
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (669.3000, 717.6000) - (676.2000, 724.5000) on Layer -
+violation type: Vertical congestion
+	srcs: net:net1351
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (814.2000, 710.7000) - (821.1000, 717.6000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_banks/_0109_ net:clknet_1_0_0_clk
+	comment: capacity:1 usage:2 congestion:1
+	bbox = (676.2000, 724.5000) - (683.1000, 731.4000) on Layer -
+violation type: Vertical congestion
+	srcs: net:net1351
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (786.6000, 759.0000) - (793.5000, 765.9000) on Layer -
+violation type: Vertical congestion
+	srcs: net:_0082_ net:u_banks/_0502_ net:u_banks/_0808_ net:u_banks/g_bank\[0\].r_addr[0] net:u_banks/g_bank\[1\].rw_wdata[20] net:u_banks/g_bank\[1\].rw_wdata[22] net:u_banks/g_bank\[1\].rw_wdata[27] net:u_banks/g_bank\[2\].rw_en net:u_banks/r_rdata\[0\][12] net:u_banks/r_rdata\[0\][16] net:u_banks/r_rdata\[0\][8] net:u_banks/rw_rdata\[1\][8] net:u_banks/g_bank\[2\].u_bank/_001_ net:u_banks/net1100
+	comment: capacity:12 usage:14 congestion:2
+	bbox = (752.1000, 724.5000) - (759.0000, 731.4000) on Layer -
+violation type: Vertical congestion
+	srcs: net:net1351
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (814.2000, 738.3000) - (821.1000, 745.2000) on Layer -
+violation type: Vertical congestion
+	srcs: net:clknet_6_20__leaf_clk_regs
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (669.3000, 710.7000) - (676.2000, 717.6000) on Layer -
+violation type: Vertical congestion
+	srcs: net:clknet_6_20__leaf_clk_regs
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (676.2000, 690.0000) - (683.1000, 696.9000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_banks/_0818_
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (696.9000, 703.8000) - (703.8000, 710.7000) on Layer -
+violation type: Vertical congestion
+	srcs: net:b_vec_raw[24]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (800.4000, 731.4000) - (807.3000, 738.3000) on Layer -
+violation type: Vertical congestion
+	srcs: net:b_vec_raw[11] net:h_we[1] net:clknet_3_2_0_clk_regs net:u_banks/net1107 net:u_banks/_0571_ net:u_banks/_0597_ net:u_banks/_0600_ net:u_banks/g_bank\[1\].r_addr[6] net:u_banks/g_bank\[1\].rw_addr[0] net:u_banks/r_rdata\[0\][25] net:u_banks/r_rdata\[0\][29] net:u_banks/r_rdata\[0\][4] net:u_banks/rw_rdata\[1\][17] net:u_banks/rw_rdata\[1\][18] net:u_banks/rw_rdata\[1\][19]
+	comment: capacity:12 usage:15 congestion:3
+	bbox = (710.7000, 710.7000) - (717.6000, 717.6000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_banks/_0109_ net:u_banks/g_bank\[0\].r_addr[1]
+	comment: capacity:0 usage:2 congestion:2
+	bbox = (690.0000, 710.7000) - (696.9000, 717.6000) on Layer -
+violation type: Vertical congestion
+	srcs: net:b_vec_raw[24]
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (800.4000, 724.5000) - (807.3000, 731.4000) on Layer -
+violation type: Vertical congestion
+	srcs: net:a_vec_raw[23] net:b_vec_raw[23] net:u_banks/_0337_ net:u_banks/_0808_
+	comment: capacity:0 usage:4 congestion:4
+	bbox = (703.8000, 710.7000) - (710.7000, 717.6000) on Layer -
+violation type: Vertical congestion
+	srcs: net:net1351
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (814.2000, 745.2000) - (821.1000, 752.1000) on Layer -
+violation type: Vertical congestion
+	srcs: net:a_vec_raw[23] net:b_vec_raw[23] net:u_banks/_0575_ net:u_banks/_0591_ net:u_banks/_0594_ net:u_banks/_0808_ net:u_banks/g_bank\[0\].r_addr[0] net:u_banks/g_bank\[1\].r_addr[0] net:u_banks/g_bank\[1\].r_addr[1] net:u_banks/g_bank\[1\].rw_addr[1] net:u_banks/r_rdata\[0\][30] net:u_banks/r_rdata\[0\][9] net:u_banks/rw_rdata\[1\][0] net:u_banks/rw_rdata\[1\][13] net:u_banks/rw_rdata\[1\][16] net:u_banks/rw_rdata\[1\][21] net:u_banks/rw_rdata\[1\][22] net:u_banks/rw_rdata\[1\][29] net:u_banks/rw_rdata\[1\][30]
+	comment: capacity:17 usage:19 congestion:2
+	bbox = (717.6000, 717.6000) - (724.5000, 724.5000) on Layer -
+violation type: Vertical congestion
+	srcs: net:a_vec_raw[24] net:b_vec_raw[11] net:h_we[1] net:u_banks/g_bank\[1\].r_addr[3] net:u_banks/g_bank\[1\].r_addr[9] net:u_banks/g_bank\[1\].rw_addr[9] net:u_banks/g_bank\[1\].rw_wdata[2] net:u_banks/g_bank\[1\].rw_wdata[31] net:u_banks/g_bank\[1\].rw_wdata[3] net:u_banks/g_bank\[1\].rw_wdata[6] net:u_banks/g_bank\[2\].rw_addr[8] net:u_banks/r_rdata\[0\][6] net:u_banks/rw_rdata\[1\][7]
+	comment: capacity:12 usage:13 congestion:1
+	bbox = (738.3000, 724.5000) - (745.2000, 731.4000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_banks/_0818_
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (690.0000, 724.5000) - (696.9000, 731.4000) on Layer -
+violation type: Vertical congestion
+	srcs: net:_0082_ net:h_we[0] net:u_banks/net1073 net:u_banks/net1104 net:u_banks/net1070 net:u_banks/net1069 net:u_banks/_0577_ net:u_banks/g_bank\[1\].rw_wdata[8] net:u_banks/g_bank\[2\].rw_addr[4] net:u_banks/g_bank\[3\].rw_en net:u_banks/r_rdata\[0\][18] net:u_banks/r_rdata\[0\][26] net:u_banks/rw_rdata\[1\][11] net:u_banks/rw_rdata\[1\][24] net:u_banks/rw_rdata\[1\][3] net:u_banks/g_bank\[2\].u_bank/_001_ net:u_banks/g_bank\[3\].u_bank/net792 net:u_banks/net1105 net:u_banks/net1101
+	comment: capacity:17 usage:19 congestion:2
+	bbox = (745.2000, 710.7000) - (752.1000, 717.6000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_banks/_0109_
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (690.0000, 690.0000) - (696.9000, 696.9000) on Layer -
+violation type: Vertical congestion
+	srcs: net:net1351
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (814.2000, 731.4000) - (821.1000, 738.3000) on Layer -
+violation type: Vertical congestion
+	srcs: net:u_banks/_0109_
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (690.0000, 696.9000) - (696.9000, 703.8000) on Layer -
+violation type: Vertical congestion
+	srcs: net:clknet_6_20__leaf_clk_regs
+	comment: capacity:0 usage:1 congestion:1
+	bbox = (669.3000, 703.8000) - (676.2000, 710.7000) on Layer -

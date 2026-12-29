@@ -1,0 +1,46 @@
+{
+ "kind": "repo-script",
+ "repo": "2AMLogic/sky130-npu",
+ "commit": "a383649ec9b2c0224decb409510d776530f6e2ca",
+ "script": "layout/run-batch.sh",
+ "shard": "s00",
+ "exit_code": 1,
+ "requirements_exit_code": 0,
+ "started_at": "2026-12-29T14:20:31Z",
+ "wall_seconds": 555,
+ "instance_type": "m6i.8xlarge",
+ "image_id": "ami-0acb2e711dd62cf72",
+ "retry_count": 0,
+ "input_sha256": {
+  "source_tarball": "5adb024b7f934e2cf768f018db1d8d4fc3023036cdfeb0812c78667c97a3b7cb",
+  "runner": "7027b3e7a749a0696d93af678f4cc78adaf5d430e6a8f7e4fcd203b95367694b"
+ },
+ "yosys": {
+  "requested": null,
+  "version": "Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 13.3.0) [github.com/The-OpenROAD-Project/yosys at HEAD]",
+  "path": "/usr/local/bin/yosys",
+  "abc_path": "/usr/local/bin/yosys-abc",
+  "match": null
+ },
+ "outputs": {
+  "found": [
+   "layout/records/20261229-spot-no-antenna-current-netlist",
+   "layout/build/.klt/place-and-route/openroad-logs"
+  ],
+  "missing": [],
+  "provenance": {
+   "layout/records/20261229-spot-no-antenna-current-netlist": {
+    "status": "new",
+    "input_sha256": null,
+    "sha256": "7137021e33c8246242c9532afe69a7e79f064a4e178655a4f29e2a90aeabfc4e"
+   },
+   "layout/build/.klt/place-and-route/openroad-logs": {
+    "status": "new",
+    "input_sha256": null,
+    "sha256": "8ec6709e5b48748e1ef3540bdd4b6842b5b3c2eac7447591598502a7359096da"
+   }
+  }
+ },
+ "expected_pin_digest": "a73cbede0577cca195e7d053467893d886e2bb1876d92d15bb1c612436f7f198",
+ "image_pin_digest": "47c3d107a417beff27327346a3d85ae7d7d046ddde2a7e4672d0ab9e36259b18"
+}

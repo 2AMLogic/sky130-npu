@@ -198,8 +198,10 @@ cmd_launch() {
 
   local cmd=("${fleet}" launch --config "${config}" --image-profile "${profile}" --job "${job}"
     --instances 1 --apply --profile "${aws_profile}" --wait-for-capacity 600)
+  local out="${HERE}/build/batch/${RECORD_ID}"
+  mkdir -p "${out}" || exit 2
   echo "+ ${cmd[*]}"
-  "${cmd[@]}" 2>&1 | tee -a "${HERE}/build/batch/${RECORD_ID}/launch.log"
+  "${cmd[@]}" 2>&1 | tee -a "${out}/launch.log"
   local rc="${PIPESTATUS[0]}"
   local tmp
   tmp="$(jq --arg at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --arg exit "${rc}" \
