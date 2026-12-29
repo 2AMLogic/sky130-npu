@@ -87,8 +87,8 @@ detailed routing, and a west SRAM channel widened to eight GCell rows
 still stopped at `GRT-0116`, with the 133 that remained at bank 0's south
 edge, 12 um above the die boundary.
 
-**Global routing now closes.** These runs ended global routing with zero
-overflow on every layer:
+**Three earlier runs closed global routing.** Each ended with zero overflow
+on every layer.
 
 - `layout/records/20261224-west-banks-north/` (PR #247, ruling `r49-q61`):
   banks 0 and 1 moved north together. Detailed routing ran for the first time
@@ -100,12 +100,14 @@ overflow on every layer:
   threads. No terminal off-grid. Detailed routing completed two optimization
   iterations, with 108,986 violations left after the first and 80,336 after
   the second, and was stopped 13 minutes into the third.
-- `layout/records/20261228-spot-macro-supply/` is the latest collected run.
+- `layout/records/20261228-spot-macro-supply/` reached detailed routing.
   The first detailed-route call reached 0 violations after iteration 16.
   The job hit its eight-hour cap during the re-route after antenna repair.
   The longer log ends at 40% of iteration 11 with 52,816 violations.
 
-None produced a routed GDS, DEF or post-route netlist.
+On the December 29 netlist, global routing stopped with total overflow 149.
+The congestion report places all 79 entries by the channel between banks 0
+and 2. No run has produced a routed GDS, DEF or post-route netlist.
 
 - **The macro supply pins were unconnected in every record up to
   2026-12-24** (`PDN-0189`): the `sky130hd` power preset has no rule for a
@@ -122,7 +124,7 @@ structural: the macro puts port 0 data pins on its south edge and port 1's
 data output on its north edge, both ports carry array traffic, so no
 orientation faces both at the logic. The keep-out record adds that about 97 %
 of that overflow sat in zero-capacity GCells inside the two west bank
-footprints. The runs above closed the global-route overflow.
+footprints.
 
 ## Now
 

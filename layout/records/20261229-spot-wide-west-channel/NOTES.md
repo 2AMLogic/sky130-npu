@@ -1,8 +1,8 @@
 # Wider channel between banks 0 and 2, on Spot
 
-**Status: staged, NOT launched. No routing has run.** Every launch between
-14:41 and 15:46 UTC on 2026-12-29 was refused for Spot capacity (exit 75).
-The next step launches this job; it does not submit a new one.
+**Last recorded fleet state: staged.** The submission and six launch retries
+between 14:41 and 15:46 UTC on 2026-12-29 were refused for Spot capacity.
+Each retry returned exit 75.
 
 This is attempt 3 under the operator ruling of 2026-12-28 on #43.
 
@@ -30,9 +30,12 @@ track-aligned record
 (`20261224-track-aligned-origins/pin-grid-exact.py`) reports 0 of 500 macro
 pins off-grid at these origins.
 
-Nothing else changed: netlist `51c59380…`, `max_antenna_repair_iterations: 0`,
-`threads` 32, klt 0.10.14, OpenROAD `26Q4-1310-g98c6045c72`, the `heavylong`
-profile, a 14,400 s job cap.
+The archived netlist has SHA-256
+`51c59380425fe0f6614139636433fcaaf87c7f9974b03ce7eebad72c8e9fd856`,
+matching [attempt 2's inputs](../20261229-spot-no-antenna-current-netlist/inputs.sha256).
+The request keeps `max_antenna_repair_iterations: 0` and 32 threads. The
+job pins klt 0.10.14, OpenROAD `26Q4-1310-g98c6045c72`, the `heavylong`
+profile and a 14,400 s cap.
 
 ## Where it runs
 
@@ -48,4 +51,11 @@ Submitted with `layout/batch.sh submit` from commit `834ac25a`
 
 ## Result
 
-None yet.
+No routing output has been collected. When the builder resumed at 16:48 UTC
+on December 29 it could resolve the fleet scripts and run the AWS CLI, but the
+CLI reported that the `batch-runner-submit` profile was missing. The guard
+stopped at the fleet inventory read, before the launch command. Resume the
+existing job ID above from a worker with that profile.
+
+There are no open-net or design-rule measurements for this shard. The last
+completed comparison remains attempt 2, one attempt without improvement.

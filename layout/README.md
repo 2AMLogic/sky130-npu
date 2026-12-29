@@ -194,13 +194,14 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
 - The [no-re-route run on the current netlist](records/20261229-spot-no-antenna-current-netlist/NOTES.md)
   sets `max_antenna_repair_iterations: 0` and uses the
   [December 29 synthesis record](../rtl/synth/records/20261229-sky130-hd/).
-  Global routing ended with total overflow 149 (zero in the previous run), all
-  of it by the corner where the channel between banks 0 and 2 starts, so
-  detailed routing never ran. No routed GDS.
+  Global routing ended with total overflow 149 (zero in the previous run).
+  All 79 entries in the congestion report lie at the corner between banks 0
+  and 2. Detailed routing never ran.
 - The [wider west channel run](records/20261229-spot-wide-west-channel/NOTES.md)
   moves banks 2 and 3 east by 46.92 µm, widening that channel from 48.95 to
   95.87 µm with every macro pin still on the routing grid.
-  `layout/par-request.json` holds these origins. The job is staged and was
-  refused Spot capacity on 2026-12-29; it has not run.
+  `layout/par-request.json` holds these origins. The last fleet receipt on
+  December 29 records a capacity refusal. Launch and collection use the
+  existing staged job on a worker with the batch submit profile.
 
 Liberty for the macros is TT-only analytical (`reuse.lock.json`).

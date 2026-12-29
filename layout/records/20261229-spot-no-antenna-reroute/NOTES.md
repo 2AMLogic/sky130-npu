@@ -4,11 +4,9 @@
 current netlist in
 [`20261229-spot-no-antenna-current-netlist`](../20261229-spot-no-antenna-current-netlist/NOTES.md).
 
-**Status: staged, NOT launched. No routing has run.** Every launch between
-07:54 and 09:49 UTC on 2026-12-29 was refused for Spot capacity (exit 75).
-The next step launches this job; it does not submit a new one.
-
-This is attempt 2 under the operator ruling of 2026-12-28 on #43.
+This was the first submission for attempt 2 under the operator ruling of
+2026-12-28 on #43. Every launch between 07:54 and 09:49 UTC on 2026-12-29
+was refused for Spot capacity (exit 75).
 
 ## What the last run showed to be wrong
 
@@ -45,18 +43,6 @@ Submitted with `layout/batch.sh submit` from commit `2bc858a6`
 ([batch-submit.log](batch-submit.log), `launches` in the JSON). An earlier
 submit was killed by the caller's shell timeout during its capacity wait; it
 launched nothing and left no receipt.
-
-```sh
-./layout/batch.sh launch  --record 20261229-spot-no-antenna-reroute
-./layout/batch.sh collect --record 20261229-spot-no-antenna-reroute --wait 600
-```
-
-`batch.sh launch` runs the source archived at `2bc858a6`. Attribute any
-returned GDS to the December 28 netlist above. The target branch at
-`32330708` selects the December 29 synthesis record (netlist SHA-256
-`51c59380425fe0f6614139636433fcaaf87c7f9974b03ce7eebad72c8e9fd856`), which
-includes the diagonal accumulator-clear change from #281. Routing that
-design requires a separate run.
 
 ## Result
 

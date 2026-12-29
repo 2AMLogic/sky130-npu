@@ -3,8 +3,8 @@
 **Status: collected 2026-12-29. Not routed: global routing ended with total
 overflow 149 (`GRT-0116`), so detailed routing never ran.**
 
-This is attempt 2 under the operator ruling of 2026-12-28 on #43, and the first
-one to launch.
+This is attempt 2 under the operator ruling of 2026-12-28 on #43. It uses
+the December 29 synthesis record.
 
 ## What the last run showed to be wrong
 
@@ -75,6 +75,11 @@ corner (x 759.90, y 712.18):
 
 **Open nets:** not reported. **Design-rule errors:** not measured, since
 detailed routing did not run.
+
+The [floorplan log](openroad-204ed9dec43843e0990d4650bc552c9d-stdout.log.gz)
+reports 41 `PDN-0110` warnings for met4-to-met5 vias on VSS, the same count
+as in attempt 1. No stage reported `PDN-0189`. Routed connectivity of the
+four macros' supply pins remains unverified.
 
 ## Compared with attempt 1
 
