@@ -1,0 +1,29 @@
+{
+  "baked_parameters": [],
+  "cocotb": "2.0.1",
+  "defines": [],
+  "failures": 0,
+  "id": "e4e2a02c",
+  "netlist_sources": false,
+  "parameters": {
+    "DEPTH_WORDS": "1024"
+  },
+  "passed": true,
+  "results": {},
+  "rtl_commit": "97da6c58cd174e786d8c0edb616a7c18278a7a0c",
+  "seed": 3407047040,
+  "simulator": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "source_sha256": {
+    "rtl/pdk/sky130/npu_sram_bank.v": "1541ca6f5e4f353664aba13b5608a62b680b80f67483dd31d54caa4bd281d17e"
+  },
+  "sources": [
+    "rtl/pdk/sky130/npu_sram_bank.v"
+  ],
+  "sources_dirty": false,
+  "sources_last_commit": "3e60d81e3975f3517a9ae9a573fd20ef97309fdd",
+  "test_module": "test_sram_bank",
+  "testcase": null,
+  "tests": 1,
+  "toplevel": "npu_sram_bank",
+  "utc": "2026-12-28T21:10:50.133308+00:00"
+}

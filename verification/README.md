@@ -44,6 +44,7 @@ exported to the test as environment variables.
 | `requirements.txt` | pinned cocotb |
 | `tests/npu_bench.py` | Wishbone master, bank load/store, tiling, utilization accounting (touches only `npu_top` ports); `write_now` puts a request on the bus at the falling edge the caller is parked on, for a write that must be accepted by a particular rising edge |
 | `tests/test_bitexact.py` | the four reference workloads, requantization edge vectors, K extremes, back-to-back, reset mid-run, `ERR_CODE` 1..5, constrained random, overlapped fill across ping-pong swaps, bus error on a denied or unmapped access, `CTRL.SOFT_RESET`, the `irq` / `IRQ_EN` gate, the `npu_ctrl`/requantizer latency seam (RTL-only, skips at gate level), the `STATUS` event precedence of issue #265 (RTL-only, skips at gate level) |
+| `tests/test_sram_bank.py` | drives `npu_sram_bank` alone: each port holds its read data until its next enabled read (command below) |
 | `check_mutation.sh` | corrupts one RTL output bit in a temp copy and passes only if the suite fails |
 | `check_mutation_gl.sh` | the same negative control on a copy of the synthesized netlist (gate-level run; the Sky130 models by default, `GL_MODELS` / `GL_DEFINES` for another netlist) |
 | `golden/` | bit-exact integer golden model and workload generator (spec sections 3, 4, 8) |
@@ -59,6 +60,13 @@ load each tile through the Wishbone bank windows, run it and read it back
 (serialized load-then-compute, valid at every K up to 256). The section 5.3
 access rules are exercised while a tile runs (a denied access answers `ERR` and
 leaves the bank unwritten, a permitted one completes).
+
+The register tests read back complementary patterns in every writable field,
+check every BIAS entry after each individual write, and read the register map
+after resetting a configured block. At both array sizes the suite checks that
+each high offset bit raises `ERR_CODE` 2 with all banks intact, and that a
+register or bank write with `STB` high and `CYC` low gets no response and
+preserves the addressed word.
 
 `test_overlapped_fill` covers host/compute overlap (spec section 2): four tiles
 with different data, where tile t+1 is written while tile t computes and the
@@ -92,6 +100,16 @@ macro. No throughput figure is quoted from them (that needs the clock corner).
 Both sizes run every workload; wall time on one core is about 30 s (N=8) and
 55 s (N=4) for the whole suite.
 
+The suite sees only the read data the NPU consumes. That a bank port *holds* its
+read data between reads is checked on the behavioral model by itself (also a
+step of `check-all.sh bitexact`):
+
+```sh
+.venv/bin/python verification/runner.py --toplevel npu_sram_bank \
+    --sources rtl/pdk/sky130/npu_sram_bank.v \
+    --param DEPTH_WORDS=1024 --test-module test_sram_bank
+```
+
 ## `klt functional-verification` envelope (pre-layout RTL)
 
 The same `test_bitexact` suite driven by `klt functional-verification` instead
@@ -112,9 +130,9 @@ via `environment.env.NPU_SEED`. The repeat run on that release reproduced all 14
 is the prior envelope it was compared against; wall-clock and log hashes differ
 as expected). Taken before #158's seam check joined the suite; that check runs
 here too (RTL sources, no `NPU_NETLIST` in the request's `env`), as does
-`test_overlapped_fill`, bringing the suite to 16 tests. The three `STATUS`
+`test_overlapped_fill` and the host register tests. The three `STATUS`
 precedence tests of issue #265 run there too (RTL sources, so they do not
-skip), bringing it to 19. The command below reads its klt version from
+skip). The command below reads its klt version from
 `flow/toolchain.json` (the one place the pin lives) with `jq`, so a pin bump
 changes it with no edit here. Run it from the repository root.
 
@@ -227,8 +245,8 @@ What this is, and is not:
   `u_ctrl`'s `REQ_LAT` localparam, and the three status-precedence tests
   (issue #265) read `done_set` and `u_ctrl`'s state, none of which the netlist
   carries: they skip themselves on this run (a `<skipped>` case in the results
-  XML, which the ledger does not count), so a gate-level run is 15 pass + 4
-  skip, not 19/19. The RTL run keeps them and their assertions unchanged.
+  XML, which the ledger does not count), so a gate-level run is 18 pass + 4
+  skip, not 22/22. The RTL run keeps them and their assertions unchanged.
   That is the unfiltered run: a `--testcase` filter puts cocotb in a mode that
   runs the selected test even when it is marked to skip, so
   `TESTCASE=<one of these four>` with `--netlist` executes it.
