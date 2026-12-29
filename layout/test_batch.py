@@ -46,7 +46,7 @@ esac""")
         shim(tools / "batch-fleet-provision.sh", """
 case "$1" in
   status) exit 0 ;;
-  launch) echo "$*" >> "$FLEET_CALLS" ;;
+  launch) echo "$*" >> "$FLEET_CALLS"; echo 'fleet launched shard' ;;
   *) exit 99 ;;
 esac""")
         write(tools / "batch-fleet.env", 'BATCH_JOB_BUCKET="test-bucket"\n')
@@ -103,7 +103,6 @@ esac""")
         self.receipt()
         write(self.record / "batch-submit.log",
               "[repo-script-submit] rs-test-s00: capacity wait exhausted\n")
-        self.out.mkdir(parents=True)
         shim(self.aws, """
 [ "$*" = "--profile test-profile s3api get-object --bucket test-bucket --key jobs/rs-test-s00/status.json /dev/null" ]
 case "$AWS_RESULT" in
@@ -120,6 +119,7 @@ esac""")
         self.batch("launch", "--record", "trial", AWS_RESULT="NoSuchKey")
         self.assertIn("--job rs-test-s00 ", self.calls.read_text())
         self.assertEqual(len(self.calls.read_text().splitlines()), 1)
+        self.assertEqual((self.out / "launch.log").read_text(), "fleet launched shard\n")
 
     def git(self, *args):
         return subprocess.check_output(["git", "-c", "user.name=Test",
