@@ -14,7 +14,7 @@ gate-level run. Place-and-route has produced a routed GDS
 ([layout/README.md](layout/README.md)) that passes gate-level LVS (SRAM
 internals excluded), has DRC violations, has
 unrepaired antenna violations and does not meet 50 MHz. `klt
-signoff` grades 5 of the 11 T1 evidence items `met` and 1 `not_applicable`
+signoff` grades 6 of the 11 T1 evidence items `met` and 1 `not_applicable`
 ([manifests/README.md](manifests/README.md)).
 
 **Built agent-native.** Every specification, decision record, testbench, and
@@ -86,7 +86,7 @@ rtl/           MAC array, controller, SRAM bank interface
 verification/  golden model, cocotb testbenches, workload runs
 layout/        place-and-route records + DRC/LVS/STA reports (klayout-tools driven)
 manifests/     klt signoff manifest, attestations, inventories (the graded gap to T1)
-measurements/  silicon characterization (empty until tape-out)
+measurements/  characterization report (pre-silicon: simulation, STA, layout)
 flow/          pinned PDK + toolchain and the klt flow smoke run (see [flow/README.md](flow/README.md))
 ```
 

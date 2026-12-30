@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "kind": "t1-attestation-inventory",
+  "t1_item": 8,
+  "description": "Characterization of the routed 8 x 8 npu_top. It reports misses: timing not met, DRC violations, SRAM internals outside LVS, SS/FF SRAM timing unverified, closing Fmax unverified. Bound fmax is a setup-only STA estimate; bound area is die area of the one route; power is declared unmeasured (the report gives a logic-only estimate).",
+  "report": "measurements/characterization.md",
+  "spec_rows": [
+    "mac-array",
+    "operand-accumulator",
+    "dataflow",
+    "sram-banks",
+    "sram-macro-port",
+    "operations",
+    "k-max",
+    "host-interface",
+    "signoff-clock",
+    "numerical-correctness",
+    "signoff",
+    "ss_100C_1v60",
+    "tt_025C_1v80",
+    "ff_n40C_1v95",
+    "mm-smoke",
+    "mm-fc",
+    "conv-3x3-a",
+    "conv-3x3-edge"
+  ],
+  "citations": {
+    "mac-array": [
+      "verification/records/20261230-functional-verification-n8/functional-verification.json",
+      "verification/records/20261229T074423Z-292ac774/record.json",
+      "layout/records/20261229-spot-wide-west-channel/npu_top_route_metrics.json"
+    ],
+    "operand-accumulator": [
+      "verification/records/20261230-functional-verification-n8/functional-verification.json"
+    ],
+    "dataflow": [
+      "verification/records/20261230-functional-verification-n8/functional-verification.json"
+    ],
+    "sram-banks": [
+      "verification/records/20261229T074423Z-292ac774/record.json",
+      "layout/records/20261229-spot-wide-west-channel/npu_top_route_metrics.json"
+    ],
+    "sram-macro-port": [
+      "verification/records/20261230-functional-verification-n8/functional-verification.json",
+      "layout/sta/records/20261230-post-route-nom/sta-20ns.json"
+    ],
+    "operations": [
+      "verification/records/20261230-functional-verification-n8/functional-verification.json"
+    ],
+    "k-max": [
+      "verification/records/20261230-functional-verification-n8/functional-verification.json"
+    ],
+    "host-interface": [
+      "verification/records/20261230-functional-verification-n8/functional-verification.json"
+    ],
+    "signoff-clock": [
+      "layout/sta/records/20261230-post-route-nom/sta-20ns.json",
+      "layout/sta/records/20261230-post-route-nom/sta-40ns.json"
+    ],
+    "numerical-correctness": [
+      "verification/records/20261230-functional-verification-n8/functional-verification.json"
+    ],
+    "signoff": [
+      "layout/records/20261229-spot-wide-west-channel/drc.json",
+      "layout/records/20261230-lvs/lvs.json.gz",
+      "layout/sta/records/20261230-post-route-nom/sta-20ns.json",
+      "layout/sta/records/20261230-post-route-nom/sta-40ns.json"
+    ],
+    "ss_100C_1v60": [
+      "layout/sta/records/20261230-post-route-nom/sta-20ns.json",
+      "layout/sta/records/20261230-post-route-nom/sta-40ns.json"
+    ],
+    "tt_025C_1v80": [
+      "layout/sta/records/20261230-post-route-nom/sta-20ns.json",
+      "layout/sta/records/20261230-post-route-nom/sta-40ns.json"
+    ],
+    "ff_n40C_1v95": [
+      "layout/sta/records/20261230-post-route-nom/sta-20ns.json",
+      "layout/sta/records/20261230-post-route-nom/sta-40ns.json"
+    ],
+    "mm-smoke": [
+      "verification/records/20261229T074316Z-c7c30806/record.json",
+      "verification/records/20261229T074423Z-292ac774/record.json"
+    ],
+    "mm-fc": [
+      "verification/records/20261229T074316Z-c7c30806/record.json",
+      "verification/records/20261229T074423Z-292ac774/record.json"
+    ],
+    "conv-3x3-a": [
+      "verification/records/20261229T074316Z-c7c30806/record.json",
+      "verification/records/20261229T074423Z-292ac774/record.json"
+    ],
+    "conv-3x3-edge": [
+      "verification/records/20261229T074316Z-c7c30806/record.json",
+      "verification/records/20261229T074423Z-292ac774/record.json"
+    ]
+  },
+  "envelope_checks": {
+    "layout/records/20261229-spot-wide-west-channel/drc.json": {
+      "argv": [
+        "python3",
+        "-I",
+        "measurements/gen_characterization.py",
+        "--check"
+      ]
+    },
+    "layout/records/20261229-spot-wide-west-channel/npu_top_route_metrics.json": {
+      "argv": [
+        "python3",
+        "-I",
+        "measurements/gen_characterization.py",
+        "--check"
+      ]
+    },
+    "layout/records/20261230-lvs/lvs.json.gz": {
+      "argv": [
+        "python3",
+        "-I",
+        "measurements/gen_characterization.py",
+        "--check"
+      ]
+    },
+    "layout/sta/records/20261230-post-route-nom/sta-20ns.json": {
+      "argv": [
+        "python3",
+        "-I",
+        "measurements/gen_characterization.py",
+        "--check"
+      ]
+    },
+    "layout/sta/records/20261230-post-route-nom/sta-40ns.json": {
+      "argv": [
+        "python3",
+        "-I",
+        "measurements/gen_characterization.py",
+        "--check"
+      ]
+    },
+    "verification/records/20261229T074316Z-c7c30806/record.json": {
+      "argv": [
+        "python3",
+        "-I",
+        "measurements/gen_characterization.py",
+        "--check"
+      ]
+    },
+    "verification/records/20261229T074423Z-292ac774/record.json": {
+      "argv": [
+        "python3",
+        "-I",
+        "measurements/gen_characterization.py",
+        "--check"
+      ]
+    },
+    "verification/records/20261230-functional-verification-n8/functional-verification.json": {
+      "argv": [
+        "python3",
+        "-I",
+        "measurements/gen_characterization.py",
+        "--check"
+      ]
+    }
+  },
+  "external_records": [
+    "layout/records/20261229-spot-wide-west-channel/npu_top_route_metrics.json",
+    "verification/records/20261229T074316Z-c7c30806/record.json",
+    "verification/records/20261229T074423Z-292ac774/record.json"
+  ],
+  "corners": [
+    "ss_100C_1v60",
+    "tt_025C_1v80",
+    "ff_n40C_1v95"
+  ],
+  "metrics": {
+    "ss_100C_1v60": {
+      "fmax": {
+        "envelope": "layout/sta/records/20261230-post-route-nom/sta-20ns.json",
+        "field": "corners.0.fmax_mhz"
+      },
+      "area": {
+        "envelope": "layout/records/20261229-spot-wide-west-channel/npu_top_route_metrics.json",
+        "field": "design__die__area"
+      }
+    },
+    "tt_025C_1v80": {
+      "fmax": {
+        "envelope": "layout/sta/records/20261230-post-route-nom/sta-20ns.json",
+        "field": "corners.1.fmax_mhz"
+      },
+      "area": {
+        "envelope": "layout/records/20261229-spot-wide-west-channel/npu_top_route_metrics.json",
+        "field": "design__die__area"
+      }
+    },
+    "ff_n40C_1v95": {
+      "fmax": {
+        "envelope": "layout/sta/records/20261230-post-route-nom/sta-20ns.json",
+        "field": "corners.2.fmax_mhz"
+      },
+      "area": {
+        "envelope": "layout/records/20261229-spot-wide-west-channel/npu_top_route_metrics.json",
+        "field": "design__die__area"
+      }
+    }
+  },
+  "unmeasured_metrics": [
+    {
+      "corner": "ss_100C_1v60",
+      "metric": "power",
+      "reason": "Full-block power is unverified: the SRAM internal-power model output is implausible. measurements/characterization.md gives a logic-only estimate."
+    },
+    {
+      "corner": "tt_025C_1v80",
+      "metric": "power",
+      "reason": "Full-block power is unverified: the SRAM internal-power model output is implausible. measurements/characterization.md gives a logic-only estimate."
+    },
+    {
+      "corner": "ff_n40C_1v95",
+      "metric": "power",
+      "reason": "Full-block power is unverified: the SRAM internal-power model output is implausible. measurements/characterization.md gives a logic-only estimate."
+    }
+  ]
+}

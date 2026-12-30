@@ -60,8 +60,8 @@ Done and evidenced:
 - **Toolchain pinned**: `flow/toolchain.json` (klt 0.10.14; the Spot lane's
   OpenROAD beside the host lane's), `flow/pdk.json`.
 
-T1 checklist, as graded in `manifests/sky130-npu.signoff.json` (5 `met`,
-1 `not_applicable`, 5 `unmet`):
+T1 checklist, as graded in `manifests/sky130-npu.signoff.json` (6 `met`,
+1 `not_applicable`, 4 `unmet`):
 
 | Item | Grade | Owner |
 |---|---|---|
@@ -72,7 +72,7 @@ T1 checklist, as graded in `manifests/sky130-npu.signoff.json` (5 `met`,
 | 5. Corner verification | `unmet` | #46, timing and annotation checks failed |
 | 6. Monte Carlo | `not_applicable` | `manifests/item6-na-statement.json` |
 | 7. Post-layout verification | `unmet` | #47, needs #43 and #46 |
-| 8. Characterization report | `unmet` | #48, needs #43 and #46 |
+| 8. Characterization report | `met` (the report records design misses) | #48 |
 | 9. Testbenches shipped | `met` | #49 (closed) |
 | 10. Repo hygiene | `met` | #31 (closed) |
 | 11. Power delivery | `unmet` | #50, needs #43 and #45 |
