@@ -1,0 +1,21 @@
+{
+"job_id": "rs-20261230T093829Z-521275d4-06ef1ab7e0afa27ce8295925574ce2a0-s00",
+"state": "done",
+"detail": "",
+"instance_id": "i-0b6ea8b2c80ee5e3d",
+"instance_type": "m6i.4xlarge",
+"availability_zone": "us-east-1a",
+"region": "us-east-1",
+"ami_id": "ami-0b9d55da80622d603",
+"lifecycle": "spot",
+"spot": true,
+"concurrency": "8",
+"physical_cores": "8",
+"vcpus": "16",
+"tool": "repo-script",
+"exit_code": "0",
+"cpu_busy_fraction": "0.0625",
+"started_at": "2026-12-30T09:40:25Z",
+"updated_at": "2026-12-30T11:36:00Z",
+"elapsed_seconds": 6935
+}

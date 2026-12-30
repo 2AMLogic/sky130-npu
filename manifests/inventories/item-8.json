@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "t1-attestation-inventory",
   "t1_item": 8,
-  "description": "Characterization of the routed 8 x 8 npu_top. It reports misses: timing not met, DRC violations, no LVS evidence, SS/FF SRAM timing unverified, closing Fmax unverified. Bound fmax is a setup-only STA estimate; bound area is die area of the one route; power is declared unmeasured (the report gives a logic-only estimate).",
+  "description": "Characterization of the routed 8 x 8 npu_top. It reports misses: timing not met, DRC violations, SRAM internals outside LVS, SS/FF SRAM timing unverified, closing Fmax unverified. Bound fmax is a setup-only STA estimate; bound area is die area of the one route; power is declared unmeasured (the report gives a logic-only estimate).",
   "report": "measurements/characterization.md",
   "spec_rows": [
     "mac-array",
@@ -62,6 +62,7 @@
     ],
     "signoff": [
       "layout/records/20261229-spot-wide-west-channel/drc.json",
+      "layout/records/20261230-lvs/lvs.json.gz",
       "layout/sta/records/20261230-post-route-nom/sta-20ns.json",
       "layout/sta/records/20261230-post-route-nom/sta-40ns.json"
     ],
@@ -104,6 +105,14 @@
       ]
     },
     "layout/records/20261229-spot-wide-west-channel/npu_top_route_metrics.json": {
+      "argv": [
+        "python3",
+        "-I",
+        "measurements/gen_characterization.py",
+        "--check"
+      ]
+    },
+    "layout/records/20261230-lvs/lvs.json.gz": {
       "argv": [
         "python3",
         "-I",

@@ -1,0 +1,4 @@
+b931ee5d109c4a768d2f6586a9aecdca1fe7f8d326cb5e49d448387d33120ba9  layout/records/20261229-spot-wide-west-channel/npu_top.gds.gz
+83911696dc0cbfb3f82318a110378020a3e77cef8056d986bfccf900380deb9f  layout/records/20261229-spot-wide-west-channel/npu_top_routed.v.gz
+936ca749faf73f5ac4c175925be335a18550b7aa33239c0912146dca6f727295  layout/lvs/inputs/npu_top_routed.v
+5648031fd5a755ef163119a9f9168add3e863a50cf07ec50a49ad7f362d09224  layout/lvs/sram-pins.spice

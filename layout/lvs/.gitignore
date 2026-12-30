@@ -1,0 +1,2 @@
+# The reference netlist, decompressed by layout/lvs.sh from the committed .v.gz.
+inputs/

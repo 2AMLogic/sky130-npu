@@ -1,0 +1,203 @@
+== klt lvs ==
+klt extract: extract_layout still running (160s in stage, 160s total)
+klt extract: extract_layout still running (190s in stage, 190s total)
+klt extract: region_preparation still running (26s in stage, 222s total)
+klt extract: l2n_extract_netlist still running (597s in stage, 836s total)
+klt extract: netlist_postprocess still running (30s in stage, 866s total)
+klt extract: abstract_cell_wiring still running (24s in stage, 896s total) -- 587/329567 instances
+klt extract: abstract_cell_wiring still running (54s in stage, 926s total) -- 5742/329567 instances
+klt extract: abstract_cell_wiring still running (84s in stage, 956s total) -- 7386/329567 instances
+klt extract: abstract_cell_wiring still running (114s in stage, 986s total) -- 14381/329567 instances
+klt extract: abstract_cell_wiring still running (144s in stage, 1016s total) -- 250031/329567 instances
+klt extract: abstract_cell_wiring still running (174s in stage, 1046s total) -- 254856/329567 instances
+klt extract: abstract_cell_wiring still running (204s in stage, 1077s total) -- 259920/329567 instances
+klt extract: abstract_cell_wiring still running (234s in stage, 1107s total) -- 267299/329567 instances
+klt extract: abstract_cell_wiring still running (264s in stage, 1137s total) -- 275617/329567 instances
+klt extract: abstract_cell_wiring still running (294s in stage, 1167s total) -- 310467/329567 instances
+klt extract: abstract_cell_wiring still running (324s in stage, 1197s total) -- 318444/329567 instances
+klt extract: abstract_cell_wiring still running (354s in stage, 1227s total) -- 328358/329567 instances
+klt extract: abstract_cell_pin_joins still running (20s in stage, 1257s total)
+klt extract: abstract_cell_pin_joins still running (50s in stage, 1287s total)
+klt extract: abstract_cell_pin_joins still running (80s in stage, 1317s total)
+klt extract: abstract_cell_pin_joins still running (110s in stage, 1347s total)
+klt extract: abstract_cell_pin_joins still running (140s in stage, 1377s total)
+klt extract: abstract_cell_pin_joins still running (170s in stage, 1407s total)
+klt extract: abstract_cell_pin_joins still running (200s in stage, 1437s total)
+klt extract: abstract_cell_pin_joins still running (230s in stage, 1467s total)
+klt extract: abstract_cell_pin_joins still running (260s in stage, 1497s total)
+klt extract: netlist_postprocess still running (691s in stage, 1527s total)
+klt extract: netlist_postprocess still running (721s in stage, 1557s total)
+klt extract: netlist_postprocess still running (751s in stage, 1587s total)
+klt extract: netlist_postprocess still running (781s in stage, 1617s total)
+klt extract: netlist_postprocess still running (811s in stage, 1647s total)
+klt extract: netlist_postprocess still running (841s in stage, 1677s total)
+klt extract: netlist_postprocess still running (871s in stage, 1707s total)
+klt extract: netlist_postprocess still running (901s in stage, 1737s total)
+klt extract: netlist_postprocess still running (931s in stage, 1767s total)
+klt extract: netlist_postprocess still running (961s in stage, 1797s total)
+klt extract: netlist_postprocess still running (991s in stage, 1827s total)
+klt extract: netlist_postprocess still running (1021s in stage, 1857s total)
+klt extract: netlist_postprocess still running (1051s in stage, 1887s total)
+klt extract: netlist_postprocess still running (1081s in stage, 1917s total)
+klt extract: netlist_postprocess still running (1111s in stage, 1947s total)
+klt extract: netlist_postprocess still running (1141s in stage, 1977s total)
+klt extract: netlist_postprocess still running (1171s in stage, 2007s total)
+klt extract: netlist_postprocess still running (1201s in stage, 2037s total)
+klt extract: netlist_postprocess still running (1231s in stage, 2067s total)
+klt extract: netlist_postprocess still running (1261s in stage, 2097s total)
+klt extract: netlist_postprocess still running (1291s in stage, 2127s total)
+klt extract: netlist_postprocess still running (1321s in stage, 2157s total)
+klt extract: netlist_postprocess still running (1351s in stage, 2187s total)
+klt extract: netlist_postprocess still running (1381s in stage, 2217s total)
+klt extract: netlist_postprocess still running (1411s in stage, 2247s total)
+klt extract: netlist_postprocess still running (1441s in stage, 2277s total)
+klt extract: netlist_postprocess still running (1471s in stage, 2307s total)
+klt extract: netlist_postprocess still running (1501s in stage, 2338s total)
+klt extract: netlist_postprocess still running (1531s in stage, 2368s total)
+klt extract: netlist_postprocess still running (1561s in stage, 2398s total)
+klt extract: netlist_postprocess still running (1591s in stage, 2428s total)
+klt extract: netlist_postprocess still running (1621s in stage, 2458s total)
+klt extract: netlist_postprocess still running (1651s in stage, 2488s total)
+klt extract: netlist_postprocess still running (1682s in stage, 2518s total)
+klt extract: netlist_postprocess still running (1712s in stage, 2548s total)
+klt extract: netlist_postprocess still running (1742s in stage, 2578s total)
+klt extract: netlist_postprocess still running (1772s in stage, 2608s total)
+klt extract: netlist_postprocess still running (1802s in stage, 2638s total)
+klt extract: netlist_postprocess still running (1832s in stage, 2668s total)
+klt extract: netlist_postprocess still running (1862s in stage, 2698s total)
+klt extract: netlist_postprocess still running (1892s in stage, 2728s total)
+klt lvs: reference_preparation still running (6s in stage, 2770s total)
+klt lvs: reference_preparation still running (36s in stage, 2800s total)
+klt lvs: reference_preparation still running (66s in stage, 2830s total)
+klt lvs: reference_preparation still running (96s in stage, 2860s total)
+klt lvs: reference_preparation still running (126s in stage, 2890s total)
+klt lvs: reference_preparation still running (156s in stage, 2920s total)
+klt lvs: reference_preparation still running (186s in stage, 2950s total)
+klt lvs: reference_preparation still running (216s in stage, 2980s total)
+klt lvs: reference_preparation still running (246s in stage, 3010s total)
+klt lvs: reference_preparation still running (276s in stage, 3040s total)
+== klt lvs, negative control ==
+klt extract: extract_layout still running (156s in stage, 156s total)
+klt extract: extract_layout still running (186s in stage, 186s total)
+klt extract: region_preparation still running (25s in stage, 218s total)
+klt extract: l2n_extract_netlist still running (600s in stage, 835s total)
+klt extract: netlist_postprocess still running (30s in stage, 865s total)
+klt extract: abstract_cell_wiring still running (24s in stage, 895s total) -- 509/329567 instances
+klt extract: abstract_cell_wiring still running (54s in stage, 925s total) -- 5260/329567 instances
+klt extract: abstract_cell_wiring still running (84s in stage, 955s total) -- 6940/329567 instances
+klt extract: abstract_cell_wiring still running (114s in stage, 985s total) -- 12889/329567 instances
+klt extract: abstract_cell_wiring still running (144s in stage, 1015s total) -- 249522/329567 instances
+klt extract: abstract_cell_wiring still running (174s in stage, 1045s total) -- 254414/329567 instances
+klt extract: abstract_cell_wiring still running (204s in stage, 1075s total) -- 258635/329567 instances
+klt extract: abstract_cell_wiring still running (234s in stage, 1105s total) -- 265928/329567 instances
+klt extract: abstract_cell_wiring still running (264s in stage, 1136s total) -- 274174/329567 instances
+klt extract: abstract_cell_wiring still running (294s in stage, 1166s total) -- 279997/329567 instances
+klt extract: abstract_cell_wiring still running (324s in stage, 1196s total) -- 315395/329567 instances
+klt extract: abstract_cell_wiring still running (354s in stage, 1226s total) -- 325268/329567 instances
+klt extract: abstract_cell_pin_joins still running (10s in stage, 1256s total)
+klt extract: abstract_cell_pin_joins still running (40s in stage, 1286s total)
+klt extract: abstract_cell_pin_joins still running (70s in stage, 1316s total)
+klt extract: abstract_cell_pin_joins still running (100s in stage, 1346s total)
+klt extract: abstract_cell_pin_joins still running (130s in stage, 1376s total)
+klt extract: abstract_cell_pin_joins still running (160s in stage, 1406s total)
+klt extract: abstract_cell_pin_joins still running (190s in stage, 1436s total)
+klt extract: abstract_cell_pin_joins still running (220s in stage, 1466s total)
+klt extract: abstract_cell_pin_joins still running (250s in stage, 1496s total)
+klt extract: netlist_postprocess still running (691s in stage, 1526s total)
+klt extract: netlist_postprocess still running (721s in stage, 1556s total)
+klt extract: netlist_postprocess still running (751s in stage, 1586s total)
+klt extract: netlist_postprocess still running (781s in stage, 1616s total)
+klt extract: netlist_postprocess still running (811s in stage, 1646s total)
+klt extract: netlist_postprocess still running (841s in stage, 1676s total)
+klt extract: netlist_postprocess still running (871s in stage, 1706s total)
+klt extract: netlist_postprocess still running (901s in stage, 1736s total)
+klt extract: netlist_postprocess still running (931s in stage, 1766s total)
+klt extract: netlist_postprocess still running (961s in stage, 1796s total)
+klt extract: netlist_postprocess still running (991s in stage, 1826s total)
+klt extract: netlist_postprocess still running (1021s in stage, 1856s total)
+klt extract: netlist_postprocess still running (1051s in stage, 1886s total)
+klt extract: netlist_postprocess still running (1081s in stage, 1916s total)
+klt extract: netlist_postprocess still running (1111s in stage, 1946s total)
+klt extract: netlist_postprocess still running (1141s in stage, 1976s total)
+klt extract: netlist_postprocess still running (1171s in stage, 2006s total)
+klt extract: netlist_postprocess still running (1201s in stage, 2036s total)
+klt extract: netlist_postprocess still running (1231s in stage, 2066s total)
+klt extract: netlist_postprocess still running (1261s in stage, 2096s total)
+klt extract: netlist_postprocess still running (1291s in stage, 2126s total)
+klt extract: netlist_postprocess still running (1321s in stage, 2156s total)
+klt extract: netlist_postprocess still running (1351s in stage, 2186s total)
+klt extract: netlist_postprocess still running (1381s in stage, 2216s total)
+klt extract: netlist_postprocess still running (1411s in stage, 2246s total)
+klt extract: netlist_postprocess still running (1441s in stage, 2276s total)
+klt extract: netlist_postprocess still running (1471s in stage, 2307s total)
+klt extract: netlist_postprocess still running (1501s in stage, 2337s total)
+klt extract: netlist_postprocess still running (1532s in stage, 2367s total)
+klt extract: netlist_postprocess still running (1562s in stage, 2397s total)
+klt extract: netlist_postprocess still running (1592s in stage, 2427s total)
+klt extract: netlist_postprocess still running (1622s in stage, 2457s total)
+klt extract: netlist_postprocess still running (1652s in stage, 2487s total)
+klt extract: netlist_postprocess still running (1682s in stage, 2517s total)
+klt extract: netlist_postprocess still running (1712s in stage, 2547s total)
+klt extract: netlist_postprocess still running (1742s in stage, 2577s total)
+klt extract: netlist_postprocess still running (1772s in stage, 2607s total)
+klt extract: netlist_postprocess still running (1802s in stage, 2637s total)
+klt extract: netlist_postprocess still running (1832s in stage, 2667s total)
+klt extract: netlist_postprocess still running (1862s in stage, 2697s total)
+klt extract: netlist_postprocess still running (1892s in stage, 2727s total)
+klt extract: netlist_postprocess still running (1922s in stage, 2757s total)
+klt extract: netlist_postprocess still running (1952s in stage, 2787s total)
+klt extract: netlist_postprocess still running (1982s in stage, 2817s total)
+klt extract: netlist_postprocess still running (2012s in stage, 2847s total)
+klt extract: netlist_postprocess still running (2042s in stage, 2877s total)
+klt extract: netlist_postprocess still running (2072s in stage, 2907s total)
+klt extract: netlist_postprocess still running (2102s in stage, 2937s total)
+klt extract: netlist_postprocess still running (2132s in stage, 2967s total)
+klt extract: netlist_postprocess still running (2162s in stage, 2997s total)
+klt extract: netlist_postprocess still running (2192s in stage, 3027s total)
+klt extract: netlist_postprocess still running (2222s in stage, 3057s total)
+klt extract: netlist_postprocess still running (2252s in stage, 3087s total)
+klt extract: netlist_postprocess still running (2282s in stage, 3118s total)
+klt extract: netlist_postprocess still running (2312s in stage, 3148s total)
+klt extract: netlist_postprocess still running (2343s in stage, 3178s total)
+klt extract: netlist_postprocess still running (2373s in stage, 3208s total)
+klt extract: netlist_postprocess still running (2403s in stage, 3238s total)
+klt extract: netlist_postprocess still running (2433s in stage, 3268s total)
+klt extract: netlist_postprocess still running (2463s in stage, 3298s total)
+klt extract: netlist_postprocess still running (2493s in stage, 3328s total)
+klt extract: netlist_postprocess still running (2523s in stage, 3358s total)
+klt extract: netlist_postprocess still running (2553s in stage, 3388s total)
+klt extract: netlist_postprocess still running (2583s in stage, 3418s total)
+klt extract: netlist_postprocess still running (2613s in stage, 3448s total)
+klt lvs: reference_preparation still running (20s in stage, 3489s total)
+klt lvs: reference_preparation still running (50s in stage, 3519s total)
+klt lvs: reference_preparation still running (80s in stage, 3549s total)
+klt lvs: reference_preparation still running (110s in stage, 3579s total)
+klt lvs: reference_preparation still running (140s in stage, 3609s total)
+klt lvs: reference_preparation still running (170s in stage, 3639s total)
+klt lvs: reference_preparation still running (200s in stage, 3669s total)
+klt lvs: reference_preparation still running (230s in stage, 3699s total)
+klt lvs: reference_preparation still running (260s in stage, 3729s total)
+klt lvs: reference_preparation still running (290s in stage, 3759s total)
+clean: 0 absolute path(s) in 2 file(s)
+{
+  "status": "match",
+  "error_count": 0,
+  "category_counts": {
+    "topology": 3,
+    "topology.power_only_pruned": 1,
+    "topology.top_level_pins_anchored": 1
+  },
+  "power": {
+    "status": "match",
+    "power_pins": [
+      "VCCD1",
+      "VGND",
+      "VPB",
+      "VPWR",
+      "VSSD1"
+    ],
+    "instance_count": 329567,
+    "finding_count": 0
+  }
+}
+recorded -> layout/records/20261230-lvs/

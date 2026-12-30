@@ -3,21 +3,21 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 8,
-  "summary": "T1 item 8 (Characterization report): 49/49 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 8 (Characterization report): 52/52 attestation checks passed (klt signoff --attest)",
   "source": "manifests/inventories/item-8.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 49,
-    "passed_count": 49,
+    "check_count": 52,
+    "passed_count": 52,
     "checks": [
       {
         "check": "present",
         "role": "report",
         "path": "measurements/characterization.md",
         "passed": true,
-        "content_hash": "sha256:f4795e2ab5d0a43b4d112fe2df1ef3acda22e759d76b7cac1ff2345d2f9f5c68"
+        "content_hash": "sha256:1f6fbe962dd03c623a30b979d1b9d64873e04b8716ab473066088ebb4a432f96"
       },
       {
         "check": "present",
@@ -32,6 +32,13 @@
         "path": "layout/records/20261229-spot-wide-west-channel/npu_top_route_metrics.json",
         "passed": true,
         "content_hash": "sha256:b42197c7b43ac0cc749d1975b18db6a532d132a5b41bd2bf758814eef422682e"
+      },
+      {
+        "check": "present",
+        "role": "evidence",
+        "path": "layout/records/20261230-lvs/lvs.json.gz",
+        "passed": true,
+        "content_hash": "sha256:ee00d32637caa0d5aa51fe95dda3187961c0fcb12bbb10148869986866c3868c"
       },
       {
         "check": "present",
@@ -80,6 +87,13 @@
         "role": "evidence",
         "path": "layout/records/20261229-spot-wide-west-channel/npu_top_route_metrics.json",
         "kind": "external",
+        "passed": true
+      },
+      {
+        "check": "envelope",
+        "role": "evidence",
+        "path": "layout/records/20261230-lvs/lvs.json.gz",
+        "kind": "lvs",
         "passed": true
       },
       {
@@ -238,6 +252,7 @@
         "row": "signoff",
         "envelopes": [
           "layout/records/20261229-spot-wide-west-channel/drc.json",
+          "layout/records/20261230-lvs/lvs.json.gz",
           "layout/sta/records/20261230-post-route-nom/sta-20ns.json",
           "layout/sta/records/20261230-post-route-nom/sta-40ns.json"
         ],
@@ -311,6 +326,20 @@
         "check": "command",
         "role": "freshness",
         "target": "layout/records/20261229-spot-wide-west-channel/npu_top_route_metrics.json",
+        "argv": [
+          "python3",
+          "-I",
+          "measurements/gen_characterization.py",
+          "--check"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "freshness",
+        "target": "layout/records/20261230-lvs/lvs.json.gz",
         "argv": [
           "python3",
           "-I",
@@ -476,7 +505,7 @@
         "passed": true
       }
     ],
-    "description": "Characterization of the routed 8 x 8 npu_top. It reports misses: timing not met, DRC violations, no LVS evidence, SS/FF SRAM timing unverified, closing Fmax unverified. Bound fmax is a setup-only STA estimate; bound area is die area of the one route; power is declared unmeasured (the report gives a logic-only estimate)."
+    "description": "Characterization of the routed 8 x 8 npu_top. It reports misses: timing not met, DRC violations, SRAM internals outside LVS, SS/FF SRAM timing unverified, closing Fmax unverified. Bound fmax is a setup-only STA estimate; bound area is die area of the one route; power is declared unmeasured (the report gives a logic-only estimate)."
   },
   "provenance": {
     "klt_version": "0.10.14",
@@ -490,7 +519,7 @@
         "path": "manifests/inventories/item-8.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:d3dd760665e344384b6c320042c76462f9f41803e2d2b7e88789d78f371c02ac"
+      "content_hash": "sha256:742767bdb62bcf7094e37603b65ef6ed8dd986a94470f4561b881a78584ad3e6"
     }
   }
 }

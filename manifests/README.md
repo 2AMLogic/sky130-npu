@@ -9,7 +9,7 @@ This block's **graded** gap-to-T1 state, from `klt signoff`
   envelope, and is the only place that list is kept (a copy here goes stale on
   every re-attestation). Items 3 and 5 have cited evidence and grade
   `unmet / check_failed`: item 3 because the routed stream has DRC violations,
-  item 5 because post-route timing fails. Every uncited item also grades
+  item 5 because post-route timing fails. Item 4 is cited and `met`. Every uncited item also grades
   `unmet`, so `tier` is `null`.
 - **`spec-rows.json`**: the ratified target spec for item 6, one `id` per row
   of `spec/npu.md` section 1 (a slug of the Parameter column, since the table
@@ -83,7 +83,7 @@ This block's **graded** gap-to-T1 state, from `klt signoff`
   `content_hash` is the inventory's sha256, so the signoff workflow also runs
   the generator's `--check` and `klt signoff --attest 8 --check`. A change to
   any input of the report (including the RTL sources, `reuse.lock.json` or the
-  item 3, 4 or 5 grade) needs: `python3 measurements/gen_characterization.py`,
+  item 3, 4 or 5 grade or report) needs: `python3 measurements/gen_characterization.py`,
   then
   `klt signoff --attest 8 --inventory manifests/inventories/item-8.json -o manifests/attestations/item-8-klt<pin>-<UTC timestamp>.json`,
   then point the manifest's item-8 citation at the new file and re-render the
