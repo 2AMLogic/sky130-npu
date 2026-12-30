@@ -206,5 +206,8 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   615 antenna-violating nets are unrepaired, the 50 MHz clock does not close
   (-0.13 ns setup at TT, estimated parasitics), reproducibility is unchecked
   and T1 item 2 is not yet regraded.
+  A [re-run of the same commit](records/20261230-spot-reproduce/NOTES.md) to
+  compare the stream hash was launched on December 30 and is not yet
+  collected.
 
 Liberty for the macros is TT-only analytical (`reuse.lock.json`).
