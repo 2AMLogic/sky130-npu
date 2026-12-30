@@ -43,10 +43,11 @@ CELL_LIB="$(jq -er '.cell_library' "${REPO_ROOT}/flow/pdk.json")" &&
 # search roots hold several families (gf180mcuA wins otherwise).
 export PDK="${PDK_VARIANT}"
 
-rm -rf "${OUT}"
-mkdir -p "${OUT}"
-cp "${HERE}/counter.v" "${HERE}/erc-spec.json" "${OUT}/"
-cd "${OUT}"
+# All stage outputs below are relative to this fresh scratch directory.
+rm -rf "${OUT}" || exit 2
+mkdir -p "${OUT}" || exit 2
+cd "${OUT}" || exit 2
+cp "${HERE}/counter.v" "${HERE}/erc-spec.json" . || exit 2
 
 cat > synth-request.json <<JSON
 {
