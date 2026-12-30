@@ -60,8 +60,8 @@ Done and evidenced:
 - **Toolchain pinned**: `flow/toolchain.json` (klt 0.10.14; the Spot lane's
   OpenROAD beside the host lane's), `flow/pdk.json`.
 
-T1 checklist, as graded in `manifests/sky130-npu.signoff.json` (6 `met`,
-1 `not_applicable`, 4 `unmet`):
+T1 checklist, as graded in `manifests/sky130-npu.signoff.json` (7 `met`,
+1 `not_applicable`, 3 `unmet`):
 
 | Item | Grade | Owner |
 |---|---|---|
@@ -75,7 +75,7 @@ T1 checklist, as graded in `manifests/sky130-npu.signoff.json` (6 `met`,
 | 8. Characterization report | `met` (the report records design misses) | #48 |
 | 9. Testbenches shipped | `met` | #49 (closed) |
 | 10. Repo hygiene | `met` | #31 (closed) |
-| 11. Power delivery | `unmet` | #50, needs #43 and #45 |
+| 11. Power delivery | `met` | #50, [routed supply ERC and tap checks](layout/records/20261230-erc/NOTES.md) |
 
 **Item 2 was the gate, and is now met** by
 `layout/records/20261229-spot-wide-west-channel/`, reproduced bit for bit by
@@ -160,11 +160,9 @@ In this order, each when its blocker clears:
   [Blocked and waiting](#blocked-and-waiting). Done when `klt signoff` grades
   item 2 `met` from a committed flow, with the routed stream, DEF and
   post-route netlist in an append-only record.
-- **Items 3, 4, 11 (#44, #45, #50)**: once #43 lands. Done when `klt drc` is
-  clean with the coverage disclosure, `klt lvs` matches with
-  `power_connectivity` evaluated, and the `klt erc` supply evidence is cited.
-  The runs before 2026-12-28 record each macro's supply pins unconnected
-  (`PDN-0189`), which #50 inherits until a routed record shows otherwise.
+- **Item 3, DRC (#44)** still needs a clean result with the coverage
+  disclosure. On the same routed stream, LVS matches (#45) and ERC
+  traces each of the four SRAM banks' supply pins to its rail (#50).
 - **Items 7 and 8 (#47, #48)**: use the fixed route and #46's SPEF,
   reports and model limits for the SDF-annotated run on the post-route
   netlist and the per-corner report in `measurements/characterization.md`.

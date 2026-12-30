@@ -38,6 +38,9 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   stream; `records/20261230-spot-reproduce/` reproduced it bit for bit.
 - `lvs.sh`, `lvs/`: the gate-level LVS of the routed stream (T1 item 4); see
   [LVS](#lvs).
+- [Structural power delivery](records/20261230-erc/NOTES.md) checks the two
+  supply islands, their cell and SRAM pin aliases, and the n-well and
+  substrate ties on the same stream (T1 item 11).
 - `batch.sh` and `run-batch.sh`: the Spot lane. `./layout/batch.sh submit
   --record ID --issue N` archives the committed tree and runs `layout/run-batch.sh
   --record ID` on the fleet's heavy image as one `repo-script` job on the
