@@ -61,12 +61,6 @@ record_id() {
   RECORD_ID="$1"
 }
 
-# The paths the job declares, in the order the submitter is given them.
-outputs() {
-  echo "layout/records/${RECORD_ID}"
-  echo "layout/build/.klt/place-and-route/openroad-logs"
-}
-
 cmd_submit() {
   local issue="" timeout="" commit=""
   while [ $# -gt 0 ]; do
@@ -111,8 +105,8 @@ cmd_submit() {
     --image-profile "${profile}" --timeout "${timeout}"
     --pip "${klt}" --needs tool:openroad --needs "pdk:${variant}"
     --wait-for-capacity 600 --no-wait --out "${out}")
-  local o
-  for o in $(outputs); do cmd+=(--output "$o"); done
+  cmd+=(--output "layout/records/${RECORD_ID}"
+    --output "layout/build/.klt/place-and-route/openroad-logs")
   [ -z "${issue}" ] || cmd+=(--issue "${issue}")
 
   echo "+ ${cmd[*]}"
