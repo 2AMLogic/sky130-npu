@@ -57,10 +57,7 @@ unpack_reference() {
 }
 
 cmd_run() {
-  local records="${HERE}/records"
-  # batch-run has already refused an existing id and opened the directory.
-  [ "${LVS_RECORD_OPEN:-}" != 1 ] || records="${HERE}/build/none"
-  runner_parse_record "${records}" "$@"
+  runner_parse_record "${HERE}/records" "$@"
   [ -n "${RECORD_ID}" ] || usage
   runner_require_tools gzip git cmp
   runner_check_pins
@@ -90,17 +87,13 @@ cmd_run() {
     echo "gds (uncompressed) sha256:$(gzip -dc "${REPO_ROOT}/${GDS}" | sha256sum | cut -d' ' -f1)"
   } > "${dest}/tool-versions.txt"
 
-  # The two compares are independent, so they run side by side.
-  echo "== klt lvs, and its negative control =="
-  ( cd "${stage}" && klt lvs layout/lvs/request-control.json --omit-mismatches --format json -o control.full.json > /dev/null 2> control.err ) &
-  local control_pid=$!
-  ( cd "${stage}" && klt lvs layout/lvs/request.json --progress --format json -o "${dest}/lvs.json" > /dev/null )
+  echo "== klt lvs =="
+  ( cd "${stage}" && klt lvs layout/lvs/request.json --format json -o "${dest}/lvs.json" > /dev/null )
   local rc=$?
-  echo "$(date -u +%FT%TZ) compare finished, exit ${rc}"
   [ "${rc}" -eq 0 ] || fail "klt lvs exit ${rc}"
-  wait "${control_pid}"
+  echo "== klt lvs, negative control =="
+  ( cd "${stage}" && klt lvs layout/lvs/request-control.json --omit-mismatches --format json -o control.full.json > /dev/null )
   rc=$?
-  cat "${stage}/control.err" >&2
   jq '{note: "negative control: vccd1/vssd1 expectations swapped; only these fields are kept",
        status, power_connectivity, klt_version: .provenance.klt_version,
        input: .provenance.input}' "${stage}/control.full.json" > "${dest}/control.json" || fail "control exit ${rc}"
@@ -120,17 +113,17 @@ cmd_run() {
   exit "${FAIL}"
 }
 
-# On the fleet a job collects only its declared outputs, so the console is
-# written straight into the record directory: a run the job's timeout cuts off
-# still returns klt's progress lines. The record directory therefore exists
-# before `run` starts, which is told so by LVS_RECORD_OPEN.
+# On the fleet a job collects only its declared outputs, so the console goes
+# into the record directory, whether or not the run got as far as recording.
 cmd_batch_run() {
-  local id="${2:?usage: lvs.sh batch-run --record ID}"
-  [ ! -e "${HERE}/records/${id}" ] || { echo "record ${id} exists; records are append-only" >&2; exit 2; }
+  local id="${2:?usage: lvs.sh batch-run --record ID}" console rc
+  console="$(mktemp)"
+  FLOW_LANE=batch "${BASH_SOURCE[0]}" run --record "${id}" 2>&1 | tee "${console}"
+  rc="${PIPESTATUS[0]}"
   mkdir -p "${HERE}/records/${id}"
-  FLOW_LANE=batch LVS_RECORD_OPEN=1 "${BASH_SOURCE[0]}" run --record "${id}" 2>&1 |
-    tee "${HERE}/records/${id}/batch-console.txt"
-  exit "${PIPESTATUS[0]}"
+  cp "${console}" "${HERE}/records/${id}/batch-console.txt"
+  rm -f "${console}"
+  exit "${rc}"
 }
 
 cmd_submit() {
