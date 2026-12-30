@@ -1,0 +1,17 @@
+  waiting for the shared vCPU budget (2am#7252): 320 of 1024 running + 448 vCPU in flight (2am#9936) + 96 vCPU of it under 3 durable request(s) of finished job(s) — diagnostic only, still counted (2am#10251) + 512 vCPU held by 16 other launch(es) with unconfirmed admission, counted here (2am#10327) + 288 vCPU held by 9 other waiting launch(es), not counted here (2am#10172), only 0 type(s) fit the -256 left (floor 2); re-check in 15s, 498 s left of --wait-for-capacity 600
+  waiting for the shared vCPU budget (2am#7252): 288 of 1024 running + 480 vCPU in flight (2am#9936) + 96 vCPU of it under 3 durable request(s) of finished job(s) — diagnostic only, still counted (2am#10251) + 288 vCPU held by 9 other launch(es) with unconfirmed admission, counted here (2am#10327) + 480 vCPU held by 15 other waiting launch(es), not counted here (2am#10172), only 0 type(s) fit the -32 left (floor 2); re-check in 30s, 347 s left of --wait-for-capacity 600
+  passed 18 other launch(es) waiting on the budget, holding 576 vCPU — not counted against this one (2am#10172)
+launch job=rs-20261230T023837Z-834ac25a-s00 instances=1 capacity=spot image=ami-0b9d55da80622d603 template=eda-batch-runner@v21 boundary=shared
+  pool: 4 instance type(s) x 5 AZ(s) = 20 combinations
+  already running: 13 (cap 64), 224 vCPU (budget 1024, enforce)
+  in flight: 17 other reservation(s), 544 vCPU — counted against the budget until EC2 shows their instances (2am#9936)
+  finished jobs: 3 of those are durable request(s) of finished job(s) holding 96 vCPU — diagnostic only, counted until proven settled (2am#10251)
+  waiting: 20 other launch(es) holding 640 vCPU, still deciding or between checks — not counted against this one (2am#10172)
+  heavylong slice: 32 of 128 vCPU (that profile's instances plus any untagged; the 224 above is every profile, against the shared 1024)
+  trace: run_id=82d6b28b-e044-4a81-956b-647a926d8379 attempt=1 trace=8c52c7c495ac953352233ef14b74b6eb
+  record: s3://2am-batch-jobs-221082181346/_records/rs-20261230T023837Z-834ac25a-s00/start-2026-12-30T03:01:23Z.json
+  otlp: POST http://127.0.0.1:14439/v1/logs answered 000 — non-fatal by design, a telemetry outage never fails a job
+  attempt 1: 1 instance(s) — i-0acd11a01aabcf418
+launched 1 instance(s) for job rs-20261230T023837Z-834ac25a-s00
+  record: s3://2am-batch-jobs-221082181346/_records/rs-20261230T023837Z-834ac25a-s00/start-2026-12-30T03:01:23Z.json
+  otlp: POST http://127.0.0.1:14439/v1/logs answered 000 — non-fatal by design, a telemetry outage never fails a job

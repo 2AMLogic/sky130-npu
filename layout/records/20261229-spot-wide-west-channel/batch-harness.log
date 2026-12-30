@@ -1,0 +1,20 @@
+[harness 2026-12-30T01:33:44Z] watchdog armed: unconditional poweroff in 90m
+[harness 2026-12-30T01:33:45Z] instance=i-08d039c8839fd6335 type=m6i.8xlarge az=us-east-1d ami=ami-0b9d55da80622d603 lifecycle=spot
+[harness 2026-12-30T01:33:45Z] job=rs-20261229T144132Z-834ac25a-s00 bucket=2am-batch-jobs-221082181346 prefix=jobs
+[harness 2026-12-30T01:33:45Z] watchdog armed: unconditional poweroff in 486m
+[harness 2026-12-30T01:33:45Z] profile=heavylong
+[harness 2026-12-30T01:33:45Z] aws CLI already on the image
+[harness 2026-12-30T01:33:45Z] cpu: vcpus=32 physical_cores=16
+[harness 2026-12-30T01:33:52Z] concurrency: 16 (cores_per_job=1, physical_cores=16, vcpus=32)
+[harness 2026-12-30T01:33:52Z] status=running (fetching inputs)
+[harness 2026-12-30T01:33:53Z] inputs: 3 listed object(s) present (aws s3 cp exit 0)
+[harness 2026-12-30T01:33:55Z] status=running (executing)
+[harness 2026-12-30T01:33:55Z] running (timeout 14400s): RS_SRC_SHA256=ba38fab37269d955a097e5d15ee9706c73c4b140540926dbd359d4f26b560149 bash "$EDA_INPUT_DIR/repo-script-run.sh"
+[repo-script-run 2026-12-30T01:34:13Z] running layout/run-batch.sh (2 args)
+== klt place-and-route ==
+routed gds sha256:4d183960896c454ee5830e80b5aeb6e8b7cb86ea2e72a20b9085625edb0fdebb
+== summary ==
+pnr: route antenna=615 route_drc=0
+clean: 0 absolute path(s) in 1 file(s)
+recorded -> layout/records/20261229-spot-wide-west-channel/
+[repo-script-run 2026-12-30T02:16:13Z] complete: all 2 declared output(s) present

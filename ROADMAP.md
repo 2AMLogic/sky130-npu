@@ -144,7 +144,9 @@ change. The first run under that ruling,
 repair and its re-route on the December 29 netlist, and ended in global
 routing with total overflow 149 at the corner between banks 0 and 2. The
 third, `layout/records/20261229-spot-wide-west-channel/`, widens that channel
-and is staged pending Spot capacity.
+and routed: global overflow 0, 0 detailed-route violations, and a committed
+GDS, DEF and netlist. Antenna violations are unrepaired, 50 MHz is not met on
+the paths timed (no SRAM timing arcs), and reproducibility is unchecked.
 Behind #43, the T1 owner issues
 (#44 to #48, #50) and #52 carry `loom:blocked`, each
 parked on #43. Work that needs no routed block is not held: #251
@@ -155,11 +157,11 @@ parked on #43. Work that needs no routed block is not held: #251
 
 In this order, each when its blocker clears:
 
-- **Item 2, routed GDS (#43)**: launch and collect the third run
-  (`./layout/batch.sh launch`, then `collect`,
-  `--record 20261229-spot-wide-west-channel`),
-  commit its evidence, and change what it shows to be wrong before the next
-  one. Antenna repair's re-route is still an open problem.
+- **Item 2, routed GDS (#43)**: collect the already launched re-run of the
+  third run's commit
+  (`./layout/batch.sh collect --record 20261230-spot-reproduce`), commit its
+  evidence and compare the stream hash. Do not submit it again. Antenna
+  repair's re-route is still an open problem.
   What may run is stated once, under
   [Blocked and waiting](#blocked-and-waiting). Done when `klt signoff` grades
   item 2 `met` from a committed flow, with the routed stream, DEF and

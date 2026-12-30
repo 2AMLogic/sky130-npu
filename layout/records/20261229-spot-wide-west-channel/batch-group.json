@@ -1,0 +1,34 @@
+{
+ "group": "rs-20261229T144132Z-834ac25a",
+ "shards": [
+  {
+   "job": "rs-20261229T144132Z-834ac25a-s00",
+   "state": "done",
+   "ok": true,
+   "partial": false,
+   "retry_count": 0,
+   "failure_reason": null,
+   "found_outputs": [
+    "layout/records/20261229-spot-wide-west-channel",
+    "layout/build/.klt/place-and-route/openroad-logs"
+   ],
+   "output_provenance": {
+    "layout/records/20261229-spot-wide-west-channel": {
+     "status": "new",
+     "input_sha256": null,
+     "sha256": "ffbf13bd91f15b9c3a32a3a0ff837aae3ea6401798e603d3828877c9d9b6ebe5"
+    },
+    "layout/build/.klt/place-and-route/openroad-logs": {
+     "status": "new",
+     "input_sha256": null,
+     "sha256": "21abea05eb28dd7574e1d04ed1c95fc91fa858f38db6cd4909225097abbf1a8d"
+    }
+   },
+   "exit_code": 0,
+   "wall_seconds": 2520,
+   "instance_type": "m6i.8xlarge",
+   "image_id": "ami-0b9d55da80622d603",
+   "missing_outputs": []
+  }
+ ]
+}

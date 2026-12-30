@@ -1,0 +1,23 @@
+{
+  "schema": "sky130-npu.layout.batch-submit/1",
+  "record": "20261230-spot-reproduce",
+  "group": "rs-20261230T023837Z-834ac25a",
+  "jobs": [
+    "rs-20261230T023837Z-834ac25a-s00"
+  ],
+  "commit": "834ac25a37e7b4a22c8f1bbb4e6bfc0b9a40b968",
+  "image_profile": "heavylong",
+  "job_timeout_s": 14400,
+  "klt": "klayout-tools==0.10.14",
+  "openroad": "26Q4-1310-g98c6045c72",
+  "request_sha256": "cd04e682aee57d123438746c828356109e29d767b58fc3eb57a53296abd4f309",
+  "submitted_at": "2026-12-30T02:49:51Z",
+  "submit_exit_code": 1,
+  "command": "/home/ubuntu/GitHub/2am/infra/aws/repo-script-submit.py --source-dir /home/ubuntu/GitHub/sky130-npu/.loom/worktrees/issue-43 --commit 834ac25a37e7b4a22c8f1bbb4e6bfc0b9a40b968 --script layout/run-batch.sh --shard --record 20261230-spot-reproduce --image-profile heavylong --timeout 14400 --pip klayout-tools==0.10.14 --needs tool:openroad --needs pdk:sky130A --wait-for-capacity 600 --no-wait --out /home/ubuntu/GitHub/sky130-npu/.loom/worktrees/issue-43/layout/build/batch/20261230-spot-reproduce --output layout/records/20261230-spot-reproduce --output layout/build/.klt/place-and-route/openroad-logs --issue 43",
+  "launches": [
+    {
+      "at": "2026-12-30T03:01:36Z",
+      "exit_code": 0
+    }
+  ]
+}
