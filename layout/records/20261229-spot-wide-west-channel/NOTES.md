@@ -58,12 +58,12 @@ Submitted with `layout/batch.sh submit` from commit `834ac25a`
 
 ## Result
 
-The staged job `rs-20261229T144132Z-834ac25a-s00` was launched on its 25th
-launch call, at 01:33 UTC on 2026-12-30, after the submission and 24 launch
-calls were refused for shared fleet capacity
+The staged job `rs-20261229T144132Z-834ac25a-s00` was launched at 01:33 UTC
+on 2026-12-30. The original submission was refused for shared fleet capacity;
+then there were 24 explicit launch calls, of which 23 exited 75 and the 24th
+succeeded
 ([batch-launch.log](batch-launch.log), `launches` in
-[batch-submit.json](batch-submit.json); the earlier paragraphs above count the
-18 made on December 29). It ran once (`retry_count` 0), finished `done`, exit 0,
+[batch-submit.json](batch-submit.json)). It ran once (`retry_count` 0), finished `done`, exit 0,
 after 2,520 s on an `m6i.8xlarge`
 ([batch-run.json](batch-run.json), [batch-status.json](batch-status.json)).
 Collected with `./layout/batch.sh collect`.
@@ -86,9 +86,17 @@ LVS result (#45). klt inserts no metal fill and evaluates no density rule.
 
 ### Supplies
 
-[par.json](par.json) `power` reports `unconnected_supplies.count` 0,
-`crossed_supplies.count` 0 and `macro_pg_pins.untouched` empty, measured on the
-routed DEF. The DEF ties every `vccd1` to `VDD` and every `vssd1` to `VSS`.
+Each finding, by the stage that produced it:
+
+- **Floorplan stage:** `unconnected_supplies.count` 0 and
+  `crossed_supplies.count` 0 (the `floorplan` entry of `stages` in
+  [par.json](par.json), and the
+  [floorplan log](openroad-e2171a4c776e4470810213e905476217-stdout.log.gz)).
+  The final envelope's `power` block repeats these counts; they were not
+  measured again after routing.
+- **After routing, on the routed DEF:** `power.macro_pg_pins.untouched` is
+  empty, and the DEF binds `( * vccd1 )` on `VDD` and `( * vssd1 )` on `VSS`.
+
 These are klt's connectivity and contact checks; LVS has not been run.
 
 The floorplan log has 41 `PDN-0110` warnings (no via inserted between met4 and
@@ -99,8 +107,12 @@ matters is for LVS, ERC and IR analysis to show.
 
 - **Antenna:** 615 violating nets (899 pins). This run does not repair them
   (`max_antenna_repair_iterations: 0`).
-- **Timing** (estimated parasitics, `nom` interconnect corner, macro Liberty
-  TT-only analytical): at `tt_025C_1v80` worst setup slack is -0.131 ns and
+- **Timing** (estimated parasitics, `nom` interconnect corner, **no SRAM
+  Liberty**): the request gives no `lib` for any macro, all four
+  `macros[].lib` entries in [par.json](par.json) are null, and OpenROAD warns
+  `ORD-2011` (the SRAM master has no liberty cell). Every slack below covers
+  only the paths OpenROAD timed. Paths that need SRAM timing arcs were not
+  analysed. At `tt_025C_1v80` worst setup slack is -0.131 ns and
   worst hold slack -0.097 ns. The route stage's headline figures are -0.126 ns
   setup, -0.098 ns hold, 5 setup and 5 hold violations. **The 50 MHz target is
   not met by this run.** The `ss` corners are far worse (-158 ns at
@@ -133,5 +145,8 @@ made to the request is the one aimed at attempt 2's congestion.
 
 ### Still open for #43
 
-- Re-run commit `834ac25a` as a new record and compare the stream hash.
+- Collect the re-run of commit `834ac25a`, already launched (do not submit it
+  again), and compare the stream hash:
+  `./layout/batch.sh collect --record 20261230-spot-reproduce`
+  ([its notes](../20261230-spot-reproduce/NOTES.md)).
 - Attest and regrade T1 item 2. Not done here: reproducibility is unchecked.

@@ -204,10 +204,13 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   overflow 0, 0 detailed-route violations, and a committed GDS, DEF and
   netlist with the macro supplies tied to `VDD`/`VSS` (klt's checks, not LVS).
   615 antenna-violating nets are unrepaired, the 50 MHz clock does not close
-  (-0.13 ns setup at TT, estimated parasitics), reproducibility is unchecked
+  (-0.13 ns setup at TT, estimated parasitics, over the timed paths only: the
+  run loaded no SRAM Liberty, so paths needing SRAM timing arcs were not
+  analysed), reproducibility is unchecked
   and T1 item 2 is not yet regraded.
   A [re-run of the same commit](records/20261230-spot-reproduce/NOTES.md) to
   compare the stream hash was launched on December 30 and is not yet
   collected.
 
-Liberty for the macros is TT-only analytical (`reuse.lock.json`).
+The imported Liberty for the macros is TT-only analytical (`reuse.lock.json`).
+`layout/par-request.json` does not pass it to place and route.
