@@ -13,13 +13,13 @@ and nothing from it may be cited in a block manifest.
 | `pdk.json` | `open_pdks` commit (full SHA), variant `sky130A`, library `sky130_fd_sc_hd`, smoke corner |
 | `toolchain.json` | klayout-tools PyPI release, tag and tag commit, Yosys, OpenROAD, Icarus versions; `batch` pins the Spot lane (profile, image, the OpenROAD that image bakes, job timeout) |
 | `runner-lib.sh` | the preamble every flow runner sources: record id, the pinned `klt`, both pin checks, host-path scrub |
-| `smoke/` | fixture RTL, request JSONs, ERC stackup spec, `run.sh` |
+| `smoke/` | fixture RTL, ERC stackup spec, `run.sh` (it generates the request JSONs) |
 | `smoke/records/<id>/` | envelopes from one run. Append-only: `run.sh` refuses an existing id |
 
 `toolchain.json` is the single place the klt pin lives. Anything else that
 needs a klt pin (for example the signoff workflow in #5) should read it from
 here rather than carry a second copy. For a shell runner that means sourcing
-`runner-lib.sh`: it is the only code that reads either pin file, and it runs
+`runner-lib.sh`: it reads the klt and `open_pdks` pins for them, and it runs
 `klt` through `uvx --from` the pinned release, so a host-lane runner needs
 `uvx` on PATH and never a host `klt` install. With `FLOW_LANE=batch` (the Spot
 batch fleet, `layout/run-batch.sh`) it takes the `klt` on PATH instead, which
@@ -60,7 +60,8 @@ unset and several PDK roots are installed, set it to the root that holds the
 pinned commit. The script exports `PDK=sky130A` because `klt lvs` has no
 `--pdk` flag (klayout-tools#3852).
 
-It runs single-unit, one local corner (`tt_025C_1v80`). It is not a corner
+It runs single-unit, one local corner: `smoke_corner` from `pdk.json`
+(`tt_025C_1v80`), with `cell_library` from the same file for every stage. It is not a corner
 grid and does not use the batch fleet. The clock period (20 ns) is arbitrary:
 it only gives `klt sta` something to time against. It is not a target.
 
