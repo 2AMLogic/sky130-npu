@@ -55,6 +55,18 @@ jobs:
           echo "$v"
           [ "$v" = "$want" ] || { echo "::error::expected '$want' (flow/toolchain.json), got '$v'"; exit 1; }
 
+      - name: Verify the routed DRC stream and deck
+        run: |
+          export PDK_ROOT="$RUNNER_TEMP/drc-pdk"
+          revision=$(jq -er '.open_pdks.commit' flow/pdk.json)
+          deck_dir="$PDK_ROOT/ciel/sky130/versions/$revision/sky130A/libs.tech/klayout/drc"
+          mkdir -p "$deck_dir"
+          # open_pdks copies this file verbatim from its precheck_sky130 pin.
+          curl -fsSL --retry 3 -o "$deck_dir/sky130A_mr.drc" \
+            https://raw.githubusercontent.com/fossi-foundation/mpw_precheck/86b7362dacd931bf1fd957c84501bfbe7955fa7c/checks/tech-files/sky130A_mr.drc
+          klt drc --check "$(jq -er '.evidence["3"].file' manifests/sky130-npu.json)" --format json
+          echo "PDK_ROOT=$PDK_ROOT" >> "$GITHUB_ENV"
+
       - name: Re-run klt signoff and diff against the committed report
         run: |
           set +e

@@ -5,10 +5,9 @@ This block's **graded** gap-to-T1 state, from `klt signoff`
 
 - **`sky130-npu.json`**: the block manifest. `block: sky130-npu`,
   `kind: digital`. Item 6 is discharged by a recorded `not_applicable`
-  statement (below). Items 1, 2, 9 and 10 are cited; the manifest's own
-  `evidence` block names the envelope each one binds to, and is the only place
-  that list is kept (a copy here goes stale on every re-attestation). Every
-  other item is still uncited and grades `unmet`, so `tier` is `null`.
+  statement (below). The manifest's `evidence` block names each cited
+  envelope. Item 3 has verified evidence and grades `unmet / check_failed`
+  because the routed stream has DRC violations. The block's `tier` is `null`.
 - **`spec-rows.json`**: the ratified target spec for item 6, one `id` per row
   of `spec/npu.md` section 1 (a slug of the Parameter column, since the table
   has no id column).
@@ -67,6 +66,13 @@ This block's **graded** gap-to-T1 state, from `klt signoff`
   `klt signoff --attest 2 --input layout/records/20261229-spot-wide-west-channel/npu_top.gds.gz --inventory manifests/inventories/item-2.json --check manifests/attestations/item-2-klt01014-20261230.json`.
   A change to either needs a new route before a new attestation. The item 3, 4
   and 11 reports must be run on that same `.gds.gz` file.
+- **Item 3** (DRC) cites the native Sky130A deck report on the item 2 stream.
+  The [layout record](../layout/records/20261229-spot-wide-west-channel/DRC.md)
+  gives the findings and reproduction commands. The [coverage disclosure](../layout/README.md#routed-block-drc)
+  gives the scope. For the verbatim grade below, klt must be able to read
+  the pinned deck to reproduce `deck_drift.state: current`. The signoff
+  workflow fetches the original deck file and verifies it and the stream
+  with `klt drc --check` before grading.
 - **Item 1** (design sources) is attested from `inventories/item-1.json`: the
   RTL, the synthesis request and the `klt synthesize` netlist in
   `rtl/synth/records/20261229-sky130-hd/` (SRAM macro as a black box generated from its LEF; see
