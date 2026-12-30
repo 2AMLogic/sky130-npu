@@ -470,7 +470,7 @@
             "reason": "Icarus rejected nonzero routed interconnect and the SRAM output IOPATH at SS and FF. All four 20 ns tests stopped at the ID read. The FF delay control timed out without a passing production baseline.",
             "rationale": {
               "file": "verification/records/20261230-post-layout-n8/NOTES.md",
-              "content_hash": "sha256:823f90318d3cdc517af9f9fac7c8bbfa60b6dfd17dbe1d1823ad33d97a0afa81"
+              "content_hash": "sha256:bccf0405744ffd6307bb527614318fc714d13527069cad19956d25fbacd591e6"
             },
             "issue": "#4"
           }

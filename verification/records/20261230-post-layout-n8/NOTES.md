@@ -18,7 +18,11 @@ would leave the same unsupported SDF paths. Only 20 ns was exercised.
 The matched FF control changed one routed ACK delay. All four tests then
 timed out waiting for ACK/ERR at address `0x0000`, versus the wrong ID
 returned by the production SDF. The stimulus, 20 ns clock and scoring were
-identical. klt again exited 1 with the same 37 annotation diagnostics.
+identical. klt again exited 1, reporting 36 annotation diagnostics against
+37 for each production run. All three raw transcripts contain 23 `SDF ERROR`
+lines and 17 VPI insertion errors. In the control, cocotb output split one
+`SDF ERROR` line (for `klt_sdf_deferred_bus_ports.sdf:768955`), and klt
+0.10.14 does not count a split line.
 This demonstrates a response to the perturbation in the partial simulation.
 The required passing production workload and accepted annotation are still
 missing. [Control error](control-ff/error.json) · [simulation log](control-ff/test_icarus.log.gz) · [test results](control-ff/results_icarus.xml.gz).
