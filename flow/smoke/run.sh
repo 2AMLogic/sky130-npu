@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 #
 # flow/smoke/run.sh -- toolchain smoke: the whole klt digital flow on a
-# throwaway counter, single local typical corner (tt_025C_1v80).
+# throwaway counter, single local corner
+# (.smoke_corner in flow/pdk.json, library .cell_library).
 #
 #   ./flow/smoke/run.sh                 # run, scratch under flow/build/smoke/
 #   ./flow/smoke/run.sh --record ID     # same, then copy requests + envelopes
@@ -29,23 +30,35 @@ REPO_ROOT="$(cd "${HERE}/../.." && pwd)"
 
 OUT="${REPO_ROOT}/flow/build/smoke"
 TOP=counter
-CELL_LIB=sky130_fd_sc_hd
-CORNER=tt_025C_1v80
 CLOCK_PERIOD_NS=20.0
 
 runner_parse_record "${HERE}/records" "$@"
 runner_require_tools yosys openroad
 runner_check_pins
+CELL_LIB="$(jq -er '.cell_library' "${REPO_ROOT}/flow/pdk.json")" &&
+  CORNER="$(jq -er '.smoke_corner' "${REPO_ROOT}/flow/pdk.json")" ||
+  { echo "error: flow/pdk.json lacks cell_library or smoke_corner" >&2; exit 2; }
 
 # klt lvs has no --pdk flag; $PDK is the only way to pick the variant when the
 # search roots hold several families (gf180mcuA wins otherwise).
 export PDK="${PDK_VARIANT}"
 
-rm -rf "${OUT}"
-mkdir -p "${OUT}"
-cp "${HERE}/counter.v" "${HERE}/synth-request.json" "${HERE}/erc-spec.json" "${OUT}/"
-cd "${OUT}"
+# All stage outputs below are relative to this fresh scratch directory.
+rm -rf "${OUT}" || exit 2
+mkdir -p "${OUT}" || exit 2
+cd "${OUT}" || exit 2
+cp "${HERE}/counter.v" "${HERE}/erc-spec.json" . || exit 2
 
+cat > synth-request.json <<JSON
+{
+  "schema": "klt.synthesize.request/1",
+  "engine": "yosys",
+  "sources": ["${TOP}.v"],
+  "hdl_toplevel": "${TOP}",
+  "pdk": { "cell_library": "${CELL_LIB}", "corner": "${CORNER}" },
+  "constraints": { "clock_period_ns": null }
+}
+JSON
 echo "== klt synthesize =="
 klt synthesize synth-request.json --pdk "${PDK_VARIANT}" --format json > synth.json 2> synth.err
 RUN_ID="$(jq -r '.run_id' synth.json 2>/dev/null)"

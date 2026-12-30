@@ -218,6 +218,8 @@ uses the item-2 netlist, nominal-RC SPEF and separate SS and FF SDF exports.
 The record contains both klt requests, annotation diagnostics and replay
 instructions. Icarus rejected nonzero interconnect and SRAM paths at both
 corners. Each workload stopped at the ID read, before output scoring.
+Run the replay at commit `e4051d4` to use the exact testbench and vectors
+named in its SHA-256 checks.
 The four workload tests use the same Wishbone driver and
 byte-for-byte comparisons as the RTL regression. Set `NPU_CLOCK_PERIOD_NS`
 to select the bench clock in ns. Its default is 10.

@@ -129,6 +129,9 @@ class SourceListAgrees(_SeamQuery):
         self.assertEqual(self.runner_sources(HDL_SOURCES="one.v two.v"),
                          ["one.v", "two.v"])
 
+    def test_empty_hdl_sources_overrides_default_list(self):
+        self.assertEqual(self.runner_sources(HDL_SOURCES=""), [])
+
     def test_relative_resolves_against_repo_root(self):
         """A relative seam value resolves against the repo root, not the cwd."""
         lib = self.assert_agree(NPU_RTL_DIR="rtl",
