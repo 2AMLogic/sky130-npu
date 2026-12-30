@@ -41,12 +41,16 @@
         }
       }
     },
+    "8": {
+      "file": "manifests/attestations/item-8-klt01014-20261230.json",
+      "content_hash": "sha256:d3dd760665e344384b6c320042c76462f9f41803e2d2b7e88789d78f371c02ac"
+    },
     "9": {
       "file": "manifests/attestations/item-9-klt01014-20261230.json",
       "content_hash": "sha256:defdaaea8409819b17c806438412fb7357ffbdd08c7007202dc7c739ceb558cd"
     },
     "10": {
-      "file": "manifests/attestations/item-10-klt01014-20261230T091331Z.json",
+      "file": "manifests/attestations/item-10-klt01014-20261230T122325Z.json",
       "content_hash": "sha256:e64fded544885d17d500e2a88f1212a0ebfb81e3549d804f4c998df77efadad9"
     }
   }

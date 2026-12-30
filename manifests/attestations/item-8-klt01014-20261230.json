@@ -1,0 +1,496 @@
+{
+  "schema_version": 1,
+  "kind": "generic",
+  "status": "pass",
+  "t1_item": 8,
+  "summary": "T1 item 8 (Characterization report): 49/49 attestation checks passed (klt signoff --attest)",
+  "source": "manifests/inventories/item-8.json",
+  "attestation": {
+    "producer": "klt signoff --attest",
+    "inventory_schema_version": 1,
+    "hash_algorithm": "sha256-raw-bytes",
+    "check_count": 49,
+    "passed_count": 49,
+    "checks": [
+      {
+        "check": "present",
+        "role": "report",
+        "path": "measurements/characterization.md",
+        "passed": true,
+        "content_hash": "sha256:f4795e2ab5d0a43b4d112fe2df1ef3acda22e759d76b7cac1ff2345d2f9f5c68"
+      },
+      {
+        "check": "present",
+        "role": "evidence",
+        "path": "layout/records/20261229-spot-wide-west-channel/drc.json",
+        "passed": true,
+        "content_hash": "sha256:e9a62fff416b374d0c2d4f611ec992f919cefae6a5fa683096cf8ef3152d0f7b"
+      },
+      {
+        "check": "present",
+        "role": "evidence",
+        "path": "layout/records/20261229-spot-wide-west-channel/npu_top_route_metrics.json",
+        "passed": true,
+        "content_hash": "sha256:b42197c7b43ac0cc749d1975b18db6a532d132a5b41bd2bf758814eef422682e"
+      },
+      {
+        "check": "present",
+        "role": "evidence",
+        "path": "layout/sta/records/20261230-post-route-nom/sta-20ns.json",
+        "passed": true,
+        "content_hash": "sha256:b485204e3ff48e28918af9c6b4f9d78416176977384cfcb3adfc477c8a8a1b0e"
+      },
+      {
+        "check": "present",
+        "role": "evidence",
+        "path": "layout/sta/records/20261230-post-route-nom/sta-40ns.json",
+        "passed": true,
+        "content_hash": "sha256:69a70289ba374a3acc444d1d2c2a0fa908d5593a00967127c96026053aee3f90"
+      },
+      {
+        "check": "present",
+        "role": "evidence",
+        "path": "verification/records/20261229T074316Z-c7c30806/record.json",
+        "passed": true,
+        "content_hash": "sha256:00559125396aff17a281ed6fe1776457368c5c94aa3fc72bb2a6cd5d79aab176"
+      },
+      {
+        "check": "present",
+        "role": "evidence",
+        "path": "verification/records/20261229T074423Z-292ac774/record.json",
+        "passed": true,
+        "content_hash": "sha256:06de9f7903a948b0cc01e3fa787a008038ec812ab2658d8c3b654f9de80c2bed"
+      },
+      {
+        "check": "present",
+        "role": "evidence",
+        "path": "verification/records/20261230-functional-verification-n8/functional-verification.json",
+        "passed": true,
+        "content_hash": "sha256:0d7e2c059759b537f3ec337083e92d5c626246e53a0bc521ee1c9c54d3bae455"
+      },
+      {
+        "check": "envelope",
+        "role": "evidence",
+        "path": "layout/records/20261229-spot-wide-west-channel/drc.json",
+        "kind": "drc",
+        "passed": true
+      },
+      {
+        "check": "envelope",
+        "role": "evidence",
+        "path": "layout/records/20261229-spot-wide-west-channel/npu_top_route_metrics.json",
+        "kind": "external",
+        "passed": true
+      },
+      {
+        "check": "envelope",
+        "role": "evidence",
+        "path": "layout/sta/records/20261230-post-route-nom/sta-20ns.json",
+        "kind": "sta",
+        "passed": true
+      },
+      {
+        "check": "envelope",
+        "role": "evidence",
+        "path": "layout/sta/records/20261230-post-route-nom/sta-40ns.json",
+        "kind": "sta",
+        "passed": true
+      },
+      {
+        "check": "envelope",
+        "role": "evidence",
+        "path": "verification/records/20261229T074316Z-c7c30806/record.json",
+        "kind": "external",
+        "passed": true
+      },
+      {
+        "check": "envelope",
+        "role": "evidence",
+        "path": "verification/records/20261229T074423Z-292ac774/record.json",
+        "kind": "external",
+        "passed": true
+      },
+      {
+        "check": "envelope",
+        "role": "evidence",
+        "path": "verification/records/20261230-functional-verification-n8/functional-verification.json",
+        "kind": "functional-verification",
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "conv-3x3-a",
+        "envelopes": [
+          "verification/records/20261229T074316Z-c7c30806/record.json",
+          "verification/records/20261229T074423Z-292ac774/record.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "conv-3x3-edge",
+        "envelopes": [
+          "verification/records/20261229T074316Z-c7c30806/record.json",
+          "verification/records/20261229T074423Z-292ac774/record.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "dataflow",
+        "envelopes": [
+          "verification/records/20261230-functional-verification-n8/functional-verification.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "ff_n40C_1v95",
+        "envelopes": [
+          "layout/sta/records/20261230-post-route-nom/sta-20ns.json",
+          "layout/sta/records/20261230-post-route-nom/sta-40ns.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "host-interface",
+        "envelopes": [
+          "verification/records/20261230-functional-verification-n8/functional-verification.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "k-max",
+        "envelopes": [
+          "verification/records/20261230-functional-verification-n8/functional-verification.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "mac-array",
+        "envelopes": [
+          "layout/records/20261229-spot-wide-west-channel/npu_top_route_metrics.json",
+          "verification/records/20261229T074423Z-292ac774/record.json",
+          "verification/records/20261230-functional-verification-n8/functional-verification.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "mm-fc",
+        "envelopes": [
+          "verification/records/20261229T074316Z-c7c30806/record.json",
+          "verification/records/20261229T074423Z-292ac774/record.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "mm-smoke",
+        "envelopes": [
+          "verification/records/20261229T074316Z-c7c30806/record.json",
+          "verification/records/20261229T074423Z-292ac774/record.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "numerical-correctness",
+        "envelopes": [
+          "verification/records/20261230-functional-verification-n8/functional-verification.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "operand-accumulator",
+        "envelopes": [
+          "verification/records/20261230-functional-verification-n8/functional-verification.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "operations",
+        "envelopes": [
+          "verification/records/20261230-functional-verification-n8/functional-verification.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "signoff",
+        "envelopes": [
+          "layout/records/20261229-spot-wide-west-channel/drc.json",
+          "layout/sta/records/20261230-post-route-nom/sta-20ns.json",
+          "layout/sta/records/20261230-post-route-nom/sta-40ns.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "signoff-clock",
+        "envelopes": [
+          "layout/sta/records/20261230-post-route-nom/sta-20ns.json",
+          "layout/sta/records/20261230-post-route-nom/sta-40ns.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "sram-banks",
+        "envelopes": [
+          "layout/records/20261229-spot-wide-west-channel/npu_top_route_metrics.json",
+          "verification/records/20261229T074423Z-292ac774/record.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "sram-macro-port",
+        "envelopes": [
+          "layout/sta/records/20261230-post-route-nom/sta-20ns.json",
+          "verification/records/20261230-functional-verification-n8/functional-verification.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "ss_100C_1v60",
+        "envelopes": [
+          "layout/sta/records/20261230-post-route-nom/sta-20ns.json",
+          "layout/sta/records/20261230-post-route-nom/sta-40ns.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "citation",
+        "role": "spec_row",
+        "row": "tt_025C_1v80",
+        "envelopes": [
+          "layout/sta/records/20261230-post-route-nom/sta-20ns.json",
+          "layout/sta/records/20261230-post-route-nom/sta-40ns.json"
+        ],
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "freshness",
+        "target": "layout/records/20261229-spot-wide-west-channel/drc.json",
+        "argv": [
+          "python3",
+          "-I",
+          "measurements/gen_characterization.py",
+          "--check"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "freshness",
+        "target": "layout/records/20261229-spot-wide-west-channel/npu_top_route_metrics.json",
+        "argv": [
+          "python3",
+          "-I",
+          "measurements/gen_characterization.py",
+          "--check"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "freshness",
+        "target": "layout/sta/records/20261230-post-route-nom/sta-20ns.json",
+        "argv": [
+          "python3",
+          "-I",
+          "measurements/gen_characterization.py",
+          "--check"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "freshness",
+        "target": "layout/sta/records/20261230-post-route-nom/sta-40ns.json",
+        "argv": [
+          "python3",
+          "-I",
+          "measurements/gen_characterization.py",
+          "--check"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "freshness",
+        "target": "verification/records/20261229T074316Z-c7c30806/record.json",
+        "argv": [
+          "python3",
+          "-I",
+          "measurements/gen_characterization.py",
+          "--check"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "freshness",
+        "target": "verification/records/20261229T074423Z-292ac774/record.json",
+        "argv": [
+          "python3",
+          "-I",
+          "measurements/gen_characterization.py",
+          "--check"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "freshness",
+        "target": "verification/records/20261230-functional-verification-n8/functional-verification.json",
+        "argv": [
+          "python3",
+          "-I",
+          "measurements/gen_characterization.py",
+          "--check"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "metric",
+        "role": "digital",
+        "corner": "ff_n40C_1v95",
+        "metric": "area",
+        "envelope": "layout/records/20261229-spot-wide-west-channel/npu_top_route_metrics.json",
+        "field": "design__die__area",
+        "value": 4176480.0,
+        "passed": true
+      },
+      {
+        "check": "metric",
+        "role": "digital",
+        "corner": "ff_n40C_1v95",
+        "metric": "fmax",
+        "envelope": "layout/sta/records/20261230-post-route-nom/sta-20ns.json",
+        "field": "corners.2.fmax_mhz",
+        "value": 89.324,
+        "passed": true
+      },
+      {
+        "check": "unmeasured_metric",
+        "role": "digital",
+        "corner": "ff_n40C_1v95",
+        "metric": "power",
+        "reason": "Full-block power is unverified: the SRAM internal-power model output is implausible. measurements/characterization.md gives a logic-only estimate.",
+        "passed": true
+      },
+      {
+        "check": "metric",
+        "role": "digital",
+        "corner": "ss_100C_1v60",
+        "metric": "area",
+        "envelope": "layout/records/20261229-spot-wide-west-channel/npu_top_route_metrics.json",
+        "field": "design__die__area",
+        "value": 4176480.0,
+        "passed": true
+      },
+      {
+        "check": "metric",
+        "role": "digital",
+        "corner": "ss_100C_1v60",
+        "metric": "fmax",
+        "envelope": "layout/sta/records/20261230-post-route-nom/sta-20ns.json",
+        "field": "corners.0.fmax_mhz",
+        "value": 23.2699,
+        "passed": true
+      },
+      {
+        "check": "unmeasured_metric",
+        "role": "digital",
+        "corner": "ss_100C_1v60",
+        "metric": "power",
+        "reason": "Full-block power is unverified: the SRAM internal-power model output is implausible. measurements/characterization.md gives a logic-only estimate.",
+        "passed": true
+      },
+      {
+        "check": "metric",
+        "role": "digital",
+        "corner": "tt_025C_1v80",
+        "metric": "area",
+        "envelope": "layout/records/20261229-spot-wide-west-channel/npu_top_route_metrics.json",
+        "field": "design__die__area",
+        "value": 4176480.0,
+        "passed": true
+      },
+      {
+        "check": "metric",
+        "role": "digital",
+        "corner": "tt_025C_1v80",
+        "metric": "fmax",
+        "envelope": "layout/sta/records/20261230-post-route-nom/sta-20ns.json",
+        "field": "corners.1.fmax_mhz",
+        "value": 49.929,
+        "passed": true
+      },
+      {
+        "check": "unmeasured_metric",
+        "role": "digital",
+        "corner": "tt_025C_1v80",
+        "metric": "power",
+        "reason": "Full-block power is unverified: the SRAM internal-power model output is implausible. measurements/characterization.md gives a logic-only estimate.",
+        "passed": true
+      }
+    ],
+    "description": "Characterization of the routed 8 x 8 npu_top. It reports misses: timing not met, DRC violations, no LVS evidence, SS/FF SRAM timing unverified, closing Fmax unverified. Bound fmax is a setup-only STA estimate; bound area is die area of the one route; power is declared unmeasured (the report gives a logic-only estimate)."
+  },
+  "provenance": {
+    "klt_version": "0.10.14",
+    "klt_git_commit": "06e558f074904665748c3c4c62f544a0a5dba083",
+    "klt_reinstall_spec": "klayout-tools==0.10.14",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "path": {
+        "path": "manifests/inventories/item-8.json",
+        "scope": "repo"
+      },
+      "content_hash": "sha256:d3dd760665e344384b6c320042c76462f9f41803e2d2b7e88789d78f371c02ac"
+    }
+  }
+}

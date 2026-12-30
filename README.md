@@ -84,7 +84,7 @@ rtl/           MAC array, controller, SRAM bank interface
 verification/  golden model, cocotb testbenches, workload runs
 layout/        place-and-route records + DRC/LVS/STA reports (klayout-tools driven)
 manifests/     klt signoff manifest, attestations, inventories (the graded gap to T1)
-measurements/  silicon characterization (empty until tape-out)
+measurements/  characterization report (pre-silicon: simulation, STA, layout)
 flow/          pinned PDK + toolchain and the klt flow smoke run (see [flow/README.md](flow/README.md))
 ```
 

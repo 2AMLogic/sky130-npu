@@ -76,6 +76,18 @@ This block's **graded** gap-to-T1 state, from `klt signoff`
   `klt signoff --attest 2 --input layout/records/20261229-spot-wide-west-channel/npu_top.gds.gz --inventory manifests/inventories/item-2.json --check manifests/attestations/item-2-klt01014-20261230.json`.
   A change to either needs a new route before a new attestation. The item 3, 4
   and 11 reports must be run on that same `.gds.gz` file.
+- **Item 8** (characterization) is attested from `inventories/item-8.json`
+  over [`measurements/characterization.md`](../measurements/characterization.md)
+  and the records it cites. `met` grades the report, not the design: the report
+  records the timing, DRC, LVS, SRAM-view and power misses and gaps. The cited
+  `content_hash` is the inventory's sha256, so the signoff workflow also runs
+  the generator's `--check` and `klt signoff --attest 8 --check`. A change to
+  any input of the report (including the RTL sources, `reuse.lock.json` or the
+  item 3, 4 or 5 grade) needs: `python3 measurements/gen_characterization.py`,
+  then
+  `klt signoff --attest 8 --inventory manifests/inventories/item-8.json -o manifests/attestations/item-8-klt<pin>-<UTC timestamp>.json`,
+  then point the manifest's item-8 citation at the new file and re-render the
+  report.
 - **Item 3** (DRC) cites the native Sky130A deck report on the item 2 stream.
   The [layout record](../layout/records/20261229-spot-wide-west-channel/DRC.md)
   gives the findings and reproduction commands. The [coverage disclosure](../layout/README.md#routed-block-drc)

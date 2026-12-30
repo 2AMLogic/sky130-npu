@@ -88,6 +88,16 @@ jobs:
           fi
           echo "signoff report reproduced"
 
+      - name: Check the characterization report and its T1 item 8 attestation
+        run: |
+          # The manifest grade re-hashes only the item-8 inventory, so a changed
+          # record or report shows up here, not in the report diff above.
+          python3 measurements/gen_characterization.py --check
+          klt signoff --attest 8 \
+            --inventory manifests/inventories/item-8.json \
+            --check "$(jq -er '.evidence["8"].file' manifests/sky130-npu.json)" \
+            --format json
+
       - name: Re-attest T1 item 10 and check the committed attestation
         run: |
           # The envelope is named in exactly one place: the manifest's own
