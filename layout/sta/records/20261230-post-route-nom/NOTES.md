@@ -3,6 +3,9 @@
 The routed array misses both 50 MHz and 25 MHz. At the slow standard-cell
 corner, the controller-to-requantizer path needs 42.974 ns, giving a
 **setup-only upper bound of 23.27 MHz** under the modeled conditions.
+**This is not a reliable bound in either direction:** the same reports show
+[max-transition and max-capacitance violations](#electrical-limit-checks),
+up to 12.2 ns over the transition limit at SS.
 Hold fails at both tested periods. A closing frequency is unverified.
 
 ## Timing on the fixed route
@@ -36,6 +39,38 @@ FF. The spec gives no external I/O timing budget. Both requests use 0 ns
 input and output delays relative to `clk`, with no explicit output load or
 clock uncertainty. Port-path slack therefore depends on these boundary
 assumptions. [20 ns request](sta-20ns-request.json) · [40 ns request](sta-40ns-request.json)
+
+## Electrical limit checks
+
+Both reports record the same counts under `corners[].electrical_checks`.
+Limits come from Liberty. Transition counts are pins; excess is the worst
+amount over the limit.
+
+| Standard-cell corner | Max-transition pins | Nets | Worst excess (ns) | Max-capacitance violations | Nets | Worst excess (pF) |
+|---|---:|---:|---:|---:|---:|---:|
+| ss_100C_1v60 | 1,804 | 261 | 12.18536 | 398 | 398 | 0.26284 |
+| tt_025C_1v80 | 313 | 107 | 6.90952 | 239 | 239 | 0.22713 |
+| ff_n40C_1v95 | 231 | 88 | 4.60072 | 206 | 206 | 0.19234 |
+
+Minimum pulse width and minimum period have zero violations at every corner.
+The census leaves some pins or checks without a limit; see `limit_census`.
+
+The worst transition pin at SS and TT is the standard-cell input
+`u_banks/_1542_/B` (13.685 ns against 1.5 ns at SS). On the 42.974 ns SS path
+itself, the excess is small: inputs `u_rq/_27829_/B` and `u_rq/_27830_/B` are
+over 1.5 ns by 0.061 and 0.078 ns ([engine log](20ns-ss_100C_1v60.log.gz)).
+The much larger violations elsewhere make delays and path ranking less
+trustworthy. Repair would also change the netlist and routing. The longest
+path could therefore be shorter or longer than reported.
+
+These results describe this route. They do not show an architectural limit.
+The [route run](../../../records/20261229-spot-wide-west-channel/NOTES.md)
+did run OpenROAD design and timing repair, but on placement-estimated
+parasitics and without SRAM Liberty. It ran no repair on routed parasitics,
+and antenna repair was disabled (`max_antenna_repair_iterations: 0`). Whether
+a repaired route can meet 25 or 50 MHz has not been tested. That run's 7,794
+max-transition and 646 max-capacitance violations used estimated parasitics,
+so they are not directly comparable with the table above.
 
 ## Macro views and gaps
 
@@ -119,3 +154,7 @@ usual checkout/PDK path substitutions.
 Item 5 cites the 20 ns STA report and the [27-pass RTL regression](../../../../verification/records/20261230-functional-verification-n8/functional-verification.json).
 The 40 ns report characterizes fallback on this route. Both reports supply
 the per-corner data for #48, with G1, G2 and annotation limits as above.
+For #47 and #48, carry the
+[electrical limit violations](#electrical-limit-checks) with these delays:
+do not treat the SDF delays or the 23.27 MHz figure as characterized within
+library limits.
