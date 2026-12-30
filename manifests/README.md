@@ -5,10 +5,12 @@ This block's **graded** gap-to-T1 state, from `klt signoff`
 
 - **`sky130-npu.json`**: the block manifest. `block: sky130-npu`,
   `kind: digital`. Item 6 is discharged by a recorded `not_applicable`
-  statement (below). Items 1, 2, 4, 9 and 10 are cited; the manifest's own
-  `evidence` block names the envelope each one binds to, and is the only place
-  that list is kept (a copy here goes stale on every re-attestation). Every
-  other item is still uncited and grades `unmet`, so `tier` is `null`.
+  statement (below). The manifest's `evidence` block names each cited
+  envelope, and is the only place that list is kept (a copy here goes stale on
+  every re-attestation). Items 3 and 5 have cited evidence and grade
+  `unmet / check_failed`: item 3 because the routed stream has DRC violations,
+  item 5 because post-route timing fails. Item 4 is cited and `met`. Every uncited item also grades
+  `unmet`, so `tier` is `null`.
 - **`spec-rows.json`**: the ratified target spec for item 6, one `id` per row
   of `spec/npu.md` section 1 (a slug of the Parameter column, since the table
   has no id column).
@@ -46,9 +48,10 @@ This block's **graded** gap-to-T1 state, from `klt signoff`
   attestations stay as evidence). Then point the
   manifest's item-9 citation at that new file and re-render the report — the
   cited `content_hash` follows the same inventory-sha256 rule as item 10
-  above. CI does not re-attest item 9 (the `cold_start` needs Icarus and a
-  real run), so a stale member surfaces only as a changed item-9 row in the
-  report diff.
+  above. Item 9 also inventories the post-route replay and its extraction and STA
+  inputs. Its per-bench cold start runs the pinned host OpenROAD and sky130A.
+  CI does not re-attest item 9, so a stale member surfaces only as a changed
+  item-9 row in the report diff.
 - **Attestation filenames.** `item-<n>-klt<pin>-<date>.json`, where `<pin>`
   is the klt pin from `flow/toolchain.json` with the dots dropped (`0.9.1` ->
   `klt091`), and a second re-attestation on a date already taken extends
@@ -58,6 +61,12 @@ This block's **graded** gap-to-T1 state, from `klt signoff`
   substitute a filename no file in `attestations/` already has. Nothing parses
   these names; the manifest's `evidence` block is what binds a report to an
   envelope, and is the only place one is named.
+- **Item 5** combines the passing 8 × 8 RTL regression with the 20 ns
+  routed STA report. The functional citation pins the eight RTL source files
+  as a set. The STA citation pins the tracked `npu_top.def.gz` bytes read
+  by OpenROAD. The [timing record](../layout/sta/records/20261230-post-route-nom/NOTES.md)
+  gives the decompressed DEF hash, the SPEF hash, and the 40 ns fallback on
+  the same route. Item 5 grades `unmet`.
 - **Item 2** (layout) is attested from the committed routed stream, with the
   declared checks in `inventories/item-2.json`: a second run's stream is
   identical, the routed request and netlist are still the current ones, and
@@ -67,6 +76,13 @@ This block's **graded** gap-to-T1 state, from `klt signoff`
   `klt signoff --attest 2 --input layout/records/20261229-spot-wide-west-channel/npu_top.gds.gz --inventory manifests/inventories/item-2.json --check manifests/attestations/item-2-klt01014-20261230.json`.
   A change to either needs a new route before a new attestation. The item 3, 4
   and 11 reports must be run on that same `.gds.gz` file.
+- **Item 3** (DRC) cites the native Sky130A deck report on the item 2 stream.
+  The [layout record](../layout/records/20261229-spot-wide-west-channel/DRC.md)
+  gives the findings and reproduction commands. The [coverage disclosure](../layout/README.md#routed-block-drc)
+  gives the scope. For the verbatim grade below, klt must be able to read
+  the pinned deck to reproduce `deck_drift.state: current`. The signoff
+  workflow fetches the original deck file and verifies it and the stream
+  with `klt drc --check` before grading.
 - **Item 1** (design sources) is attested from `inventories/item-1.json`: the
   RTL, the synthesis request and the `klt synthesize` netlist in
   `rtl/synth/records/20261229-sky130-hd/` (SRAM macro as a black box generated from its LEF; see

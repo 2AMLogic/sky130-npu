@@ -56,7 +56,12 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   request's `threads` says; the batch lane takes the request's own count.
   Run `python3 layout/test_batch.py` to check submission, relaunch and collection
   against local fixtures.
-- `sta/`: standalone **pre-route** STA reads of the committed netlist
+- The [post-route STA record](sta/records/20261230-post-route-nom/NOTES.md)
+  times the item-2 DEF at 20 and 40 ns with nominal OpenRCX parasitics
+  and a propagated clock. Slow-corner setup and hold at all three corners
+  fail at both periods. The record includes the extraction replay for #47,
+  per-corner reports for #48 and the slow/fast SRAM model gaps.
+- `sta/run.sh`: standalone **pre-route** STA reads of the committed netlist
   (netlist mode, no DEF — `geometry_source: "netlist_estimate"`). `sta/run.sh`
   runs the pinned `klt sta` at the tt, ss and ff standard-cell corners, plus a
   direct OpenROAD probe per corner (`sta/paths-probe.tcl`, tabulated by
@@ -65,7 +70,7 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   paths (from/to selection gap filed at klayout-tools#5754). The macro stays at
   its TT view at every corner, so macro paths at ss and ff are not graded.
   Informational readings, never closure: ideal clock, no wire-load model,
-  analytical macro delay model; post-route multi-corner STA is #46. The probe
+  analytical macro delay model. The probe
   also tabulates each block-to-block set (`BLOCK`, the controller-to-array set
   among them) and the requantizer per destination register from single-cycle
   launches only (`LIVEDEST`: every flop but the controller's per-tile
@@ -214,14 +219,39 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   615 antenna-violating nets are unrepaired, the 50 MHz clock does not close
   (-0.13 ns setup at TT, estimated parasitics, over the timed paths only: the
   run loaded no SRAM Liberty, so paths needing SRAM timing arcs were not
-  analysed), reproducibility is unchecked
-  and T1 item 2 is not yet regraded.
-  A [re-run of the same commit](records/20261230-spot-reproduce/NOTES.md) to
-  compare the stream hash was launched on December 30 and is not yet
-  collected.
+  analysed). A [re-run of the same commit](records/20261230-spot-reproduce/NOTES.md)
+  reproduced the stream byte for byte. T1 item 2 grades `met` on that stream.
 
 The imported Liberty for the macros is TT-only analytical (`reuse.lock.json`).
 `layout/par-request.json` does not pass it to place and route.
+
+## Routed block DRC
+
+**T1 item 3 is unmet.** On the committed item 2 stream, `klt drc` 0.10.14
+with the native `sky130A_mr.drc` deck reported **1,153 hierarchical markers**.
+They include 22 implant-spacing markers in the OpenRAM periphery, 1,128 via3
+markers at the macro supply rings, and three floating-met2 markers. The input
+and deck hashes passed the freshness check. [Block DRC envelope](records/20261229-spot-wide-west-channel/drc.json)
+and [rule counts, coordinates and commands](records/20261229-spot-wide-west-channel/DRC.md).
+
+The cited envelope records the following `coverage` fields.
+
+```json
+{
+  "layers_in_stream_without_rules": [],
+  "rules_skipped": [],
+  "deck_scope": []
+}
+```
+
+Klt leaves these lists empty for external deck scripts. The deck emitted
+all 261 expected rule categories with FEOL, BEOL, off-grid, seal and
+floating-metal checks enabled. It read the full GDS hierarchy of all four
+banks with `sram_exclude=false` and no waivers. Its core-specific rules use
+the `areaid:ce` marker (81/2). Its `nwell.6` rule always filters out nwell
+from cells matching `*sky130_sram_*kbyte_*`, including these banks.
+This deck does not check antenna or metal density. The route record reports
+615 unrepaired antenna-violating nets.
 
 ## LVS
 

@@ -10,6 +10,25 @@
       "file": "manifests/attestations/item-2-klt01014-20261230.json",
       "content_hash": "sha256:b931ee5d109c4a768d2f6586a9aecdca1fe7f8d326cb5e49d448387d33120ba9"
     },
+    "3": {
+      "file": "layout/records/20261229-spot-wide-west-channel/drc.json",
+      "content_hash": "sha256:b931ee5d109c4a768d2f6586a9aecdca1fe7f8d326cb5e49d448387d33120ba9"
+    },
+    "5": [
+      {
+        "file": "verification/records/20261230-functional-verification-n8/functional-verification.json",
+        "request": "verification/tests/functional-verification-request.json",
+        "content_hash": "sha256:d43f101bf117ed4038a65df53d7ea2ea5e56a82aeec6dbaa38ae42b66606974e"
+      },
+      {
+        "file": "layout/sta/records/20261230-post-route-nom/sta-20ns.json",
+        "content_hash": "sha256:b5d6963e4b60f11b1e3b01a55325c5b51a5b3fb6a7ef61b63c2d2cac48e48563",
+        "require_routed_geometry": true,
+        "require_measured_hold_slack": true,
+        "require_complete_constraints": true,
+        "require_annotation_complete": true
+      }
+    ],
     "6": {
       "not_applicable": {
         "spec": {
@@ -24,10 +43,10 @@
     },
     "9": {
       "file": "manifests/attestations/item-9-klt01014-20261230.json",
-      "content_hash": "sha256:6f334454ca9d1cd6490606971130d91f19e3521fe6b8a739d62e3f6152f4c62d"
+      "content_hash": "sha256:defdaaea8409819b17c806438412fb7357ffbdd08c7007202dc7c739ceb558cd"
     },
     "10": {
-      "file": "manifests/attestations/item-10-klt01014-20261230T121000Z.json",
+      "file": "manifests/attestations/item-10-klt01014-20261230T091331Z.json",
       "content_hash": "sha256:e64fded544885d17d500e2a88f1212a0ebfb81e3549d804f4c998df77efadad9"
     },
     "4": {

@@ -12,7 +12,7 @@ passed on the 20261111 netlist (SHA-256 prefix `0eef5aff`). The current
 20261229 netlist includes the STATUS and immediate-restart fixes and awaits a full
 gate-level run. Place-and-route has produced a routed GDS
 ([layout/README.md](layout/README.md)) that passes gate-level LVS (SRAM
-internals excluded), is not DRC-checked, has
+internals excluded), has DRC violations, has
 unrepaired antenna violations and does not meet 50 MHz. `klt
 signoff` grades 5 of the 11 T1 evidence items `met` and 1 `not_applicable`
 ([manifests/README.md](manifests/README.md)).
@@ -75,8 +75,8 @@ reference workloads → synthesized with timing met → placed and routed with
 the SRAM banks, DRC/LVS-clean → post-route multi-corner STA closed →
 shuttle seat → measured silicon. **The block is bit-exact at RTL and has been
 synthesized for sky130.** Synthesis claims no timing. The routed block passes
-gate-level LVS with the SRAM macros as black boxes; DRC and post-route STA have
-not been run on it.
+gate-level LVS with the SRAM macros as black boxes; it does not pass DRC or
+post-route STA.
 
 ## Repo layout
 

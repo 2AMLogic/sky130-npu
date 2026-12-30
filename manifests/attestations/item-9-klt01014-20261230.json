@@ -3,14 +3,14 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 29/29 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 30/30 attestation checks passed (klt signoff --attest)",
   "source": "manifests/inventories/item-9.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 29,
-    "passed_count": 29,
+    "check_count": 30,
+    "passed_count": 30,
     "checks": [
       {
         "check": "present",
@@ -22,30 +22,9 @@
       {
         "check": "present",
         "role": "testbench",
-        "path": "layout/lvs.sh",
+        "path": "layout/sta/records/20261230-post-route-nom/replay.sh",
         "passed": true,
-        "content_hash": "sha256:cf54c690b0a5b4036e13e632f6636885e22ca73b9d9eb726f7b3053ae331c8d9"
-      },
-      {
-        "check": "present",
-        "role": "testbench",
-        "path": "layout/lvs/port-aliases.py",
-        "passed": true,
-        "content_hash": "sha256:1d35fc8fd5dadc2b0fa1d5b5263c546a35f60c6d1ca0012f80929eb8d7994ac7"
-      },
-      {
-        "check": "present",
-        "role": "testbench",
-        "path": "layout/lvs/request.json",
-        "passed": true,
-        "content_hash": "sha256:801864f262eb39ce957ab33725b2bdfb85bd62cee96ac0c5c878147e2af02d73"
-      },
-      {
-        "check": "present",
-        "role": "testbench",
-        "path": "layout/lvs/sram-pins.spice",
-        "passed": true,
-        "content_hash": "sha256:5648031fd5a755ef163119a9f9168add3e863a50cf07ec50a49ad7f362d09224"
+        "content_hash": "sha256:b6dc09ef227755f6ac0fecaedef9c29fd9ea56147d9d8dd865750189d4ba139a"
       },
       {
         "check": "present",
@@ -104,12 +83,71 @@
         "content_hash": "sha256:c231e0864c73e1238f374d5f834da24666dcbc04fd33d4a89f54311a06c7bb2b"
       },
       {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "layout/sta/records/20261230-post-route-nom/replay.sh",
+        "path": "flow/runner-lib.sh",
+        "passed": true,
+        "content_hash": "sha256:fe470e6283888e5b231edca0782c537c2634731405a917bfe8880549a46b21f7"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "layout/sta/records/20261230-post-route-nom/replay.sh",
+        "path": "layout/sta/records/20261230-post-route-nom/extract.tcl",
+        "passed": true,
+        "content_hash": "sha256:42896e87b13c28b14f25f01009b43b99b97c8a128251722a125c9fd2765d11c0"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "layout/sta/records/20261230-post-route-nom/replay.sh",
+        "path": "layout/sta/records/20261230-post-route-nom/inputs.sha256",
+        "passed": true,
+        "content_hash": "sha256:40e0b3f5a55ec2b9b4297178e4b190ec2247e0ba994b0642f769f29b98ae85f7"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "layout/sta/records/20261230-post-route-nom/replay.sh",
+        "path": "layout/sta/records/20261230-post-route-nom/spef.sha256",
+        "passed": true,
+        "content_hash": "sha256:ffbad89dbf3123ec7b18988e3635b1810eff0a387086e349f65d846e16c55f18"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "layout/sta/records/20261230-post-route-nom/replay.sh",
+        "path": "layout/sta/records/20261230-post-route-nom/sta-20ns-request.json",
+        "passed": true,
+        "content_hash": "sha256:8e86fde480909dcb7e8237395b1a9f6f5177dc0fcab3fda74217b202a9fee1af"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "layout/sta/records/20261230-post-route-nom/replay.sh",
+        "path": "layout/sta/records/20261230-post-route-nom/sta-40ns-request.json",
+        "passed": true,
+        "content_hash": "sha256:283641cd00a53277bf89f817fc9016840d4cdd56f8f9f77e66b31f1e5611249e"
+      },
+      {
         "check": "command",
         "role": "cold_start",
         "argv": [
           "sh",
           "-c",
           "set -e; T=$(mktemp -d); trap 'rm -rf \"$T\"' EXIT; python3 -m venv \"$T/venv\"; \"$T/venv/bin/pip\" install -q -r verification/requirements.txt; EXPECT_ICARUS=13.0 \"$T/venv/bin/python\" verification/runner.py --records-dir \"$T/records\" --build-dir \"$T/build\"; PYTHON=\"$T/venv/bin/python\" ./verification/check_mutation.sh"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "layout/sta/records/20261230-post-route-nom/replay.sh",
+        "argv": [
+          "layout/sta/records/20261230-post-route-nom/replay.sh"
         ],
         "cwd": ".",
         "exit_status": 0,
@@ -125,29 +163,8 @@
       {
         "check": "dependency_binding",
         "role": "testbench",
-        "testbench": "layout/lvs.sh",
-        "declared": 0,
-        "passed": true
-      },
-      {
-        "check": "dependency_binding",
-        "role": "testbench",
-        "testbench": "layout/lvs/port-aliases.py",
-        "declared": 0,
-        "passed": true
-      },
-      {
-        "check": "dependency_binding",
-        "role": "testbench",
-        "testbench": "layout/lvs/request.json",
-        "declared": 0,
-        "passed": true
-      },
-      {
-        "check": "dependency_binding",
-        "role": "testbench",
-        "testbench": "layout/lvs/sram-pins.spice",
-        "declared": 0,
+        "testbench": "layout/sta/records/20261230-post-route-nom/replay.sh",
+        "declared": 6,
         "passed": true
       },
       {
@@ -225,7 +242,7 @@
         }
       }
     ],
-    "description": "Testbenches shipped: the bit-exact, golden-model and SRAM bank read-data hold benches, the mutation check, the runner, the verification gate script (verification/check-all.sh, the single source of the gate's step commands) and the verification workflow that calls it one group per job, and the routed-stream LVS runner with its request and macro pin-order stub and unanchored-port check, with the cold-start run from verification/README.md in a fresh venv."
+    "description": "Shipped RTL and golden-model benches and their verification gate, plus the item-5 post-route timing bench. The RTL cold start builds a fresh venv. The timing cold start extracts the routed block and runs both clock periods."
   },
   "provenance": {
     "klt_version": "0.10.14",
@@ -239,7 +256,7 @@
         "path": "manifests/inventories/item-9.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:6f334454ca9d1cd6490606971130d91f19e3521fe6b8a739d62e3f6152f4c62d"
+      "content_hash": "sha256:defdaaea8409819b17c806438412fb7357ffbdd08c7007202dc7c739ceb558cd"
     }
   }
 }

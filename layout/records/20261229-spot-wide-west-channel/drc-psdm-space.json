@@ -1,0 +1,8014 @@
+{
+  "schema_version": 3,
+  "file": {
+    "path": "layout/records/20261229-spot-wide-west-channel/npu_top.gds.gz",
+    "scope": "repo"
+  },
+  "deck": "sky130",
+  "dbu_um": 0.001,
+  "status": "violations",
+  "violation_count": 172,
+  "rule_counts": {
+    "psdm.space.1": 172
+  },
+  "metrics": {
+    "drc__error__count": 172
+  },
+  "violations": [
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 25055,
+        "bottom": 128940,
+        "right": 25555,
+        "top": 129200
+      },
+      "polygon": [
+        [
+          25055,
+          128940
+        ],
+        [
+          25055,
+          129200
+        ],
+        [
+          25555,
+          129200
+        ],
+        [
+          25555,
+          128940
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 25055,
+        "bottom": 143080,
+        "right": 25555,
+        "top": 143340
+      },
+      "polygon": [
+        [
+          25055,
+          143080
+        ],
+        [
+          25055,
+          143340
+        ],
+        [
+          25555,
+          143340
+        ],
+        [
+          25555,
+          143080
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 25055,
+        "bottom": 157220,
+        "right": 25555,
+        "top": 157480
+      },
+      "polygon": [
+        [
+          25055,
+          157220
+        ],
+        [
+          25055,
+          157480
+        ],
+        [
+          25555,
+          157480
+        ],
+        [
+          25555,
+          157220
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 25055,
+        "bottom": 171360,
+        "right": 25555,
+        "top": 171620
+      },
+      "polygon": [
+        [
+          25055,
+          171360
+        ],
+        [
+          25055,
+          171620
+        ],
+        [
+          25555,
+          171620
+        ],
+        [
+          25555,
+          171360
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 25055,
+        "bottom": 862820,
+        "right": 25555,
+        "top": 863080
+      },
+      "polygon": [
+        [
+          25055,
+          862820
+        ],
+        [
+          25055,
+          863080
+        ],
+        [
+          25555,
+          863080
+        ],
+        [
+          25555,
+          862820
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 25055,
+        "bottom": 876960,
+        "right": 25555,
+        "top": 877220
+      },
+      "polygon": [
+        [
+          25055,
+          876960
+        ],
+        [
+          25055,
+          877220
+        ],
+        [
+          25555,
+          877220
+        ],
+        [
+          25555,
+          876960
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 25055,
+        "bottom": 891100,
+        "right": 25555,
+        "top": 891360
+      },
+      "polygon": [
+        [
+          25055,
+          891100
+        ],
+        [
+          25055,
+          891360
+        ],
+        [
+          25555,
+          891360
+        ],
+        [
+          25555,
+          891100
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 25055,
+        "bottom": 905240,
+        "right": 25555,
+        "top": 905500
+      },
+      "polygon": [
+        [
+          25055,
+          905240
+        ],
+        [
+          25055,
+          905500
+        ],
+        [
+          25555,
+          905500
+        ],
+        [
+          25555,
+          905240
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 26895,
+        "bottom": 128940,
+        "right": 27395,
+        "top": 129200
+      },
+      "polygon": [
+        [
+          26895,
+          128940
+        ],
+        [
+          26895,
+          129200
+        ],
+        [
+          27395,
+          129200
+        ],
+        [
+          27395,
+          128940
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 26895,
+        "bottom": 143080,
+        "right": 27395,
+        "top": 143340
+      },
+      "polygon": [
+        [
+          26895,
+          143080
+        ],
+        [
+          26895,
+          143340
+        ],
+        [
+          27395,
+          143340
+        ],
+        [
+          27395,
+          143080
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 26895,
+        "bottom": 157220,
+        "right": 27395,
+        "top": 157480
+      },
+      "polygon": [
+        [
+          26895,
+          157220
+        ],
+        [
+          26895,
+          157480
+        ],
+        [
+          27395,
+          157480
+        ],
+        [
+          27395,
+          157220
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 26895,
+        "bottom": 171360,
+        "right": 27395,
+        "top": 171620
+      },
+      "polygon": [
+        [
+          26895,
+          171360
+        ],
+        [
+          26895,
+          171620
+        ],
+        [
+          27395,
+          171620
+        ],
+        [
+          27395,
+          171360
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 26895,
+        "bottom": 862820,
+        "right": 27395,
+        "top": 863080
+      },
+      "polygon": [
+        [
+          26895,
+          862820
+        ],
+        [
+          26895,
+          863080
+        ],
+        [
+          27395,
+          863080
+        ],
+        [
+          27395,
+          862820
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 26895,
+        "bottom": 876960,
+        "right": 27395,
+        "top": 877220
+      },
+      "polygon": [
+        [
+          26895,
+          876960
+        ],
+        [
+          26895,
+          877220
+        ],
+        [
+          27395,
+          877220
+        ],
+        [
+          27395,
+          876960
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 26895,
+        "bottom": 891100,
+        "right": 27395,
+        "top": 891360
+      },
+      "polygon": [
+        [
+          26895,
+          891100
+        ],
+        [
+          26895,
+          891360
+        ],
+        [
+          27395,
+          891360
+        ],
+        [
+          27395,
+          891100
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 26895,
+        "bottom": 905240,
+        "right": 27395,
+        "top": 905500
+      },
+      "polygon": [
+        [
+          26895,
+          905240
+        ],
+        [
+          26895,
+          905500
+        ],
+        [
+          27395,
+          905500
+        ],
+        [
+          27395,
+          905240
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 28735,
+        "bottom": 128940,
+        "right": 29235,
+        "top": 129200
+      },
+      "polygon": [
+        [
+          28735,
+          128940
+        ],
+        [
+          28735,
+          129200
+        ],
+        [
+          29235,
+          129200
+        ],
+        [
+          29235,
+          128940
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 28735,
+        "bottom": 143080,
+        "right": 29235,
+        "top": 143340
+      },
+      "polygon": [
+        [
+          28735,
+          143080
+        ],
+        [
+          28735,
+          143340
+        ],
+        [
+          29235,
+          143340
+        ],
+        [
+          29235,
+          143080
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 28735,
+        "bottom": 157220,
+        "right": 29235,
+        "top": 157480
+      },
+      "polygon": [
+        [
+          28735,
+          157220
+        ],
+        [
+          28735,
+          157480
+        ],
+        [
+          29235,
+          157480
+        ],
+        [
+          29235,
+          157220
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 28735,
+        "bottom": 171360,
+        "right": 29235,
+        "top": 171620
+      },
+      "polygon": [
+        [
+          28735,
+          171360
+        ],
+        [
+          28735,
+          171620
+        ],
+        [
+          29235,
+          171620
+        ],
+        [
+          29235,
+          171360
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 28735,
+        "bottom": 862820,
+        "right": 29235,
+        "top": 863080
+      },
+      "polygon": [
+        [
+          28735,
+          862820
+        ],
+        [
+          28735,
+          863080
+        ],
+        [
+          29235,
+          863080
+        ],
+        [
+          29235,
+          862820
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 28735,
+        "bottom": 876960,
+        "right": 29235,
+        "top": 877220
+      },
+      "polygon": [
+        [
+          28735,
+          876960
+        ],
+        [
+          28735,
+          877220
+        ],
+        [
+          29235,
+          877220
+        ],
+        [
+          29235,
+          876960
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 28735,
+        "bottom": 891100,
+        "right": 29235,
+        "top": 891360
+      },
+      "polygon": [
+        [
+          28735,
+          891100
+        ],
+        [
+          28735,
+          891360
+        ],
+        [
+          29235,
+          891360
+        ],
+        [
+          29235,
+          891100
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 28735,
+        "bottom": 905240,
+        "right": 29235,
+        "top": 905500
+      },
+      "polygon": [
+        [
+          28735,
+          905240
+        ],
+        [
+          28735,
+          905500
+        ],
+        [
+          29235,
+          905500
+        ],
+        [
+          29235,
+          905240
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 30575,
+        "bottom": 128940,
+        "right": 31075,
+        "top": 129200
+      },
+      "polygon": [
+        [
+          30575,
+          128940
+        ],
+        [
+          30575,
+          129200
+        ],
+        [
+          31075,
+          129200
+        ],
+        [
+          31075,
+          128940
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 30575,
+        "bottom": 143080,
+        "right": 31075,
+        "top": 143340
+      },
+      "polygon": [
+        [
+          30575,
+          143080
+        ],
+        [
+          30575,
+          143340
+        ],
+        [
+          31075,
+          143340
+        ],
+        [
+          31075,
+          143080
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 30575,
+        "bottom": 157220,
+        "right": 31075,
+        "top": 157480
+      },
+      "polygon": [
+        [
+          30575,
+          157220
+        ],
+        [
+          30575,
+          157480
+        ],
+        [
+          31075,
+          157480
+        ],
+        [
+          31075,
+          157220
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 30575,
+        "bottom": 171360,
+        "right": 31075,
+        "top": 171620
+      },
+      "polygon": [
+        [
+          30575,
+          171360
+        ],
+        [
+          30575,
+          171620
+        ],
+        [
+          31075,
+          171620
+        ],
+        [
+          31075,
+          171360
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 30575,
+        "bottom": 862820,
+        "right": 31075,
+        "top": 863080
+      },
+      "polygon": [
+        [
+          30575,
+          862820
+        ],
+        [
+          30575,
+          863080
+        ],
+        [
+          31075,
+          863080
+        ],
+        [
+          31075,
+          862820
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 30575,
+        "bottom": 876960,
+        "right": 31075,
+        "top": 877220
+      },
+      "polygon": [
+        [
+          30575,
+          876960
+        ],
+        [
+          30575,
+          877220
+        ],
+        [
+          31075,
+          877220
+        ],
+        [
+          31075,
+          876960
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 30575,
+        "bottom": 891100,
+        "right": 31075,
+        "top": 891360
+      },
+      "polygon": [
+        [
+          30575,
+          891100
+        ],
+        [
+          30575,
+          891360
+        ],
+        [
+          31075,
+          891360
+        ],
+        [
+          31075,
+          891100
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 30575,
+        "bottom": 905240,
+        "right": 31075,
+        "top": 905500
+      },
+      "polygon": [
+        [
+          30575,
+          905240
+        ],
+        [
+          30575,
+          905500
+        ],
+        [
+          31075,
+          905500
+        ],
+        [
+          31075,
+          905240
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 32415,
+        "bottom": 128940,
+        "right": 32915,
+        "top": 129200
+      },
+      "polygon": [
+        [
+          32415,
+          128940
+        ],
+        [
+          32415,
+          129200
+        ],
+        [
+          32915,
+          129200
+        ],
+        [
+          32915,
+          128940
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 32415,
+        "bottom": 143080,
+        "right": 32915,
+        "top": 143340
+      },
+      "polygon": [
+        [
+          32415,
+          143080
+        ],
+        [
+          32415,
+          143340
+        ],
+        [
+          32915,
+          143340
+        ],
+        [
+          32915,
+          143080
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 32415,
+        "bottom": 157220,
+        "right": 32915,
+        "top": 157480
+      },
+      "polygon": [
+        [
+          32415,
+          157220
+        ],
+        [
+          32415,
+          157480
+        ],
+        [
+          32915,
+          157480
+        ],
+        [
+          32915,
+          157220
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 32415,
+        "bottom": 171360,
+        "right": 32915,
+        "top": 171620
+      },
+      "polygon": [
+        [
+          32415,
+          171360
+        ],
+        [
+          32415,
+          171620
+        ],
+        [
+          32915,
+          171620
+        ],
+        [
+          32915,
+          171360
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 32415,
+        "bottom": 862820,
+        "right": 32915,
+        "top": 863080
+      },
+      "polygon": [
+        [
+          32415,
+          862820
+        ],
+        [
+          32415,
+          863080
+        ],
+        [
+          32915,
+          863080
+        ],
+        [
+          32915,
+          862820
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 32415,
+        "bottom": 876960,
+        "right": 32915,
+        "top": 877220
+      },
+      "polygon": [
+        [
+          32415,
+          876960
+        ],
+        [
+          32415,
+          877220
+        ],
+        [
+          32915,
+          877220
+        ],
+        [
+          32915,
+          876960
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 32415,
+        "bottom": 891100,
+        "right": 32915,
+        "top": 891360
+      },
+      "polygon": [
+        [
+          32415,
+          891100
+        ],
+        [
+          32415,
+          891360
+        ],
+        [
+          32915,
+          891360
+        ],
+        [
+          32915,
+          891100
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 32415,
+        "bottom": 905240,
+        "right": 32915,
+        "top": 905500
+      },
+      "polygon": [
+        [
+          32415,
+          905240
+        ],
+        [
+          32415,
+          905500
+        ],
+        [
+          32915,
+          905500
+        ],
+        [
+          32915,
+          905240
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_1",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_1"
+      ],
+      "bbox": {
+        "left": 43048,
+        "bottom": 136010,
+        "right": 43602,
+        "top": 136270
+      },
+      "polygon": [
+        [
+          43325,
+          136010
+        ],
+        [
+          43048,
+          136270
+        ],
+        [
+          43325,
+          136270
+        ],
+        [
+          43602,
+          136010
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_1",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_1"
+      ],
+      "bbox": {
+        "left": 43048,
+        "bottom": 869890,
+        "right": 43602,
+        "top": 870150
+      },
+      "polygon": [
+        [
+          43325,
+          869890
+        ],
+        [
+          43048,
+          870150
+        ],
+        [
+          43325,
+          870150
+        ],
+        [
+          43602,
+          869890
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_0",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_bank",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_column_decoder",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_hierarchical_predecode2x4_0",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pand2_0",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pdriver_0",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_0"
+      ],
+      "bbox": {
+        "left": 125340,
+        "bottom": 127790,
+        "right": 125840,
+        "top": 128050
+      },
+      "polygon": [
+        [
+          125340,
+          127790
+        ],
+        [
+          125340,
+          128050
+        ],
+        [
+          125840,
+          128050
+        ],
+        [
+          125840,
+          127790
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_0",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_bank",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_column_decoder",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_hierarchical_predecode2x4_0",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pand2_0",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pdriver_0",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_0"
+      ],
+      "bbox": {
+        "left": 125340,
+        "bottom": 861670,
+        "right": 125840,
+        "top": 861930
+      },
+      "polygon": [
+        [
+          125340,
+          861670
+        ],
+        [
+          125340,
+          861930
+        ],
+        [
+          125840,
+          861930
+        ],
+        [
+          125840,
+          861670
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_0",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_bank",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_column_decoder",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_hierarchical_predecode2x4_0",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pand2_0",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pdriver_0",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_0"
+      ],
+      "bbox": {
+        "left": 596510,
+        "bottom": 692950,
+        "right": 597010,
+        "top": 693210
+      },
+      "polygon": [
+        [
+          596510,
+          692950
+        ],
+        [
+          596510,
+          693210
+        ],
+        [
+          597010,
+          693210
+        ],
+        [
+          597010,
+          692950
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_0",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_bank",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_column_decoder",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_hierarchical_predecode2x4_0",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pand2_0",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pdriver_0",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_0"
+      ],
+      "bbox": {
+        "left": 596510,
+        "bottom": 1426830,
+        "right": 597010,
+        "top": 1427090
+      },
+      "polygon": [
+        [
+          596510,
+          1426830
+        ],
+        [
+          596510,
+          1427090
+        ],
+        [
+          597010,
+          1427090
+        ],
+        [
+          597010,
+          1426830
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 689095,
+        "bottom": 635240,
+        "right": 689595,
+        "top": 635500
+      },
+      "polygon": [
+        [
+          689095,
+          635240
+        ],
+        [
+          689095,
+          635500
+        ],
+        [
+          689595,
+          635500
+        ],
+        [
+          689595,
+          635240
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 689095,
+        "bottom": 649380,
+        "right": 689595,
+        "top": 649640
+      },
+      "polygon": [
+        [
+          689095,
+          649380
+        ],
+        [
+          689095,
+          649640
+        ],
+        [
+          689595,
+          649640
+        ],
+        [
+          689595,
+          649380
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 689095,
+        "bottom": 663520,
+        "right": 689595,
+        "top": 663780
+      },
+      "polygon": [
+        [
+          689095,
+          663520
+        ],
+        [
+          689095,
+          663780
+        ],
+        [
+          689595,
+          663780
+        ],
+        [
+          689595,
+          663520
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 689095,
+        "bottom": 677660,
+        "right": 689595,
+        "top": 677920
+      },
+      "polygon": [
+        [
+          689095,
+          677660
+        ],
+        [
+          689095,
+          677920
+        ],
+        [
+          689595,
+          677920
+        ],
+        [
+          689595,
+          677660
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 689095,
+        "bottom": 1369120,
+        "right": 689595,
+        "top": 1369380
+      },
+      "polygon": [
+        [
+          689095,
+          1369120
+        ],
+        [
+          689095,
+          1369380
+        ],
+        [
+          689595,
+          1369380
+        ],
+        [
+          689595,
+          1369120
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 689095,
+        "bottom": 1383260,
+        "right": 689595,
+        "top": 1383520
+      },
+      "polygon": [
+        [
+          689095,
+          1383260
+        ],
+        [
+          689095,
+          1383520
+        ],
+        [
+          689595,
+          1383520
+        ],
+        [
+          689595,
+          1383260
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 689095,
+        "bottom": 1397400,
+        "right": 689595,
+        "top": 1397660
+      },
+      "polygon": [
+        [
+          689095,
+          1397400
+        ],
+        [
+          689095,
+          1397660
+        ],
+        [
+          689595,
+          1397660
+        ],
+        [
+          689595,
+          1397400
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 689095,
+        "bottom": 1411540,
+        "right": 689595,
+        "top": 1411800
+      },
+      "polygon": [
+        [
+          689095,
+          1411540
+        ],
+        [
+          689095,
+          1411800
+        ],
+        [
+          689595,
+          1411800
+        ],
+        [
+          689595,
+          1411540
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 690935,
+        "bottom": 635240,
+        "right": 691435,
+        "top": 635500
+      },
+      "polygon": [
+        [
+          690935,
+          635240
+        ],
+        [
+          690935,
+          635500
+        ],
+        [
+          691435,
+          635500
+        ],
+        [
+          691435,
+          635240
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 690935,
+        "bottom": 649380,
+        "right": 691435,
+        "top": 649640
+      },
+      "polygon": [
+        [
+          690935,
+          649380
+        ],
+        [
+          690935,
+          649640
+        ],
+        [
+          691435,
+          649640
+        ],
+        [
+          691435,
+          649380
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 690935,
+        "bottom": 663520,
+        "right": 691435,
+        "top": 663780
+      },
+      "polygon": [
+        [
+          690935,
+          663520
+        ],
+        [
+          690935,
+          663780
+        ],
+        [
+          691435,
+          663780
+        ],
+        [
+          691435,
+          663520
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 690935,
+        "bottom": 677660,
+        "right": 691435,
+        "top": 677920
+      },
+      "polygon": [
+        [
+          690935,
+          677660
+        ],
+        [
+          690935,
+          677920
+        ],
+        [
+          691435,
+          677920
+        ],
+        [
+          691435,
+          677660
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 690935,
+        "bottom": 1369120,
+        "right": 691435,
+        "top": 1369380
+      },
+      "polygon": [
+        [
+          690935,
+          1369120
+        ],
+        [
+          690935,
+          1369380
+        ],
+        [
+          691435,
+          1369380
+        ],
+        [
+          691435,
+          1369120
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 690935,
+        "bottom": 1383260,
+        "right": 691435,
+        "top": 1383520
+      },
+      "polygon": [
+        [
+          690935,
+          1383260
+        ],
+        [
+          690935,
+          1383520
+        ],
+        [
+          691435,
+          1383520
+        ],
+        [
+          691435,
+          1383260
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 690935,
+        "bottom": 1397400,
+        "right": 691435,
+        "top": 1397660
+      },
+      "polygon": [
+        [
+          690935,
+          1397400
+        ],
+        [
+          690935,
+          1397660
+        ],
+        [
+          691435,
+          1397660
+        ],
+        [
+          691435,
+          1397400
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 690935,
+        "bottom": 1411540,
+        "right": 691435,
+        "top": 1411800
+      },
+      "polygon": [
+        [
+          690935,
+          1411540
+        ],
+        [
+          690935,
+          1411800
+        ],
+        [
+          691435,
+          1411800
+        ],
+        [
+          691435,
+          1411540
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 692775,
+        "bottom": 635240,
+        "right": 693275,
+        "top": 635500
+      },
+      "polygon": [
+        [
+          692775,
+          635240
+        ],
+        [
+          692775,
+          635500
+        ],
+        [
+          693275,
+          635500
+        ],
+        [
+          693275,
+          635240
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 692775,
+        "bottom": 649380,
+        "right": 693275,
+        "top": 649640
+      },
+      "polygon": [
+        [
+          692775,
+          649380
+        ],
+        [
+          692775,
+          649640
+        ],
+        [
+          693275,
+          649640
+        ],
+        [
+          693275,
+          649380
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 692775,
+        "bottom": 663520,
+        "right": 693275,
+        "top": 663780
+      },
+      "polygon": [
+        [
+          692775,
+          663520
+        ],
+        [
+          692775,
+          663780
+        ],
+        [
+          693275,
+          663780
+        ],
+        [
+          693275,
+          663520
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 692775,
+        "bottom": 677660,
+        "right": 693275,
+        "top": 677920
+      },
+      "polygon": [
+        [
+          692775,
+          677660
+        ],
+        [
+          692775,
+          677920
+        ],
+        [
+          693275,
+          677920
+        ],
+        [
+          693275,
+          677660
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 692775,
+        "bottom": 1369120,
+        "right": 693275,
+        "top": 1369380
+      },
+      "polygon": [
+        [
+          692775,
+          1369120
+        ],
+        [
+          692775,
+          1369380
+        ],
+        [
+          693275,
+          1369380
+        ],
+        [
+          693275,
+          1369120
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 692775,
+        "bottom": 1383260,
+        "right": 693275,
+        "top": 1383520
+      },
+      "polygon": [
+        [
+          692775,
+          1383260
+        ],
+        [
+          692775,
+          1383520
+        ],
+        [
+          693275,
+          1383520
+        ],
+        [
+          693275,
+          1383260
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 692775,
+        "bottom": 1397400,
+        "right": 693275,
+        "top": 1397660
+      },
+      "polygon": [
+        [
+          692775,
+          1397400
+        ],
+        [
+          692775,
+          1397660
+        ],
+        [
+          693275,
+          1397660
+        ],
+        [
+          693275,
+          1397400
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 692775,
+        "bottom": 1411540,
+        "right": 693275,
+        "top": 1411800
+      },
+      "polygon": [
+        [
+          692775,
+          1411540
+        ],
+        [
+          692775,
+          1411800
+        ],
+        [
+          693275,
+          1411800
+        ],
+        [
+          693275,
+          1411540
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 694615,
+        "bottom": 635240,
+        "right": 695115,
+        "top": 635500
+      },
+      "polygon": [
+        [
+          694615,
+          635240
+        ],
+        [
+          694615,
+          635500
+        ],
+        [
+          695115,
+          635500
+        ],
+        [
+          695115,
+          635240
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 694615,
+        "bottom": 649380,
+        "right": 695115,
+        "top": 649640
+      },
+      "polygon": [
+        [
+          694615,
+          649380
+        ],
+        [
+          694615,
+          649640
+        ],
+        [
+          695115,
+          649640
+        ],
+        [
+          695115,
+          649380
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 694615,
+        "bottom": 663520,
+        "right": 695115,
+        "top": 663780
+      },
+      "polygon": [
+        [
+          694615,
+          663520
+        ],
+        [
+          694615,
+          663780
+        ],
+        [
+          695115,
+          663780
+        ],
+        [
+          695115,
+          663520
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 694615,
+        "bottom": 677660,
+        "right": 695115,
+        "top": 677920
+      },
+      "polygon": [
+        [
+          694615,
+          677660
+        ],
+        [
+          694615,
+          677920
+        ],
+        [
+          695115,
+          677920
+        ],
+        [
+          695115,
+          677660
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 694615,
+        "bottom": 1369120,
+        "right": 695115,
+        "top": 1369380
+      },
+      "polygon": [
+        [
+          694615,
+          1369120
+        ],
+        [
+          694615,
+          1369380
+        ],
+        [
+          695115,
+          1369380
+        ],
+        [
+          695115,
+          1369120
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 694615,
+        "bottom": 1383260,
+        "right": 695115,
+        "top": 1383520
+      },
+      "polygon": [
+        [
+          694615,
+          1383260
+        ],
+        [
+          694615,
+          1383520
+        ],
+        [
+          695115,
+          1383520
+        ],
+        [
+          695115,
+          1383260
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 694615,
+        "bottom": 1397400,
+        "right": 695115,
+        "top": 1397660
+      },
+      "polygon": [
+        [
+          694615,
+          1397400
+        ],
+        [
+          694615,
+          1397660
+        ],
+        [
+          695115,
+          1397660
+        ],
+        [
+          695115,
+          1397400
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 694615,
+        "bottom": 1411540,
+        "right": 695115,
+        "top": 1411800
+      },
+      "polygon": [
+        [
+          694615,
+          1411540
+        ],
+        [
+          694615,
+          1411800
+        ],
+        [
+          695115,
+          1411800
+        ],
+        [
+          695115,
+          1411540
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 696455,
+        "bottom": 635240,
+        "right": 696955,
+        "top": 635500
+      },
+      "polygon": [
+        [
+          696455,
+          635240
+        ],
+        [
+          696455,
+          635500
+        ],
+        [
+          696955,
+          635500
+        ],
+        [
+          696955,
+          635240
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 696455,
+        "bottom": 649380,
+        "right": 696955,
+        "top": 649640
+      },
+      "polygon": [
+        [
+          696455,
+          649380
+        ],
+        [
+          696455,
+          649640
+        ],
+        [
+          696955,
+          649640
+        ],
+        [
+          696955,
+          649380
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 696455,
+        "bottom": 663520,
+        "right": 696955,
+        "top": 663780
+      },
+      "polygon": [
+        [
+          696455,
+          663520
+        ],
+        [
+          696455,
+          663780
+        ],
+        [
+          696955,
+          663780
+        ],
+        [
+          696955,
+          663520
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 696455,
+        "bottom": 677660,
+        "right": 696955,
+        "top": 677920
+      },
+      "polygon": [
+        [
+          696455,
+          677660
+        ],
+        [
+          696455,
+          677920
+        ],
+        [
+          696955,
+          677920
+        ],
+        [
+          696955,
+          677660
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 696455,
+        "bottom": 1369120,
+        "right": 696955,
+        "top": 1369380
+      },
+      "polygon": [
+        [
+          696455,
+          1369120
+        ],
+        [
+          696455,
+          1369380
+        ],
+        [
+          696955,
+          1369380
+        ],
+        [
+          696955,
+          1369120
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 696455,
+        "bottom": 1383260,
+        "right": 696955,
+        "top": 1383520
+      },
+      "polygon": [
+        [
+          696455,
+          1383260
+        ],
+        [
+          696455,
+          1383520
+        ],
+        [
+          696955,
+          1383520
+        ],
+        [
+          696955,
+          1383260
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 696455,
+        "bottom": 1397400,
+        "right": 696955,
+        "top": 1397660
+      },
+      "polygon": [
+        [
+          696455,
+          1397400
+        ],
+        [
+          696455,
+          1397660
+        ],
+        [
+          696955,
+          1397660
+        ],
+        [
+          696955,
+          1397400
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 696455,
+        "bottom": 1411540,
+        "right": 696955,
+        "top": 1411800
+      },
+      "polygon": [
+        [
+          696455,
+          1411540
+        ],
+        [
+          696455,
+          1411800
+        ],
+        [
+          696955,
+          1411800
+        ],
+        [
+          696955,
+          1411540
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 820815,
+        "bottom": 788320,
+        "right": 821315,
+        "top": 788580
+      },
+      "polygon": [
+        [
+          820815,
+          788320
+        ],
+        [
+          820815,
+          788580
+        ],
+        [
+          821315,
+          788580
+        ],
+        [
+          821315,
+          788320
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 820815,
+        "bottom": 802460,
+        "right": 821315,
+        "top": 802720
+      },
+      "polygon": [
+        [
+          820815,
+          802460
+        ],
+        [
+          820815,
+          802720
+        ],
+        [
+          821315,
+          802720
+        ],
+        [
+          821315,
+          802460
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 820815,
+        "bottom": 816600,
+        "right": 821315,
+        "top": 816860
+      },
+      "polygon": [
+        [
+          820815,
+          816600
+        ],
+        [
+          820815,
+          816860
+        ],
+        [
+          821315,
+          816860
+        ],
+        [
+          821315,
+          816600
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 820815,
+        "bottom": 830740,
+        "right": 821315,
+        "top": 831000
+      },
+      "polygon": [
+        [
+          820815,
+          830740
+        ],
+        [
+          820815,
+          831000
+        ],
+        [
+          821315,
+          831000
+        ],
+        [
+          821315,
+          830740
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 822655,
+        "bottom": 788320,
+        "right": 823155,
+        "top": 788580
+      },
+      "polygon": [
+        [
+          822655,
+          788320
+        ],
+        [
+          822655,
+          788580
+        ],
+        [
+          823155,
+          788580
+        ],
+        [
+          823155,
+          788320
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 822655,
+        "bottom": 802460,
+        "right": 823155,
+        "top": 802720
+      },
+      "polygon": [
+        [
+          822655,
+          802460
+        ],
+        [
+          822655,
+          802720
+        ],
+        [
+          823155,
+          802720
+        ],
+        [
+          823155,
+          802460
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 822655,
+        "bottom": 816600,
+        "right": 823155,
+        "top": 816860
+      },
+      "polygon": [
+        [
+          822655,
+          816600
+        ],
+        [
+          822655,
+          816860
+        ],
+        [
+          823155,
+          816860
+        ],
+        [
+          823155,
+          816600
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 822655,
+        "bottom": 830740,
+        "right": 823155,
+        "top": 831000
+      },
+      "polygon": [
+        [
+          822655,
+          830740
+        ],
+        [
+          822655,
+          831000
+        ],
+        [
+          823155,
+          831000
+        ],
+        [
+          823155,
+          830740
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 824495,
+        "bottom": 788320,
+        "right": 824995,
+        "top": 788580
+      },
+      "polygon": [
+        [
+          824495,
+          788320
+        ],
+        [
+          824495,
+          788580
+        ],
+        [
+          824995,
+          788580
+        ],
+        [
+          824995,
+          788320
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 824495,
+        "bottom": 802460,
+        "right": 824995,
+        "top": 802720
+      },
+      "polygon": [
+        [
+          824495,
+          802460
+        ],
+        [
+          824495,
+          802720
+        ],
+        [
+          824995,
+          802720
+        ],
+        [
+          824995,
+          802460
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 824495,
+        "bottom": 816600,
+        "right": 824995,
+        "top": 816860
+      },
+      "polygon": [
+        [
+          824495,
+          816600
+        ],
+        [
+          824495,
+          816860
+        ],
+        [
+          824995,
+          816860
+        ],
+        [
+          824995,
+          816600
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 824495,
+        "bottom": 830740,
+        "right": 824995,
+        "top": 831000
+      },
+      "polygon": [
+        [
+          824495,
+          830740
+        ],
+        [
+          824495,
+          831000
+        ],
+        [
+          824995,
+          831000
+        ],
+        [
+          824995,
+          830740
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 826335,
+        "bottom": 788320,
+        "right": 826835,
+        "top": 788580
+      },
+      "polygon": [
+        [
+          826335,
+          788320
+        ],
+        [
+          826335,
+          788580
+        ],
+        [
+          826835,
+          788580
+        ],
+        [
+          826835,
+          788320
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 826335,
+        "bottom": 802460,
+        "right": 826835,
+        "top": 802720
+      },
+      "polygon": [
+        [
+          826335,
+          802460
+        ],
+        [
+          826335,
+          802720
+        ],
+        [
+          826835,
+          802720
+        ],
+        [
+          826835,
+          802460
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 826335,
+        "bottom": 816600,
+        "right": 826835,
+        "top": 816860
+      },
+      "polygon": [
+        [
+          826335,
+          816600
+        ],
+        [
+          826335,
+          816860
+        ],
+        [
+          826835,
+          816860
+        ],
+        [
+          826835,
+          816600
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 826335,
+        "bottom": 830740,
+        "right": 826835,
+        "top": 831000
+      },
+      "polygon": [
+        [
+          826335,
+          830740
+        ],
+        [
+          826335,
+          831000
+        ],
+        [
+          826835,
+          831000
+        ],
+        [
+          826835,
+          830740
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 828175,
+        "bottom": 788320,
+        "right": 828675,
+        "top": 788580
+      },
+      "polygon": [
+        [
+          828175,
+          788320
+        ],
+        [
+          828175,
+          788580
+        ],
+        [
+          828675,
+          788580
+        ],
+        [
+          828675,
+          788320
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 828175,
+        "bottom": 802460,
+        "right": 828675,
+        "top": 802720
+      },
+      "polygon": [
+        [
+          828175,
+          802460
+        ],
+        [
+          828175,
+          802720
+        ],
+        [
+          828675,
+          802720
+        ],
+        [
+          828675,
+          802460
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 828175,
+        "bottom": 816600,
+        "right": 828675,
+        "top": 816860
+      },
+      "polygon": [
+        [
+          828175,
+          816600
+        ],
+        [
+          828175,
+          816860
+        ],
+        [
+          828675,
+          816860
+        ],
+        [
+          828675,
+          816600
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 828175,
+        "bottom": 830740,
+        "right": 828675,
+        "top": 831000
+      },
+      "polygon": [
+        [
+          828175,
+          830740
+        ],
+        [
+          828175,
+          831000
+        ],
+        [
+          828675,
+          831000
+        ],
+        [
+          828675,
+          830740
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_1",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_1"
+      ],
+      "bbox": {
+        "left": 838808,
+        "bottom": 795390,
+        "right": 839362,
+        "top": 795650
+      },
+      "polygon": [
+        [
+          839085,
+          795390
+        ],
+        [
+          838808,
+          795650
+        ],
+        [
+          839085,
+          795650
+        ],
+        [
+          839362,
+          795390
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_0",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_bank",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_column_decoder",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_hierarchical_predecode2x4_0",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pand2_0",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pdriver_0",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_0"
+      ],
+      "bbox": {
+        "left": 921100,
+        "bottom": 787170,
+        "right": 921600,
+        "top": 787430
+      },
+      "polygon": [
+        [
+          921100,
+          787170
+        ],
+        [
+          921100,
+          787430
+        ],
+        [
+          921600,
+          787430
+        ],
+        [
+          921600,
+          787170
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_0",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_bank",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_column_decoder",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_hierarchical_predecode2x4_0",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pand2_0",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pdriver_0",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_0"
+      ],
+      "bbox": {
+        "left": 1392270,
+        "bottom": 1352330,
+        "right": 1392770,
+        "top": 1352590
+      },
+      "polygon": [
+        [
+          1392270,
+          1352330
+        ],
+        [
+          1392270,
+          1352590
+        ],
+        [
+          1392770,
+          1352590
+        ],
+        [
+          1392770,
+          1352330
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1484855,
+        "bottom": 1294620,
+        "right": 1485355,
+        "top": 1294880
+      },
+      "polygon": [
+        [
+          1484855,
+          1294620
+        ],
+        [
+          1484855,
+          1294880
+        ],
+        [
+          1485355,
+          1294880
+        ],
+        [
+          1485355,
+          1294620
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1484855,
+        "bottom": 1308760,
+        "right": 1485355,
+        "top": 1309020
+      },
+      "polygon": [
+        [
+          1484855,
+          1308760
+        ],
+        [
+          1484855,
+          1309020
+        ],
+        [
+          1485355,
+          1309020
+        ],
+        [
+          1485355,
+          1308760
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1484855,
+        "bottom": 1322900,
+        "right": 1485355,
+        "top": 1323160
+      },
+      "polygon": [
+        [
+          1484855,
+          1322900
+        ],
+        [
+          1484855,
+          1323160
+        ],
+        [
+          1485355,
+          1323160
+        ],
+        [
+          1485355,
+          1322900
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1484855,
+        "bottom": 1337040,
+        "right": 1485355,
+        "top": 1337300
+      },
+      "polygon": [
+        [
+          1484855,
+          1337040
+        ],
+        [
+          1484855,
+          1337300
+        ],
+        [
+          1485355,
+          1337300
+        ],
+        [
+          1485355,
+          1337040
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1486695,
+        "bottom": 1294620,
+        "right": 1487195,
+        "top": 1294880
+      },
+      "polygon": [
+        [
+          1486695,
+          1294620
+        ],
+        [
+          1486695,
+          1294880
+        ],
+        [
+          1487195,
+          1294880
+        ],
+        [
+          1487195,
+          1294620
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1486695,
+        "bottom": 1308760,
+        "right": 1487195,
+        "top": 1309020
+      },
+      "polygon": [
+        [
+          1486695,
+          1308760
+        ],
+        [
+          1486695,
+          1309020
+        ],
+        [
+          1487195,
+          1309020
+        ],
+        [
+          1487195,
+          1308760
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1486695,
+        "bottom": 1322900,
+        "right": 1487195,
+        "top": 1323160
+      },
+      "polygon": [
+        [
+          1486695,
+          1322900
+        ],
+        [
+          1486695,
+          1323160
+        ],
+        [
+          1487195,
+          1323160
+        ],
+        [
+          1487195,
+          1322900
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1486695,
+        "bottom": 1337040,
+        "right": 1487195,
+        "top": 1337300
+      },
+      "polygon": [
+        [
+          1486695,
+          1337040
+        ],
+        [
+          1486695,
+          1337300
+        ],
+        [
+          1487195,
+          1337300
+        ],
+        [
+          1487195,
+          1337040
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1488535,
+        "bottom": 1294620,
+        "right": 1489035,
+        "top": 1294880
+      },
+      "polygon": [
+        [
+          1488535,
+          1294620
+        ],
+        [
+          1488535,
+          1294880
+        ],
+        [
+          1489035,
+          1294880
+        ],
+        [
+          1489035,
+          1294620
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1488535,
+        "bottom": 1308760,
+        "right": 1489035,
+        "top": 1309020
+      },
+      "polygon": [
+        [
+          1488535,
+          1308760
+        ],
+        [
+          1488535,
+          1309020
+        ],
+        [
+          1489035,
+          1309020
+        ],
+        [
+          1489035,
+          1308760
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1488535,
+        "bottom": 1322900,
+        "right": 1489035,
+        "top": 1323160
+      },
+      "polygon": [
+        [
+          1488535,
+          1322900
+        ],
+        [
+          1488535,
+          1323160
+        ],
+        [
+          1489035,
+          1323160
+        ],
+        [
+          1489035,
+          1322900
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1488535,
+        "bottom": 1337040,
+        "right": 1489035,
+        "top": 1337300
+      },
+      "polygon": [
+        [
+          1488535,
+          1337040
+        ],
+        [
+          1488535,
+          1337300
+        ],
+        [
+          1489035,
+          1337300
+        ],
+        [
+          1489035,
+          1337040
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1490375,
+        "bottom": 1294620,
+        "right": 1490875,
+        "top": 1294880
+      },
+      "polygon": [
+        [
+          1490375,
+          1294620
+        ],
+        [
+          1490375,
+          1294880
+        ],
+        [
+          1490875,
+          1294880
+        ],
+        [
+          1490875,
+          1294620
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1490375,
+        "bottom": 1308760,
+        "right": 1490875,
+        "top": 1309020
+      },
+      "polygon": [
+        [
+          1490375,
+          1308760
+        ],
+        [
+          1490375,
+          1309020
+        ],
+        [
+          1490875,
+          1309020
+        ],
+        [
+          1490875,
+          1308760
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1490375,
+        "bottom": 1322900,
+        "right": 1490875,
+        "top": 1323160
+      },
+      "polygon": [
+        [
+          1490375,
+          1322900
+        ],
+        [
+          1490375,
+          1323160
+        ],
+        [
+          1490875,
+          1323160
+        ],
+        [
+          1490875,
+          1322900
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1490375,
+        "bottom": 1337040,
+        "right": 1490875,
+        "top": 1337300
+      },
+      "polygon": [
+        [
+          1490375,
+          1337040
+        ],
+        [
+          1490375,
+          1337300
+        ],
+        [
+          1490875,
+          1337300
+        ],
+        [
+          1490875,
+          1337040
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1492215,
+        "bottom": 1294620,
+        "right": 1492715,
+        "top": 1294880
+      },
+      "polygon": [
+        [
+          1492215,
+          1294620
+        ],
+        [
+          1492215,
+          1294880
+        ],
+        [
+          1492715,
+          1294880
+        ],
+        [
+          1492715,
+          1294620
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1492215,
+        "bottom": 1308760,
+        "right": 1492715,
+        "top": 1309020
+      },
+      "polygon": [
+        [
+          1492215,
+          1308760
+        ],
+        [
+          1492215,
+          1309020
+        ],
+        [
+          1492715,
+          1309020
+        ],
+        [
+          1492715,
+          1308760
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1492215,
+        "bottom": 1322900,
+        "right": 1492715,
+        "top": 1323160
+      },
+      "polygon": [
+        [
+          1492215,
+          1322900
+        ],
+        [
+          1492215,
+          1323160
+        ],
+        [
+          1492715,
+          1323160
+        ],
+        [
+          1492715,
+          1322900
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1492215,
+        "bottom": 1337040,
+        "right": 1492715,
+        "top": 1337300
+      },
+      "polygon": [
+        [
+          1492215,
+          1337040
+        ],
+        [
+          1492215,
+          1337300
+        ],
+        [
+          1492715,
+          1337300
+        ],
+        [
+          1492715,
+          1337040
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1621015,
+        "bottom": 788320,
+        "right": 1621515,
+        "top": 788580
+      },
+      "polygon": [
+        [
+          1621015,
+          788320
+        ],
+        [
+          1621015,
+          788580
+        ],
+        [
+          1621515,
+          788580
+        ],
+        [
+          1621515,
+          788320
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1621015,
+        "bottom": 802460,
+        "right": 1621515,
+        "top": 802720
+      },
+      "polygon": [
+        [
+          1621015,
+          802460
+        ],
+        [
+          1621015,
+          802720
+        ],
+        [
+          1621515,
+          802720
+        ],
+        [
+          1621515,
+          802460
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1621015,
+        "bottom": 816600,
+        "right": 1621515,
+        "top": 816860
+      },
+      "polygon": [
+        [
+          1621015,
+          816600
+        ],
+        [
+          1621015,
+          816860
+        ],
+        [
+          1621515,
+          816860
+        ],
+        [
+          1621515,
+          816600
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1621015,
+        "bottom": 830740,
+        "right": 1621515,
+        "top": 831000
+      },
+      "polygon": [
+        [
+          1621015,
+          830740
+        ],
+        [
+          1621015,
+          831000
+        ],
+        [
+          1621515,
+          831000
+        ],
+        [
+          1621515,
+          830740
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1622855,
+        "bottom": 788320,
+        "right": 1623355,
+        "top": 788580
+      },
+      "polygon": [
+        [
+          1622855,
+          788320
+        ],
+        [
+          1622855,
+          788580
+        ],
+        [
+          1623355,
+          788580
+        ],
+        [
+          1623355,
+          788320
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1622855,
+        "bottom": 802460,
+        "right": 1623355,
+        "top": 802720
+      },
+      "polygon": [
+        [
+          1622855,
+          802460
+        ],
+        [
+          1622855,
+          802720
+        ],
+        [
+          1623355,
+          802720
+        ],
+        [
+          1623355,
+          802460
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1622855,
+        "bottom": 816600,
+        "right": 1623355,
+        "top": 816860
+      },
+      "polygon": [
+        [
+          1622855,
+          816600
+        ],
+        [
+          1622855,
+          816860
+        ],
+        [
+          1623355,
+          816860
+        ],
+        [
+          1623355,
+          816600
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1622855,
+        "bottom": 830740,
+        "right": 1623355,
+        "top": 831000
+      },
+      "polygon": [
+        [
+          1622855,
+          830740
+        ],
+        [
+          1622855,
+          831000
+        ],
+        [
+          1623355,
+          831000
+        ],
+        [
+          1623355,
+          830740
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1624695,
+        "bottom": 788320,
+        "right": 1625195,
+        "top": 788580
+      },
+      "polygon": [
+        [
+          1624695,
+          788320
+        ],
+        [
+          1624695,
+          788580
+        ],
+        [
+          1625195,
+          788580
+        ],
+        [
+          1625195,
+          788320
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1624695,
+        "bottom": 802460,
+        "right": 1625195,
+        "top": 802720
+      },
+      "polygon": [
+        [
+          1624695,
+          802460
+        ],
+        [
+          1624695,
+          802720
+        ],
+        [
+          1625195,
+          802720
+        ],
+        [
+          1625195,
+          802460
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1624695,
+        "bottom": 816600,
+        "right": 1625195,
+        "top": 816860
+      },
+      "polygon": [
+        [
+          1624695,
+          816600
+        ],
+        [
+          1624695,
+          816860
+        ],
+        [
+          1625195,
+          816860
+        ],
+        [
+          1625195,
+          816600
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1624695,
+        "bottom": 830740,
+        "right": 1625195,
+        "top": 831000
+      },
+      "polygon": [
+        [
+          1624695,
+          830740
+        ],
+        [
+          1624695,
+          831000
+        ],
+        [
+          1625195,
+          831000
+        ],
+        [
+          1625195,
+          830740
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1626535,
+        "bottom": 788320,
+        "right": 1627035,
+        "top": 788580
+      },
+      "polygon": [
+        [
+          1626535,
+          788320
+        ],
+        [
+          1626535,
+          788580
+        ],
+        [
+          1627035,
+          788580
+        ],
+        [
+          1627035,
+          788320
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1626535,
+        "bottom": 802460,
+        "right": 1627035,
+        "top": 802720
+      },
+      "polygon": [
+        [
+          1626535,
+          802460
+        ],
+        [
+          1626535,
+          802720
+        ],
+        [
+          1627035,
+          802720
+        ],
+        [
+          1627035,
+          802460
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1626535,
+        "bottom": 816600,
+        "right": 1627035,
+        "top": 816860
+      },
+      "polygon": [
+        [
+          1626535,
+          816600
+        ],
+        [
+          1626535,
+          816860
+        ],
+        [
+          1627035,
+          816860
+        ],
+        [
+          1627035,
+          816600
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1626535,
+        "bottom": 830740,
+        "right": 1627035,
+        "top": 831000
+      },
+      "polygon": [
+        [
+          1626535,
+          830740
+        ],
+        [
+          1626535,
+          831000
+        ],
+        [
+          1627035,
+          831000
+        ],
+        [
+          1627035,
+          830740
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1628375,
+        "bottom": 788320,
+        "right": 1628875,
+        "top": 788580
+      },
+      "polygon": [
+        [
+          1628375,
+          788320
+        ],
+        [
+          1628375,
+          788580
+        ],
+        [
+          1628875,
+          788580
+        ],
+        [
+          1628875,
+          788320
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1628375,
+        "bottom": 802460,
+        "right": 1628875,
+        "top": 802720
+      },
+      "polygon": [
+        [
+          1628375,
+          802460
+        ],
+        [
+          1628375,
+          802720
+        ],
+        [
+          1628875,
+          802720
+        ],
+        [
+          1628875,
+          802460
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1628375,
+        "bottom": 816600,
+        "right": 1628875,
+        "top": 816860
+      },
+      "polygon": [
+        [
+          1628375,
+          816600
+        ],
+        [
+          1628375,
+          816860
+        ],
+        [
+          1628875,
+          816860
+        ],
+        [
+          1628875,
+          816600
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 1628375,
+        "bottom": 830740,
+        "right": 1628875,
+        "top": 831000
+      },
+      "polygon": [
+        [
+          1628375,
+          830740
+        ],
+        [
+          1628375,
+          831000
+        ],
+        [
+          1628875,
+          831000
+        ],
+        [
+          1628875,
+          830740
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_1",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_rw",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_1"
+      ],
+      "bbox": {
+        "left": 1639008,
+        "bottom": 795390,
+        "right": 1639562,
+        "top": 795650
+      },
+      "polygon": [
+        [
+          1639285,
+          795390
+        ],
+        [
+          1639008,
+          795650
+        ],
+        [
+          1639285,
+          795650
+        ],
+        [
+          1639562,
+          795390
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_0",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_bank",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_column_decoder",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_hierarchical_predecode2x4_0",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pand2_0",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pdriver_0",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_0"
+      ],
+      "bbox": {
+        "left": 1721300,
+        "bottom": 787170,
+        "right": 1721800,
+        "top": 787430
+      },
+      "polygon": [
+        [
+          1721300,
+          787170
+        ],
+        [
+          1721300,
+          787430
+        ],
+        [
+          1721800,
+          787430
+        ],
+        [
+          1721800,
+          787170
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_0",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_bank",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_column_decoder",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_hierarchical_predecode2x4_0",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pand2_0",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pdriver_0",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_0"
+      ],
+      "bbox": {
+        "left": 2192470,
+        "bottom": 1352330,
+        "right": 2192970,
+        "top": 1352590
+      },
+      "polygon": [
+        [
+          2192470,
+          1352330
+        ],
+        [
+          2192470,
+          1352590
+        ],
+        [
+          2192970,
+          1352590
+        ],
+        [
+          2192970,
+          1352330
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 2285055,
+        "bottom": 1294620,
+        "right": 2285555,
+        "top": 1294880
+      },
+      "polygon": [
+        [
+          2285055,
+          1294620
+        ],
+        [
+          2285055,
+          1294880
+        ],
+        [
+          2285555,
+          1294880
+        ],
+        [
+          2285555,
+          1294620
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 2285055,
+        "bottom": 1308760,
+        "right": 2285555,
+        "top": 1309020
+      },
+      "polygon": [
+        [
+          2285055,
+          1308760
+        ],
+        [
+          2285055,
+          1309020
+        ],
+        [
+          2285555,
+          1309020
+        ],
+        [
+          2285555,
+          1308760
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 2285055,
+        "bottom": 1322900,
+        "right": 2285555,
+        "top": 1323160
+      },
+      "polygon": [
+        [
+          2285055,
+          1322900
+        ],
+        [
+          2285055,
+          1323160
+        ],
+        [
+          2285555,
+          1323160
+        ],
+        [
+          2285555,
+          1322900
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 2285055,
+        "bottom": 1337040,
+        "right": 2285555,
+        "top": 1337300
+      },
+      "polygon": [
+        [
+          2285055,
+          1337040
+        ],
+        [
+          2285055,
+          1337300
+        ],
+        [
+          2285555,
+          1337300
+        ],
+        [
+          2285555,
+          1337040
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 2286895,
+        "bottom": 1294620,
+        "right": 2287395,
+        "top": 1294880
+      },
+      "polygon": [
+        [
+          2286895,
+          1294620
+        ],
+        [
+          2286895,
+          1294880
+        ],
+        [
+          2287395,
+          1294880
+        ],
+        [
+          2287395,
+          1294620
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 2286895,
+        "bottom": 1308760,
+        "right": 2287395,
+        "top": 1309020
+      },
+      "polygon": [
+        [
+          2286895,
+          1308760
+        ],
+        [
+          2286895,
+          1309020
+        ],
+        [
+          2287395,
+          1309020
+        ],
+        [
+          2287395,
+          1308760
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 2286895,
+        "bottom": 1322900,
+        "right": 2287395,
+        "top": 1323160
+      },
+      "polygon": [
+        [
+          2286895,
+          1322900
+        ],
+        [
+          2286895,
+          1323160
+        ],
+        [
+          2287395,
+          1323160
+        ],
+        [
+          2287395,
+          1322900
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 2286895,
+        "bottom": 1337040,
+        "right": 2287395,
+        "top": 1337300
+      },
+      "polygon": [
+        [
+          2286895,
+          1337040
+        ],
+        [
+          2286895,
+          1337300
+        ],
+        [
+          2287395,
+          1337300
+        ],
+        [
+          2287395,
+          1337040
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 2288735,
+        "bottom": 1294620,
+        "right": 2289235,
+        "top": 1294880
+      },
+      "polygon": [
+        [
+          2288735,
+          1294620
+        ],
+        [
+          2288735,
+          1294880
+        ],
+        [
+          2289235,
+          1294880
+        ],
+        [
+          2289235,
+          1294620
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 2288735,
+        "bottom": 1308760,
+        "right": 2289235,
+        "top": 1309020
+      },
+      "polygon": [
+        [
+          2288735,
+          1308760
+        ],
+        [
+          2288735,
+          1309020
+        ],
+        [
+          2289235,
+          1309020
+        ],
+        [
+          2289235,
+          1308760
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 2288735,
+        "bottom": 1322900,
+        "right": 2289235,
+        "top": 1323160
+      },
+      "polygon": [
+        [
+          2288735,
+          1322900
+        ],
+        [
+          2288735,
+          1323160
+        ],
+        [
+          2289235,
+          1323160
+        ],
+        [
+          2289235,
+          1322900
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 2288735,
+        "bottom": 1337040,
+        "right": 2289235,
+        "top": 1337300
+      },
+      "polygon": [
+        [
+          2288735,
+          1337040
+        ],
+        [
+          2288735,
+          1337300
+        ],
+        [
+          2289235,
+          1337300
+        ],
+        [
+          2289235,
+          1337040
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 2290575,
+        "bottom": 1294620,
+        "right": 2291075,
+        "top": 1294880
+      },
+      "polygon": [
+        [
+          2290575,
+          1294620
+        ],
+        [
+          2290575,
+          1294880
+        ],
+        [
+          2291075,
+          1294880
+        ],
+        [
+          2291075,
+          1294620
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 2290575,
+        "bottom": 1308760,
+        "right": 2291075,
+        "top": 1309020
+      },
+      "polygon": [
+        [
+          2290575,
+          1308760
+        ],
+        [
+          2290575,
+          1309020
+        ],
+        [
+          2291075,
+          1309020
+        ],
+        [
+          2291075,
+          1308760
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 2290575,
+        "bottom": 1322900,
+        "right": 2291075,
+        "top": 1323160
+      },
+      "polygon": [
+        [
+          2290575,
+          1322900
+        ],
+        [
+          2290575,
+          1323160
+        ],
+        [
+          2291075,
+          1323160
+        ],
+        [
+          2291075,
+          1322900
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 2290575,
+        "bottom": 1337040,
+        "right": 2291075,
+        "top": 1337300
+      },
+      "polygon": [
+        [
+          2290575,
+          1337040
+        ],
+        [
+          2290575,
+          1337300
+        ],
+        [
+          2291075,
+          1337300
+        ],
+        [
+          2291075,
+          1337040
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 2292415,
+        "bottom": 1294620,
+        "right": 2292915,
+        "top": 1294880
+      },
+      "polygon": [
+        [
+          2292415,
+          1294620
+        ],
+        [
+          2292415,
+          1294880
+        ],
+        [
+          2292915,
+          1294880
+        ],
+        [
+          2292915,
+          1294620
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 2292415,
+        "bottom": 1308760,
+        "right": 2292915,
+        "top": 1309020
+      },
+      "polygon": [
+        [
+          2292415,
+          1308760
+        ],
+        [
+          2292415,
+          1309020
+        ],
+        [
+          2292915,
+          1309020
+        ],
+        [
+          2292915,
+          1308760
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 2292415,
+        "bottom": 1322900,
+        "right": 2292915,
+        "top": 1323160
+      },
+      "polygon": [
+        [
+          2292415,
+          1322900
+        ],
+        [
+          2292415,
+          1323160
+        ],
+        [
+          2292915,
+          1323160
+        ],
+        [
+          2292915,
+          1322900
+        ]
+      ]
+    },
+    {
+      "rule": "psdm.space.1",
+      "description": "minimum psdm spacing (nearer shapes should be merged)",
+      "check": "isolated",
+      "layer": "psdm.drawing",
+      "cell": "npu_top",
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "source_path": [
+        "sky130_sram_4kbyte_1rw1r_32x1024_8",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_control_logic_r",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_delay_chain",
+        "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19"
+      ],
+      "bbox": {
+        "left": 2292415,
+        "bottom": 1337040,
+        "right": 2292915,
+        "top": 1337300
+      },
+      "polygon": [
+        [
+          2292415,
+          1337040
+        ],
+        [
+          2292415,
+          1337300
+        ],
+        [
+          2292915,
+          1337300
+        ],
+        [
+          2292915,
+          1337040
+        ]
+      ]
+    }
+  ],
+  "coverage": {
+    "deck_layers": [
+      "18/20",
+      "19/44",
+      "61/20",
+      "64/13",
+      "64/18",
+      "64/20",
+      "65/20",
+      "65/44",
+      "66/13",
+      "66/20",
+      "66/44",
+      "67/20",
+      "67/44",
+      "68/20",
+      "68/44",
+      "69/20",
+      "69/44",
+      "70/20",
+      "70/44",
+      "71/20",
+      "71/44",
+      "72/20",
+      "74/21",
+      "74/22",
+      "75/20",
+      "76/20",
+      "76/44",
+      "78/44",
+      "79/20",
+      "80/20",
+      "81/2",
+      "81/57",
+      "81/125",
+      "82/64",
+      "86/20",
+      "89/44",
+      "92/44",
+      "93/44",
+      "94/20",
+      "95/20",
+      "97/44",
+      "124/20",
+      "125/20",
+      "125/44"
+    ],
+    "layers_checked": [
+      "64/18",
+      "64/20",
+      "65/20",
+      "65/44",
+      "66/20",
+      "66/44",
+      "67/20",
+      "67/44",
+      "68/20",
+      "68/44",
+      "69/20",
+      "69/44",
+      "70/20",
+      "70/44",
+      "71/20",
+      "71/44",
+      "72/20",
+      "78/44",
+      "81/2",
+      "93/44",
+      "94/20",
+      "95/20"
+    ],
+    "layers_in_stream_without_rules": [
+      "22/21",
+      "22/22",
+      "33/42",
+      "33/43",
+      "64/5",
+      "64/16",
+      "64/59",
+      "65/5",
+      "66/5",
+      "66/15",
+      "66/83",
+      "67/5",
+      "67/16",
+      "68/5",
+      "68/16",
+      "69/5",
+      "69/16",
+      "70/5",
+      "70/16",
+      "71/5",
+      "72/5",
+      "72/16",
+      "81/4",
+      "83/44",
+      "122/16",
+      "235/0",
+      "235/4",
+      "236/0"
+    ],
+    "rules_checked": [
+      "psdm.space.1"
+    ],
+    "rules_skipped": [],
+    "drm_rule_ids": {
+      "psdm.space.1": "n/psdm.1"
+    },
+    "voltage_domain_warnings": [],
+    "unchecked_rules": [],
+    "marker_blind_layers_in_stream": [
+      "81/2"
+    ],
+    "deck_scope": [
+      "cap2m",
+      "capm",
+      "ct",
+      "difftap",
+      "li",
+      "licon",
+      "m1",
+      "m2",
+      "m3",
+      "m4",
+      "m5",
+      "npc",
+      "nsdm",
+      "nwell",
+      "poly",
+      "psdm",
+      "rpm",
+      "urpm",
+      "via",
+      "via2",
+      "via3",
+      "via4",
+      "x"
+    ],
+    "unmodeled_rules": [
+      "MR_li.WID.4",
+      "MR_licon.SP.1",
+      "MR_lvtn.OVL.2",
+      "MR_rdl.CON.1",
+      "MR_thkox.CON.1",
+      "MR_tunm.CON.1",
+      "cap2m.11",
+      "cap2m.2b",
+      "cap2m.2b_a",
+      "cap2m.3",
+      "capm.10",
+      "capm.11",
+      "capm.2b",
+      "capm.2b_a",
+      "capm.3 (sky130A.lydrc)",
+      "capm.4 (sky130A.lydrc)",
+      "capm.5 (sky130A.lydrc)",
+      "capm.6",
+      "capm.7",
+      "capm.8",
+      "ct.1",
+      "ct.3",
+      "ct.3_a",
+      "ct.3_b",
+      "ct.4",
+      "ct.irdrop.1",
+      "ct.irdrop.2",
+      "denmos.1",
+      "denmos.10",
+      "denmos.11",
+      "denmos.12",
+      "denmos.13",
+      "denmos.2",
+      "denmos.3",
+      "denmos.4",
+      "denmos.5",
+      "denmos.6",
+      "denmos.7",
+      "denmos.8",
+      "denmos.9a",
+      "denmos.9b",
+      "depmos.1",
+      "depmos.10",
+      "depmos.11",
+      "depmos.12",
+      "depmos.2",
+      "depmos.3",
+      "depmos.4",
+      "depmos.5",
+      "depmos.6",
+      "depmos.7",
+      "depmos.8",
+      "depmos.9a",
+      "depmos.9b",
+      "difftap.11",
+      "difftap.1_a",
+      "difftap.1_b",
+      "difftap.1_c",
+      "difftap.2",
+      "difftap.4",
+      "difftap.5",
+      "difftap.6",
+      "difftap.7",
+      "difftap.8",
+      "difftap.9",
+      "dnwell.1",
+      "dnwell.2",
+      "dnwell.3",
+      "dnwell.4",
+      "dnwell.5",
+      "extd.1",
+      "extd.2",
+      "hv.diff.1",
+      "hv.diff.2",
+      "hv.diff.3a",
+      "hv.nwell.1",
+      "hv.poly.2",
+      "hv.poly.3",
+      "hv.poly.4",
+      "hv.poly.6",
+      "hvdifftap.14",
+      "hvdifftap.14a",
+      "hvdifftap.15a",
+      "hvdifftap.15b",
+      "hvdifftap.16",
+      "hvdifftap.17",
+      "hvdifftap.18",
+      "hvdifftap.19",
+      "hvdifftap.20",
+      "hvdifftap.21",
+      "hvdifftap.22",
+      "hvdifftap.23",
+      "hvdifftap.24",
+      "hvdifftap.25",
+      "hvi.1",
+      "hvi.2",
+      "hvi.2a",
+      "hvi.4",
+      "hvntm.1",
+      "hvntm.2",
+      "hvntm.3",
+      "hvntm.4",
+      "hvntm.5",
+      "hvntm.6a",
+      "hvntm.7",
+      "hvntm.9",
+      "hvnwel.9",
+      "hvnwell.8",
+      "hvpoly.13",
+      "hvpoly.14",
+      "hvtp",
+      "hvtp.1",
+      "hvtp.2",
+      "hvtp.3",
+      "hvtp.4",
+      "hvtp.5",
+      "hvtr.1",
+      "hvtr.2",
+      "hvtr.2_a",
+      "ldntm.1",
+      "ldntm.2",
+      "li.1a",
+      "li.3a",
+      "li.6",
+      "li.7",
+      "li.8",
+      "licon.10",
+      "licon.11",
+      "licon.11a",
+      "licon.11c",
+      "licon.12",
+      "licon.13",
+      "licon.13_a",
+      "licon.14",
+      "licon.15",
+      "licon.16",
+      "licon.17",
+      "licon.18",
+      "licon.1_c",
+      "licon.1b/c",
+      "licon.2",
+      "licon.4",
+      "licon.6",
+      "licon.8a",
+      "lvtn.1",
+      "lvtn.12",
+      "lvtn.13",
+      "lvtn.1a",
+      "lvtn.2",
+      "lvtn.3a",
+      "lvtn.3b",
+      "lvtn.4b",
+      "lvtn.9",
+      "m1.11",
+      "m1.3ab",
+      "m1.4a",
+      "m1.4a_a",
+      "m1.x",
+      "m2.11",
+      "m2.3ab",
+      "m2.4_a",
+      "m2.4_b",
+      "m2.5",
+      "m2.via",
+      "m2.x",
+      "m3.11",
+      "m3.3ab",
+      "m3.3cd",
+      "m3.4_a",
+      "m3.via2",
+      "m3.x",
+      "m4.11",
+      "m4.15",
+      "m4.3_a",
+      "m4.5ab",
+      "m4.via3",
+      "m4.x",
+      "m5.3_a",
+      "m5.via4",
+      "m5.x",
+      "mf.1",
+      "mf.2",
+      "mf.3",
+      "moduleCut.1",
+      "n/psdm.10a",
+      "n/psdm.10b",
+      "n/psdm.5a",
+      "n/psdm.5b",
+      "n/psdm.6",
+      "n/psdm.7",
+      "n/psdm.8",
+      "ncm.1",
+      "ncm.2",
+      "ncm.2a",
+      "ncm.3",
+      "ncm.5",
+      "ncm.6",
+      "ncm.7",
+      "ncm.x.3",
+      "npc.4",
+      "nsdm.2",
+      "nsdm.3",
+      "nsdm.4",
+      "nsdm.5",
+      "nsdm.6",
+      "nsdm.6a",
+      "nsdm_psdm_overlap",
+      "nsm.1",
+      "nsm.2",
+      "nsm.3",
+      "nsm.4",
+      "nwell.4",
+      "nwell.5",
+      "nwell.6",
+      "nwell.7",
+      "pad.2",
+      "photo.10",
+      "photo.2",
+      "photo.3",
+      "photo.4",
+      "photo.5.6",
+      "photo.7",
+      "photo.8",
+      "photo.9",
+      "poly.10",
+      "poly.11",
+      "poly.12",
+      "poly.15",
+      "poly.1b",
+      "poly.3",
+      "poly.4",
+      "poly.5",
+      "poly.6",
+      "poly.7",
+      "poly.9",
+      "psdm.2",
+      "psdm.3",
+      "psdm.4",
+      "psdm.5",
+      "psdm.6",
+      "psdm.6a",
+      "pwbm",
+      "pwbm.4",
+      "pwde.1",
+      "pwde.2",
+      "pwdem.3",
+      "pwdem.4",
+      "pwdem.5",
+      "pwres.2",
+      "pwres.3",
+      "pwres.4",
+      "pwres.5",
+      "pwres.6",
+      "pwres.8",
+      "rdl.1",
+      "rdl.2",
+      "rfdiode.1",
+      "rfdiode.2",
+      "rpm.10",
+      "rpm.1h",
+      "rpm.1i",
+      "rpm.2",
+      "rpm.6",
+      "rpm.9",
+      "thkox.1",
+      "thkox.2",
+      "tunm.1",
+      "tunm.2",
+      "tunm.3",
+      "tunm.4",
+      "tunm.5",
+      "tunm.6a",
+      "tunm.7",
+      "uhvi.1",
+      "uhvi.2",
+      "uhvi.3",
+      "uhvi.4",
+      "uhvi.5",
+      "uhvi.6",
+      "uhvi.7",
+      "urpm.2",
+      "varac.1",
+      "varac.2",
+      "varac.3",
+      "varac.4",
+      "varac.5",
+      "varac.6",
+      "varac.7",
+      "vhvi.1",
+      "vhvi.2",
+      "vhvi.3",
+      "vhvi.5",
+      "vhvi.7",
+      "via.11",
+      "via.12",
+      "via.1b",
+      "via.3",
+      "via.3_a",
+      "via.3_b",
+      "via.4a_a",
+      "via.4b",
+      "via.4c.5c",
+      "via.5a",
+      "via1.14",
+      "via1.5a",
+      "via1.5b",
+      "via2",
+      "via2.11",
+      "via2.12",
+      "via2.14",
+      "via2.1b",
+      "via2.3",
+      "via2.3_a",
+      "via2.3_b",
+      "via2.4_a",
+      "via2.4a",
+      "via2.5",
+      "via3",
+      "via3.1",
+      "via3.11",
+      "via3.12",
+      "via3.13",
+      "via3.4_a",
+      "via3.5",
+      "via4",
+      "via4.1",
+      "via4.3",
+      "via4.3_a",
+      "via4.3_b",
+      "via4.4_a",
+      "vpp.1",
+      "vpp.13",
+      "vpp.3",
+      "vpp.4",
+      "vpp.5",
+      "vpp.5a",
+      "vpp.5b",
+      "vpp.5c",
+      "vpp.8",
+      "vpp.9"
+    ],
+    "unmodeled_notes": [
+      {
+        "topic": "implant_enclosure_overlap",
+        "rules": [
+          "n/psdm.10a",
+          "n/psdm.10b",
+          "n/psdm.5a",
+          "n/psdm.5b",
+          "n/psdm.6",
+          "n/psdm.7",
+          "n/psdm.8"
+        ],
+        "description": "The curated sky130 deck does not check nsdm/psdm implant enclosure of diffusion and tap, overlap of the implants with them, or implant area. A clean verdict says nothing about whether diffusion or tap has implant over it."
+      },
+      {
+        "topic": "latchup_tap_distance",
+        "rules": [],
+        "disposition": "deferred",
+        "markers": [
+          "81/14"
+        ],
+        "missing": [
+          "reference_geometry",
+          "distance_metric",
+          "boundary_inequality"
+        ],
+        "description": "The curated sky130 deck checks no latch-up tap-distance rule. A clean verdict says nothing about how far diffusion is from a tap, and areaid.ld (81/14) changes no result.",
+        "reason": "Deferred. The published layer table documents a 6 um tap-to-diffusion rule that is not checked inside areaid.ld, but no open source gives that rule's reference geometry, distance metric or boundary inequality. Magic's tech file, the only executable open check, applies 15 um throughout the layout in its full DRC variant and ignores the marker, so transcribing it alone would report nothing for diffusion between 6 and 15 um from a tap outside areaid.ld. Use klt tap-distance to measure against a bound you supply."
+      },
+      {
+        "topic": "guard_ring_esd",
+        "rules": [],
+        "disposition": "blocked_on_source",
+        "markers": [
+          "81/6",
+          "81/7",
+          "81/8",
+          "81/19"
+        ],
+        "missing": [
+          "design_rule_manual_latchup_section",
+          "design_rule_manual_esd_section",
+          "latchup_run"
+        ],
+        "description": "Guard-ring dimensions and the remaining ESD criteria lack published checks. A clean verdict with areaid.sf (81/6), areaid.sl (81/7), areaid.sr (81/8) or areaid.ed (81/19) establishes neither guard-ring construction nor ESD compliance.",
+        "reason": "Guard-ring width, contact pitch and clearance are unpublished. The open sources do not specify how to apply NPNWLU, XNWESD or XNWPTS. The outstanding inputs for these checks are the latch-up and ESD sections of the design-rule manual and the latch-up run the periphery rules refer to."
+      },
+      {
+        "topic": "esd_nwell_tap_enclosure",
+        "rules": [
+          "hvntm.7"
+        ],
+        "description": "The curated sky130 deck does not check hvntm.7. W10 defines ESD_nwell_tap within areaid.ed as an n+ tap coincident with its n-well, with n+ diffusion abutting both along every edge. W11 (use code P) requires at least 0.000 um of hvntm enclosure of that tap only inside hvi in the periphery outside areaid.ce (81/2). Coincident edges pass there, and any part of the tap protruding outside hvntm fails."
+      }
+    ],
+    "schema_version": 1,
+    "known": true,
+    "checked": [
+      "psdm.space.1"
+    ],
+    "skipped": [
+      {
+        "id": "areaid_re.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "capm.enclosing.via3.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "capm.separation.via3.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "capm.space.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "capm.width.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "capm2.enclosing.via4.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "capm2.separation.via4.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "capm2.space.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "capm2.width.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "diff.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "diff.angle.2",
+        "reason": "not_selected"
+      },
+      {
+        "id": "diff.enclosing.licon.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "diff.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "diff.space.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "diff.width.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "dnwell.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "dnwell.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "hvi.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "hvi.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "hvntm.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "hvntm.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "hvtp.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "hvtp.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "hvtr.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "hvtr.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "li1.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "li1.enclosing.licon1.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "li1.enclosing_adjacent.licon1.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "li1.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "li1.space.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "li1.width.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "licon.slot.separation.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "licon.slot.separation.licon.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "licon.slot_edge.space.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "licon1.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "licon1.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "licon1.width.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "lvtn.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "lvtn.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "mcon.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "mcon.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "mcon.space.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "mcon.width.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met1.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met1.area.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met1.enclosing.mcon.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met1.enclosing.via.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met1.enclosing_adjacent.mcon.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met1.enclosing_adjacent.via.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met1.holes_area.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met1.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met1.space.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met1.width.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met2.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met2.area.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met2.enclosing.via.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met2.enclosing.via2.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met2.enclosing_adjacent.via.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met2.enclosing_adjacent.via2.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met2.holes_area.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met2.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met2.space.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met2.width.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met3.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met3.area.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met3.enclosing.capm.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met3.enclosing.via2.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met3.enclosing.via3.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met3.enclosing_adjacent.via3.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met3.holes_area.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met3.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met3.space.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met3.width.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met4.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met4.area.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met4.enclosing.capm2.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met4.enclosing.via3.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met4.enclosing.via4.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met4.holes_area.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met4.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met4.space.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met4.width.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met5.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met5.area.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met5.enclosing.via4.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met5.holes_area.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met5.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met5.space.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "met5.width.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "mf.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "mf.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "ncm.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "ncm.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "npc.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "npc.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "npc.space.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "npc.width.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "nsdm.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "nsdm.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "nsdm.space.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "nsdm.width.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "nsm.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "nsm.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "nwell.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "nwell.enclosed.hvi.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "nwell.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "nwell.space.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "nwell.width.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "pad.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "pad.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "poly.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "poly.enclosing.licon.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "poly.endcap.diff.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "poly.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "poly.space.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "poly.width.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "poly_rs.enclosed.npc.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "poly_rs.enclosed.psdm.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "poly_rs.enclosed.rpm.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "psdm.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "psdm.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "psdm.width.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "pwbm.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "pwbm.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "pwde.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "pwde.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "pwell_rs.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "pwell_rs.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "rpm.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "rpm.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "rpm.separation.poly.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "rpm.straddle.poly.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "rpm.width.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "tap.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "tap.angle.2",
+        "reason": "not_selected"
+      },
+      {
+        "id": "tap.enclosed.nwell.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "tap.enclosing.licon.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "tap.enclosing_adjacent.licon.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "tap.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "tap.space.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "tap.width.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "tunm.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "tunm.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "uhvi.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "uhvi.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "urpm.width.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "vhvi.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "vhvi.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "via.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "via.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "via.space.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "via.width.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "via2.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "via2.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "via2.space.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "via2.width.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "via3.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "via3.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "via3.space.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "via3.width.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "via4.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "via4.ongrid.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "via4.space.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "via4.width.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "vpp.angle.1",
+        "reason": "not_selected"
+      },
+      {
+        "id": "vpp.ongrid.1",
+        "reason": "not_selected"
+      }
+    ],
+    "inapplicable": [],
+    "unknown": [],
+    "nothing_checked": false,
+    "nothing_checked_reasons": []
+  },
+  "rule_selection": {
+    "selectors": [
+      "psdm.space.1"
+    ],
+    "selected": [
+      "psdm.space.1"
+    ],
+    "omitted": [
+      "poly.width.1",
+      "poly.space.1",
+      "poly.endcap.diff.1",
+      "diff.width.1",
+      "tap.width.1",
+      "diff.space.1",
+      "tap.space.1",
+      "li1.width.1",
+      "li1.space.1",
+      "npc.width.1",
+      "npc.space.1",
+      "nsdm.width.1",
+      "nsdm.space.1",
+      "psdm.width.1",
+      "met1.width.1",
+      "met1.space.1",
+      "met1.enclosing.mcon.1",
+      "met1.enclosing_adjacent.mcon.1",
+      "met1.area.1",
+      "met1.holes_area.1",
+      "licon1.width.1",
+      "diff.enclosing.licon.1",
+      "tap.enclosing.licon.1",
+      "tap.enclosing_adjacent.licon.1",
+      "poly.enclosing.licon.1",
+      "li1.enclosing.licon1.1",
+      "li1.enclosing_adjacent.licon1.1",
+      "mcon.width.1",
+      "mcon.space.1",
+      "met2.width.1",
+      "met2.space.1",
+      "via.width.1",
+      "via.space.1",
+      "met1.enclosing.via.1",
+      "met1.enclosing_adjacent.via.1",
+      "met2.enclosing.via.1",
+      "met2.enclosing_adjacent.via.1",
+      "met2.area.1",
+      "met2.holes_area.1",
+      "met3.width.1",
+      "met3.space.1",
+      "via2.width.1",
+      "via2.space.1",
+      "met2.enclosing.via2.1",
+      "met3.enclosing.via2.1",
+      "met2.enclosing_adjacent.via2.1",
+      "met3.area.1",
+      "met3.holes_area.1",
+      "met4.width.1",
+      "met4.space.1",
+      "via3.width.1",
+      "via3.space.1",
+      "met3.enclosing.via3.1",
+      "met3.enclosing_adjacent.via3.1",
+      "met4.enclosing.via3.1",
+      "met4.area.1",
+      "met4.holes_area.1",
+      "met5.width.1",
+      "met5.space.1",
+      "via4.width.1",
+      "via4.space.1",
+      "met4.enclosing.via4.1",
+      "met5.enclosing.via4.1",
+      "met5.area.1",
+      "met5.holes_area.1",
+      "capm.width.1",
+      "capm.space.1",
+      "met3.enclosing.capm.1",
+      "capm.enclosing.via3.1",
+      "capm.separation.via3.1",
+      "capm2.width.1",
+      "capm2.space.1",
+      "met4.enclosing.capm2.1",
+      "capm2.enclosing.via4.1",
+      "capm2.separation.via4.1",
+      "nwell.width.1",
+      "nwell.space.1",
+      "tap.enclosed.nwell.1",
+      "rpm.width.1",
+      "rpm.separation.poly.1",
+      "poly_rs.enclosed.rpm.1",
+      "poly_rs.enclosed.psdm.1",
+      "poly_rs.enclosed.npc.1",
+      "rpm.straddle.poly.1",
+      "licon.slot_edge.space.1",
+      "licon.slot.separation.1",
+      "licon.slot.separation.licon.1",
+      "urpm.width.1",
+      "nwell.enclosed.hvi.1",
+      "dnwell.ongrid.1",
+      "dnwell.angle.1",
+      "nwell.ongrid.1",
+      "nwell.angle.1",
+      "pwbm.ongrid.1",
+      "pwbm.angle.1",
+      "pwde.ongrid.1",
+      "pwde.angle.1",
+      "hvtp.ongrid.1",
+      "hvtp.angle.1",
+      "hvtr.ongrid.1",
+      "hvtr.angle.1",
+      "lvtn.ongrid.1",
+      "lvtn.angle.1",
+      "ncm.ongrid.1",
+      "ncm.angle.1",
+      "diff.ongrid.1",
+      "diff.angle.1",
+      "diff.angle.2",
+      "tap.ongrid.1",
+      "tap.angle.1",
+      "tap.angle.2",
+      "tunm.ongrid.1",
+      "tunm.angle.1",
+      "poly.ongrid.1",
+      "poly.angle.1",
+      "rpm.ongrid.1",
+      "rpm.angle.1",
+      "npc.ongrid.1",
+      "npc.angle.1",
+      "nsdm.ongrid.1",
+      "nsdm.angle.1",
+      "psdm.ongrid.1",
+      "psdm.angle.1",
+      "licon1.ongrid.1",
+      "licon1.angle.1",
+      "li1.ongrid.1",
+      "li1.angle.1",
+      "mcon.ongrid.1",
+      "mcon.angle.1",
+      "vpp.ongrid.1",
+      "vpp.angle.1",
+      "met1.ongrid.1",
+      "met1.angle.1",
+      "via.ongrid.1",
+      "via.angle.1",
+      "met2.ongrid.1",
+      "met2.angle.1",
+      "via2.ongrid.1",
+      "via2.angle.1",
+      "met3.ongrid.1",
+      "met3.angle.1",
+      "via3.ongrid.1",
+      "via3.angle.1",
+      "nsm.ongrid.1",
+      "nsm.angle.1",
+      "met4.ongrid.1",
+      "met4.angle.1",
+      "via4.ongrid.1",
+      "via4.angle.1",
+      "met5.ongrid.1",
+      "met5.angle.1",
+      "pad.ongrid.1",
+      "pad.angle.1",
+      "mf.ongrid.1",
+      "mf.angle.1",
+      "hvi.ongrid.1",
+      "hvi.angle.1",
+      "hvntm.ongrid.1",
+      "hvntm.angle.1",
+      "vhvi.ongrid.1",
+      "vhvi.angle.1",
+      "uhvi.ongrid.1",
+      "uhvi.angle.1",
+      "pwell_rs.ongrid.1",
+      "pwell_rs.angle.1",
+      "areaid_re.ongrid.1"
+    ],
+    "deck_rule_count": 167,
+    "subset": true
+  },
+  "source_cell_rollup": [
+    {
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_0",
+      "rule": "psdm.space.1",
+      "count": 8,
+      "waived_count": 0
+    },
+    {
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_1",
+      "rule": "psdm.space.1",
+      "count": 4,
+      "waived_count": 0
+    },
+    {
+      "source_cell": "sky130_sram_4kbyte_1rw1r_32x1024_8_pinv_19",
+      "rule": "psdm.space.1",
+      "count": 160,
+      "waived_count": 0
+    }
+  ],
+  "top": "npu_top",
+  "provenance": {
+    "klt_version": "0.10.14",
+    "klt_git_commit": "06e558f074904665748c3c4c62f544a0a5dba083",
+    "klt_reinstall_spec": "klayout-tools==0.10.14",
+    "klayout_version": "0.30.14",
+    "pdk": {
+      "name": "sky130A",
+      "source": "search root: ~/.ciel",
+      "version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+      "install": {
+        "sha256": "655ebdc75356ff8fc848a3238e6216453dfa3bbcbd8caa34ae4f3298156abeb8",
+        "version": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+        "via": "artifact-broker",
+        "synced": "2026-11-23T06:48:26Z"
+      },
+      "store_layout": "manager_family"
+    },
+    "deck": {
+      "name": "sky130",
+      "content_hash": "sha256:e11392e92a6911256ea6c4e446ac0595a4432d1dd01187477aaac85647ba2db0",
+      "released": true
+    },
+    "input": {
+      "content_hash": "sha256:b931ee5d109c4a768d2f6586a9aecdca1fe7f8d326cb5e49d448387d33120ba9",
+      "role": "layout"
+    },
+    "klayout_version_mismatch": false
+  },
+  "portable_paths": true
+}

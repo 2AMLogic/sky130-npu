@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "t1-attestation-inventory",
   "t1_item": 9,
-  "description": "Testbenches shipped: the bit-exact, golden-model and SRAM bank read-data hold benches, the mutation check, the runner, the verification gate script (verification/check-all.sh, the single source of the gate's step commands) and the verification workflow that calls it one group per job, and the routed-stream LVS runner with its request and macro pin-order stub and unanchored-port check, with the cold-start run from verification/README.md in a fresh venv.",
+  "description": "Shipped RTL and golden-model benches and their verification gate, plus the item-5 post-route timing bench and the item-4 routed-stream LVS runner with its request, macro pin-order stub and unanchored-port check. The RTL cold start builds a fresh venv. The timing cold start extracts the routed block and runs both clock periods.",
   "testbenches": [
     "verification/tests/test_bitexact.py",
     "verification/tests/test_golden.py",
@@ -16,7 +16,22 @@
     "layout/lvs.sh",
     "layout/lvs/request.json",
     "layout/lvs/sram-pins.spice",
-    "layout/lvs/port-aliases.py"
+    "layout/lvs/port-aliases.py",
+    {
+      "path": "layout/sta/records/20261230-post-route-nom/replay.sh",
+      "depends_on": [
+        "flow/runner-lib.sh",
+        "layout/sta/records/20261230-post-route-nom/extract.tcl",
+        "layout/sta/records/20261230-post-route-nom/inputs.sha256",
+        "layout/sta/records/20261230-post-route-nom/spef.sha256",
+        "layout/sta/records/20261230-post-route-nom/sta-20ns-request.json",
+        "layout/sta/records/20261230-post-route-nom/sta-40ns-request.json"
+      ],
+      "cold_start": {
+        "argv": ["layout/sta/records/20261230-post-route-nom/replay.sh"],
+        "timeout_s": 1800
+      }
+    }
   ],
   "cold_start": {
     "argv": [
