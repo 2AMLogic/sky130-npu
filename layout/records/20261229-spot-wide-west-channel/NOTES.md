@@ -145,6 +145,10 @@ made to the request is the one aimed at attempt 2's congestion.
 
 ### Still open for #43
 
+*Update 2026-12-30: both items below are done. See
+[the re-run's result](../20261230-spot-reproduce/NOTES.md#result) and
+`manifests/attestations/item-2-klt01014-20261230.json`.*
+
 - Collect the re-run of commit `834ac25a`, already launched (do not submit it
   again), and compare the stream hash:
   `./layout/batch.sh collect --record 20261230-spot-reproduce`
