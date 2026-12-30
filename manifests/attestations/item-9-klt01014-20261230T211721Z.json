@@ -1,0 +1,388 @@
+{
+  "schema_version": 1,
+  "kind": "generic",
+  "status": "pass",
+  "t1_item": 9,
+  "summary": "T1 item 9 (Testbenches shipped): 47/47 attestation checks passed (klt signoff --attest)",
+  "source": "manifests/inventories/item-9.json",
+  "attestation": {
+    "producer": "klt signoff --attest",
+    "inventory_schema_version": 1,
+    "hash_algorithm": "sha256-raw-bytes",
+    "check_count": 47,
+    "passed_count": 47,
+    "checks": [
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": ".github/workflows/verification.yml",
+        "passed": true,
+        "content_hash": "sha256:436290036e94d8cb606a6da252edb19768b6ee9df7e5ba9229d55b66d7a5e5da"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "layout/lvs.sh",
+        "passed": true,
+        "content_hash": "sha256:cf54c690b0a5b4036e13e632f6636885e22ca73b9d9eb726f7b3053ae331c8d9"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "layout/lvs/port-aliases.py",
+        "passed": true,
+        "content_hash": "sha256:1d35fc8fd5dadc2b0fa1d5b5263c546a35f60c6d1ca0012f80929eb8d7994ac7"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "layout/lvs/request.json",
+        "passed": true,
+        "content_hash": "sha256:801864f262eb39ce957ab33725b2bdfb85bd62cee96ac0c5c878147e2af02d73"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "layout/lvs/sram-pins.spice",
+        "passed": true,
+        "content_hash": "sha256:5648031fd5a755ef163119a9f9168add3e863a50cf07ec50a49ad7f362d09224"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "layout/sta/records/20261230-post-route-nom/replay.sh",
+        "passed": true,
+        "content_hash": "sha256:b6dc09ef227755f6ac0fecaedef9c29fd9ea56147d9d8dd865750189d4ba139a"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/check-all.sh",
+        "passed": true,
+        "content_hash": "sha256:5a41931512ff5515a400be6f16a1c7d5a14bdc51fa4b5675d81295788b420d40"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/check_mutation.sh",
+        "passed": true,
+        "content_hash": "sha256:85bcfa36c06c5e46ce8fdfd134ac3c3699ba532b7529ba5376c15af181eef39d"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/mutation-lib.sh",
+        "passed": true,
+        "content_hash": "sha256:8eeb36a3b414065e511f92b5c959fefb6a7710fce1cad51859712e5ec2cce3d8"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/records/20261230-post-layout-n8/replay.sh",
+        "passed": true,
+        "content_hash": "sha256:60a6e9c479c9b6caa58d33bd40e169751ed5cd2785474a86ef5243c3ff20f89d"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/runner.py",
+        "passed": true,
+        "content_hash": "sha256:ff5098109699dd6d62f3f3711cfd809e2c3ff18bcc34c2dcc7591575c94a4174"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/tests/fixtures/sram_bank_read_delay.v",
+        "passed": true,
+        "content_hash": "sha256:1b6038004f2e99f05ec8f91cd4642e74426e5ab60657f6d2d888c4061fc4e461"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/tests/test_bitexact.py",
+        "passed": true,
+        "content_hash": "sha256:812f87c8533ec30cfe5b159c391164b5ca4dedd72626851823c7dbaebb6632e0"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/tests/test_golden.py",
+        "passed": true,
+        "content_hash": "sha256:2bf10619e9047fb969eecb0d70cf4b5ddb7711ef26349419bb9df763cab39b83"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/tests/test_sram_bank.py",
+        "passed": true,
+        "content_hash": "sha256:c231e0864c73e1238f374d5f834da24666dcbc04fd33d4a89f54311a06c7bb2b"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "layout/sta/records/20261230-post-route-nom/replay.sh",
+        "path": "flow/runner-lib.sh",
+        "passed": true,
+        "content_hash": "sha256:fe470e6283888e5b231edca0782c537c2634731405a917bfe8880549a46b21f7"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "layout/sta/records/20261230-post-route-nom/replay.sh",
+        "path": "layout/sta/records/20261230-post-route-nom/extract.tcl",
+        "passed": true,
+        "content_hash": "sha256:42896e87b13c28b14f25f01009b43b99b97c8a128251722a125c9fd2765d11c0"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "layout/sta/records/20261230-post-route-nom/replay.sh",
+        "path": "layout/sta/records/20261230-post-route-nom/inputs.sha256",
+        "passed": true,
+        "content_hash": "sha256:40e0b3f5a55ec2b9b4297178e4b190ec2247e0ba994b0642f769f29b98ae85f7"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "layout/sta/records/20261230-post-route-nom/replay.sh",
+        "path": "layout/sta/records/20261230-post-route-nom/spef.sha256",
+        "passed": true,
+        "content_hash": "sha256:ffbad89dbf3123ec7b18988e3635b1810eff0a387086e349f65d846e16c55f18"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "layout/sta/records/20261230-post-route-nom/replay.sh",
+        "path": "layout/sta/records/20261230-post-route-nom/sta-20ns-request.json",
+        "passed": true,
+        "content_hash": "sha256:8e86fde480909dcb7e8237395b1a9f6f5177dc0fcab3fda74217b202a9fee1af"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "layout/sta/records/20261230-post-route-nom/replay.sh",
+        "path": "layout/sta/records/20261230-post-route-nom/sta-40ns-request.json",
+        "passed": true,
+        "content_hash": "sha256:283641cd00a53277bf89f817fc9016840d4cdd56f8f9f77e66b31f1e5611249e"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/records/20261230-post-layout-n8/replay.sh",
+        "path": "verification/records/20261230-post-layout-n8/export.json",
+        "passed": true,
+        "content_hash": "sha256:90adc3fb73b7aee0009851f0f240273806f54153d81cfde284e9eb330b1ed8bc"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/records/20261230-post-layout-n8/replay.sh",
+        "path": "verification/records/20261230-post-layout-n8/fv-ff_n40C_1v95.json",
+        "passed": true,
+        "content_hash": "sha256:7a40a971cd5fb02fabc2f61eb93d4254b8a88df53cbd0b5daeeadfa863c6a2e3"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/records/20261230-post-layout-n8/replay.sh",
+        "path": "verification/records/20261230-post-layout-n8/fv-ss_100C_1v60.json",
+        "passed": true,
+        "content_hash": "sha256:04d5cd8bd55f6d19f901c9703e70f0de939eec06a4b4281ec5918fc659a4a0cf"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/records/20261230-post-layout-n8/replay.sh",
+        "path": "verification/records/20261230-post-layout-n8/pdk-models.sha256",
+        "passed": true,
+        "content_hash": "sha256:e5c832fca426132bed18af9f96147d6b706a2912813880745ccf6f026c40cde5"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/records/20261230-post-layout-n8/replay.sh",
+        "path": "verification/records/20261230-post-layout-n8/sdf-timing.sha256",
+        "passed": true,
+        "content_hash": "sha256:e61f5a7290af2e9d010350009f0b2d2abd81224dce0551b96f09d28f9375c35e"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/records/20261230-post-layout-n8/replay.sh",
+        "path": "verification/records/20261230-post-layout-n8/simulation-inputs.sha256",
+        "passed": true,
+        "content_hash": "sha256:217ff83d6b3140512e26350135ae227d5b382c7977062a04516be24b852e9964"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/test_bitexact.py",
+        "path": "verification/tests/npu_bench.py",
+        "passed": true,
+        "content_hash": "sha256:a639ea92b28a6693ab93066643b7117a76ba5e16b29b8ec071037abcd9512386"
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "argv": [
+          "sh",
+          "-c",
+          "set -e; T=$(mktemp -d); trap 'rm -rf \"$T\"' EXIT; python3 -m venv \"$T/venv\"; \"$T/venv/bin/pip\" install -q -r verification/requirements.txt; EXPECT_ICARUS=13.0 \"$T/venv/bin/python\" verification/runner.py --records-dir \"$T/records\" --build-dir \"$T/build\"; PYTHON=\"$T/venv/bin/python\" ./verification/check_mutation.sh"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "layout/sta/records/20261230-post-route-nom/replay.sh",
+        "argv": [
+          "layout/sta/records/20261230-post-route-nom/replay.sh"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": ".github/workflows/verification.yml",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "layout/lvs.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "layout/lvs/port-aliases.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "layout/lvs/request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "layout/lvs/sram-pins.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "layout/sta/records/20261230-post-route-nom/replay.sh",
+        "declared": 6,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/check-all.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/check_mutation.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/mutation-lib.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/records/20261230-post-layout-n8/replay.sh",
+        "declared": 6,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/runner.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/tests/fixtures/sram_bank_read_delay.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/tests/test_bitexact.py",
+        "declared": 1,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/tests/test_golden.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/tests/test_sram_bank.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "pin",
+        "role": "pdk",
+        "passed": true,
+        "value": {
+          "name": "sky130A",
+          "revision": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+        }
+      },
+      {
+        "check": "pin",
+        "role": "tools",
+        "passed": true,
+        "value": {
+          "cocotb": "2.0.1",
+          "icarus": "13.0"
+        }
+      }
+    ],
+    "description": "Shipped RTL and golden-model benches and their verification gate, plus the item-5 post-route timing bench and the item-4 routed-stream LVS runner with its request, macro pin-order stub and unanchored-port check. The item-7 replay runs the shipped bit-exact bench on per-corner SDF. The RTL cold start builds a fresh venv. The timing cold start extracts the routed block and runs both clock periods."
+  },
+  "provenance": {
+    "klt_version": "0.10.14",
+    "klt_git_commit": "06e558f074904665748c3c4c62f544a0a5dba083",
+    "klt_reinstall_spec": "klayout-tools==0.10.14",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "path": {
+        "path": "manifests/inventories/item-9.json",
+        "scope": "repo"
+      },
+      "content_hash": "sha256:a51f29643726da33159117197e8aebe9b7717778ca8695f97523a03776595bc0"
+    }
+  }
+}

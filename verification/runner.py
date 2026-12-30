@@ -33,13 +33,10 @@ from cocotb_tools.runner import get_runner
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 
-def env(name, default):
-    return os.environ.get(name, default)
-
 
 def _dir(name, default):
     """A directory from the environment; relative values resolve against REPO."""
-    return (REPO / env(name, default)).resolve()
+    return (REPO / os.environ.get(name, default)).resolve()
 
 
 # The same file set and seam rule as rtl/sources.sh, which every shell entry
@@ -57,10 +54,10 @@ DEFAULT_SOURCES = [
 
 def parse_args(argv):
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    source_override = env("HDL_SOURCES", None)
+    source_override = os.environ.get("HDL_SOURCES")
     p.add_argument(
         "--toplevel",
-        default=env("HDL_TOPLEVEL", "npu_top"),
+        default=os.environ.get("HDL_TOPLEVEL", "npu_top"),
         help="top-level HDL module (env HDL_TOPLEVEL)",
     )
     p.add_argument(
@@ -89,7 +86,7 @@ def parse_args(argv):
     p.add_argument(
         "--netlist",
         action="store_true",
-        default=env("HDL_NETLIST", "") not in ("", "0"),
+        default=os.environ.get("HDL_NETLIST", "") not in ("", "0"),
         help="sources are a synthesized netlist: exported to the test env as "
         "NPU_NETLIST=1 and recorded as netlist_sources, so tests that read "
         "the behavioral hierarchy can skip themselves (env HDL_NETLIST)",
@@ -104,35 +101,35 @@ def parse_args(argv):
     )
     p.add_argument(
         "--test-module",
-        default=env("TEST_MODULE", "test_bitexact"),
+        default=os.environ.get("TEST_MODULE", "test_bitexact"),
         help="Python test module under --test-dir (env TEST_MODULE)",
     )
-    p.add_argument("--test-dir", default=env("TEST_DIR", str(HERE / "tests")))
-    p.add_argument("--records-dir", default=env("RECORDS_DIR", str(HERE / "records")))
-    p.add_argument("--build-dir", default=env("BUILD_DIR", str(HERE / "sim_build")))
+    p.add_argument("--test-dir", default=os.environ.get("TEST_DIR", str(HERE / "tests")))
+    p.add_argument("--records-dir", default=os.environ.get("RECORDS_DIR", str(HERE / "records")))
+    p.add_argument("--build-dir", default=os.environ.get("BUILD_DIR", str(HERE / "sim_build")))
     p.add_argument(
         "--expect-icarus",
-        default=env("EXPECT_ICARUS", ""),
+        default=os.environ.get("EXPECT_ICARUS", ""),
         help="fail unless `iverilog -V` mentions this version (env EXPECT_ICARUS)",
     )
     p.add_argument(
         "--testcase",
-        default=env("TESTCASE", ""),
+        default=os.environ.get("TESTCASE", ""),
         help="run only this test function (env TESTCASE)",
     )
     p.add_argument(
         "--seed",
-        default=env("NPU_SEED", ""),
+        default=os.environ.get("NPU_SEED", ""),
         help="random-test seed, exported as NPU_SEED and recorded; drawn "
         "fresh when empty (env NPU_SEED)",
     )
     args = p.parse_args(argv)
     raw = args.param or (
-        [] if args.baked_param else env("HDL_PARAMS", "ARRAY_N=8").split()
+        [] if args.baked_param else os.environ.get("HDL_PARAMS", "ARRAY_N=8").split()
     )
     args.params = dict(kv.split("=", 1) for kv in raw)
     args.baked = dict(kv.split("=", 1) for kv in args.baked_param)
-    args.defines = args.define or env("HDL_DEFINES", "").split()
+    args.defines = args.define or os.environ.get("HDL_DEFINES", "").split()
     return args
 
 
