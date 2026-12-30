@@ -71,7 +71,7 @@ T1 checklist, as graded in `manifests/sky130-npu.signoff.json` (7 `met`,
 | 4. LVS clean | `met` | #45 |
 | 5. Corner verification | `unmet` | #46, timing and annotation checks failed |
 | 6. Monte Carlo | `not_applicable` | `manifests/item6-na-statement.json` |
-| 7. Post-layout verification | `unmet` | #47, needs #43 and #46 |
+| 7. Post-layout verification | `unmet` | #47, [SS and FF annotation failed at 20 ns](verification/records/20261230-post-layout-n8/NOTES.md) |
 | 8. Characterization report | `met` (the report records design misses) | #48 |
 | 9. Testbenches shipped | `met` | #49 (closed) |
 | 10. Repo hygiene | `met` | #31 (closed) |
@@ -163,9 +163,11 @@ In this order, each when its blocker clears:
 - **Item 3, DRC (#44)** still needs a clean result with the coverage
   disclosure. On the same routed stream, LVS matches (#45) and ERC
   traces each of the four SRAM banks' supply pins to its rail (#50).
-- **Items 7 and 8 (#47, #48)**: use the fixed route and #46's SPEF,
-  reports and model limits for the SDF-annotated run on the post-route
-  netlist and the per-corner report in `measurements/characterization.md`.
+- **Item 7 (#47)** needs verified nonzero interconnect and cell delays on
+  the fixed route. The [20 ns record](verification/records/20261230-post-layout-n8/NOTES.md)
+  identifies the unsupported paths. The four workloads and matched sensitivity
+  control still need a qualifying run. Item 8's per-corner report is in
+  [measurements/characterization.md](measurements/characterization.md).
 
 ## Later
 

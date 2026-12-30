@@ -78,6 +78,11 @@ This block's **graded** gap-to-T1 state, from `klt signoff`
   `klt signoff --attest 2 --input layout/records/20261229-spot-wide-west-channel/npu_top.gds.gz --inventory manifests/inventories/item-2.json --check manifests/attestations/item-2-klt01014-20261230.json`.
   A change to either needs a new route before a new attestation. The item 3, 4
   and 11 reports must be run on that same `.gds.gz` file.
+- **Item 7** records a hash-bound gap under `spec_rows`. Pinned klt
+  returned native annotation errors at SS and FF. At 20 ns every workload
+  stopped at the ID read, and the matched FF control timed out. The [post-layout
+  record](../verification/records/20261230-post-layout-n8/NOTES.md) contains
+  the errors, logs, inputs and replay. The T1 tracker (#4) retains the gap.
 - **Item 8** (characterization) is attested from `inventories/item-8.json`
   over [`measurements/characterization.md`](../measurements/characterization.md)
   and the records it cites. `met` grades the report, not the design: the report

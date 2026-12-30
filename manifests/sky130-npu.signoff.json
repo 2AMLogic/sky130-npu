@@ -2,14 +2,29 @@
   "schema_version": 1,
   "block": "sky130-npu",
   "kind": "digital",
+  "spec_rows": [
+    {
+      "id": "sdf_annotated_workloads",
+      "item": 7,
+      "state": "gap",
+      "gap": "Icarus rejected nonzero routed interconnect and the SRAM output IOPATH at SS and FF. All four 20 ns tests stopped at the ID read. The FF delay control timed out without a passing production baseline.",
+      "limits": null,
+      "unit": null,
+      "worst": null,
+      "verdict": null,
+      "yield": null,
+      "sources": []
+    }
+  ],
   "tier": null,
   "t1_item_count": 11,
   "build_t1_item_count": 11,
   "t1_met_count": 7,
   "t1_not_applicable_count": 1,
+  "t1_justified_gap_count": 1,
   "unmet_reason_counts": {
     "check_failed": 2,
-    "no_evidence": 1
+    "partial_coverage": 1
   },
   "source_doc": "docs/design-evidence-tiers.md",
   "source_doc_content_hash": "sha256:2097f0b0ff03857f048f24ab20b0cabf95b281dad585c2cdeb5a684c5857ccfa",
@@ -441,9 +456,28 @@
         "For a `mixed-signal` block the Analog column's claim is read with the digital partition in place: the analog partition's spec suite re-run on parasitics extracted with the routed digital partition placed, while the digital logic switches. A `klt pex` of the analog cell alone does not make that claim. `klt pex --digital-in-place` (#10244) does: one enclosing top holding both blocks, a testbench that switches the digital inputs, and a report whose `digital_in_place` block states the placement, the stimulus and which boundary paths the model covered (neither a shared supply or ground path between the blocks nor the substrate is modelled) \u2014 a declaration with a static check on the source cards, not a measurement that the logic toggled. `klt signoff` quotes that block on an analog item-7 citation and, under the entry's `require_digital_in_place`, grades the coupled report `met` and an analog-only one `unmet` / `digital_not_in_place`. The entry names the digital cell it expects (`digital_in_place_cell`), since `klt pex` accepts any placed cell; a report declaring another one, or quoting a source card that never switches during the run, is `digital_not_in_place` too, and the opt-in is read on a `mixed-signal` block only (#10301). The static check does not read the nodes a source drives, so that a named source reaches the digital cell remains the claimant's to show. A block whose stream does not yet have the digital neighbour placed records the shortfall as a declared gap beside its `klt pex` citation (a `spec_rows.\"7\"` row in the gap forms item 5 uses), and `klt signoff` keeps item 7 `unmet` / `partial_coverage`, naming both the cited report and the gap. The declaration **records** the missing claim and never satisfies it (#9559; see [`docs/cli/signoff.md`](cli/signoff.md)'s \"Item 7: a declared gap records the claim it cannot make\" section)."
       ],
       "status": "unmet",
-      "reason": "no_evidence",
+      "reason": "partial_coverage",
       "graded_by_build": true,
-      "citation": null
+      "citation": null,
+      "citations_graded": [],
+      "detail": {
+        "failed_rows": [],
+        "uncovered_rows": [],
+        "declared_gaps": [],
+        "justified_gaps": [
+          {
+            "id": "sdf_annotated_workloads",
+            "reason": "Icarus rejected nonzero routed interconnect and the SRAM output IOPATH at SS and FF. All four 20 ns tests stopped at the ID read. The FF delay control timed out without a passing production baseline.",
+            "rationale": {
+              "file": "verification/records/20261230-post-layout-n8/NOTES.md",
+              "content_hash": "sha256:823f90318d3cdc517af9f9fac7c8bbfa60b6dfd17dbe1d1823ad33d97a0afa81"
+            },
+            "issue": "#4"
+          }
+        ],
+        "unratified_rows": [],
+        "row_sources": {}
+      }
     },
     {
       "tier": "T1",
@@ -483,11 +517,11 @@
       "reason": null,
       "graded_by_build": true,
       "citation": {
-        "file": "manifests/attestations/item-9-klt01014-20261230T115210Z.json",
+        "file": "manifests/attestations/item-9-klt01014-20261230T133229Z.json",
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:33fdd352d8e7991f879c20b6977ecc4e5cd71f54355303d76558b64307f40528",
+        "content_hash": "sha256:a51f29643726da33159117197e8aebe9b7717778ca8695f97523a03776595bc0",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
@@ -496,16 +530,16 @@
             "path": "manifests/inventories/item-9.json",
             "scope": "repo"
           },
-          "content_hash": "sha256:33fdd352d8e7991f879c20b6977ecc4e5cd71f54355303d76558b64307f40528",
+          "content_hash": "sha256:a51f29643726da33159117197e8aebe9b7717778ca8695f97523a03776595bc0",
           "input_verified": true,
-          "summary": "T1 item 9 (Testbenches shipped): 38/38 attestation checks passed (klt signoff --attest)",
+          "summary": "T1 item 9 (Testbenches shipped): 47/47 attestation checks passed (klt signoff --attest)",
           "source": "manifests/inventories/item-9.json",
           "attestation": {
             "producer": "klt signoff --attest",
             "inventory_schema_version": 1,
-            "check_count": 38,
-            "passed_count": 38,
-            "description": "Shipped RTL and golden-model benches and their verification gate, plus the item-5 post-route timing bench and the item-4 routed-stream LVS runner with its request, macro pin-order stub and unanchored-port check. The RTL cold start builds a fresh venv. The timing cold start extracts the routed block and runs both clock periods."
+            "check_count": 47,
+            "passed_count": 47,
+            "description": "Shipped RTL and golden-model benches and their verification gate, plus the item-5 post-route timing bench and the item-4 routed-stream LVS runner with its request, macro pin-order stub and unanchored-port check. The item-7 replay runs the shipped bit-exact bench on per-corner SDF. The RTL cold start builds a fresh venv. The timing cold start extracts the routed block and runs both clock periods."
           }
         }
       }

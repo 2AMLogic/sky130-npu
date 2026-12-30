@@ -1121,7 +1121,7 @@ async def run_pingpong(bench, tiles, overlap, rng=None):
             readback_ns += get_sim_time(unit="ns") - mark
             if not overlap:
                 await fill(t + 1, False)
-    cycles = round((end - begin - readback_ns) / 10)  # 10 ns: nb clock period
+    cycles = round((end - begin - readback_ns) / bench.clock_period_ns)
     return outputs, cycles, perf, busy_acks
 
 

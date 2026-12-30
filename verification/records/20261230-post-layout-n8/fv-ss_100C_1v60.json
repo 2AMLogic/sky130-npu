@@ -1,0 +1,25 @@
+{
+  "engine": "icarus",
+  "hdl_toplevel": "npu_top",
+  "sources": [
+    "npu_top_routed.v",
+    "../../../../rtl/pdk/sky130/macro/sky130_sram_4kbyte_1rw1r_32x1024_8/sky130_sram_4kbyte_1rw1r_32x1024_8.v"
+  ],
+  "pdk": { "variant": "sky130A", "cell_library": "sky130_fd_sc_hd" },
+  "testbench": {
+    "module": "test_bitexact",
+    "search_path": "../../../../verification/tests",
+    "testcase": [
+      "test_workload_mm_smoke",
+      "test_workload_mm_fc",
+      "test_workload_conv_3x3_a",
+      "test_workload_conv_3x3_edge"
+    ]
+  },
+  "env": { "ARRAY_N": "8", "NPU_NETLIST": "1", "NPU_CLOCK_PERIOD_NS": "20", "NPU_SEED": "2344049752" },
+  "options": {
+    "random_seed": 1,
+    "timescale": ["1ns", "1ps"],
+    "sdf": { "file": "export/npu_top.def.ss_100C_1v60.sdf", "corner": "typ" }
+  }
+}

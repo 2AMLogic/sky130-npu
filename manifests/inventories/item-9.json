@@ -2,9 +2,23 @@
   "schema_version": 1,
   "kind": "t1-attestation-inventory",
   "t1_item": 9,
-  "description": "Shipped RTL and golden-model benches and their verification gate, plus the item-5 post-route timing bench and the item-4 routed-stream LVS runner with its request, macro pin-order stub and unanchored-port check. The RTL cold start builds a fresh venv. The timing cold start extracts the routed block and runs both clock periods.",
+  "description": "Shipped RTL and golden-model benches and their verification gate, plus the item-5 post-route timing bench and the item-4 routed-stream LVS runner with its request, macro pin-order stub and unanchored-port check. The item-7 replay runs the shipped bit-exact bench on per-corner SDF. The RTL cold start builds a fresh venv. The timing cold start extracts the routed block and runs both clock periods.",
   "testbenches": [
-    "verification/tests/test_bitexact.py",
+    {
+      "path": "verification/tests/test_bitexact.py",
+      "depends_on": ["verification/tests/npu_bench.py"]
+    },
+    {
+      "path": "verification/records/20261230-post-layout-n8/replay.sh",
+      "depends_on": [
+        "verification/records/20261230-post-layout-n8/export.json",
+        "verification/records/20261230-post-layout-n8/fv-ss_100C_1v60.json",
+        "verification/records/20261230-post-layout-n8/fv-ff_n40C_1v95.json",
+        "verification/records/20261230-post-layout-n8/simulation-inputs.sha256",
+        "verification/records/20261230-post-layout-n8/pdk-models.sha256",
+        "verification/records/20261230-post-layout-n8/sdf-timing.sha256"
+      ]
+    },
     "verification/tests/test_golden.py",
     "verification/tests/test_sram_bank.py",
     "verification/tests/fixtures/sram_bank_read_delay.v",
