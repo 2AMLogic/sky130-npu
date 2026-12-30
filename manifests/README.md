@@ -9,7 +9,7 @@ This block's **graded** gap-to-T1 state, from `klt signoff`
   envelope, and is the only place that list is kept (a copy here goes stale on
   every re-attestation). Items 3 and 5 have cited evidence and grade
   `unmet / check_failed`: item 3 because the routed stream has DRC violations,
-  item 5 because post-route timing fails. Every uncited item also grades
+  item 5 because post-route timing fails. Item 4 is cited and `met`. Every uncited item also grades
   `unmet`, so `tier` is `null`.
 - **`spec-rows.json`**: the ratified target spec for item 6, one `id` per row
   of `spec/npu.md` section 1 (a slug of the Parameter column, since the table

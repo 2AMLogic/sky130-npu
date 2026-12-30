@@ -60,15 +60,15 @@ Done and evidenced:
 - **Toolchain pinned**: `flow/toolchain.json` (klt 0.10.14; the Spot lane's
   OpenROAD beside the host lane's), `flow/pdk.json`.
 
-T1 checklist, as graded in `manifests/sky130-npu.signoff.json` (4 `met`,
-1 `not_applicable`, 6 `unmet`):
+T1 checklist, as graded in `manifests/sky130-npu.signoff.json` (5 `met`,
+1 `not_applicable`, 5 `unmet`):
 
 | Item | Grade | Owner |
 |---|---|---|
 | 1. Design sources | `met` | #42 (closed) |
 | 2. Layout (routed GDS) | `met` | #43 |
 | 3. DRC clean | `unmet` | #44, needs #43 |
-| 4. LVS clean | `unmet` | #45, needs #43 |
+| 4. LVS clean | `met` | #45 |
 | 5. Corner verification | `unmet` | #46, timing and annotation checks failed |
 | 6. Monte Carlo | `not_applicable` | `manifests/item6-na-statement.json` |
 | 7. Post-layout verification | `unmet` | #47, needs #43 and #46 |
@@ -141,8 +141,8 @@ the operator ruling of 2026-12-28,
 banks 0 and 2 and routed: global overflow 0, 0 detailed-route violations, and a
 committed GDS, DEF and netlist, which a second run reproduced bit for bit. That
 is OpenROAD's route check, not signoff DRC. Antenna violations are unrepaired
-(615 nets), 50 MHz is missed in-flow and in standalone STA, and no
-LVS has been run. The T1 owner issues (#44 to #48, #50) and #52 were parked on
+(615 nets), and 50 MHz is missed in-flow and in standalone STA. Gate-level
+LVS matches, SRAM internals excluded (#45). The T1 owner issues (#44 to #48, #50) and #52 were parked on
 #43. Work that needed no routed block was not held: #251 (three-corner
 pre-route timing) closed on 2026-12-25. See
 [Blocked and waiting](#blocked-and-waiting).

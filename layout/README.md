@@ -36,6 +36,8 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   (`manifests/inventories/item-2.json`), which cites
   `records/20261229-spot-wide-west-channel/npu_top.gds.gz`, the first routed
   stream; `records/20261230-spot-reproduce/` reproduced it bit for bit.
+- `lvs.sh`, `lvs/`: the gate-level LVS of the routed stream (T1 item 4); see
+  [LVS](#lvs).
 - `batch.sh` and `run-batch.sh`: the Spot lane. `./layout/batch.sh submit
   --record ID --issue N` archives the committed tree and runs `layout/run-batch.sh
   --record ID` on the fleet's heavy image as one `repo-script` job on the
@@ -250,3 +252,71 @@ the `areaid:ce` marker (81/2). Its `nwell.6` rule always filters out nwell
 from cells matching `*sky130_sram_*kbyte_*`, including these banks.
 This deck does not check antenna or metal density. The route record reports
 615 unrepaired antenna-violating nets.
+
+## LVS
+
+[`records/20261230-lvs/`](records/20261230-lvs/) compares the committed routed
+stream `records/20261229-spot-wide-west-channel/npu_top.gds.gz` with that run's
+post-route netlist, using klt 0.10.14 (engine `klayout`, sky130 deck,
+`reference.form: gate-level-verilog`):
+
+- `status: match`, 0 errors.
+- `power_connectivity.status: match`, 0 findings, against declared nets:
+  `VPWR`, `VPB` and `vccd1` on `VDD`; `VGND` and `vssd1` on `VSS`.
+
+```sh
+./layout/lvs.sh check  --record 20261230-lvs   # re-hash the report's inputs
+./layout/lvs.sh submit --record ID             # rerun on Spot (about 2 h)
+./layout/lvs.sh collect --record ID --wait 600
+```
+
+`check` needs the pinned PDK. `run`/`submit` write a new record; they never
+overwrite one.
+
+### How the macro and the cells are treated
+
+- Every `sky130_fd_sc_hd__*` cell is a black box with pins from its own labels.
+- `sky130_sram_4kbyte_1rw1r_32x1024_8` is a black box too: 127 pins from the
+  labels in its GDS, 4 instances (`abstracted_cells` in the report). Its pin
+  order for the reference is [`lvs/sram-pins.spice`](lvs/sram-pins.spice),
+  the `PIN` names of the committed LEF.
+- **The macro's internals are not LVS-checked here.** Its own standalone run is
+  `flow/sram/records/20261225-drc-lvs-4kb`; read that record for its result.
+
+### Where the macro supplies are graded
+
+In `lvs.json.gz`, `power_connectivity.power_pins` includes `VCCD1` and `VSSD1`,
+`power_pins_derivation.libraries` lists them under the macro, and
+`unchecked_expected_pins` is empty. The report does not list instances for a
+clean pin, so `control.json` is the negative control: the same compare with the
+two macro expectations swapped. It reports `power.unexpected_pin_net` on all
+four SRAM instances, on both pins.
+
+### Warnings and limits
+
+`mismatches[]` has 5 entries, all warnings; `warnings[]` is empty.
+
+| Category | What it says |
+|---|---|
+| `topology` (3) | Device classes `nfet`, `pfet` and `pnp` have no counterpart; no device of any was extracted. |
+| `topology.power_only_pruned` | `fill_1`, `fill_2`, `fill_4`, `fill_8` and `tapvpwrvgnd_1` were removed before the signal compare. Their supply pins were graded first. |
+| `topology.top_level_pins_anchored` | 50 top-level pin names were used as anchors. |
+
+- **42 input ports are not anchored by name** (`pin_set_difference`): the
+  netlist aliases them to an internal net, and the layout carries that name.
+  `port-aliases.txt` records that each matched the net of its alias name.
+- The layout side promotes every named net to a pin, so
+  `pin_set_difference.layout_only_pins_count` is large (69,461). It does not
+  affect the verdict.
+- `power_pins_derivation.corroborated` is `false`: the macro is its library's
+  only master. Its supply set is exactly `vccd1`/`vssd1`, and both are declared
+  and checked.
+- **`VNB` is not graded** (no layout instance resolves it), so the substrate
+  tie is not verified. `VPB` is graded.
+- `body_verification` is `unchecked`: no transistor is extracted.
+- Each pin is probed at one labelled access point. This is pin-to-net
+  connectivity, not rail continuity, IR drop or electromigration (#50).
+- `ignored_layers` lists 22 layer/datatype pairs the deck does not read.
+- `klt signoff` reports the citation's `reference_drift` as `unverifiable`:
+  the netlist is committed gzipped and klt reads it unpacked. `inputs.sha256`
+  ties the unpacked bytes to the `.v.gz`, and `lvs.sh check` verifies both.

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "t1-attestation-inventory",
   "t1_item": 9,
-  "description": "Shipped RTL and golden-model benches and their verification gate, plus the item-5 post-route timing bench. The RTL cold start builds a fresh venv. The timing cold start extracts the routed block and runs both clock periods.",
+  "description": "Shipped RTL and golden-model benches and their verification gate, plus the item-5 post-route timing bench and the item-4 routed-stream LVS runner with its request, macro pin-order stub and unanchored-port check. The RTL cold start builds a fresh venv. The timing cold start extracts the routed block and runs both clock periods.",
   "testbenches": [
     "verification/tests/test_bitexact.py",
     "verification/tests/test_golden.py",
@@ -13,6 +13,10 @@
     "verification/runner.py",
     "verification/check-all.sh",
     ".github/workflows/verification.yml",
+    "layout/lvs.sh",
+    "layout/lvs/request.json",
+    "layout/lvs/sram-pins.spice",
+    "layout/lvs/port-aliases.py",
     {
       "path": "layout/sta/records/20261230-post-route-nom/replay.sh",
       "depends_on": [

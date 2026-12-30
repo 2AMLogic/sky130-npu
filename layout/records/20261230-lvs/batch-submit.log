@@ -1,0 +1,19 @@
+[repo-script-submit] needs ok: profile=heavy image=ami-0b9d55da80622d603 namespace=eda-batch-runner-heavy
+[repo-script-submit] group rs-20261230T093829Z-521275d4-06ef1ab7e0afa27ce8295925574ce2a0: uploading 1 shard(s) to s3://2am-batch-jobs-221082181346/jobs/
+[repo-script-submit] launching on the heavy image
+launch job=rs-20261230T093829Z-521275d4-06ef1ab7e0afa27ce8295925574ce2a0-s00 instances=1 capacity=spot image=ami-0b9d55da80622d603 template=eda-batch-runner@v21 boundary=shared
+  pool: 3 instance type(s) x 5 AZ(s) = 15 combinations
+  already running: 23 (cap 64), 368 vCPU (budget 1024, enforce)
+  in flight: 11 other reservation(s), 352 vCPU — counted against the budget until EC2 shows their instances (2am#9936)
+  finished jobs: 5 of those are durable request(s) of finished job(s) holding 160 vCPU — diagnostic only, counted until proven settled (2am#10251)
+  heavy slice: 32 of 64 vCPU (that profile's instances plus any untagged; the 368 above is every profile, against the shared 1024)
+  trace: run_id=118f5847-b481-4058-8251-8a19b6ef1dd5 attempt=1 trace=01ab621916eb8eb1ce373a93ff9302cc
+  record: s3://2am-batch-jobs-221082181346/_records/rs-20261230T093829Z-521275d4-06ef1ab7e0afa27ce8295925574ce2a0-s00/start-2026-12-30T09:39:50Z.json
+  otlp: POST https://otlp-cf.2amlogic.com/v1/logs answered 401 — non-fatal by design, a telemetry outage never fails a job
+  attempt 1: 1 instance(s) — i-0b6ea8b2c80ee5e3d
+launched 1 instance(s) for job rs-20261230T093829Z-521275d4-06ef1ab7e0afa27ce8295925574ce2a0-s00
+  record: s3://2am-batch-jobs-221082181346/_records/rs-20261230T093829Z-521275d4-06ef1ab7e0afa27ce8295925574ce2a0-s00/start-2026-12-30T09:39:50Z.json
+  otlp: POST https://otlp-cf.2amlogic.com/v1/logs answered 401 — non-fatal by design, a telemetry outage never fails a job
+group rs-20261230T093829Z-521275d4-06ef1ab7e0afa27ce8295925574ce2a0
+  rs-20261230T093829Z-521275d4-06ef1ab7e0afa27ce8295925574ce2a0-s00
+[repo-script-submit] submitted; collect with: /home/ubuntu/GitHub/2am/infra/aws/repo-script-submit.py --collect rs-20261230T093829Z-521275d4-06ef1ab7e0afa27ce8295925574ce2a0 --out <dir>
