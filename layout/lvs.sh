@@ -140,7 +140,7 @@ cmd_submit() {
   local out="${HERE}/build/batch/${RECORD_ID}"
   rm -rf "${out}"; mkdir -p "${out}"
   "${SUBMITTER}" --source-dir "${REPO_ROOT}" --script layout/lvs.sh \
-    --shard "batch-run --record ${RECORD_ID}" --image-profile heavy --timeout 7200 \
+    --shard "batch-run --record ${RECORD_ID}" --image-profile heavylong --timeout 28800 \
     --pip "$(jq -r '.klayout_tools.pypi' "${REPO_ROOT}/flow/toolchain.json")" \
     --needs "pdk:$(jq -r '.variant' "${REPO_ROOT}/flow/pdk.json")" \
     --output "layout/records/${RECORD_ID}" --issue 45 \
@@ -155,7 +155,7 @@ cmd_collect() {
   local out="${HERE}/build/batch/${id}" dest="${HERE}/records/${id}" group name
   group="$(sed -n 's/^group \(.*\)$/\1/p' "${out}/submit.log" | head -1)"
   [ -n "${group}" ] || { echo "error: no group id in ${out}/submit.log" >&2; exit 2; }
-  "${SUBMITTER}" --collect "${group}" --image-profile heavy --wait "${wait}" --out "${out}"
+  "${SUBMITTER}" --collect "${group}" --image-profile heavylong --wait "${wait}" --out "${out}"
   local rc=$?
   if [ -d "${out}/s00/files/layout/records/${id}" ]; then
     mkdir -p "${dest}"
