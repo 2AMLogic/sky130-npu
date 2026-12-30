@@ -222,6 +222,9 @@ esac""")
         self.assertEqual(receipt["job_timeout_s"], 3600)
         self.assertEqual(receipt["klt"], "klayout-tools==1")
         self.assertIn("--needs pdk:test-pdk", receipt["command"])
+        self.assertIn("--output layout/records/trial "
+                      "--output layout/build/.klt/place-and-route/openroad-logs",
+                      receipt["command"])
 
     def test_record_argument_is_required(self):
         for command in ("submit", "launch", "collect"):
