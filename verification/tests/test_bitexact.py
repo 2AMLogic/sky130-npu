@@ -46,6 +46,11 @@ def first_mismatch(got, want):
     return None
 
 
+def _decode_tile(raw, n):
+    """Decode a square row-major tile of signed INT8 results."""
+    return [[nb.to_s8(raw[r * n + c]) for c in range(n)] for r in range(n)]
+
+
 def check(got, want, what):
     """Zero-tolerance matrix compare; fails with the first differing element."""
     assert len(got) == len(want), f"{what}: {len(got)} rows, want {len(want)}"
@@ -224,7 +229,7 @@ async def test_back_to_back(dut):
         # no STATUS clear: the next START clears DONE itself (spec 6)
     for i, (a, b) in enumerate(tiles):
         raw = await bench.load_bytes(out_bank, out_base + 4 * n * n * i, n * n)
-        got = [[nb.to_s8(raw[r * n + c]) for c in range(n)] for r in range(n)]
+        got = _decode_tile(raw, n)
         _, want = gemm_int8(a, b, bias, 3, 9, 0)
         check(got, want, f"back-to-back tile {i}")
 
@@ -347,7 +352,7 @@ async def test_errors_write_nothing(dut):
     st = await bench.wait_done(mask=nb.ST_DONE)
     assert st & nb.ST_ERR and (st >> 8) & 0xF == 5, f"START while BUSY: STATUS={st:#x}"
     raw = await bench.load_bytes(lay["out_bank"], lay["out_off"], n * n)
-    got = [[nb.to_s8(raw[r * n + c]) for c in range(n)] for r in range(n)]
+    got = _decode_tile(raw, n)
     _, want = gemm_int8(ab, bb, [0] * n, 7, 4, 0)
     check(got, want, "tile running through START-while-BUSY")
 
@@ -531,7 +536,7 @@ async def check_tile(bench, lay, a, b, bias, mult, shift, relu, what):
     """Read the result tile back from its bank and compare it to the golden model."""
     n = bench.n
     raw = await bench.load_bytes(lay["out_bank"], lay["out_off"], n * n)
-    got = [[nb.to_s8(raw[r * n + c]) for c in range(n)] for r in range(n)]
+    got = _decode_tile(raw, n)
     _, want = gemm_int8(a, b, bias, mult, shift, relu)
     check(got, want, what)
 
@@ -1114,8 +1119,7 @@ async def run_pingpong(bench, tiles, overlap, rng=None):
         assert st & nb.ST_DONE and not st & nb.ST_ERR, f"tile {t}: STATUS={st:#x}"
         perf += await bench.read(nb.PERF_CYCLES)
         raw = await bench.load_bytes(lay["out_bank"], lay["out_off"], n * n)
-        outputs.append(
-            [[nb.to_s8(raw[r * n + c]) for c in range(n)] for r in range(n)])
+        outputs.append(_decode_tile(raw, n))
         await bench.write(nb.STATUS, nb.ST_DONE)
         if t + 1 < len(tiles):
             readback_ns += get_sim_time(unit="ns") - mark
