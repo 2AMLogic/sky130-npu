@@ -47,7 +47,7 @@ for corner in ss_100C_1v60 ff_n40C_1v95; do
     report="$out/report-$corner.json"
     if uvx --from "$fv_spec" klt functional-verification "$request" --format json \
         -o "$out/sim-$corner" > "$report" 2> "$out/sim-$corner.err"; then
-        jq -e --arg digest "$digest" --slurpfile req "$request" '
+        jq -e --arg digest "sha256:$digest" --slurpfile req "$request" '
             .status == "pass" and .environment.sdf.annotated and
             .environment.sdf.file.sha256 == $digest and
             ([.tests[] | select(.status == "passed") | .name] | sort) ==
