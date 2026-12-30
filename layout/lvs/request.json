@@ -19,6 +19,7 @@
     "pin_order_files": ["sram-pins.spice"]
   },
   "options": {
+    "derive_net_anchors": true,
     "power_connectivity": {
       "expected_nets": {
         "VPWR": "VDD", "VPB": "VDD", "vccd1": "VDD",
