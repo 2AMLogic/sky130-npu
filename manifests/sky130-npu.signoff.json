@@ -8,7 +8,8 @@
   "t1_met_count": 4,
   "t1_not_applicable_count": 1,
   "unmet_reason_counts": {
-    "no_evidence": 6
+    "check_failed": 1,
+    "no_evidence": 5
   },
   "source_doc": "docs/design-evidence-tiers.md",
   "source_doc_content_hash": "sha256:2097f0b0ff03857f048f24ab20b0cabf95b281dad585c2cdeb5a684c5857ccfa",
@@ -224,9 +225,83 @@
         "Both require the spec table itself to be ratified \u2014 verdicts against a draft spec are provisional by construction."
       ],
       "status": "unmet",
-      "reason": "no_evidence",
+      "reason": "check_failed",
       "graded_by_build": true,
-      "citation": null
+      "citation": null,
+      "citations_graded": [
+        {
+          "citation": "verification/records/20261230-functional-verification-n8/functional-verification.json",
+          "status": "met",
+          "reason": null,
+          "content_hash": "sha256:d43f101bf117ed4038a65df53d7ea2ea5e56a82aeec6dbaa38ae42b66606974e",
+          "input_verified": null
+        },
+        {
+          "citation": "layout/sta/records/20261230-post-route-nom/sta-20ns.json",
+          "status": "unmet",
+          "reason": "check_failed",
+          "content_hash": "sha256:b5d6963e4b60f11b1e3b01a55325c5b51a5b3fb6a7ef61b63c2d2cac48e48563",
+          "input_verified": true
+        }
+      ],
+      "detail": {
+        "sta_timing_failed": [
+          {
+            "corner": "ss_100C_1v60",
+            "timing_status": "constrained",
+            "worst_slack_ns": -22.974,
+            "worst_hold_slack_ns": -2.85309,
+            "failed": [
+              "setup",
+              "hold"
+            ]
+          },
+          {
+            "corner": "tt_025C_1v80",
+            "timing_status": "constrained",
+            "worst_slack_ns": -0.02844,
+            "worst_hold_slack_ns": -1.61218,
+            "failed": [
+              "setup",
+              "hold"
+            ]
+          },
+          {
+            "corner": "ff_n40C_1v95",
+            "timing_status": "constrained",
+            "worst_slack_ns": 5.75095,
+            "worst_hold_slack_ns": -1.11002,
+            "failed": [
+              "hold"
+            ]
+          }
+        ],
+        "cited_evidence": {
+          "file": "layout/sta/records/20261230-post-route-nom/sta-20ns.json",
+          "command": null,
+          "kind": "sta",
+          "check_status": "ok",
+          "content_hash": "sha256:b5d6963e4b60f11b1e3b01a55325c5b51a5b3fb6a7ef61b63c2d2cac48e48563",
+          "input_verified": true,
+          "exit_status": 0,
+          "detail": {
+            "geometry_source": "routed",
+            "clock_targets": {
+              "clocks": [
+                {
+                  "port": "clk",
+                  "period_ns": 20.0
+                }
+              ],
+              "clock_groups": []
+            }
+          }
+        },
+        "content_hash_pin": "verified",
+        "failed_citations": [
+          "layout/sta/records/20261230-post-route-nom/sta-20ns.json"
+        ]
+      }
     },
     {
       "tier": "T1",
@@ -350,11 +425,11 @@
       "reason": null,
       "graded_by_build": true,
       "citation": {
-        "file": "manifests/attestations/item-9-klt01014-20261229T130715Z.json",
+        "file": "manifests/attestations/item-9-klt01014-20261230.json",
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:e745002aabc45350350fdc72ae03aa9fa2163a6cf979f248fa0d260d1235b859",
+        "content_hash": "sha256:defdaaea8409819b17c806438412fb7357ffbdd08c7007202dc7c739ceb558cd",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
@@ -363,16 +438,16 @@
             "path": "manifests/inventories/item-9.json",
             "scope": "repo"
           },
-          "content_hash": "sha256:e745002aabc45350350fdc72ae03aa9fa2163a6cf979f248fa0d260d1235b859",
+          "content_hash": "sha256:defdaaea8409819b17c806438412fb7357ffbdd08c7007202dc7c739ceb558cd",
           "input_verified": true,
-          "summary": "T1 item 9 (Testbenches shipped): 21/21 attestation checks passed (klt signoff --attest)",
+          "summary": "T1 item 9 (Testbenches shipped): 30/30 attestation checks passed (klt signoff --attest)",
           "source": "manifests/inventories/item-9.json",
           "attestation": {
             "producer": "klt signoff --attest",
             "inventory_schema_version": 1,
-            "check_count": 21,
-            "passed_count": 21,
-            "description": "Testbenches shipped: the bit-exact, golden-model and SRAM bank read-data hold benches, the mutation check, the runner, the verification gate script (verification/check-all.sh, the single source of the gate's step commands) and the verification workflow that calls it one group per job, with the cold-start run from verification/README.md in a fresh venv."
+            "check_count": 30,
+            "passed_count": 30,
+            "description": "Shipped RTL and golden-model benches and their verification gate, plus the item-5 post-route timing bench. The RTL cold start builds a fresh venv. The timing cold start extracts the routed block and runs both clock periods."
           }
         }
       }

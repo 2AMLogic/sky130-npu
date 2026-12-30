@@ -8,7 +8,7 @@ driving toward `klt signoff` grading all eleven T1 evidence items for the
 whose architecture, golden model and testbenches are stamped into the
 `asap7-npu` port ([README](README.md), [CLAUDE.md](CLAUDE.md)).
 
-Status as of 2026-12-29. This file orders the work.
+Status as of 2026-12-30. This file orders the work.
 [WORK_PLAN.md](WORK_PLAN.md) is the label-generated queue, not direction; the
 graded verdict of record is `manifests/sky130-npu.signoff.json`, tracked in #4,
 and the routing evidence is indexed in [layout/README.md](layout/README.md).
@@ -27,8 +27,8 @@ Done and evidenced:
   `rtl-v0.1.0`.
 - **Bit-exact suite**: `verification/tests/test_bitexact.py`, mutation
   controls alongside. The `klt functional-verification` envelope
-  `verification/records/20261115-functional-verification-n8/` holds
-  `status: pass`, 14 of 14 at `ARRAY_N = 8`.
+  `verification/records/20261230-functional-verification-n8/` holds
+  `status: pass`, 27 passes at `ARRAY_N = 8` and four N=4-only skips.
 - **Gate-level netlist.** The 2026-12-29 synthesis record is
   `rtl/synth/records/20261229-sky130-hd/` (Yosys to `sky130_fd_sc_hd`). The
   full gate-level bit-exact run has not been repeated on it; the earlier run,
@@ -52,7 +52,11 @@ Done and evidenced:
   [measurement record](rtl/synth/records/20261228-tds-20ns/NOTES.md) covers
   each synthesis option in isolation. These figures precede the diagonal
   accumulator clear pipeline added in #281, which changes the control-to-array
-  path. Timing of the current synthesis record remains to be established.
+  path.
+- **Post-route timing (#46)**: the [three-corner record](layout/sta/records/20261230-post-route-nom/NOTES.md)
+  uses extracted nominal RC on the reproduced item-2 route. Slow-corner
+  setup misses by 22.974 ns at 20 ns and 2.974 ns at 40 ns. All corners
+  have hold violations. Macro timing at SS and FF remains unverified.
 - **Toolchain pinned**: `flow/toolchain.json` (klt 0.10.14; the Spot lane's
   OpenROAD beside the host lane's), `flow/pdk.json`.
 
@@ -65,7 +69,7 @@ T1 checklist, as graded in `manifests/sky130-npu.signoff.json` (4 `met`,
 | 2. Layout (routed GDS) | `met` | #43 |
 | 3. DRC clean | `unmet` | #44, needs #43 |
 | 4. LVS clean | `unmet` | #45, needs #43 |
-| 5. Corner verification | `unmet` | #46; STA half needs #43 |
+| 5. Corner verification | `unmet` | #46, timing and annotation checks failed |
 | 6. Monte Carlo | `not_applicable` | `manifests/item6-na-statement.json` |
 | 7. Post-layout verification | `unmet` | #47, needs #43 and #46 |
 | 8. Characterization report | `unmet` | #48, needs #43 and #46 |
@@ -137,7 +141,7 @@ the operator ruling of 2026-12-28,
 banks 0 and 2 and routed: global overflow 0, 0 detailed-route violations, and a
 committed GDS, DEF and netlist, which a second run reproduced bit for bit. That
 is OpenROAD's route check, not signoff DRC. Antenna violations are unrepaired
-(615 nets), 50 MHz is not met on the paths timed (no SRAM timing arcs), and no
+(615 nets), 50 MHz is missed in-flow and in standalone STA, and no
 LVS has been run. The T1 owner issues (#44 to #48, #50) and #52 were parked on
 #43. Work that needed no routed block was not held: #251 (three-corner
 pre-route timing) closed on 2026-12-25. See
@@ -161,11 +165,9 @@ In this order, each when its blocker clears:
   `power_connectivity` evaluated, and the `klt erc` supply evidence is cited.
   The runs before 2026-12-28 record each macro's supply pins unconnected
   (`PDN-0189`), which #50 inherits until a routed record shows otherwise.
-- **Item 5 STA half (#46)**: once #43 lands. One `klt sta` report per
-  section-7 corner at 50 MHz; a corner without a usable macro view is listed
-  as a gap, never as closed.
-- **Items 7 and 8 (#47, #48)**: once #43 and #46 land. SDF-annotated run on
-  the post-route netlist; `measurements/characterization.md` per corner.
+- **Items 7 and 8 (#47, #48)**: use the fixed route and #46's SPEF,
+  reports and model limits for the SDF-annotated run on the post-route
+  netlist and the per-corner report in `measurements/characterization.md`.
 
 ## Later
 
@@ -227,7 +229,7 @@ In this order, each when its blocker clears:
   8. Still not open to an agent: changing the macro interface (decision 0002)
      and falling back to 4 x 4 at 25 MHz, both off the table under the
      2026-12-19 ruling. No later ruling has reopened either.
-- **#44, #45, #46 (STA half), #47, #48, #50**: on #43, as above.
+- **#44, #45, #47, #48, #50** depended on #43, whose route is now available.
 - **#52**: on #43, by the ruling recorded there.
 - **#4**: the tracker; it closes when `klt signoff` grades T1.
 - **Gaps G1 and G2** (slow- and fast-corner macro Liberty): no owner in this

@@ -133,19 +133,19 @@ of `runner.py`, on the **RTL** sources (`rtl/npu_top.v` and below, behavioral
 artifact from the `runner.py` ledger `record.json` described above, and from
 the gate-level run in the next section; the three are not interchangeable.
 
-Current envelope: `records/20261115-functional-verification-n8/functional-verification.json`
-— `status: pass`, 14/14 at `ARRAY_N = 8`, 0 failed, 0 skipped, cocotb 2.1.0,
-Icarus 13.0. The record was produced with klt 0.9.1 from the committed
-`tests/functional-verification-request.json`, with the random-test seed pinned
-via `environment.env.NPU_SEED`. The repeat run on that release reproduced all 14
-`sim_time_ns` values of the `20261114` envelope one-for-one, including
-`test_constrained_random` at `56500.0` (`records/20261114-functional-verification-n8/`
-is the prior envelope it was compared against; wall-clock and log hashes differ
-as expected). That envelope predates #158's requantizer latency check. The
-current RTL suite runs 27 cases at N=8, including that check, `test_overlapped_fill`,
-the host register tests, the three `STATUS` precedence tests from #265,
-both immediate-restart cases from #281 and the three partial-`SEL` tests.
-N=4 also runs the four shared-bank boundary cases.
+The [current envelope](records/20261230-functional-verification-n8/functional-verification.json)
+passes all 27 applicable tests at `ARRAY_N = 8`, including both immediate
+restarts (soft reset and pin reset). The four skipped cases exercise the
+N=4 shared-bank boundary, on either side of A or B. There were zero failures.
+klt 0.10.14 ran the committed request with cocotb 2.1.0 and Icarus 13.0
+on commit `b1e14b2dcab8d7f3db20e0f76527bbdfdbf827b7`. Its eight RTL
+source hashes produce the same `provenance.input.content_hash` as the
+[synthesis report](../rtl/synth/records/20261229-sky130-hd/synth-report.json)
+for the item-2 route. Simulation uses the behavioral SRAM. Synthesis selected
+the hard macro with `NPU_SRAM_MACRO`.
+
+The earlier [14-test envelope](records/20261115-functional-verification-n8/functional-verification.json)
+predates the latency, overlap, restart and host-interface additions.
 The command below reads its klt version from
 `flow/toolchain.json` (the one place the pin lives) with `jq`, so a pin bump
 changes it with no edit here. Run it from the repository root.
@@ -179,9 +179,8 @@ run read it from different places:
 Setting both is also what makes the envelope self-describing: `environment.env`
 echoes `{"ARRAY_N": "8", "NPU_SEED": "2344049752", "NPU_RANDOM_RUNS": "8"}`, so
 the record states the size it covers — and, via the seed keys, the exact random
-stimulus behind `test_constrained_random`. Nothing echoes `parameters`, so
-`env` is the only field that does
-([klayout-tools#5697](https://github.com/2AMLogic/klayout-tools/issues/5697)).
+stimulus behind `test_constrained_random`. This envelope also records the
+elaborated value in `environment.parameters.ARRAY_N`.
 The seed keys live only in `env` (the testbench reads them from `os.environ` too,
 and they have no `parameters` counterpart); pinning them there is what makes an
 envelope re-derivable rather than merely inspectable.
@@ -191,7 +190,7 @@ bench's N.
 
 Two things the envelope does **not** give you:
 
-- **The hashed artifacts are not retained.** At `schema_version: 2` the
+- **The hashed artifacts are not retained.** In the current envelope the
   `environment.results_xml` / `test_log` / `build_log` fields are
   `{path, scope, sha256}` objects, and because `-o` must point outside the
   checkout they record `scope: "external"`, `path: null` — a sha256 with nothing
