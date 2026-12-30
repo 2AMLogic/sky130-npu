@@ -42,11 +42,11 @@
       }
     },
     "9": {
-      "file": "manifests/attestations/item-9-klt01014-20261230.json",
-      "content_hash": "sha256:defdaaea8409819b17c806438412fb7357ffbdd08c7007202dc7c739ceb558cd"
+      "file": "manifests/attestations/item-9-klt01014-20261230T115210Z.json",
+      "content_hash": "sha256:33fdd352d8e7991f879c20b6977ecc4e5cd71f54355303d76558b64307f40528"
     },
     "10": {
-      "file": "manifests/attestations/item-10-klt01014-20261230T091331Z.json",
+      "file": "manifests/attestations/item-10-klt01014-20261230T115157Z.json",
       "content_hash": "sha256:e64fded544885d17d500e2a88f1212a0ebfb81e3549d804f4c998df77efadad9"
     },
     "4": {
