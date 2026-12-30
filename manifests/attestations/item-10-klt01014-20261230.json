@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "kind": "generic",
+  "status": "pass",
+  "t1_item": 10,
+  "summary": "T1 item 10 (Repo hygiene): 5/5 attestation checks passed (klt signoff --attest)",
+  "source": "manifests/inventories/item-10.json",
+  "attestation": {
+    "producer": "klt signoff --attest",
+    "inventory_schema_version": 1,
+    "hash_algorithm": "sha256-raw-bytes",
+    "check_count": 5,
+    "passed_count": 5,
+    "checks": [
+      {
+        "check": "present",
+        "role": "hygiene",
+        "path": ".github/workflows/signoff.yml",
+        "passed": true,
+        "content_hash": "sha256:576af72968a7b529455aa6455f8c1399a68f9456d94995b9e79aec8e9bdd8573"
+      },
+      {
+        "check": "present",
+        "role": "hygiene",
+        "path": ".github/workflows/verification.yml",
+        "passed": true,
+        "content_hash": "sha256:436290036e94d8cb606a6da252edb19768b6ee9df7e5ba9229d55b66d7a5e5da"
+      },
+      {
+        "check": "present",
+        "role": "hygiene",
+        "path": "LICENSE",
+        "passed": true,
+        "content_hash": "sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "check": "present",
+        "role": "hygiene",
+        "path": "README.md",
+        "passed": true,
+        "content_hash": "sha256:80e1260aafbedd627270b59c81894df826b22f200765674972caaf7268c9cc41"
+      },
+      {
+        "check": "command",
+        "role": "audit",
+        "name": "golden-model-tests",
+        "argv": [
+          "python3",
+          "-I",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "verification/tests",
+          "-p",
+          "test_golden.py"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      }
+    ],
+    "description": "Repo hygiene: README with spec table and reproduction steps, license, and the two CI workflows."
+  },
+  "provenance": {
+    "klt_version": "0.10.14",
+    "klt_git_commit": "06e558f074904665748c3c4c62f544a0a5dba083",
+    "klt_reinstall_spec": "klayout-tools==0.10.14",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "path": {
+        "path": "manifests/inventories/item-10.json",
+        "scope": "repo"
+      },
+      "content_hash": "sha256:e64fded544885d17d500e2a88f1212a0ebfb81e3549d804f4c998df77efadad9"
+    }
+  }
+}

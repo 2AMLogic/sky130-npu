@@ -56,13 +56,13 @@ Done and evidenced:
 - **Toolchain pinned**: `flow/toolchain.json` (klt 0.10.14; the Spot lane's
   OpenROAD beside the host lane's), `flow/pdk.json`.
 
-T1 checklist, as graded in `manifests/sky130-npu.signoff.json` (3 `met`,
-1 `not_applicable`, 7 `unmet`):
+T1 checklist, as graded in `manifests/sky130-npu.signoff.json` (4 `met`,
+1 `not_applicable`, 6 `unmet`):
 
 | Item | Grade | Owner |
 |---|---|---|
 | 1. Design sources | `met` | #42 (closed) |
-| 2. Layout (routed GDS) | `unmet` | #43 |
+| 2. Layout (routed GDS) | `met` | #43 |
 | 3. DRC clean | `unmet` | #44, needs #43 |
 | 4. LVS clean | `unmet` | #45, needs #43 |
 | 5. Corner verification | `unmet` | #46; STA half needs #43 |
@@ -73,8 +73,10 @@ T1 checklist, as graded in `manifests/sky130-npu.signoff.json` (3 `met`,
 | 10. Repo hygiene | `met` | #31 (closed) |
 | 11. Power delivery | `unmet` | #50, needs #43 and #45 |
 
-**The whole remaining gap sits behind item 2.** No run in `layout/records/`
-produced a routed GDS. Earlier runs tried one lever at a time and recorded
+**Item 2 was the gate, and is now met** by
+`layout/records/20261229-spot-wide-west-channel/`, reproduced bit for bit by
+`layout/records/20261230-spot-reproduce/`. Earlier runs tried one lever at a
+time and recorded
 each in an append-only record:
 macro orientation, channel width, halo, placement density, the sandwich
 floorplan (`20261111-sandwich/`, 33,110 total overflow), a 5 um macro
@@ -107,7 +109,8 @@ on every layer.
 
 On the December 29 netlist, global routing stopped with total overflow 149.
 The congestion report places all 79 entries by the channel between banks 0
-and 2. No run has produced a routed GDS, DEF or post-route netlist.
+and 2. No run up to that one had produced a routed GDS, DEF or post-route
+netlist.
 
 - **The macro supply pins were unconnected in every record up to
   2026-12-24** (`PDN-0189`): the `sky130hd` power preset has no rule for a
@@ -128,29 +131,16 @@ footprints.
 
 ## Now
 
-The issue that gates the rest (#43) is open and **no longer held**: the
-operator ruling of 2026-12-28 cleared the hold that waited on
-klayout-tools#10923 and replaced the ruling-per-attempt rule with "keep
-running layout attempts until the wiring completes". Runs go to the Spot batch
-fleet (2am's `repo-script` job kind, through `layout/batch.sh`), so a route is
-cut off by neither a builder step's time limit nor the host rules; between
-attempts an agent changes what the last run showed to be wrong and commits
-each run's evidence, failures included, and never repeats an unchanged run.
-The operator is consulted only after two attempts in a row with no
-improvement in open nets or design-rule errors, or when a step needs a spec
-change. The first run under that ruling,
-`layout/records/20261228-spot-macro-supply/`, is the one above. The second,
-`layout/records/20261229-spot-no-antenna-current-netlist/`, turned off antenna
-repair and its re-route on the December 29 netlist, and ended in global
-routing with total overflow 149 at the corner between banks 0 and 2. The
-third, `layout/records/20261229-spot-wide-west-channel/`, widens that channel
-and routed: global overflow 0, 0 detailed-route violations, and a committed
-GDS, DEF and netlist. Antenna violations are unrepaired, 50 MHz is not met on
-the paths timed (no SRAM timing arcs), and reproducibility is unchecked.
-Behind #43, the T1 owner issues
-(#44 to #48, #50) and #52 carry `loom:blocked`, each
-parked on #43. Work that needs no routed block is not held: #251
-(three-corner pre-route timing) closed on 2026-12-25. See
+The issue that gated the rest (#43) has its routed result. The third run under
+the operator ruling of 2026-12-28,
+`layout/records/20261229-spot-wide-west-channel/`, widened the channel between
+banks 0 and 2 and routed: global overflow 0, 0 detailed-route violations, and a
+committed GDS, DEF and netlist, which a second run reproduced bit for bit. That
+is OpenROAD's route check, not signoff DRC. Antenna violations are unrepaired
+(615 nets), 50 MHz is not met on the paths timed (no SRAM timing arcs), and no
+LVS has been run. The T1 owner issues (#44 to #48, #50) and #52 were parked on
+#43. Work that needed no routed block was not held: #251 (three-corner
+pre-route timing) closed on 2026-12-25. See
 [Blocked and waiting](#blocked-and-waiting).
 
 ## Next
@@ -193,7 +183,8 @@ In this order, each when its blocker clears:
 
 - **#43, routing: attempts run on Spot until the wiring completes, each
   changing what the last run showed to be wrong.** This is the one place that
-  says when the block may be routed. The rulings, in order:
+  says when the block may be routed. **The wiring completed on 2026-12-30** (see
+  [Now](#now)). The rulings up to then, in order:
   1. The operator ruling on #43 of 2026-12-19 (`r44-q03`) was to fix the
      router once instead of tuning more floorplans, and it allowed one retry.
      That retry is spent: it ran on klt 0.10.8 on 2026-12-21 and failed

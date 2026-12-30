@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "kind": "generic",
+  "status": "pass",
+  "t1_item": 2,
+  "summary": "T1 item 2 (Layout): 7/7 attestation checks passed (klt signoff --attest)",
+  "source": "layout/records/20261229-spot-wide-west-channel/npu_top.gds.gz",
+  "attestation": {
+    "producer": "klt signoff --attest",
+    "hash_algorithm": "sha256-raw-bytes",
+    "check_count": 7,
+    "passed_count": 7,
+    "checks": [
+      {
+        "check": "stream_readable",
+        "role": "layout",
+        "passed": true,
+        "content_hash": "sha256:b931ee5d109c4a768d2f6586a9aecdca1fe7f8d326cb5e49d448387d33120ba9"
+      },
+      {
+        "check": "top_cell_non_empty",
+        "role": "layout",
+        "passed": true,
+        "top_cells": [
+          "npu_top"
+        ]
+      },
+      {
+        "check": "dbu_on_grid",
+        "role": "layout",
+        "passed": true,
+        "dbu": 0.001
+      },
+      {
+        "check": "command",
+        "role": "audit",
+        "name": "second-run-stream-identical",
+        "argv": [
+          "bash",
+          "-c",
+          "cmp layout/records/20261229-spot-wide-west-channel/npu_top.gds.gz layout/records/20261230-spot-reproduce/npu_top.gds.gz"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "audit",
+        "name": "routed-request-is-current",
+        "argv": [
+          "bash",
+          "-c",
+          "cmp layout/par-request.json layout/records/20261229-spot-wide-west-channel/par-request.json"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "audit",
+        "name": "routed-netlist-is-current",
+        "argv": [
+          "bash",
+          "-c",
+          "n=$(rtl/synth/current-netlist.sh --relative) && grep -qF \"netlist $n sha256:$(sha256sum \"$n\" | cut -d' ' -f1)\" layout/records/20261229-spot-wide-west-channel/tool-versions.txt"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "audit",
+        "name": "macro-supply-continuity",
+        "argv": [
+          "bash",
+          "-c",
+          "uvx --from \"$(jq -r .klayout_tools.pypi flow/toolchain.json)\" python layout/supply-continuity.py layout/records/20261229-spot-wide-west-channel/npu_top.gds.gz rtl/pdk/sky130/macro/sky130_sram_4kbyte_1rw1r_32x1024_8/sky130_sram_4kbyte_1rw1r_32x1024_8.lef"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      }
+    ],
+    "description": "Routed npu_top (ARRAY_N = 8, four OpenRAM 4 KB macros merged as full layout) from klt place-and-route. Layout only: not DRC-signed-off or LVS-checked, 615 antenna-violating nets are unrepaired, and 50 MHz is not met on the paths timed (no SRAM Liberty in the run).",
+    "inventory": {
+      "path": {
+        "path": "manifests/inventories/item-2.json",
+        "scope": "repo"
+      },
+      "content_hash": "sha256:1100e5f1f69ca267f10294a0ed9367688cb167a5d7fedac25a87b38c61024a71",
+      "schema_version": 1
+    }
+  },
+  "provenance": {
+    "klt_version": "0.10.14",
+    "klt_git_commit": "06e558f074904665748c3c4c62f544a0a5dba083",
+    "klt_reinstall_spec": "klayout-tools==0.10.14",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "path": {
+        "path": "layout/records/20261229-spot-wide-west-channel/npu_top.gds.gz",
+        "scope": "repo"
+      },
+      "content_hash": "sha256:b931ee5d109c4a768d2f6586a9aecdca1fe7f8d326cb5e49d448387d33120ba9"
+    },
+    "regeneration": {
+      "generator": "layout/batch.sh submit (layout/run.sh on the Spot lane, commit 834ac25a)",
+      "regenerated_hash": "sha256:b931ee5d109c4a768d2f6586a9aecdca1fe7f8d326cb5e49d448387d33120ba9"
+    }
+  }
+}

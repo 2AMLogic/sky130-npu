@@ -5,10 +5,10 @@
   "tier": null,
   "t1_item_count": 11,
   "build_t1_item_count": 11,
-  "t1_met_count": 3,
+  "t1_met_count": 4,
   "t1_not_applicable_count": 1,
   "unmet_reason_counts": {
-    "no_evidence": 7
+    "no_evidence": 6
   },
   "source_doc": "docs/design-evidence-tiers.md",
   "source_doc_content_hash": "sha256:2097f0b0ff03857f048f24ab20b0cabf95b281dad585c2cdeb5a684c5857ccfa",
@@ -154,10 +154,41 @@
       "partition": null,
       "text": "committed routed GDS/OASIS from place-and-route, reproducibly generated from the gate-level netlist (P&R script/flow committed, not a one-off hand edit). For the same full-custom sub-case, this item is satisfied instead by the Analog column's artifact: committed GDS/OASIS, reproducibly generated or with documented provenance \u2014 hand-drawn layout, not P&R output.",
       "notes": [],
-      "status": "unmet",
-      "reason": "no_evidence",
+      "status": "met",
+      "reason": null,
       "graded_by_build": true,
-      "citation": null
+      "citation": {
+        "file": "manifests/attestations/item-2-klt01014-20261230.json",
+        "command": null,
+        "kind": "generic",
+        "check_status": "pass",
+        "content_hash": "sha256:b931ee5d109c4a768d2f6586a9aecdca1fe7f8d326cb5e49d448387d33120ba9",
+        "input_verified": true,
+        "exit_status": 0,
+        "artifact_binding": {
+          "t1_item": 2,
+          "path": {
+            "path": "layout/records/20261229-spot-wide-west-channel/npu_top.gds.gz",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:b931ee5d109c4a768d2f6586a9aecdca1fe7f8d326cb5e49d448387d33120ba9",
+          "input_verified": true,
+          "summary": "T1 item 2 (Layout): 7/7 attestation checks passed (klt signoff --attest)",
+          "source": "layout/records/20261229-spot-wide-west-channel/npu_top.gds.gz",
+          "attestation": {
+            "producer": "klt signoff --attest",
+            "inventory_schema_version": 1,
+            "check_count": 7,
+            "passed_count": 7,
+            "description": "Routed npu_top (ARRAY_N = 8, four OpenRAM 4 KB macros merged as full layout) from klt place-and-route. Layout only: not DRC-signed-off or LVS-checked, 615 antenna-violating nets are unrepaired, and 50 MHz is not met on the paths timed (no SRAM Liberty in the run)."
+          },
+          "regeneration": {
+            "generator": "layout/batch.sh submit (layout/run.sh on the Spot lane, commit 834ac25a)",
+            "regenerated_hash": "sha256:b931ee5d109c4a768d2f6586a9aecdca1fe7f8d326cb5e49d448387d33120ba9",
+            "executed_by_klt": false
+          }
+        }
+      }
     },
     {
       "tier": "T1",
@@ -357,7 +388,7 @@
       "reason": null,
       "graded_by_build": true,
       "citation": {
-        "file": "manifests/attestations/item-10-klt01014-20261229T074258Z.json",
+        "file": "manifests/attestations/item-10-klt01014-20261230.json",
         "command": null,
         "kind": "generic",
         "check_status": "pass",

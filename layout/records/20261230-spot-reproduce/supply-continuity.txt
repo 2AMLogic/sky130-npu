@@ -1,0 +1,5 @@
+4 instances of sky130_sram_4kbyte_1rw1r_32x1024_8
+vccd1: 16 probes, 0 without metal, 1 net(s), 333 met4/met5 polygons outside the macros
+vssd1: 16 probes, 0 without metal, 1 net(s), 332 met4/met5 polygons outside the macros
+vccd1 and vssd1 share a net: no
+PASS

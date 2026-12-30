@@ -1,0 +1,6 @@
+openroad 26Q4-1310-g98c6045c72
+klt 0.10.14
+open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7
+lane batch job rs-20261230T023837Z-834ac25a-s00
+netlist rtl/synth/records/20261229-sky130-hd/npu_top_synth.v sha256:51c59380425fe0f6614139636433fcaaf87c7f9974b03ce7eebad72c8e9fd856
+routed gds sha256:4d183960896c454ee5830e80b5aeb6e8b7cb86ea2e72a20b9085625edb0fdebb

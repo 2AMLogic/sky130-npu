@@ -5,7 +5,7 @@ This block's **graded** gap-to-T1 state, from `klt signoff`
 
 - **`sky130-npu.json`**: the block manifest. `block: sky130-npu`,
   `kind: digital`. Item 6 is discharged by a recorded `not_applicable`
-  statement (below). Items 1, 9 and 10 are cited; the manifest's own
+  statement (below). Items 1, 2, 9 and 10 are cited; the manifest's own
   `evidence` block names the envelope each one binds to, and is the only place
   that list is kept (a copy here goes stale on every re-attestation). Every
   other item is still uncited and grades `unmet`, so `tier` is `null`.
@@ -58,6 +58,15 @@ This block's **graded** gap-to-T1 state, from `klt signoff`
   substitute a filename no file in `attestations/` already has. Nothing parses
   these names; the manifest's `evidence` block is what binds a report to an
   envelope, and is the only place one is named.
+- **Item 2** (layout) is attested from the committed routed stream, with the
+  declared checks in `inventories/item-2.json`: a second run's stream is
+  identical, the routed request and netlist are still the current ones, and
+  the macro supplies are continuous. CI does not re-run them, and the manifest
+  grade re-hashes only the stream, so a new netlist or request shows up only as
+  exit 3 from
+  `klt signoff --attest 2 --input layout/records/20261229-spot-wide-west-channel/npu_top.gds.gz --inventory manifests/inventories/item-2.json --check manifests/attestations/item-2-klt01014-20261230.json`.
+  A change to either needs a new route before a new attestation. The item 3, 4
+  and 11 reports must be run on that same `.gds.gz` file.
 - **Item 1** (design sources) is attested from `inventories/item-1.json`: the
   RTL, the synthesis request and the `klt synthesize` netlist in
   `rtl/synth/records/20261229-sky130-hd/` (SRAM macro as a black box generated from its LEF; see

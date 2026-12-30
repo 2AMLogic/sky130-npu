@@ -1,0 +1,34 @@
+{
+ "group": "rs-20261230T023837Z-834ac25a",
+ "shards": [
+  {
+   "job": "rs-20261230T023837Z-834ac25a-s00",
+   "state": "done",
+   "ok": true,
+   "partial": false,
+   "retry_count": 0,
+   "failure_reason": null,
+   "found_outputs": [
+    "layout/records/20261230-spot-reproduce",
+    "layout/build/.klt/place-and-route/openroad-logs"
+   ],
+   "output_provenance": {
+    "layout/records/20261230-spot-reproduce": {
+     "status": "new",
+     "input_sha256": null,
+     "sha256": "4a7b816da88ad196521d28838abde035d5de2916d81009b8d73849213e9a3d7f"
+    },
+    "layout/build/.klt/place-and-route/openroad-logs": {
+     "status": "new",
+     "input_sha256": null,
+     "sha256": "ff989d2cc9dd0555352dc94cfcd59a90e7abac0d36e62beb76b58165c849d48c"
+    }
+   },
+   "exit_code": 0,
+   "wall_seconds": 2462,
+   "instance_type": "m6i.8xlarge",
+   "image_id": "ami-0b9d55da80622d603",
+   "missing_outputs": []
+  }
+ ]
+}

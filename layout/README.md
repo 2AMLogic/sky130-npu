@@ -30,6 +30,12 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   `flow/toolchain.json` before staging inputs (the host lane's docker build,
   or the fleet image's on the batch lane). The record's
   `tool-versions.txt` names the netlist it routed and its sha256.
+- `supply-continuity.py`: checks from the drawn met3 to met5 metal that each
+  macro supply is one net across the four macros. Not LVS. It is one of the
+  declared checks of the T1 item 2 attestation
+  (`manifests/inventories/item-2.json`), which cites
+  `records/20261229-spot-wide-west-channel/npu_top.gds.gz`, the first routed
+  stream; `records/20261230-spot-reproduce/` reproduced it bit for bit.
 - `batch.sh` and `run-batch.sh`: the Spot lane. `./layout/batch.sh submit
   --record ID --issue N` archives the committed tree and runs `layout/run-batch.sh
   --record ID` on the fleet's heavy image as one `repo-script` job on the

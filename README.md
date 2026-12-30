@@ -10,9 +10,10 @@ the open-source cocotb + Icarus, Yosys and OpenROAD flow.
 [2026-11-13 gate-level run](verification/records/20261113T155441Z-2441991e/record.json)
 passed on the 20261111 netlist (SHA-256 prefix `0eef5aff`). The current
 20261229 netlist includes the STATUS and immediate-restart fixes and awaits a full
-gate-level run. Place-and-route has yet to produce a routed GDS
-([layout/README.md](layout/README.md)). `klt
-signoff` grades 3 of the 11 T1 evidence items `met` and 1 `not_applicable`
+gate-level run. Place-and-route has produced a routed GDS
+([layout/README.md](layout/README.md)) that is not DRC- or LVS-checked, has
+unrepaired antenna violations and does not meet 50 MHz. `klt
+signoff` grades 4 of the 11 T1 evidence items `met` and 1 `not_applicable`
 ([manifests/README.md](manifests/README.md)).
 
 **Built agent-native.** Every specification, decision record, testbench, and
@@ -73,7 +74,7 @@ reference workloads → synthesized with timing met → placed and routed with
 the SRAM banks, DRC/LVS-clean → post-route multi-corner STA closed →
 shuttle seat → measured silicon. **The block is bit-exact at RTL and has been
 synthesized for sky130.** Synthesis claims no timing. DRC, LVS and post-route
-STA await a routed block.
+STA have not been run on the routed block.
 
 ## Repo layout
 

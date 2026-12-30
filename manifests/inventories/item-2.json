@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "kind": "t1-attestation-inventory",
+  "t1_item": 2,
+  "description": "Routed npu_top (ARRAY_N = 8, four OpenRAM 4 KB macros merged as full layout) from klt place-and-route. Layout only: not DRC-signed-off or LVS-checked, 615 antenna-violating nets are unrepaired, and 50 MHz is not met on the paths timed (no SRAM Liberty in the run).",
+  "checks": [
+    {
+      "name": "second-run-stream-identical",
+      "argv": [
+        "bash",
+        "-c",
+        "cmp layout/records/20261229-spot-wide-west-channel/npu_top.gds.gz layout/records/20261230-spot-reproduce/npu_top.gds.gz"
+      ],
+      "timeout_s": 600
+    },
+    {
+      "name": "routed-request-is-current",
+      "argv": [
+        "bash",
+        "-c",
+        "cmp layout/par-request.json layout/records/20261229-spot-wide-west-channel/par-request.json"
+      ],
+      "timeout_s": 600
+    },
+    {
+      "name": "routed-netlist-is-current",
+      "argv": [
+        "bash",
+        "-c",
+        "n=$(rtl/synth/current-netlist.sh --relative) && grep -qF \"netlist $n sha256:$(sha256sum \"$n\" | cut -d' ' -f1)\" layout/records/20261229-spot-wide-west-channel/tool-versions.txt"
+      ],
+      "timeout_s": 600
+    },
+    {
+      "name": "macro-supply-continuity",
+      "argv": [
+        "bash",
+        "-c",
+        "uvx --from \"$(jq -r .klayout_tools.pypi flow/toolchain.json)\" python layout/supply-continuity.py layout/records/20261229-spot-wide-west-channel/npu_top.gds.gz rtl/pdk/sky130/macro/sky130_sram_4kbyte_1rw1r_32x1024_8/sky130_sram_4kbyte_1rw1r_32x1024_8.lef"
+      ],
+      "timeout_s": 600
+    }
+  ]
+}

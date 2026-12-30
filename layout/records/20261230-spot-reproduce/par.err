@@ -1,0 +1,24 @@
+klt place-and-route post-route: def_read started (0s total) -- the heartbeat may stay silent until it returns: KLayout calls hold the interpreter lock
+Warning: No mapping for purpose 'BLOCKAGE' - layer is ignored (line=331135, cell=, file=npu_top.def)
+klt place-and-route post-route: def_read finished in 8.5s (9s total)
+klt place-and-route post-route: library_merge started (9s total) -- the heartbeat may stay silent until it returns: KLayout calls hold the interpreter lock
+klt place-and-route post-route: library_merge finished in 2.0s (11s total)
+klt place-and-route post-route: single_pin_nets started (11s total)
+klt place-and-route post-route: single_pin_nets still running (19s in stage, 30s total)
+klt place-and-route post-route: single_pin_nets finished in 20.5s (31s total)
+klt place-and-route post-route: merge_checks started (31s total)
+klt place-and-route post-route: merge_checks finished in 0.2s (31s total)
+klt place-and-route post-route: min_area_repair started (31s total)
+klt place-and-route post-route: min_area_repair still running (47s in stage, 78s total)
+klt place-and-route post-route: min_area_repair finished in 66.5s (98s total)
+klt place-and-route post-route: power_stack_repair started (98s total)
+klt place-and-route post-route: power_stack_repair finished in 0.0s (98s total)
+klt place-and-route post-route: m4_grid_repair started (98s total)
+klt place-and-route post-route: m4_grid_repair finished in 0.0s (98s total)
+klt place-and-route post-route: via_pad_trim started (98s total)
+klt place-and-route post-route: via_pad_trim finished in 0.0s (98s total)
+klt place-and-route post-route: dbu_refine started (98s total) -- the heartbeat may stay silent until it returns: KLayout calls hold the interpreter lock
+klt place-and-route post-route: dbu_refine finished in 0.0s (98s total)
+klt place-and-route post-route: gds_write started (98s total) -- the heartbeat may stay silent until it returns: KLayout calls hold the interpreter lock
+klt place-and-route post-route: gds_write finished in 5.3s (103s total)
+klt: warning: this run's anchor directory is git-ignored (layout/build/), so its output paths are reported as {"path": null, "scope": "external"}; the files are still written there, under .klt/<verb>/<run_id>/ or the named outputs.dir
