@@ -1,0 +1,290 @@
+{
+  "schema_version": 4,
+  "engine": "icarus",
+  "hdl_toplevel": "npu_top",
+  "testbench": "test_bitexact",
+  "status": "pass",
+  "test_count": 31,
+  "passed_count": 27,
+  "failed_count": 0,
+  "skipped_count": 4,
+  "tests": [
+    {
+      "name": "test_workload_mm_smoke",
+      "status": "passed",
+      "sim_time_ns": 6900.0,
+      "real_time_s": 0.059
+    },
+    {
+      "name": "test_workload_mm_fc",
+      "status": "passed",
+      "sim_time_ns": 960720.0,
+      "real_time_s": 7.816
+    },
+    {
+      "name": "test_workload_conv_3x3_a",
+      "status": "passed",
+      "sim_time_ns": 1061840.0,
+      "real_time_s": 8.599
+    },
+    {
+      "name": "test_workload_conv_3x3_edge",
+      "status": "passed",
+      "sim_time_ns": 347450.0,
+      "real_time_s": 2.742
+    },
+    {
+      "name": "test_requant_edges",
+      "status": "passed",
+      "sim_time_ns": 34540.0,
+      "real_time_s": 0.261
+    },
+    {
+      "name": "test_k_extremes",
+      "status": "passed",
+      "sim_time_ns": 199820.0,
+      "real_time_s": 1.508
+    },
+    {
+      "name": "test_back_to_back",
+      "status": "passed",
+      "sim_time_ns": 4820.0,
+      "real_time_s": 0.037
+    },
+    {
+      "name": "test_reset_mid_run",
+      "status": "passed",
+      "sim_time_ns": 12580.0,
+      "real_time_s": 0.091
+    },
+    {
+      "name": "test_immediate_restart/reset=soft",
+      "status": "passed",
+      "sim_time_ns": 6760.0,
+      "real_time_s": 0.047
+    },
+    {
+      "name": "test_immediate_restart/reset=pin",
+      "status": "passed",
+      "sim_time_ns": 6790.0,
+      "real_time_s": 0.049
+    },
+    {
+      "name": "test_errors_write_nothing",
+      "status": "passed",
+      "sim_time_ns": 177190.0,
+      "real_time_s": 1.318
+    },
+    {
+      "name": "test_constrained_random",
+      "status": "passed",
+      "sim_time_ns": 56500.0,
+      "real_time_s": 0.458
+    },
+    {
+      "name": "test_bank_window_does_not_alias_bias",
+      "status": "passed",
+      "sim_time_ns": 4200.0,
+      "real_time_s": 0.029
+    },
+    {
+      "name": "test_register_readback_and_reset",
+      "status": "passed",
+      "sim_time_ns": 6630.0,
+      "real_time_s": 0.047
+    },
+    {
+      "name": "test_far_offsets_write_nothing",
+      "status": "passed",
+      "sim_time_ns": 170680.0,
+      "real_time_s": 1.232
+    },
+    {
+      "name": "test_stb_without_cyc",
+      "status": "passed",
+      "sim_time_ns": 200.0,
+      "real_time_s": 0.001
+    },
+    {
+      "name": "test_shared_bank_boundary/shared=A/side=below",
+      "status": "skipped",
+      "sim_time_ns": null,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "test_shared_bank_boundary/shared=A/side=above",
+      "status": "skipped",
+      "sim_time_ns": null,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "test_shared_bank_boundary/shared=B/side=below",
+      "status": "skipped",
+      "sim_time_ns": null,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "test_shared_bank_boundary/shared=B/side=above",
+      "status": "skipped",
+      "sim_time_ns": null,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "test_bus_error_denied_and_unmapped",
+      "status": "passed",
+      "sim_time_ns": 24130.0,
+      "real_time_s": 0.181
+    },
+    {
+      "name": "test_soft_reset_mid_run",
+      "status": "passed",
+      "sim_time_ns": 28580.0,
+      "real_time_s": 0.193
+    },
+    {
+      "name": "test_irq_level_and_gate",
+      "status": "passed",
+      "sim_time_ns": 9400.0,
+      "real_time_s": 0.077
+    },
+    {
+      "name": "test_done_set_beats_status_w1c",
+      "status": "passed",
+      "sim_time_ns": 1700.0,
+      "real_time_s": 0.012
+    },
+    {
+      "name": "test_soft_reset_beats_done_set",
+      "status": "passed",
+      "sim_time_ns": 2480.0,
+      "real_time_s": 0.017
+    },
+    {
+      "name": "test_start_beats_done_set",
+      "status": "passed",
+      "sim_time_ns": 2820.0,
+      "real_time_s": 0.022
+    },
+    {
+      "name": "test_overlapped_fill",
+      "status": "passed",
+      "sim_time_ns": 300805.0,
+      "real_time_s": 2.235
+    },
+    {
+      "name": "test_requant_latency_matches_req_lat",
+      "status": "passed",
+      "sim_time_ns": 2520.0,
+      "real_time_s": 0.018
+    },
+    {
+      "name": "test_partial_sel_bank_window",
+      "status": "passed",
+      "sim_time_ns": 11560.0,
+      "real_time_s": 0.086
+    },
+    {
+      "name": "test_partial_sel_registers",
+      "status": "passed",
+      "sim_time_ns": 43240.0,
+      "real_time_s": 0.44
+    },
+    {
+      "name": "test_partial_sel_ctrl_status",
+      "status": "passed",
+      "sim_time_ns": 8730.0,
+      "real_time_s": 0.071
+    }
+  ],
+  "coverage": null,
+  "trace": null,
+  "environment": {
+    "engine": "icarus",
+    "engine_version": "13.0",
+    "tools": [],
+    "cocotb_version": "2.1.0",
+    "results_xml": {
+      "path": null,
+      "scope": "external",
+      "sha256": "sha256:95ae8b322fa60c52444d4c0503b346dce9e4aa2a6b12ca5321b4e50061211564"
+    },
+    "test_log": {
+      "path": null,
+      "scope": "external",
+      "sha256": "sha256:c05e289154a0c91f8c5df96ffa9aa71e26e8ee9c53c941c4d85d8c05e74a60df"
+    },
+    "build_log": {
+      "path": null,
+      "scope": "external",
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "random_seed": 1,
+    "source_defines": [],
+    "env": {
+      "ARRAY_N": "8",
+      "NPU_SEED": "2344049752",
+      "NPU_RANDOM_RUNS": "8"
+    },
+    "parameters": {
+      "ARRAY_N": 8
+    },
+    "plusargs": [],
+    "initial_state": null,
+    "sdf": null,
+    "sources": [
+      {
+        "path": "rtl/npu_top.v",
+        "scope": "repo",
+        "sha256": "a34f636ad59911bd1f54e5ca449118aa215f732cff1f4ec8c295cc39ebf00841"
+      },
+      {
+        "path": "rtl/npu_host.v",
+        "scope": "repo",
+        "sha256": "c7c25f731c127e7e39bd98823decc31c02182af3f45374da70953eb5ae1dd5f3"
+      },
+      {
+        "path": "rtl/npu_ctrl.v",
+        "scope": "repo",
+        "sha256": "bfc46452b20bb2be18e85994b7e19447fe2a2169ebc8a7233f7db6cb89025da2"
+      },
+      {
+        "path": "rtl/npu_banks.v",
+        "scope": "repo",
+        "sha256": "aabd40e1c4974db5fc1adddedbd8710af6c78bc17119af0f690ce42a845bf864"
+      },
+      {
+        "path": "rtl/npu_array.v",
+        "scope": "repo",
+        "sha256": "8090e1fe48136d8977be3dbaf86716f2bfd7df4aab35a69512653c9feb87851f"
+      },
+      {
+        "path": "rtl/npu_pe.v",
+        "scope": "repo",
+        "sha256": "1ea252c7c3060d5b2e5fecb41b5f668afc4f09982065e45e8832551276551bf5"
+      },
+      {
+        "path": "rtl/npu_requant.v",
+        "scope": "repo",
+        "sha256": "ba858f4b23f4fb9ff0cd9208ae2c633959c9609728d3338b799d55904c0b477a"
+      },
+      {
+        "path": "rtl/pdk/sky130/npu_sram_bank.v",
+        "scope": "repo",
+        "sha256": "1541ca6f5e4f353664aba13b5608a62b680b80f67483dd31d54caa4bd281d17e"
+      }
+    ]
+  },
+  "provenance": {
+    "klt_version": "0.10.14",
+    "klt_git_commit": "06e558f074904665748c3c4c62f544a0a5dba083",
+    "klt_reinstall_spec": "klayout-tools==0.10.14",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "role": "source",
+      "content_hash": "sha256:d43f101bf117ed4038a65df53d7ea2ea5e56a82aeec6dbaa38ae42b66606974e"
+    },
+    "request_sha256": "a484e00726cde0f6297a1b6152e2fb08bb8d722005b686298a863afdf4ed10e1"
+  }
+}

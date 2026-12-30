@@ -1,0 +1,18 @@
+{
+  "schema": "klt.sta.request/1",
+  "def": "../../../records/20261229-spot-wide-west-channel/npu_top.def.gz",
+  "hdl_toplevel": "npu_top",
+  "spef": "npu_top.spef",
+  "spef_annotation_full_lists": true,
+  "pdk": { "cell_library": "sky130_fd_sc_hd", "corners": ["ss_100C_1v60", "tt_025C_1v80", "ff_n40C_1v95"] },
+  "macros": [
+    { "lef": "macro.lef", "lib": { "ss_100C_1v60": "macro_tt.lib", "tt_025C_1v80": "macro_tt.lib", "ff_n40C_1v95": "macro_tt.lib" } }
+  ],
+  "constraints": {
+    "clock_port": "clk",
+    "clock_period_ns": 40.0,
+    "propagated_clock": true,
+    "input_delay_ns": 0.0,
+    "output_delay_ns": 0.0
+  }
+}

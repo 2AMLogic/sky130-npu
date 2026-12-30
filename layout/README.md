@@ -54,7 +54,12 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   request's `threads` says; the batch lane takes the request's own count.
   Run `python3 layout/test_batch.py` to check submission, relaunch and collection
   against local fixtures.
-- `sta/`: standalone **pre-route** STA reads of the committed netlist
+- The [post-route STA record](sta/records/20261230-post-route-nom/NOTES.md)
+  times the item-2 DEF at 20 and 40 ns with nominal OpenRCX parasitics
+  and a propagated clock. Slow-corner setup and hold at all three corners
+  fail at both periods. The record includes the extraction replay for #47,
+  per-corner reports for #48 and the slow/fast SRAM model gaps.
+- `sta/run.sh`: standalone **pre-route** STA reads of the committed netlist
   (netlist mode, no DEF — `geometry_source: "netlist_estimate"`). `sta/run.sh`
   runs the pinned `klt sta` at the tt, ss and ff standard-cell corners, plus a
   direct OpenROAD probe per corner (`sta/paths-probe.tcl`, tabulated by
@@ -63,7 +68,7 @@ Place-and-route of `npu_top` (`ARRAY_N = 8`, four OpenRAM 4 KB macros).
   paths (from/to selection gap filed at klayout-tools#5754). The macro stays at
   its TT view at every corner, so macro paths at ss and ff are not graded.
   Informational readings, never closure: ideal clock, no wire-load model,
-  analytical macro delay model; post-route multi-corner STA is #46. The probe
+  analytical macro delay model. The probe
   also tabulates each block-to-block set (`BLOCK`, the controller-to-array set
   among them) and the requantizer per destination register from single-cycle
   launches only (`LIVEDEST`: every flop but the controller's per-tile
