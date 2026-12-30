@@ -165,11 +165,13 @@ def git(*cmd):
     return out.stdout.strip() if out.returncode == 0 else None
 
 
-def source_provenance(sources):
-    """HEAD, the last commit touching the sources, and whether they are dirty."""
+def source_provenance(source_paths):
+    """HEAD, the last commit touching the sources, and whether they are dirty.
+
+    ``source_paths`` are relative to REPO.
+    """
     # Sources outside the repo (a relocated layout) have no history here.
-    rel = [r for r in (os.path.relpath(s, REPO) for s in sources)
-           if not r.startswith(os.pardir)]
+    rel = [p for p in source_paths if not p.startswith(os.pardir)]
     return {
         "rtl_commit": git("rev-parse", "HEAD"),
         "sources_last_commit": git("log", "-1", "--format=%H", "--", *rel),
@@ -231,13 +233,14 @@ def main(argv=None):
     )
     tests, failures = count_results(results_xml)
     passed = tests > 0 and failures == 0
+    source_paths = [os.path.relpath(s, REPO) for s in args.sources]
     rec_dir = write_record(
         args.records_dir,
         {
             "toplevel": args.toplevel,
-            "sources": [os.path.relpath(s, HERE.parent) for s in args.sources],
+            "sources": source_paths,
             "source_sha256": {
-                os.path.relpath(s, HERE.parent): sha256_file(s) for s in args.sources
+                p: sha256_file(s) for p, s in zip(source_paths, args.sources)
             },
             "defines": args.defines,
             "parameters": {**args.params, **args.baked},
@@ -254,7 +257,7 @@ def main(argv=None):
             "results": (
                 json.loads(results_file.read_text()) if results_file.exists() else {}
             ),
-            **source_provenance(args.sources),
+            **source_provenance(source_paths),
         },
     )
     print(f"record: {rec_dir}")
