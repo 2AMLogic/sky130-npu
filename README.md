@@ -10,11 +10,10 @@ the open-source cocotb + Icarus, Yosys and OpenROAD flow.
 [2026-11-13 gate-level run](verification/records/20261113T155441Z-2441991e/record.json)
 passed on the 20261111 netlist (SHA-256 prefix `0eef5aff`). The current
 20261229 netlist includes the STATUS and immediate-restart fixes and awaits a full
-gate-level run. Place-and-route has produced a routed GDS
-([layout/README.md](layout/README.md)) that passes gate-level LVS (SRAM
-internals excluded), has DRC violations, has
-unrepaired antenna violations and does not meet 50 MHz. `klt
-signoff` grades 6 of the 11 T1 evidence items `met` and 1 `not_applicable`
+gate-level run. The routed GDS passes gate-level LVS (SRAM internals
+excluded) and structural supply ERC. DRC and antenna violations remain,
+and the route misses 50 MHz. [Layout evidence](layout/README.md). `klt
+signoff` grades 7 of the 11 T1 evidence items `met` and 1 `not_applicable`
 ([manifests/README.md](manifests/README.md)).
 
 **Built agent-native.** Every specification, decision record, testbench, and
