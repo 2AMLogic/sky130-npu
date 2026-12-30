@@ -370,11 +370,11 @@
       "reason": null,
       "graded_by_build": true,
       "citation": {
-        "file": "manifests/attestations/item-9-klt01014-20261229T130715Z.json",
+        "file": "manifests/attestations/item-9-klt01014-20261230.json",
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:e745002aabc45350350fdc72ae03aa9fa2163a6cf979f248fa0d260d1235b859",
+        "content_hash": "sha256:6f334454ca9d1cd6490606971130d91f19e3521fe6b8a739d62e3f6152f4c62d",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
@@ -383,16 +383,16 @@
             "path": "manifests/inventories/item-9.json",
             "scope": "repo"
           },
-          "content_hash": "sha256:e745002aabc45350350fdc72ae03aa9fa2163a6cf979f248fa0d260d1235b859",
+          "content_hash": "sha256:6f334454ca9d1cd6490606971130d91f19e3521fe6b8a739d62e3f6152f4c62d",
           "input_verified": true,
-          "summary": "T1 item 9 (Testbenches shipped): 21/21 attestation checks passed (klt signoff --attest)",
+          "summary": "T1 item 9 (Testbenches shipped): 29/29 attestation checks passed (klt signoff --attest)",
           "source": "manifests/inventories/item-9.json",
           "attestation": {
             "producer": "klt signoff --attest",
             "inventory_schema_version": 1,
-            "check_count": 21,
-            "passed_count": 21,
-            "description": "Testbenches shipped: the bit-exact, golden-model and SRAM bank read-data hold benches, the mutation check, the runner, the verification gate script (verification/check-all.sh, the single source of the gate's step commands) and the verification workflow that calls it one group per job, with the cold-start run from verification/README.md in a fresh venv."
+            "check_count": 29,
+            "passed_count": 29,
+            "description": "Testbenches shipped: the bit-exact, golden-model and SRAM bank read-data hold benches, the mutation check, the runner, the verification gate script (verification/check-all.sh, the single source of the gate's step commands) and the verification workflow that calls it one group per job, and the routed-stream LVS runner with its request and macro pin-order stub and unanchored-port check, with the cold-start run from verification/README.md in a fresh venv."
           }
         }
       }
@@ -408,7 +408,7 @@
       "reason": null,
       "graded_by_build": true,
       "citation": {
-        "file": "manifests/attestations/item-10-klt01014-20261230.json",
+        "file": "manifests/attestations/item-10-klt01014-20261230T121000Z.json",
         "command": null,
         "kind": "generic",
         "check_status": "pass",

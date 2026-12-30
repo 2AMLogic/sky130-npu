@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "kind": "generic",
+  "status": "pass",
+  "t1_item": 9,
+  "summary": "T1 item 9 (Testbenches shipped): 29/29 attestation checks passed (klt signoff --attest)",
+  "source": "manifests/inventories/item-9.json",
+  "attestation": {
+    "producer": "klt signoff --attest",
+    "inventory_schema_version": 1,
+    "hash_algorithm": "sha256-raw-bytes",
+    "check_count": 29,
+    "passed_count": 29,
+    "checks": [
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": ".github/workflows/verification.yml",
+        "passed": true,
+        "content_hash": "sha256:436290036e94d8cb606a6da252edb19768b6ee9df7e5ba9229d55b66d7a5e5da"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "layout/lvs.sh",
+        "passed": true,
+        "content_hash": "sha256:cf54c690b0a5b4036e13e632f6636885e22ca73b9d9eb726f7b3053ae331c8d9"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "layout/lvs/port-aliases.py",
+        "passed": true,
+        "content_hash": "sha256:1d35fc8fd5dadc2b0fa1d5b5263c546a35f60c6d1ca0012f80929eb8d7994ac7"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "layout/lvs/request.json",
+        "passed": true,
+        "content_hash": "sha256:801864f262eb39ce957ab33725b2bdfb85bd62cee96ac0c5c878147e2af02d73"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "layout/lvs/sram-pins.spice",
+        "passed": true,
+        "content_hash": "sha256:5648031fd5a755ef163119a9f9168add3e863a50cf07ec50a49ad7f362d09224"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/check-all.sh",
+        "passed": true,
+        "content_hash": "sha256:5a41931512ff5515a400be6f16a1c7d5a14bdc51fa4b5675d81295788b420d40"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/check_mutation.sh",
+        "passed": true,
+        "content_hash": "sha256:85bcfa36c06c5e46ce8fdfd134ac3c3699ba532b7529ba5376c15af181eef39d"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/mutation-lib.sh",
+        "passed": true,
+        "content_hash": "sha256:8eeb36a3b414065e511f92b5c959fefb6a7710fce1cad51859712e5ec2cce3d8"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/runner.py",
+        "passed": true,
+        "content_hash": "sha256:e268d5b9e92d8e5a68a581b9e835fe1e210c16be2385830fe6150d966de92df7"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/tests/fixtures/sram_bank_read_delay.v",
+        "passed": true,
+        "content_hash": "sha256:1b6038004f2e99f05ec8f91cd4642e74426e5ab60657f6d2d888c4061fc4e461"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/tests/test_bitexact.py",
+        "passed": true,
+        "content_hash": "sha256:401816ed83c92cf644326d08f975b0578e390befacfb8d4334a7bae7e1970951"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/tests/test_golden.py",
+        "passed": true,
+        "content_hash": "sha256:2bf10619e9047fb969eecb0d70cf4b5ddb7711ef26349419bb9df763cab39b83"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/tests/test_sram_bank.py",
+        "passed": true,
+        "content_hash": "sha256:c231e0864c73e1238f374d5f834da24666dcbc04fd33d4a89f54311a06c7bb2b"
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "argv": [
+          "sh",
+          "-c",
+          "set -e; T=$(mktemp -d); trap 'rm -rf \"$T\"' EXIT; python3 -m venv \"$T/venv\"; \"$T/venv/bin/pip\" install -q -r verification/requirements.txt; EXPECT_ICARUS=13.0 \"$T/venv/bin/python\" verification/runner.py --records-dir \"$T/records\" --build-dir \"$T/build\"; PYTHON=\"$T/venv/bin/python\" ./verification/check_mutation.sh"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": ".github/workflows/verification.yml",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "layout/lvs.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "layout/lvs/port-aliases.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "layout/lvs/request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "layout/lvs/sram-pins.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/check-all.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/check_mutation.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/mutation-lib.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/runner.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/tests/fixtures/sram_bank_read_delay.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/tests/test_bitexact.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/tests/test_golden.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/tests/test_sram_bank.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "pin",
+        "role": "pdk",
+        "passed": true,
+        "value": {
+          "name": "sky130A",
+          "revision": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+        }
+      },
+      {
+        "check": "pin",
+        "role": "tools",
+        "passed": true,
+        "value": {
+          "cocotb": "2.0.1",
+          "icarus": "13.0"
+        }
+      }
+    ],
+    "description": "Testbenches shipped: the bit-exact, golden-model and SRAM bank read-data hold benches, the mutation check, the runner, the verification gate script (verification/check-all.sh, the single source of the gate's step commands) and the verification workflow that calls it one group per job, and the routed-stream LVS runner with its request and macro pin-order stub and unanchored-port check, with the cold-start run from verification/README.md in a fresh venv."
+  },
+  "provenance": {
+    "klt_version": "0.10.14",
+    "klt_git_commit": "06e558f074904665748c3c4c62f544a0a5dba083",
+    "klt_reinstall_spec": "klayout-tools==0.10.14",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "path": {
+        "path": "manifests/inventories/item-9.json",
+        "scope": "repo"
+      },
+      "content_hash": "sha256:6f334454ca9d1cd6490606971130d91f19e3521fe6b8a739d62e3f6152f4c62d"
+    }
+  }
+}
