@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "error": {
+    "command": "functional-verification",
+    "message": "SDF back-annotation of '/workspace/work/2amlogic-sky130-npu-21fa17ab/.loom/worktrees/2amlogic-sky130-npu-21fa17ab/issue-47/layout/sta/build/post-route.CAObcEB1/export/control-ff.sdf' did not fully apply: 36 diagnostic(s) in the icarus transcript -- SDF ERROR: /workspace/work/2amlogic-sky130-npu-21fa17ab/.loom/worktrees/2amlogic-sky130-npu-21fa17ab/issue-47/layout/sta/build/post-route.CAObcEB1/sim-control-ff/klt_sdf_safe.sdf:132772: Could not find intermodpath! | SDF ERROR: /workspace/work/2amlogic-sky130-npu-21fa17ab/.loom/worktrees/2amlogic-sky130-npu-21fa17ab/issue-47/layout/sta/build/post-route.CAObcEB1/sim-control-ff/klt_sdf_safe.sdf:137365: Could not find intermodpath! | SDF ERROR: /workspace/work/2amlogic-sky130-npu-21fa17ab/.loom/worktrees/2amlogic-sky130-npu-21fa17ab/issue-47/layout/sta/build/post-route.CAObcEB1/sim-control-ff/klt_sdf_safe.sdf:137366: Could not find intermodpath! | SDF ERROR: /workspace/work/2amlogic-sky130-npu-21fa17ab/.loom/worktrees/2amlogic-sky130-npu-21fa17ab/issue-47/layout/sta/build/post-route.CAObcEB1/sim-control-ff/klt_sdf_safe.sdf:137368: Could not find intermodpath! | SDF ERROR: /workspace/work/2amlogic-sky130-npu-21fa17ab/.loom/worktrees/2amlogic-sky130-npu-21fa17ab/issue-47/layout/sta/build/post-route.CAObcEB1/sim-control-ff/klt_sdf_safe.sdf:137714: Could not find intermodpath! (+31 more). The simulator exits 0 after skipping an annotation it cannot apply, so this run's verdict would have been a zero-delay one reported as if it were annotated.",
+    "sdf": {
+      "dropped": {
+        "timingcheck": {
+          "count": 4868,
+          "reason": "Icarus Verilog implements SDF delay annotation (IOPATH/INTERCONNECT) but not SDF TIMINGCHECK -- every TIMINGCHECK section in the SDF is dropped, so $setup/$hold/$width checks run against the cell library's own placeholder timing, not the characterised limits in the SDF"
+        },
+        "zero_delay_internal_bus_net_interconnect": {
+          "count": 5837,
+          "reason": "Icarus Verilog fails to insert an intermodpath for EVERY INTERCONNECT entry that runs across a bit-select of an internal wire -- both endpoints are ordinary instance pins, and the entry's text is byte-identical to an entry on a scalar net that annotates cleanly, so the decision is made from the netlist the run already compiles (measured live on Icarus 13.0, issue #6075: 0-of-N entries applied at any fanout, unlike a top-level port bit's last-declared-survivor rule). Entries whose every min:typ:max delay value is zero model no delay at any corner, so they are removed before annotation and counted here instead of failing the run -- a non-zero-delay entry on the same net is left in place and still fails loudly"
+        }
+      }
+    }
+  }
+}

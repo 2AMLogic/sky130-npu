@@ -72,12 +72,13 @@ class Bench:
     def __init__(self, dut):
         self.dut = dut
         self.n = array_n()
+        self.clock_period_ns = int(os.environ.get("NPU_CLOCK_PERIOD_NS", "10"))
 
     # ------------------------------------------------------------------ bus
     async def start_clock(self):
         import cocotb
 
-        self._clk = cocotb.start_soon(Clock(self.dut.clk, 10, unit="ns").start())
+        self._clk = cocotb.start_soon(Clock(self.dut.clk, self.clock_period_ns, unit="ns").start())
 
     def _idle_bus(self):
         d = self.dut

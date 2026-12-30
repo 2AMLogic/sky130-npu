@@ -211,6 +211,17 @@ envelope, taken before `test_bus_error_denied_and_unmapped`,
 ledger is append-only, so it stays as written and this section is the pointer to
 the current one.
 
+## Post-layout workload verification
+
+The [20 ns routed regression](records/20261230-post-layout-n8/NOTES.md)
+uses the item-2 netlist, nominal-RC SPEF and separate SS and FF SDF exports.
+The record contains both klt requests, annotation diagnostics and replay
+instructions. Icarus rejected nonzero interconnect and SRAM paths at both
+corners. Each workload stopped at the ID read, before output scoring.
+The four workload tests use the same Wishbone driver and
+byte-for-byte comparisons as the RTL regression. Set `NPU_CLOCK_PERIOD_NS`
+to select the bench clock in ns. Its default is 10.
+
 ## Gate-level run (pre-layout, functional, macro Verilog model)
 
 Runs the same `test_bitexact` suite, unchanged, on the **current** recorded

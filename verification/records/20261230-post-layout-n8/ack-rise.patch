@@ -1,0 +1,7 @@
+--- npu_top.def.ff_n40C_1v95.sdf
++++ control-ff.sdf
+@@ -131575,3 +131575,3 @@
+     (INTERCONNECT u_host\/_2980_.Q u_host\/_2211_.B1 (0.000:0.000:0.000) (0.000:0.000:0.000))
+-    (INTERCONNECT u_host\/_2981_.Q wb_ack_o (0.009:0.009:0.009) (0.009:0.009:0.009))
++    (INTERCONNECT u_host\/_2981_.Q wb_ack_o (10000:10000:10000) (0.009:0.009:0.009))
+     (INTERCONNECT u_host\/_2981_.Q u_host\/_1317_.B_N (0.009:0.009:0.009) (0.009:0.009:0.009))
