@@ -1,0 +1,40 @@
+{
+ "kind": "repo-script",
+ "repo": "2AMLogic/sky130-npu",
+ "commit": "521275d4b3ad4f542e32a86845ac3634f1ba3653",
+ "script": "layout/lvs.sh",
+ "shard": "s00",
+ "exit_code": 0,
+ "requirements_exit_code": 0,
+ "started_at": "2026-12-30T09:41:16Z",
+ "wall_seconds": 6883,
+ "instance_type": "m6i.4xlarge",
+ "image_id": "ami-0b9d55da80622d603",
+ "retry_count": 0,
+ "input_sha256": {
+  "source_tarball": "172065dee9ef4ddf4b5be7a6ee379ec4845ec6d1159fc38ada9b920a1d0b9d21",
+  "runner": "7027b3e7a749a0696d93af678f4cc78adaf5d430e6a8f7e4fcd203b95367694b"
+ },
+ "yosys": {
+  "requested": null,
+  "version": "Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 13.3.0) [github.com/The-OpenROAD-Project/yosys at HEAD]",
+  "path": "/usr/local/bin/yosys",
+  "abc_path": "/usr/local/bin/yosys-abc",
+  "match": null
+ },
+ "outputs": {
+  "found": [
+   "layout/records/20261230-lvs"
+  ],
+  "missing": [],
+  "provenance": {
+   "layout/records/20261230-lvs": {
+    "status": "new",
+    "input_sha256": null,
+    "sha256": "3a6b1269bef4c572282a4046bc88e03f42a2fa14e50de87faa6b2f30f6b77935"
+   }
+  }
+ },
+ "expected_pin_digest": "a73cbede0577cca195e7d053467893d886e2bb1876d92d15bb1c612436f7f198",
+ "image_pin_digest": "a73cbede0577cca195e7d053467893d886e2bb1876d92d15bb1c612436f7f198"
+}

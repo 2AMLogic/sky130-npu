@@ -56,15 +56,15 @@ Done and evidenced:
 - **Toolchain pinned**: `flow/toolchain.json` (klt 0.10.14; the Spot lane's
   OpenROAD beside the host lane's), `flow/pdk.json`.
 
-T1 checklist, as graded in `manifests/sky130-npu.signoff.json` (4 `met`,
-1 `not_applicable`, 6 `unmet`):
+T1 checklist, as graded in `manifests/sky130-npu.signoff.json` (5 `met`,
+1 `not_applicable`, 5 `unmet`):
 
 | Item | Grade | Owner |
 |---|---|---|
 | 1. Design sources | `met` | #42 (closed) |
 | 2. Layout (routed GDS) | `met` | #43 |
 | 3. DRC clean | `unmet` | #44, needs #43 |
-| 4. LVS clean | `unmet` | #45, needs #43 |
+| 4. LVS clean | `met` | #45 |
 | 5. Corner verification | `unmet` | #46; STA half needs #43 |
 | 6. Monte Carlo | `not_applicable` | `manifests/item6-na-statement.json` |
 | 7. Post-layout verification | `unmet` | #47, needs #43 and #46 |

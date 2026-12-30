@@ -5,7 +5,7 @@ This block's **graded** gap-to-T1 state, from `klt signoff`
 
 - **`sky130-npu.json`**: the block manifest. `block: sky130-npu`,
   `kind: digital`. Item 6 is discharged by a recorded `not_applicable`
-  statement (below). Items 1, 2, 9 and 10 are cited; the manifest's own
+  statement (below). Items 1, 2, 4, 9 and 10 are cited; the manifest's own
   `evidence` block names the envelope each one binds to, and is the only place
   that list is kept (a copy here goes stale on every re-attestation). Every
   other item is still uncited and grades `unmet`, so `tier` is `null`.

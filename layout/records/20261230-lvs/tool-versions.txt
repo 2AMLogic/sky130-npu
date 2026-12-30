@@ -1,0 +1,4 @@
+klt 0.10.14
+open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7
+EDA_JOB_ID rs-20261230T093829Z-521275d4-06ef1ab7e0afa27ce8295925574ce2a0-s00
+gds (uncompressed) sha256:4d183960896c454ee5830e80b5aeb6e8b7cb86ea2e72a20b9085625edb0fdebb

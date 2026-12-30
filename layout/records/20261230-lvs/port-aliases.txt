@@ -1,0 +1,2 @@
+aliased ports: 42; unanchored reference ports: 42
+not matched to the alias net: 0

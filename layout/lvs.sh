@@ -9,7 +9,8 @@
 #   ./layout/lvs.sh collect --record ID [--wait SECONDS]
 #   ./layout/lvs.sh check --record ID  # klt lvs --check on the committed report
 #
-# `run` extracts a 113 MB stream: use `submit` from a dispatch worker. The
+# `run` extracts a 113 MB stream and takes close to two hours on 16 vCPU: use
+# `submit` from a dispatch worker. The
 # fleet's `klt-lvs` job kind is not used because its image carries an older klt
 # than flow/toolchain.json pins; `submit` is 2am's `repo-script` job kind, which
 # installs the pin, as layout/batch.sh does for routing.
@@ -59,7 +60,7 @@ unpack_reference() {
 cmd_run() {
   runner_parse_record "${HERE}/records" "$@"
   [ -n "${RECORD_ID}" ] || usage
-  runner_require_tools gzip git cmp
+  runner_require_tools gzip git cmp python3
   runner_check_pins
   export PDK="${PDK_VARIANT}"
   cmp -s <(write_stub) "${REPO_ROOT}/${STUB}" || { echo "error: ${STUB} does not match the LEF; run ./layout/lvs.sh stub" >&2; exit 2; }
@@ -108,7 +109,11 @@ cmd_run() {
     "${dest}/control.json" >/dev/null || fail "control did not report the four SRAM instances on both pins"
 
   klt env-provenance lint-envelope "${dest}/lvs.json" "${dest}/control.json" || fail "lint-envelope"
+  python3 -I "${HERE}/lvs/port-aliases.py" "${dest}/lvs.json" "${REPO_ROOT}/${NETLIST}" > "${dest}/port-aliases.txt" ||
+    fail "a port not anchored by name did not match its alias net"
+  # About 45 MB, mostly net_correspondence; klt reads the gzip form directly.
   jq '{status, error_count, category_counts, power: (.power_connectivity | {status, power_pins, instance_count, finding_count})}' "${dest}/lvs.json"
+  gzip -9n "${dest}/lvs.json"
   echo "recorded -> layout/records/${RECORD_ID}/"
   exit "${FAIL}"
 }
@@ -170,7 +175,8 @@ cmd_check() {
   unpack_reference
   cd "${REPO_ROOT}" || exit 2
   sha256sum -c "layout/records/${id}/inputs.sha256" || exit 3
-  klt lvs --check "layout/records/${id}/lvs.json" --format json
+  python3 -I layout/lvs/port-aliases.py "layout/records/${id}/lvs.json.gz" "${NETLIST}" || exit 3
+  klt lvs --check "layout/records/${id}/lvs.json.gz" --format json
 }
 
 [ $# -gt 0 ] || usage
