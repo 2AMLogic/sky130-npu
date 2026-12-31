@@ -9,8 +9,38 @@ triage agent; entries are grouped by date, newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-30
+
+- **PR #306**: refactor(verification): compute record source paths once (#302)
+- **PR #307**: Inline environment lookups in the verification runner
+- **PR #303**: Use the pinned smoke library and corner for every counter-flow stage
+- **PR #305**: Share signed tile decoding in the bit-exact tests
+- **PR #304**: refactor(layout): pass both Spot output paths directly in the submit command
+- **PR #301**: Record 20 ns post-layout SDF failures at SS and FF (#47)
+- **PR #300**: feat: verify structural power delivery on the routed NPU
+- **PR #299**: T1 item 8: characterization report for the routed 8 x 8 npu_top
+- **PR #298**: T1 item 4: LVS match of the routed npu_top with power connectivity (#45)
+- **PR #297**: Record post-route corner timing and current bit-exact evidence
+- **PR #296**: chore(layout): record routed DRC violations and verify their provenance
+- **PR #293**: chore(layout): reproduce the routed npu_top stream and attest T1 item 2
+- **PR #292**: chore(layout): first routed npu_top GDS (attempt 3, #43)
+- **Issue #302** (closed): Compute verification record source paths once for hashes and Git provenance
+- **Issue #280** (closed): Inline the verification runner’s pass-through env helper
+- **Issue #295** (closed): Use the pinned smoke library and corner for every counter-flow stage
+- **Issue #279** (closed): Share signed tile decoding in the bit-exact tests
+- **Issue #284** (closed): Pass both Spot output paths directly in the submit command
+- **Issue #47** (closed): T1 item 7 (post-layout): SDF-annotated klt functional-verification on the post-route npu_top netlist
+- **Issue #50** (closed): T1 item 11 (power delivery): klt erc supply spec for routed npu_top, PDN with tap cells, power_connectivity match
+- **Issue #48** (closed): T1 item 8 (characterization): measurements/characterization.md with Fmax, area and power per corner
+- **Issue #45** (closed): T1 item 4 (LVS clean): klt lvs of routed npu_top against the post-route netlist, with power_connectivity evaluated
+- **Issue #46** (closed): T1 item 5 (corner verification): klt functional-verification of the bit-exact suite plus multi-corner klt sta at 50 MHz
+- **Issue #43** (closed): T1 item 2 (layout): routed npu_top GDS from a committed klt place-and-route flow with the four OpenRAM macros placed
+
 ### 2026-12-29
 
+- **PR #286**: measure(synth): adders and preplacement repair together at 20 ns
+- **PR #289**: fix(layout): honor prior Spot launch receipts on retry
+- **Issue #278** (closed): Synthesize the NPU with arithmetic.adders and preplacement_repair together and time it
 - **PR #288**: docs(layout): record 12 more Spot capacity refusals for attempt 3
 - **PR #287**: fix(layout): widen the channel at the SRAM routing bottleneck
 - **PR #274**: test: cover partial SEL writes and SRAM bank read hold
