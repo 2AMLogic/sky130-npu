@@ -4,7 +4,7 @@ Roadmap generated from GitHub label state by the Guide triage agent. Only the
 region between the markers is machine-generated.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-31T07:30:53Z (snapshot; compare against live labels)_
+_Generated: 2027-01-01T07:53:00Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -22,6 +22,7 @@ _None._
 `loom:important`; taken before unlabelled work.
 
 - **#44**: T1 item 3 (DRC clean): klt drc on the routed npu_top GDS, with the coverage disclosure *(held)*
+- **#310**: Cut a tagged release with layout renders and signoff files (Bronze requirement) *(held)*
 
 ## Ready
 
@@ -76,7 +77,7 @@ _None._
 |------|-------|
 | Operator merge-risk holds | 0 |
 | Very important | 0 |
-| Important | 1 |
+| Important | 2 |
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
 | In Progress (`loom:building`) | 0 |
 | Held, no other bucket | 2 |
